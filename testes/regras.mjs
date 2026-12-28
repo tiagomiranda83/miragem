@@ -1,0 +1,58 @@
+// joga a campanha inteira usando só o que aparece na tela
+import R, { GANGUE } from '../js/jogos/rastro.js'; import assert from 'node:assert';
+import { LUGAR } from '../js/miragem/imaginario.js'; import { FRASE, FATO, ONDE, AGENCIA, gira, letras, quando, dados, voo } from '../js/miragem/caso.js'; import { CAPITULOS, avulso } from '../js/miragem/campanha.js'; import { semAcento } from '../js/util.js';
+const Q = +process.argv[2] || 300; let maior = 0;
+const conta = (t) => { let m; if ((m = t.match(/^(\d+) − (\d+)$/))) return m[1] - m[2]; if ((m = t.match(/^(\d+) ÷ 3$/))) return m[1] / 3; if ((m = t.match(/raiz quadrada de (\d+)/))) return Math.sqrt(+m[1]); if ((m = t.match(/metade de (\d+)/))) return m[1] / 2; throw t; };
+const abre = (c, ops) => { const r = c.t === 'cesar' ? gira(c.txt, -conta(c.conta)) : c.t === 'espelho' ? [...c.txt].reverse().join('') : null; const l = ops.filter((x) => { const n = semAcento(LUGAR[x].nome); return r ? n === r : n.replace(/[AEIOU]/g, '_') === c.txt; }); assert.equal(l.length, 1, JSON.stringify([c, ops])); return l[0]; };
+const perm = (l) => (l.length < 2 ? [l] : l.flatMap((x, i) => perm([...l.slice(0, i), ...l.slice(i + 1)]).map((r) => [x, ...r])));
+export function joga(e, novato, erra = 0) {
+  const mem = { leis: novato ? {} : { ninhoalto: 1, portobruma: 1, santelmo: 1 }, plano: null, erra }; let k = 0;
+  while (!e.fim && ++k < 160) {
+    const v = R.visao(e, 'A', 0); maior = Math.max(maior, JSON.stringify(v).length); assert(v.culpado === null && v.rota === null); assert(!/"(mente|falsa|culpado|senhaCerta)":[^n]/.test(JSON.stringify(v)), 'vazou');
+    let m = decide(v, mem); if (m.voa < 0 || m.inv === undefined && m.voa === undefined && m.mand === undefined && m.manda === undefined && !m.espera) { assert(erra, 'sem saída'); m = { voa: Math.floor(Math.random() * v.voos.length) }; } if (m.voa !== undefined && Math.random() < erra) m = { voa: Math.floor(Math.random() * v.voos.length) }; if (m.mand !== undefined && Math.random() < erra / 4) m = { mand: Math.floor(Math.random() * 8) }; R.jogar(e, 'A', m); if (m.mand !== undefined && v.obj === 'prender') { const w = R.visao(e, 'A'); if (!e.fim && w.mandado === null) mem.leis[v.cid] = 1; }
+  }
+  assert(e.fim, 'não acabou'); return e.times.todos;
+}
+function decide(v, mem) {
+  const ops = v.voos.map(([x]) => x), h = v.t % 24, livres = [0, 1, 2].filter((i) => !v.visto.includes(i) && !v.fechado.includes(i));
+  if (v.obj === 'reunir') {
+    const nos = [...ops, v.cid]; mem.alvos ||= v.cartas.map((c) => (c.cif ? abre(c.cif, nos) : (() => { const l = nos.filter((x) => Object.values(ONDE).some((f) => f(LUGAR[x]) === c.txt)); assert.equal(l.length, 1); return l[0]; })()));
+    const levou = new Set(v.hugo?.levou || []), falta = mem.alvos.filter((x) => !v.itens.includes(x) && !levou.has(x) && x !== v.par?.cid), aqui = v.notas.filter((n) => n.cid === v.cid && !n.par);
+    if (falta.includes(v.cid)) { const d = aqui.find((n) => n.em !== undefined); return { inv: d ? v.lug.indexOf(d.em) : livres[0] }; }
+    if (v.par && !v.par.em && falta.length > 1) { const x = [...falta].sort((a, b) => v.voos.find(([y]) => y === b)[1] - v.voos.find(([y]) => y === a)[1])[0]; if (ops.includes(x) && x !== v.par.cid) return { manda: ops.indexOf(x) }; }
+    if (!falta.length) return { espera: 1 };
+    const custo = (o) => { let t = 0, a = v.cid, n = 0; for (const x of o) { t += voo(a, x) + 5; a = x; if (++n === v.meta - v.itens.length) return t; } return t; };
+    let o = perm(falta).sort((a, b) => custo(a) - custo(b))[0]; if (v.hugo?.vai) { const [hx, ht] = v.hugo.vai, disputa = perm(falta).filter((p) => p[0] !== hx || v.t + voo(v.cid, hx) + 8 < ht); if (disputa.length) o = disputa.sort((a, b) => custo(a) - custo(b))[0]; }
+    return { voa: ops.indexOf(o[0]) };
+  }
+  // pistas de quem é
+  const hon = (n) => !n.fato || Object.values(FATO).some((f) => f(LUGAR[n.cid]) === n.fato), notas = v.notas.filter(hon), per = notas.filter((n) => n.peruca).map((n) => n.peruca), tr = notas.filter((n) => n.a && !(n.a === 'cabelo' && per.includes(n.v))), fichas = v.obj === 'prender' ? GANGUE : v.cat;
+  const cand = fichas.map((_, i) => i).filter((i) => tr.filter((n) => !(v.reg.includes('peruca') && n.a === 'cabelo')).every((n) => (fichas[i][n.a] === n.v) !== !!n.nega));
+  const pode = v.obj === 'traidor' || (v.obj === 'prender' && (!v.tribunal || (LUGAR[v.cid].imag && !(v.cid === 'ninhoalto' && mem.leis.ninhoalto) && !(v.cid === 'portobruma' && mem.leis.portobruma && h >= 14) && !(v.cid === 'santelmo' && mem.leis.santelmo && new Set(v.notas.filter((n) => n.a).map((n) => n.a)).size < 3)))) && !v.pane;
+  if (v.leilao) { if (!mem.erra) assert.equal(cand.length, 1, 'peça ambígua'); return { mand: cand[0] }; }
+  if (cand.length === 1 && v.mandado !== cand[0] && pode) return { mand: cand[0] };
+  const aqui = notas.filter((n) => n.cid === v.cid && !n.par), perto = v.notas.some((n) => n.cid === v.cid && n.perto);
+  if (perto || (v.sinal && !v.visto.length && v.idas.length >= v.total - 1 && 0)) { if (v.mandado === null && v.obj !== 'autenticar') return v.pane || (v.tribunal && LUGAR[v.cid].imag && v.cid !== 'ninhoalto') ? { espera: 1 } : v.tribunal && v.cid === 'ninhoalto' ? { voa: ops.findIndex((x) => LUGAR[x].imag) >= 0 ? ops.findIndex((x) => LUGAR[x].imag) : 0 } : { inv: livres[0] }; return { inv: livres[0] }; }
+  if (v.idas.length >= v.total && !v.visto.length && v.sinal && v.mandado === null && v.obj === 'prender' && v.pane) return { espera: 1 };
+  const acha = (n) => (n.cif ? abre(n.cif, ops) : (() => { const l = ops.filter((x) => Object.values(FRASE).some((f) => f(LUGAR[x]) === n.dest)); assert(l.length === 1, 'pista ambígua ' + n.dest); return l[0]; })());
+  const dest = new Set(aqui.filter((n) => n.dest || n.cif).map(acha)), dois = aqui.some((n) => n.dois); if (v.ligou && v.ligou.senha === letras(v.cid)) dest.add(v.ligou.para);
+  const temTraco = v.notas.some((n) => n.cid === v.cid && n.a), nada = aqui.some((n) => n.nada);
+  if (nada) return { voa: ops.indexOf(v.idas.at(-2)) };
+  if (!v.visto.length && !(dest.size && cand.length === 1)) return { inv: livres[0] };
+  if (dest.size && (temTraco || cand.length === 1 || !livres.length) && !(dois && dest.size < 2 && livres.length)) {
+    const d = [...dest]; if (d.length > 1 || dois) { const r = v.par?.res; void r; const rec = v.notas.filter((n) => n.par).at(-1); if (rec && d.includes(rec.cid)) return { voa: ops.indexOf(rec.rastro ? rec.cid : d.find((x) => x !== rec.cid) ?? d[0]) }; if (v.par && !v.par.em) { const x = d.find((y) => y !== v.par.cid); return { manda: ops.indexOf(x) }; } return { espera: 1 }; }
+    if (!v.reg.includes('mentira') && !dois) return { voa: ops.indexOf(d[0]) }; return { voa: ops.indexOf(d[0]) };
+  }
+  if (livres.length) return { inv: livres[0] };
+  if (!dest.size) return { voa: 0 }; return { voa: ops.indexOf([...dest][0]) };
+}
+const op = { tipo: 'campanha', modo: 'juntos', ordem: 'todos', memo: 'eu', nivel: 'medio' };
+if (!process.argv[3]) {
+for (let cap = 0; cap < CAPITULOS.length; cap++) { const w = {}; let f = 0, es = 0, nv = 0, h = 0;
+  for (let q = 0; q < Q; q++) { const e = R.criar(['A'], op); R.jogar(e, 'A', { cap }); const T = joga(e); w[T.fim] = (w[T.fim] || 0) + 1; f += (e.caso.prazo - T.t) / (e.caso.prazo - 32); es += T.estrelas || 0; h += T.t - 32;
+    const e2 = R.criar(['A'], op); R.jogar(e2, 'A', { cap }); if (joga(e2, true, 0.25).fim === 'ok') nv++; }
+  console.log(String(cap + 1).padStart(2), CAPITULOS[cap].t.padEnd(24), JSON.stringify(w), 'folga', Math.round((f / Q) * 100) + '%', 'estrelas', (es / Q).toFixed(1), 'errando 1 em 4', Math.round((nv / Q) * 100) + '%', Math.round(h / Q) + 'h'); }
+for (const n of ['recruta', 'agente', 'lenda']) { const w = {}; for (let q = 0; q < Q * 3; q++) { const e = R.criar(['A'], { ...op, tipo: 'livre', nivel2: n }, q); const f = joga(e).fim; w[f] = (w[f] || 0) + 1; } console.log('sem fim', n, JSON.stringify(w)); }
+const a = R.criar(['A'], { ...op, tipo: 'dia' }, 1.8e12), b = R.criar(['B', 'C'], { ...op, tipo: 'dia', modo: 'corrida' }, 1.8e12); assert.equal(JSON.stringify(a.caso), JSON.stringify(b.caso)); let ok = 0; for (let d = 0; d < 200; d++) if (joga(R.criar(['A'], { ...op, tipo: 'dia' }, 1.8e12 + d * 864e5)).fim === 'ok') ok++; console.log('caso do dia igual para todos; 200 dias:', ok, 'resolvidos');
+for (const nivel of ['facil', 'medio', 'dificil']) { const w = {}; for (let q = 0; q < 280; q++) { const e = R.criar(['A', 'B', 'C'], { ...op, modo: 'corrida', nivel }); R.jogar(e, 'A', { cap: q % 28 }); let k = 0; while (!e.fim && ++k < 900) { const z = R.vez(e), p = z[k % z.length]; R.jogar(e, p, R.bot(e, p, nivel)); } assert(e.fim); w[e.fim.venceu.length] = (w[e.fim.venceu.length] || 0) + 1; } console.log('robôs', nivel, JSON.stringify(w)); }
+console.log('maior mensagem', maior); void quando; void AGENCIA; void dados; void avulso; }

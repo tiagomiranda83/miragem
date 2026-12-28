@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com http://localhost:* ws://localhost:*">
+<meta name="theme-color" content="#2d1b38">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<meta name="apple-mobile-web-app-title" content="Miragem">
+<meta name="description" content="Um jogo de detetive em cinco temporadas: siga pistas pelo mundo, sozinho ou em equipe.">
+<meta property="og:title" content="Rastro da Miragem">
+<meta property="og:description" content="Siga pistas pelo mundo, desconfie de testemunhas e descubra quem é ela.">
+<meta name="robots" content="noindex">
+<title>Rastro da Miragem</title>
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/estilo.css?v=ea4aee75">
+<script src="vendor/peerjs.min.js?v=ea4aee75" defer></script>
+<script src="vendor/qrcode.js?v=ea4aee75" defer></script>
+<script src="js/app.js?v=ea4aee75" type="module"></script>
+</head>
+<body>
+<div id="app"><p class="carregando">Abrindo o caso…</p></div>
+<div id="voo" aria-hidden="true"></div>
+<div id="aviso" role="status" aria-live="polite"></div>
+<dialog id="perfil"></dialog>
+<dialog id="visual" aria-label="Aparência"></dialog>
+<noscript>Este site precisa de JavaScript ligado para funcionar.</noscript>
+</body>
+</html>

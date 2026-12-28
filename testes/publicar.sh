@@ -1,0 +1,12 @@
+#!/bin/bash
+# Carimba a versão nos endereços dos arquivos (para o cache não misturar versões) e envia.
+# Uso: bash testes/publicar.sh "mensagem do commit"
+set -e
+cd "$(dirname "$0")/.."
+V=$(cat $(find js css vendor -type f | sort) | sed -E 's/\?v=[0-9a-f]{8}//g' | sha1sum | cut -c1-8)
+find js -name '*.js' | xargs sed -i -E "s#(from '\.[^'?]*\.js)(\?v=[0-9a-f]+)?'#\1?v=$V'#g"
+sed -i -E "s#(href=\"css/estilo\.css|src=\"(vendor|js)/[^\"?]+\.js)(\?v=[0-9a-f]+)?\"#\1?v=$V\"#" index.html
+sed -i -E "s#\.woff2(\?v=[0-9a-f]+)?'\)#.woff2?v=$V')#g" css/estilo.css
+git add -A
+git commit -m "${1:?Diga o que mudou}"
+[ -z "$SEM_ENVIO" ] && git push origin HEAD:main
