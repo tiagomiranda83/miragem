@@ -28,6 +28,8 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 | `js/perfis.js` | perfis deste aparelho, onde cada um guarda o progresso, link de levar para outro aparelho |
 | `js/jogos/rastro.js` | jogadas (`jogar`), o que cada um vê (`visao`), robô, todas as telas |
 | `js/cenario.js` | cenas das 38 cidades e retratos, em SVG |
+| `js/cena.js` | motor das cenas em WebGL 2: céu, nuvens, luz, água, chuva, neve e o globo dos voos |
+| `js/trilha.js`, `js/oficina.js` | trilha composta na hora (47 estilos), sons do lugar e efeitos; a oficina sintetiza os instrumentos num Worker |
 | `js/dados/` | cidades (fatos reais) e mapa |
 | `js/app.js`, `js/sala.js` | entrada, sala, rede; quem cria a sala manda na partida |
 | `js/aparencia.js`, `css/estilo.css` | paletas e estilos (o CSS ainda traz regras de outros jogos do Quintal que podem ser limpas) |
@@ -45,6 +47,20 @@ Para criar uma complicação: sorteio em `caso.js`, efeito em `rastro.js` (`joga
 - `conselho(v, L, aba)` só usa o que está na tela e nunca diz o destino. O teste joga a escola seguindo só os conselhos: se eles entrarem em círculo, o teste acusa.
 - Se mudar a estrutura do caso (`gerar`), lembre que há casos guardados no aparelho das pessoas.
 
+## Cenas iluminadas
+- `cena(cidade, hora, {tempo, parada})` devolve um `.cenaV` com `data-vivo`: o `monta()` só atualiza os `data-*`, e `cena.js` cuida do resto. Sem WebGL 2, ou com Ajustes > Cenários > Leves, `cena()` devolve o SVG de `cidade()`. Aparelho que não acompanha cai sozinho para as leves.
+- `partes()` separa cada cidade em fundo, monumento, primeiro plano e janelas (viram texturas) e no que se mexe (fica em SVG por cima). `#fe01fe` marca o que acende à noite.
+- `clima(cidade, dia)` decide o tempo; vale para a imagem e para o som. As cores de cada hora ficam em `HORAS`.
+- Cidade nova: monumento em `M`, sorte do tempo em `SORTE` ou `SEMPRE`, música em `ESTILOS`.
+
+## Trilha
+- Estilo = escala, tônica, segundos por passo, passos por compasso, acordes, quem canta, acompanhamento, baixo e percussão. Os padrões têm exatamente o tamanho do compasso.
+- `TEMA` é o tema da Miragem e aparece em todas as músicas. `GANHO` iguala os volumes (medido): estilo novo precisa de um valor.
+- `musica(v, local)`, em `rastro.js`, escolhe o que toca. A tensão cresce quando faltam menos de 22 horas ou a pessoa está perto.
+
+## Telas
+- Celular: uma coluna. Tablet em pé: uma coluna com tudo maior. Tablet deitado e computador (900 px ou mais, mais largo que alto): cena em `.ladoA`, abas e página em `.ladoB`, cada uma com sua rolagem.
+
 ## Movimento
 - Partes animadas levam a classe `mv` no SVG (função `mv()` em `cenario.js`); os movimentos ficam no fim de `css/estilo.css`, em "movimento e luz". Tudo para com `prefers-reduced-motion`.
 - A cena da cidade mantém a mesma estrutura em qualquer hora, para o céu mudar aos poucos. Se incluir algo que só aparece de noite no céu, use opacidade em vez de tirar da cena.
@@ -54,11 +70,12 @@ Para criar uma complicação: sorteio em `caso.js`, efeito em `rastro.js` (`joga
 1. `node testes/regras.mjs 150`: joga todos os capítulos usando só a tela. Tem que dar 100% `ok`, inclusive na escola (nos casos sem fim ainda falha 1 a 4 em 1.350, por prazo ou rival: causa não investigada); a coluna "errando 1 em 4" mostra a dificuldade (hoje entre 62% e 97%). A `folga` do capítulo ajusta o prazo.
 2. `python3 testes/tela.py [caminho do peerjs]`: três navegadores jogando juntos.
 3. `python3 testes/escola.py`: escola, perfis, sair e continuar, levar o perfil para outro aparelho.
-4. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
+4. `node testes/trilha.mjs`: padrões, variedade e afinação dos instrumentos.
+5. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
 
 ## Ideias em aberto
 - Alguém da sala é o ladrão: foge e planta pistas, os outros caçam.
 - Criar o próprio caso e mandar por link.
 - Ladrões com estilo próprio (um só viaja à noite, outro só por mar).
-- Trilha sonora, vozes, sexta temporada.
+- Vozes, sexta temporada.
 - Ainda não confirmado: conexão entre dois aparelhos reais em redes diferentes (Wi-Fi e dados móveis).

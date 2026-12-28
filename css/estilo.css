@@ -1,5 +1,5 @@
-@font-face { font-family: 'Bricolage'; src: url('../vendor/titulo.woff2?v=de2551a3') format('woff2'); font-weight: 200 800; font-display: swap; }
-@font-face { font-family: 'Figtree'; src: url('../vendor/texto.woff2?v=de2551a3') format('woff2'); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: 'Bricolage'; src: url('../vendor/titulo.woff2?v=2143b0e2') format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url('../vendor/texto.woff2?v=2143b0e2') format('woff2'); font-weight: 300 900; font-display: swap; }
 :root { --piso: #174652; --piso2: #103843; --luz: #335b66; --texto: #f8f4ea; --papel: #fffdf8; --tinta: #12323c; --sol: #ffb977; --sol2: #ae8b63; --status: #ffc48c; --borda: #cbd1cf; --fraco: #eeefeb; --sombra: rgba(0,0,0,.34); --lado: min(94vw, 560px, 76vh); --r: 14px; }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none; }
@@ -343,7 +343,7 @@ mark { background: var(--sol); color: var(--tinta); border-radius: 6px; padding:
 .entradaM { position: relative; min-height: 100dvh; padding: clamp(28px, 8vh, 90px) clamp(18px, 5vw, 70px) 30px; display: grid; align-content: center; gap: 22px; color: #fff; } .fundoM { position: fixed; inset: 0; z-index: -1; } .fundoM .cenaC { width: 100%; height: 100%; } .fundoM::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(24, 14, 40, .9), rgba(24, 14, 40, .45) 62%, rgba(24, 14, 40, .15)); }
 .entradaM h1 { font-size: clamp(3.2rem, 11vw, 7.2rem); line-height: .88; letter-spacing: -.045em; font-weight: 800; max-width: 8ch; } .entradaM header p { font-size: 1.2rem; margin-top: 14px; max-width: 34ch; } .modosM { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; max-width: 640px; } .modosM button { display: grid; text-align: left; align-content: center; gap: 2px; padding: 14px 18px; min-height: 76px; border-radius: 16px; background: rgba(255, 253, 248, .94); color: var(--tinta); line-height: 1.2; } .modosM b { font: 700 1.15rem/1.1 'Bricolage', sans-serif; } .modosM .principalM { grid-column: 1 / -1; background: var(--sol); padding: 18px 22px; } .principalM b { font-size: clamp(1.6rem, 5vw, 2.3rem); } .modosM button:hover { filter: brightness(1.05); }
 .entradaM .voltar { max-width: 640px; margin: 0; } .entradaM .entrada { justify-content: flex-start; display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: end; } .entradaM .eu, .entradaM .discreto { color: #fff; }
-@media (max-width: 760px) { .fundoM::after { background: linear-gradient(rgba(24, 14, 40, .8), rgba(24, 14, 40, .62)); } .modosM { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .fundoM::after { background: linear-gradient(rgba(24, 14, 40, .55), rgba(24, 14, 40, .42)); } .modosM { grid-template-columns: 1fr 1fr; } }
 .longo { font-style: normal; } @media (max-width: 760px) { .longo { display: none; } }
 
 /* ===== movimento e luz ===== */
@@ -396,3 +396,38 @@ mark { background: var(--sol); color: var(--tinta); border-radius: 6px; padding:
 .perfisT li { width: 190px; max-width: calc(50vw - 28px); } .perfisT li p { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 12px; } .usaP { width: 100%; min-height: 178px; display: grid; align-content: center; justify-items: center; gap: 4px; padding: 16px 10px; border-radius: 20px; background: var(--papel); color: var(--tinta); line-height: 1.2; transition: transform .16s; } .usaP:hover { transform: translateY(-4px); } .usaP span { font-size: 3.4rem; line-height: 1.2; } .usaP b { font: 700 1.3rem/1.1 'Bricolage', sans-serif; overflow-wrap: anywhere; } .usaP small { font-size: .88rem; } .novoP { background: none; color: var(--texto); border: 2px dashed currentColor; }
 @media (prefers-reduced-motion: reduce) { .brilhaG { animation: none; } }
 .modosM button:last-child:nth-child(even) { grid-column: 1 / -1; }
+
+/* ===== cenas iluminadas (WebGL) ===== */
+.cenaV { position: relative; width: 100%; height: 100%; overflow: hidden; } .cenaV canvas, .cenaV > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; } .cenaV canvas, .cenaV > svg { opacity: 0; transition: opacity .5s; } .cenaV.pronta canvas, .cenaV.pronta > svg { opacity: 1; }
+.planoM { transform: translateX(calc(var(--px, 0) * 6px)); } .planoF { transform: translateX(calc(var(--px, 0) * 16px)); } .acesoC .vapor, .vivoC .vapor { opacity: .4; }
+.anda { animation: anda 50s linear infinite; } @keyframes anda { from { transform: translateX(-190px); } 49.9% { transform: translateX(190px) scaleX(1); } 50% { transform: translateX(190px) scaleX(-1); } to { transform: translateX(-190px) scaleX(-1); } } .anda .passo { animation-duration: .34s; } .carro.lento { animation-duration: 23s; animation-delay: -9s; }
+.chega .cenaV canvas { animation: chega 1.8s cubic-bezier(.2, .7, .2, 1) both; } .fundoM .cenaV { position: absolute; inset: 0; } .fotoJ > .cenaV { aspect-ratio: 2; height: auto; filter: sepia(.28); } .recolhidas .quadroC, .fotoJ { border-radius: 10px; overflow: hidden; }
+.fichaC { display: none; } .vooG { aspect-ratio: 1.02; max-height: calc(100dvh - 190px); border-radius: var(--r); background: #05081c; box-shadow: 0 30px 60px -30px #000; }
+@media (min-width: 761px) { .fundoM::after { background: linear-gradient(90deg, rgba(18, 12, 40, .62), rgba(18, 12, 40, .22) 55%, rgba(18, 12, 40, 0) 85%); } }
+.quadroC { box-shadow: 0 30px 60px -34px #000, inset 0 0 0 1px rgba(255, 255, 255, .1); }
+/* pista à mão */
+.pistaM { background: color-mix(in srgb, var(--sol) 30%, var(--papel)); border-radius: 12px; padding: 9px 14px; margin-bottom: 12px; line-height: 1.35; } .pistaM b { font-size: .9rem; } .pistaM p + p { margin-top: 3px; } .pistaM code { font: 700 1.05rem/1.2 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .08em; }
+/* ajustes */
+.somV label { display: grid; grid-template-columns: 8.2rem 1fr; align-items: center; gap: 12px; min-height: 44px; } .somV label span { padding: 0; border: 0; min-height: 0; } .somV input { position: static; opacity: 1; inset: auto; height: 28px; width: 100%; accent-color: var(--sol2); padding: 0; border: 0; background: none; min-height: 0; } #visual fieldset + fieldset { margin-top: 14px; }
+.so .gentes, .so .reacoes { display: none; }
+.retrato { box-shadow: 0 0 0 1px rgba(20, 10, 40, .14); }
+/* ===== tablet em pé ===== */
+@media (min-width: 640px) and (max-aspect-ratio: 1/1) {
+  .j-rastro { padding: 14px 22px 40px; } .rastro .quadroC { aspect-ratio: 1.9; } .abasR { gap: 9px; margin: 14px 0; } .abasR button { font-size: 1.05rem; padding: 11px 4px 12px; min-height: 68px; } .abasR svg { width: 30px; height: 30px; } .corpoR { padding: 22px; font-size: 1.08rem; } .fala { font-size: 1.24rem; }
+  .lugares { gap: 14px; } .lugares button { padding: 20px 10px 22px; } .casaL { width: min(100%, 176px); } .lugares b { font-size: 1.3rem; } .lugares small { font-size: 1rem; } .comRosto > .retrato { width: 116px; height: 116px; } .voos { grid-template-columns: 1fr 1fr; gap: 12px; } .voos button { padding: 16px 18px; min-height: 74px; } .voos .mandaT { min-height: 0; padding: 8px 6px; }
+  .ganguE { grid-template-columns: 1fr 1fr; } .ganguE button { min-height: 44px; } .guia .balao p { font-size: 1.15rem; } .guia .balao .retrato { width: 84px; height: 84px; } .placaC b { font-size: 1.7rem; } .almanaque { grid-template-columns: 1fr 1fr; } .briefing .quadroC { aspect-ratio: 1.7; } .textoB { padding: 30px 38px 38px; font-size: 1.1rem; gap: 13px; }
+  .entradaM { padding: 60px 56px; align-content: end; } .modosM, .entradaM .voltar { max-width: none; } .modosM button { min-height: 104px; padding: 20px 24px; } .modosM b { font-size: 1.45rem; } .entradaM .principalM b { font-size: 2.8rem; } .fundoM::after { background: linear-gradient(rgba(18, 12, 40, .5), rgba(18, 12, 40, .1) 40%, rgba(18, 12, 40, .78)); }
+}
+/* ===== tablet deitado e computador: a cena de um lado, o trabalho do outro ===== */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .j-rastro { max-width: 1680px; padding: 14px 18px 18px; } .j-rastro .rastro { max-width: none; } .j-rastro .qg, .j-rastro .rastro:has(> .jornal), .j-rastro .rastro:has(> .briefing) { max-width: 1240px; }
+  .painelR { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+  .ladoA { position: sticky; top: 14px; display: flex; flex-direction: column; height: calc(100dvh - 116px); min-height: 440px; } .ladoA .quadroC { flex: 1 1 0; min-height: 230px; aspect-ratio: auto; } .ladoA > :not(.quadroC) { flex: none; }
+  .ladoB { display: flex; flex-direction: column; height: calc(100dvh - 116px); min-height: 440px; } .ladoB .abasR { margin: 0 0 12px; flex: none; padding: 4px 4px 0; } .ladoB .corpoR { flex: 0 1 auto; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--borda) transparent; }
+  .abasR button { padding: 9px 2px 10px; min-height: 62px; } .lugares button { padding: 18px 8px 20px; } .casaL { width: min(100%, 150px); } .comRosto > .retrato { width: 104px; height: 104px; } .fala { font-size: 1.18rem; } .guia .balao .retrato { width: 78px; height: 78px; }
+  .voos { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); } .voos button { min-height: 62px; } .ganguE button { min-height: 40px; } .ganguE, .almanaque { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+  .jogo.j-rastro > .dica { margin-top: 8px; } .jogo.j-rastro.so > .linha { margin: 2px 0 0; justify-content: flex-end; } .jogo.j-rastro { padding-bottom: 0; } .vooG { max-height: calc(100dvh - 160px); width: 100%; aspect-ratio: auto; height: calc(100dvh - 160px); } .legendaV { margin: 12px 0 0; }
+  .fichaC { display: grid; gap: 14px; margin-top: 12px; padding: 16px 18px; border-radius: var(--r); background: var(--piso2); overflow: hidden; flex: 0 99 auto; min-height: 0; } .fichaC b { font-weight: 700; } .trilhaF { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 7px; } .trilhaF span { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 5px 6px; border-radius: 9px; background: color-mix(in srgb, var(--texto) 11%, transparent); } .trilhaF img { width: 27px; border-radius: 3px; } .trilhaF span:last-child { box-shadow: 0 0 0 2px var(--sol); } .mandF { display: flex; gap: 12px; align-items: center; } .mandF .retrato { width: 58px; height: 58px; }
+  .lugares { gap: 12px; } .lugares b { font-size: 1.2rem; } .briefing .quadroC { min-height: min(620px, calc(100dvh - 140px)); }
+}
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) and (max-height: 640px) { .ladoA, .ladoB { min-height: 380px; } .guia .balao .retrato { width: 54px; height: 54px; } }

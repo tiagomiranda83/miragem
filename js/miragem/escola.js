@@ -1,8 +1,8 @@
 // Pré-temporada: a Escola de Agentes. Missões curtas; cada uma acrescenta uma coisa só.
 // Campos além dos de um capítulo: abas (as que já foram ensinadas), pronto (o mandado já vem
 // assinado), semPrazo (sem relógio) e facil (todas as pistas são bandeiras).
-import { LUGAR } from './imaginario.js?v=de2551a3';
-import { FATO, GANGUE } from './caso.js?v=de2551a3';
+import { LUGAR } from './imaginario.js?v=2143b0e2';
+import { FATO, GANGUE } from './caso.js?v=2143b0e2';
 
 const m = (curso, sinal, t, aprende, tam, abas, abre, fecha, extra = {}) => ({ curso, sinal, t, aprende, obj: 'prender', reg: [], folga: 2.2, tesouro: 'a mala de treino', abas, abre, fecha, [extra.obj === 'reunir' ? 'pecas' : 'passos']: tam, ...extra });
 const A = ['cidade', 'mapa'], B = [...A, 'almanaque'], C = [...A, 'caderno', 'suspeitos', 'almanaque'];

@@ -37,7 +37,7 @@ try:
         def aba(k): g.click(f'[data-k=ab{k}]')
         def voa(x):
             aba('mapa'); nomes=g.locator('[data-k^=v]').evaluate_all("e=>e.filter(x=>/^v[0-9]+$/.test(x.dataset.k)).map(x=>[x.dataset.k,x.querySelector('b').innerText])")
-            alvo=[k for k,n in nomes if n==NOME[x]][0]; g.click(f'[data-k={alvo}]'); g.wait_for_function("c=>JSON.parse(sessionStorage.getItem('miragem-dono')).e.times.todos.cid===c",arg=x) if g is A else g.wait_for_timeout(300); g.wait_for_timeout(2700)
+            alvo=[k for k,n in nomes if n==NOME[x]][0]; g.click(f'[data-k={alvo}]'); g.wait_for_function("c=>JSON.parse(sessionStorage.getItem('miragem-dono')).e.times.todos.cid===c",arg=x) if g is A else g.wait_for_timeout(300); g.wait_for_timeout(3500)
         if T.get('leilao'): aba('suspeitos'); g.click(f"[data-k=s{c['culpado']}]"); return
         if c['obj']=='reunir':
             falta=[x for x in c['rota'] if x not in T['itens'] and not any(h[0]==x and h[1]<=T['t'] for h in c.get('hugo') or [])]

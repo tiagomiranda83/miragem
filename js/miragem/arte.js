@@ -46,5 +46,5 @@ export const iconeAba = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="cur
 const HOMEM = [1, 4, 5, 7, 8];
 export function testemunha(cid, k) {
   let h = k * 7; for (const x of cid) h = (h * 31 + x.charCodeAt(0)) >>> 0; const pele = h % 6;
-  return { cabelo: ['preto', 'preto', 'loiro', 'ruivo', 'grisalho'][(h >> 3) % 5], pele, jeito: HOMEM.includes(k) ? 1 : [0, 2, 3][(h >> 6) % 3], roupa: ['#4f8a6d', '#8a4f5e', '#4b6f9c', '#c07a3c', '#7a5aa0', '#2f8c9c'][(h >> 9) % 6] };
+  return { cabelo: ['preto', 'preto', 'loiro', 'ruivo', 'grisalho'][(h >>> 3) % 5], pele, jeito: HOMEM.includes(k) ? 1 : [0, 2, 3][(h >>> 6) % 3], roupa: ['#4f8a6d', '#8a4f5e', '#4b6f9c', '#c07a3c', '#7a5aa0', '#2f8c9c'][(h >>> 9) % 6] };
 }

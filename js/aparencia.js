@@ -16,8 +16,9 @@ export const PALETAS = [
   P('mate', 'Erva-mate', '#e2e9d9', '#cdd8c0', '#2b4231', '#fefffb', '#2b4231', '#e7b04f', '#8a4a12', ['#e7c19a', '#ead890', '#c6c5e0', '#a6d0cd', '#a9cf96', '#e8af9f']),
   P('giz', 'Giz', '#f4f4f1', '#e4e5e0', '#23292e', '#ffffff', '#23292e', '#f3c14f', '#1f5f8b', ['#ecc3a0', '#f1da85', '#c4c4ee', '#a0d1e3', '#afdab0', '#f0aeb0']),
 ];
-const PADRAO = { paleta: 'jabuticaba' };
-const LISTAS = { paleta: PALETAS };
+const PADRAO = { paleta: 'jabuticaba', cenas: 'ricas' };
+export const CENAS = [{ id: 'ricas', nome: 'Iluminadas' }, { id: 'leves', nome: 'Leves' }];
+const LISTAS = { paleta: PALETAS, cenas: CENAS };
 export const visual = { ...PADRAO };
 const de = (k) => LISTAS[k].find((x) => x.id === visual[k]) || LISTAS[k][0];
 const mistura = (a, b, t) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
@@ -38,5 +39,8 @@ export function muda(k, id) { if (!LISTAS[k]?.some((x) => x.id === id)) return; 
 
 // ---------- painel ----------
 const am = (k, x, dentro) => `<label class="am"><input type="radio" name="${k}" value="${x.id}" ${visual[k] === x.id ? 'checked' : ''}><span>${dentro}</span><small>${x.nome}</small></label>`;
-export const painel = () => `<form method="dialog"><header><h2>Aparência</h2><button class="bt">Pronto</button></header><p class="miudo">Muda só neste aparelho. Cada pessoa escolhe a sua.</p>
+const TRILHOS = [['musica', 'Música'], ['ambiente', 'Som do lugar'], ['efeitos', 'Efeitos']];
+export const painel = (vol) => `<form method="dialog"><header><h2>Ajustes</h2><button class="bt">Pronto</button></header><p class="miudo">Mudam só neste aparelho.</p>
+  <fieldset class="somV"><legend>Som</legend>${TRILHOS.map(([k, n]) => `<label><span>${n}</span><input type="range" min="0" max="100" value="${Math.round(vol[k] * 100)}" data-vol="${k}"></label>`).join('')}</fieldset>
+  <fieldset><legend>Cenários</legend><div>${CENAS.map((x) => `<label><input type="radio" name="cenas" value="${x.id}" ${visual.cenas === x.id ? 'checked' : ''}><span>${x.nome}</span></label>`).join('')}</div><p class="miudo">Leves gastam menos bateria em aparelhos antigos.</p></fieldset>
   <fieldset class="ams"><legend>Paleta</legend><div>${PALETAS.map((x) => am('paleta', x, `<i class="aCor" style="background:${x.piso}"><b style="background:${x.papel}"></b><b style="background:${x.sol}"></b>${[0, 2, 3, 5].map((i) => `<b style="background:${x.t[i]}"></b>`).join('')}</i>`)).join('')}</div></fieldset></form>`;

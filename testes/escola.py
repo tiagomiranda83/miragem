@@ -18,7 +18,7 @@ try:
     def passo(g,ate_voo=False):
         e=quadro(g); T=e['times']['todos']; c=e['caso']; cid=T['cid']; ir=lambda k:g.click(f'[data-k=ab{k}]')
         def voa(x):
-            ir('mapa'); ks=g.locator('[data-k^=v]').evaluate_all("e=>e.filter(x=>/^v[0-9]+$/.test(x.dataset.k)).map(x=>[x.dataset.k,x.querySelector('b').innerText])"); g.click('[data-k=%s]'%[k for k,n in ks if n==NOME[x]][0]); g.wait_for_timeout(2800)
+            ir('mapa'); ks=g.locator('[data-k^=v]').evaluate_all("e=>e.filter(x=>/^v[0-9]+$/.test(x.dataset.k)).map(x=>[x.dataset.k,x.querySelector('b').innerText])"); g.click('[data-k=%s]'%[k for k,n in ks if n==NOME[x]][0]); g.wait_for_timeout(3500)
         if c['obj']=='reunir':
             falta=[x for x in c['rota'] if x not in T['itens']]
             if cid in falta: ir('cidade'); return g.click('[data-k=l%d]'%[i for i in range(3) if c['gente'][cid][i].get('peca')][0])

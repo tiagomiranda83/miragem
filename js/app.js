@@ -1,21 +1,23 @@
-import { JOGOS } from './jogos/lista.js?v=de2551a3';
-import { Convidado, Dono, MAX_GENTE } from './sala.js?v=de2551a3';
-import { desenho } from './desenhos.js?v=de2551a3';
-import { monta } from './monta.js?v=de2551a3';
-import { carrega, muda, painel } from './aparencia.js?v=de2551a3';
-import { cidade as cenaCidade } from './cenario.js?v=de2551a3';
-import { nomeDoCaso, ondeParou, proximoCap, resumoCarreira } from './jogos/rastro.js?v=de2551a3';
-import { ESCOLA, aulasFeitas, proximaAula } from './miragem/escola.js?v=de2551a3';
-import { apagar, carreiraDe, comecar, criar, desempacota, editar, empacota, guarda, perfilAtual, perfis, recebe, usar } from './perfis.js?v=de2551a3';
-import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=de2551a3';
-import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=de2551a3';
+import { JOGOS } from './jogos/lista.js?v=2143b0e2';
+import { Convidado, Dono, MAX_GENTE } from './sala.js?v=2143b0e2';
+import { desenho } from './desenhos.js?v=2143b0e2';
+import { monta } from './monta.js?v=2143b0e2';
+import { carrega, muda, painel, visual } from './aparencia.js?v=2143b0e2';
+import { LUZES, cena as cenaCidade, usaMotor } from './cenario.js?v=2143b0e2';
+import { podeGL } from './cena.js?v=2143b0e2';
+import * as trilha from './trilha.js?v=2143b0e2';
+import { musica, nomeDoCaso, ondeParou, proximoCap, resumoCarreira } from './jogos/rastro.js?v=2143b0e2';
+import { ESCOLA, aulasFeitas, proximaAula } from './miragem/escola.js?v=2143b0e2';
+import { apagar, carreiraDe, comecar, criar, desempacota, editar, empacota, guarda, perfilAtual, perfis, recebe, usar } from './perfis.js?v=2143b0e2';
+import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=2143b0e2';
+import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=2143b0e2';
 
 // Quem já jogava dentro do Quintal (mesmo endereço) traz o apelido e a carreira
 try { for (const k of ['perfil', 'carreira', 'anotacoes', 'som']) if (!localStorage.getItem('miragem-' + k) && localStorage.getItem('quintal-' + k)) localStorage.setItem('miragem-' + k, localStorage.getItem('quintal-' + k)); } catch { /* navegação privada */ }
 
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');
-carrega();
+carrega(); usaMotor(() => visual.cenas !== 'leves' && podeGL()); document.body.insertAdjacentHTML('beforeend', LUZES);
 let perguntaQuem = comecar(), perfil = perfilAtual();
 let som = guarda.ler('miragem-som') ?? true;
 // Uma trava por navegador: a segunda aba vira outra pessoa em vez de brigar com a primeira.
@@ -41,19 +43,10 @@ function avisar(msg) {
   const a = $('#aviso'); a.textContent = msg; a.className = 'mostra';
   clearTimeout(tAviso); tAviso = setTimeout(() => { a.className = ''; }, 3200);
 }
-let audio;
-function toca(notas) {
-  if (!som) return;
-  try {
-    audio ||= new AudioContext();
-    notas.forEach((f, i) => {
-      const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * 0.12;
-      o.type = 'triangle'; o.frequency.value = f;
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.15, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
-      o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 0.25);
-    });
-  } catch { /* sem áudio */ }
-}
+trilha.liga(som);
+const toca = (l) => trilha.notas(l);
+// a música acompanha a tela: início, sala, cidade, voo, final
+function tocaTrilha() { const h = new Date().getHours(); trilha.toca(!sala || !foto ? { nome: 'casa', hora: h } : foto.fase === 'jogo' ? musica(foto.v, local) : { nome: 'quartel' }); }
 function voa(e, pid) {
   const s = document.createElement('span'), j = foto?.jogs.find((x) => x.id === pid);
   s.innerHTML = `${esc(e)}<small>${esc(j?.nome || '')}</small>`;
@@ -173,6 +166,7 @@ async function rota() {
   casa();
 }
 addEventListener('hashchange', rota);
+addEventListener('cenas-leves', () => { if (sala) desenha(false); else if ($('.entradaM')) desenhaCasa(); }); // aparelho que não acompanha o motor de luz
 
 // ---------- chegada de estado ----------
 const casoAberto = () => sala.souDono && foto?.fase === 'jogo' && !foto.fim && foto.v?.fase === 'caso';
@@ -194,6 +188,7 @@ function chegou(f) {
 
 // ---------- telas ----------
 function desenhaCasa() {
+  tocaTrilha();
   const turma = guarda.ler('miragem-turma'), visita = guarda.ler('miragem-visita'), car = guarda.ler('miragem-carreira'), n = proximoCap(car), C = CAPITULOS[Math.min(n, CAPITULOS.length - 1)], gente = (turma?.jogs || []).filter((j) => j.id !== 'p1');
   const S = salvos(), aula = proximaAula(car), novato = !n && aula >= 0 && !S.campanha;
   const cartoes = [
@@ -205,14 +200,14 @@ function desenhaCasa() {
   const bt = (k, titulo, sub, cl = '') => (S[k] ? `<button class="${cl}" data-g="retoma" data-x="${k}"><small>Continuar, ${ondeParou(S[k].st.e)}</small><b>${esc(nomeDoCaso(S[k].st.e))}</b></button>` : `<button class="${cl}" data-g="direto" data-x="${k}">${cl ? `<small>${sub}</small><b>${titulo}</b>` : `<b>${titulo}</b><small>${sub}</small>`}</button>`);
   const historia = (cl) => bt('campanha', n ? (n >= CAPITULOS.length ? 'Rever a história' : C.t) : cl ? 'Começar a história' : 'História', n >= CAPITULOS.length ? 'História completa' : `Temporada ${C.temp + 1}: ${TEMPORADAS[C.temp].nome}`, cl);
   const escola = (cl) => (aula < 0 && !S.escola ? '' : bt('escola', cl ? (aula ? ESCOLA[aula].t : 'Escola de agentes') : 'Escola de agentes', cl && !aula ? 'Comece aqui: oito missões curtas' : `${aulasFeitas(car)} de ${ESCOLA.length} missões`, cl));
-  app.innerHTML = `<main class="entradaM"><div class="fundoM">${cenaCidade({ id: ['paris', 'agra', 'istambul', 'altavigia', 'londres'][C.temp], fundo: ['cidade', 'cidade', 'mar', 'floresta', 'cidade'][C.temp] }, 21)}</div>
+  app.innerHTML = `<main class="entradaM"><div class="fundoM">${cenaCidade({ id: ['paris', 'agra', 'istambul', 'altavigia', 'londres'][C.temp], fundo: ['cidade', 'cidade', 'mar', 'floresta', 'cidade'][C.temp] }, new Date().getHours() + new Date().getMinutes() / 60, { tempo: 'sol' })}</div>
     <header><h1>Rastro da Miragem</h1><p>Siga pistas pelo mundo, desconfie de testemunhas e descubra quem é ela.</p></header>
     ${perfil ? `<button class="eu" data-g="perfis"><span>${esc(perfil.avatar)}</span><b>${esc(perfil.nome)}<small>${esc(resumoCarreira(car))}</small></b><u>Perfis</u></button>` : ''}
     <div class="modosM">${novato ? escola('principalM') + historia('') : historia('principalM') + escola('')}
       ${bt('dia', 'Caso do dia', 'Igual para todo mundo')}${bt('livre', 'Casos sem fim', 'Tudo misturado')}<button data-g="abrir" data-x="rastro"><b>Jogar em equipe</b><small>Cada um no seu aparelho</small></button></div>
     ${cartoes.length ? `<section class="voltar papel">${cartoes.join('')}</section>` : ''}
     <div class="entrada"><form data-s="codigo"><label for="cod">Já tem sala?</label><input id="cod" name="cod" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Código" required pattern="[A-Za-z]{5}" title="As cinco letras do código"><button class="bt claro">Entrar</button></form>
-      <button class="discreto" data-g="visual">Mudar cores</button></div></main>`;
+      <button class="discreto" data-g="visual">Cores e som</button></div></main>`;
 }
 function desenhaPerfis() {
   const l = perfis();
@@ -228,7 +223,7 @@ const varios = () => sala.souDono && foto.quem.filter((p) => sala.daqui(p)).leng
 function contexto(novo) {
   const minhaVez = foto.vez.includes(foto.eu) && !estado;
   return {
-    eu: foto.eu, minhaVez, novo, varios: varios(), local, jog: jogador, avisar,
+    eu: foto.eu, minhaVez, novo, varios: varios(), local, jog: jogador, avisar, efeito: trilha.efeito,
     nome: (p, sempre) => (p === foto.eu && !sempre && !varios() ? 'Você' : jogador(p).nome),
     jogar: (m) => sala.enviar(m), redesenhar: () => desenha(false), dica: foto.ajuda, toca, guarda,
     depois: (ms, f) => { const p = foto.partida; setTimeout(() => { if (foto?.partida === p) { f(); desenha(false); } }, ms); },
@@ -243,7 +238,7 @@ const IC = {
 const icone = (g, ic, nome, extra = '') => `<button data-g="${g}" data-k="b${g}" title="${nome}" aria-label="${nome}" ${extra}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[ic]}</svg><span>${nome}</span></button>`;
 function barra() {
   return `<header class="barra"><button class="marca-site" data-g="sair" aria-label="Sair da sala"><em class="longo">Rastro da&nbsp;</em>Miragem</button>
-    <span>${foto.rede === 'on' && foto.cod ? `<i class="cod">${foto.cod}</i>` : ''}${icone('regras', 'regras', 'Regras', `aria-expanded="${regrasAbertas}"`)}${icone('visual', 'visual', 'Aparência')}${icone('som', som ? 'som' : 'mudo', som ? 'Som' : 'Mudo', `aria-pressed="${som}"`)}${document.fullscreenEnabled ? icone('tela', 'tela', 'Tela cheia') : ''}${icone('sair', 'sair', 'Sair')}</span></header>
+    <span>${foto.rede === 'on' && foto.cod ? `<i class="cod">${foto.cod}</i>` : ''}${icone('regras', 'regras', 'Regras', `aria-expanded="${regrasAbertas}"`)}${icone('visual', 'visual', 'Ajustes')}${icone('som', som ? 'som' : 'mudo', som ? 'Som' : 'Mudo', `aria-pressed="${som}"`)}${document.fullscreenEnabled ? icone('tela', 'tela', 'Tela cheia') : ''}${icone('sair', 'sair', 'Sair')}</span></header>
     ${regrasAbertas ? `<section class="papel regras"><ul>${JOGOS[foto.jogo].regras.map((r) => `<li>${r}</li>`).join('')}</ul></section>` : ''}
     ${estado ? `<p class="faixa-aviso">${estado}</p>` : ''}${faixaVoto()}${faixaEmpate()}`;
 }
@@ -304,7 +299,8 @@ function telaJogo(novo) {
       ${dono ? `<div class="linha"><button class="bt" data-g="iniciar">${G.denovo?.(v) || 'Jogar de novo'}</button><button class="discreto" data-g="lobby">Voltar para a sala</button></div>` : `<div class="linha"><button class="bt" data-g="denovoja" ${foto.querem.includes(foto.eu) ? 'disabled' : ''}>${foto.querem.includes(foto.eu) ? 'Avisado!' : 'Quero de novo'}</button></div>`}
       ${foto.querem.length ? `<p class="miudo">Quer${foto.querem.length > 1 ? 'em' : ''} de novo: ${esc(lista(foto.querem.map((p) => jogador(p).nome)))}</p>` : ''}</section>`;
   }
-  return `${barra()}<main class="jogo j-${G.id}">
+  const so = foto.jogs.filter((j) => j.tipo !== 'pc').length < 2;
+  return `${barra()}<main class="jogo j-${G.id} ${so ? 'so' : ''}">
     <ul class="gentes">${foto.quem.map((p) => { const j = jogador(p); return `<li class="${foto.vez.includes(p) ? 'vez' : ''} ${j.on ? '' : 'caiu'}" style="--cor:${j.cor}"><span class="bola" style="--cor:${j.cor}">${esc(j.avatar)}</span><b>${esc(j.nome)}</b>${pts ? `<i>${pts[p].toLocaleString('pt-BR')}</i>` : ''}</li>`; }).join('')}</ul>
     ${fim}${status ? `<p class="status ${ctx.minhaVez ? 'minha' : ''}" role="status">${status}</p>` : ''}
     ${caidos.map((j) => `<p class="faixa-aviso">${esc(j.nome)} está fora do ar. ${dono ? `<button data-g="assumir" data-x="${j.id}">Robô joga no lugar</button>` : ''}</p>`).join('')}
@@ -323,7 +319,7 @@ function desenha(novo = false) {
   if (foto.fase === 'jogo') JOGOS[foto.jogo].pinta?.(app, visaoAgora(), contexto(false));
   if (foco && document.activeElement?.dataset?.k !== foco) { const x = $(`[data-k="${CSS.escape(foco)}"]`); if (x && !x.disabled) { x.focus({ preventScroll: true });  } else document.activeElement?.blur?.(); }
   app.querySelectorAll('[data-conta]').forEach((x) => { x.ate = Date.now() + +x.dataset.conta; });
-  contar();
+  contar(); tocaTrilha();
 }
 function contar() { app.querySelectorAll('[data-conta]').forEach((x) => { const s = Math.max(0, Math.ceil((x.ate - Date.now()) / 1000)); x.textContent = `${(s / 60) | 0}:${String(s % 60).padStart(2, '0')}`; }); }
 setInterval(contar, 500);
@@ -331,7 +327,7 @@ setInterval(contar, 500);
 // ---------- cliques ----------
 const GERAL = {
   abrir: (x) => abreMesa(x), casa, denovo: (x) => { location.hash = 'sala=' + x; if (!sala) entra(x); },
-  visual() { const d = $('#visual'); d.innerHTML = painel(); d.showModal(); }, voltarLance: () => sala.pede('volta', foto.eu), dica: () => sala.pede('dica', foto.eu),
+  visual() { const d = $('#visual'); d.innerHTML = painel(trilha.volumes()); d.showModal(); }, voltarLance: () => sala.pede('volta', foto.eu), dica: () => sala.pede('dica', foto.eu),
   tela() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); },
   // da entrada direto para o jogo, sem passar pela sala
   async direto(x) { await abreMesa('rastro'); if (sala) { sala.opcao('tipo', x); sala.iniciar(); } },
@@ -354,7 +350,7 @@ const GERAL = {
   desistir() { if (confirm(varios() ? `${jogador(foto.eu).nome} desiste e perde esta partida?` : 'Desistir? A vitória vai para o outro lado.')) sala.pede('desiste', foto.eu); },
   votar: (x) => sala.pede(x), denovoja: () => sala.pede('denovo'),
   codigo() { if (confirm('Trocar o código? O link antigo para de funcionar. Quem está na sala agora continua.')) sala.trocarCodigo(); },
-  som() { som = !som; guarda.por('miragem-som', som); toca([660]); desenha(); },
+  som() { som = !som; guarda.por('miragem-som', som); trilha.liga(som); desenha(); },
   regras() { regrasAbertas = !regrasAbertas; desenha(); },
   reacao: (x) => sala.reacao(x),
   convidar: () => sala.convidar(),
@@ -369,7 +365,8 @@ const GERAL = {
   lobby: () => sala.lobby(),
   parar() { if (foto.v.fase === 'qg' || confirm('Desistir deste caso e voltar para a sala? Para continuar outro dia, use Sair.')) { if (sala.st.e?.caso) esqueceCaso(tipoSalvo(sala.st)); sala.lobby(); } },
 };
-$('#visual').addEventListener('change', (ev) => { muda(ev.target.name, ev.target.value); if (sala) desenha(false); });
+$('#visual').addEventListener('change', (ev) => { if (ev.target.dataset.vol) return; muda(ev.target.name, ev.target.value); if (sala) desenha(false); else if (ev.target.name === 'cenas' && $('.entradaM')) desenhaCasa(); });
+$('#visual').addEventListener('input', (ev) => { const k = ev.target.dataset.vol; if (k) trilha.volume(k, ev.target.value / 100); });
 $('#visual').addEventListener('click', (ev) => { if (ev.target.id === 'visual') ev.target.close(); });
 // deslizar o dedo sobre o quadro
 let dedo = null;
