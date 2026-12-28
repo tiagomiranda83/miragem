@@ -1,12 +1,12 @@
-import { JOGOS } from './jogos/lista.js?v=ea4aee75';
-import { Convidado, Dono, MAX_GENTE } from './sala.js?v=ea4aee75';
-import { desenho } from './desenhos.js?v=ea4aee75';
-import { monta } from './monta.js?v=ea4aee75';
-import { carrega, muda, painel } from './aparencia.js?v=ea4aee75';
-import { cidade as cenaCidade } from './cenario.js?v=ea4aee75';
-import { proximoCap } from './jogos/rastro.js?v=ea4aee75';
-import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=ea4aee75';
-import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=ea4aee75';
+import { JOGOS } from './jogos/lista.js?v=2be44d9b';
+import { Convidado, Dono, MAX_GENTE } from './sala.js?v=2be44d9b';
+import { desenho } from './desenhos.js?v=2be44d9b';
+import { monta } from './monta.js?v=2be44d9b';
+import { carrega, muda, painel } from './aparencia.js?v=2be44d9b';
+import { cidade as cenaCidade } from './cenario.js?v=2be44d9b';
+import { proximoCap } from './jogos/rastro.js?v=2be44d9b';
+import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=2be44d9b';
+import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=2be44d9b';
 
 // Quem já jogava dentro do Quintal (mesmo endereço) traz o apelido e a carreira
 try { for (const k of ['perfil', 'carreira', 'anotacoes', 'som']) if (!localStorage.getItem('miragem-' + k) && localStorage.getItem('quintal-' + k)) localStorage.setItem('miragem-' + k, localStorage.getItem('quintal-' + k)); } catch { /* navegação privada */ }

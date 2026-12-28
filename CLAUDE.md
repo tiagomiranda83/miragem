@@ -37,6 +37,11 @@ Objetivos: `prender`, `autenticar`, `reunir`, `traidor`. Complicações (`reg`):
 
 Para criar uma complicação: sorteio em `caso.js`, efeito em `rastro.js` (`jogar`, `visao`, tela), explicação em `REGRAS`, e ensinar o jogador simulado em `testes/regras.mjs` a lidar com ela.
 
+## Movimento
+- Partes animadas levam a classe `mv` no SVG (função `mv()` em `cenario.js`); os movimentos ficam no fim de `css/estilo.css`, em "movimento e luz". Tudo para com `prefers-reduced-motion`.
+- A cena da cidade mantém a mesma estrutura em qualquer hora, para o céu mudar aos poucos. Se incluir algo que só aparece de noite no céu, use opacidade em vez de tirar da cena.
+- Lugares, ícones das abas e rosto das testemunhas ficam em `js/miragem/arte.js`.
+
 ## Testar e publicar
 1. `node testes/regras.mjs 150`: joga todos os capítulos usando só a tela. Tem que dar 100% `ok`; a coluna "errando 1 em 4" mostra a dificuldade (hoje entre 62% e 97%). A `folga` do capítulo ajusta o prazo.
 2. `python3 testes/tela.py [caminho do peerjs]`: três navegadores jogando juntos.
