@@ -24,18 +24,26 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 | `js/miragem/caso.js` | sorteia e julga os casos: caminho, testemunhas, mentiras, cifras, sósia, rival, parceiro, pane, ligações, prazo |
 | `js/miragem/imaginario.js` | os seis países inventados e suas leis |
 | `js/miragem/arte.js` | peças do leilão, elenco, ilhas |
+| `js/miragem/escola.js` | pré-temporada: as oito missões da Escola de Agentes e os conselhos da Íris (`conselho`) |
+| `js/perfis.js` | perfis deste aparelho, onde cada um guarda o progresso, link de levar para outro aparelho |
 | `js/jogos/rastro.js` | jogadas (`jogar`), o que cada um vê (`visao`), robô, todas as telas |
 | `js/cenario.js` | cenas das 38 cidades e retratos, em SVG |
 | `js/dados/` | cidades (fatos reais) e mapa |
 | `js/app.js`, `js/sala.js` | entrada, sala, rede; quem cria a sala manda na partida |
 | `js/aparencia.js`, `css/estilo.css` | paletas e estilos (o CSS ainda traz regras de outros jogos do Quintal que podem ser limpas) |
 
-Sem compilação: módulos ES puros. Dados do jogador ficam em `localStorage` com prefixo `miragem-`; `miragem-carreira` guarda `{casos, selos, presos, est: {capítulo: estrelas}, leis}`. **Não renumere capítulos** sem converter `est`.
+Sem compilação: módulos ES puros. Dados do jogador ficam em `localStorage` com prefixo `miragem-`. `miragem-carreira`, `miragem-anotacoes` e `miragem-salvo` são de cada perfil (a chave termina em `@id`): use sempre `guarda` de `perfis.js`, nunca `localStorage` direto. `miragem-carreira` guarda `{casos, selos, presos, est: {capítulo: estrelas}, leis, escola: {missão: estrelas}}`. `miragem-salvo` guarda um caso pela metade de cada tipo (`campanha`, `escola`, `dia`, `livre`, `equipe`): Sair guarda, Desistir apaga. **Não renumere capítulos** sem converter `est`.
 
 ## Objetivos e complicações
 Objetivos: `prender`, `autenticar`, `reunir`, `traidor`. Complicações (`reg`): `mentira`, `cifra`, `peruca`, `rival`, `parceiro`, `conflito`, `pane`, `fora`, `mentora`. `prender` com `fora` liga os tribunais. `conflito` precisa de `parceiro`; `peruca` precisa de 5 cidades ou mais.
 
 Para criar uma complicação: sorteio em `caso.js`, efeito em `rastro.js` (`jogar`, `visao`, tela), explicação em `REGRAS`, e ensinar o jogador simulado em `testes/regras.mjs` a lidar com ela.
+
+## Escola de Agentes (pré-temporada)
+- Cada missão ensina **uma** coisa e só mostra as abas já ensinadas. `pronto`: o mandado já vem assinado; `semPrazo`: sem relógio; `facil`: só pistas de bandeira; `calada`: ajuda só quando a pessoa pede.
+- É opcional: a história nunca fica trancada por causa dela. As estrelas da escola não contam para a patente nem para a história.
+- `conselho(v, L, aba)` só usa o que está na tela e nunca diz o destino. O teste joga a escola seguindo só os conselhos: se eles entrarem em círculo, o teste acusa.
+- Se mudar a estrutura do caso (`gerar`), lembre que há casos guardados no aparelho das pessoas.
 
 ## Movimento
 - Partes animadas levam a classe `mv` no SVG (função `mv()` em `cenario.js`); os movimentos ficam no fim de `css/estilo.css`, em "movimento e luz". Tudo para com `prefers-reduced-motion`.
@@ -43,9 +51,10 @@ Para criar uma complicação: sorteio em `caso.js`, efeito em `rastro.js` (`joga
 - Lugares, ícones das abas e rosto das testemunhas ficam em `js/miragem/arte.js`.
 
 ## Testar e publicar
-1. `node testes/regras.mjs 150`: joga todos os capítulos usando só a tela. Tem que dar 100% `ok`; a coluna "errando 1 em 4" mostra a dificuldade (hoje entre 62% e 97%). A `folga` do capítulo ajusta o prazo.
+1. `node testes/regras.mjs 150`: joga todos os capítulos usando só a tela. Tem que dar 100% `ok`, inclusive na escola (nos casos sem fim ainda falha 1 a 4 em 1.350, por prazo ou rival: causa não investigada); a coluna "errando 1 em 4" mostra a dificuldade (hoje entre 62% e 97%). A `folga` do capítulo ajusta o prazo.
 2. `python3 testes/tela.py [caminho do peerjs]`: três navegadores jogando juntos.
-3. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
+3. `python3 testes/escola.py`: escola, perfis, sair e continuar, levar o perfil para outro aparelho.
+4. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
 
 ## Ideias em aberto
 - Alguém da sala é o ladrão: foge e planta pistas, os outros caçam.

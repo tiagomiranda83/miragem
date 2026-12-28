@@ -1,12 +1,14 @@
-import { JOGOS } from './jogos/lista.js?v=2be44d9b';
-import { Convidado, Dono, MAX_GENTE } from './sala.js?v=2be44d9b';
-import { desenho } from './desenhos.js?v=2be44d9b';
-import { monta } from './monta.js?v=2be44d9b';
-import { carrega, muda, painel } from './aparencia.js?v=2be44d9b';
-import { cidade as cenaCidade } from './cenario.js?v=2be44d9b';
-import { proximoCap } from './jogos/rastro.js?v=2be44d9b';
-import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=2be44d9b';
-import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=2be44d9b';
+import { JOGOS } from './jogos/lista.js?v=de2551a3';
+import { Convidado, Dono, MAX_GENTE } from './sala.js?v=de2551a3';
+import { desenho } from './desenhos.js?v=de2551a3';
+import { monta } from './monta.js?v=de2551a3';
+import { carrega, muda, painel } from './aparencia.js?v=de2551a3';
+import { cidade as cenaCidade } from './cenario.js?v=de2551a3';
+import { nomeDoCaso, ondeParou, proximoCap, resumoCarreira } from './jogos/rastro.js?v=de2551a3';
+import { ESCOLA, aulasFeitas, proximaAula } from './miragem/escola.js?v=de2551a3';
+import { apagar, carreiraDe, comecar, criar, desempacota, editar, empacota, guarda, perfilAtual, perfis, recebe, usar } from './perfis.js?v=de2551a3';
+import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=de2551a3';
+import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=de2551a3';
 
 // Quem já jogava dentro do Quintal (mesmo endereço) traz o apelido e a carreira
 try { for (const k of ['perfil', 'carreira', 'anotacoes', 'som']) if (!localStorage.getItem('miragem-' + k) && localStorage.getItem('quintal-' + k)) localStorage.setItem('miragem-' + k, localStorage.getItem('quintal-' + k)); } catch { /* navegação privada */ }
@@ -14,11 +16,7 @@ try { for (const k of ['perfil', 'carreira', 'anotacoes', 'som']) if (!localStor
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');
 carrega();
-const guarda = {
-  ler(k, onde = localStorage) { try { return JSON.parse(onde.getItem(k)); } catch { return null; } },
-  por(k, v, onde = localStorage) { try { onde.setItem(k, JSON.stringify(v)); } catch { /* navegação privada */ } },
-};
-let perfil = guarda.ler('miragem-perfil');
+let perguntaQuem = comecar(), perfil = perfilAtual();
 let som = guarda.ler('miragem-som') ?? true;
 // Uma trava por navegador: a segunda aba vira outra pessoa em vez de brigar com a primeira.
 const segura = (nome) => new Promise((ok) => {
@@ -72,17 +70,18 @@ function confete() {
 }
 
 // ---------- perfil ----------
-function pedePerfil({ titulo = 'Quem é você?', botao = 'Pronto', atual = perfil, local: outro = false } = {}) {
+// atual: quem está sendo editado; sem ninguém, cria um perfil novo e passa a usar
+function pedePerfil({ titulo = 'Quem é você?', botao = 'Pronto', atual = null, local: outro = false } = {}) {
   return new Promise((ok) => {
     const d = $('#perfil'); let av = atual?.avatar || AVATARES[acaso(AVATARES.length)], valor = null;
     d.innerHTML = `<form method="dialog"><h2>${titulo}</h2><label>Apelido<input name="nome" maxlength="14" required autocomplete="off" value="${esc(atual?.nome || '')}"></label>
-      ${outro ? '' : '<p class="miudo">Use um apelido: quem tiver o link da sala vai ver.</p>'}
+      ${outro ? '' : '<p class="miudo">Seu progresso fica guardado neste perfil. Use um apelido: quem jogar com você vai ver.</p>'}
       <div class="avatares" role="radiogroup" aria-label="Figurinha">${AVATARES.map((a) => `<label><input type="radio" name="av" value="${a}" ${a === av ? 'checked' : ''}><span>${a}</span></label>`).join('')}</div>
       <div class="linha"><button type="button" class="bt claro" data-cancela>Cancelar</button><button class="bt">${botao}</button></div></form>`;
     const f = $('form', d);
     f.onsubmit = () => { const nome = f.nome.value.trim(); if (nome) valor = { nome, avatar: f.av.value }; };
     $('[data-cancela]', d).onclick = () => d.close();
-    d.onclose = () => { if (valor && !outro) { perfil = valor; guarda.por('miragem-perfil', perfil); } ok(valor); };
+    d.onclose = () => { if (valor && !outro) { if (atual?.id) editar(atual.id, valor); else { criar(valor); perguntaQuem = false; } perfil = perfilAtual(); } ok(valor); };
     d.showModal(); f.nome.focus();
   });
 }
@@ -102,6 +101,26 @@ async function abreMesa(jogo) {
   soltaDono ||= await segura('miragem-dono');
   const turma = soltaDono && guarda.ler('miragem-turma');
   liga(new Dono(eu(), 'rastro', { turma, guardar: !!soltaDono }));
+  location.hash = 'mesa'; sala.mudou(); scrollTo(0, 0);
+}
+// ---------- casos guardados ----------
+// Cada perfil guarda um caso em andamento de cada tipo. Sair guarda; parar a partida desiste.
+const tipoSalvo = (st) => (st.quem.length > 1 ? 'equipe' : st.e.tipo === 'campanha' && st.e.aula != null ? 'escola' : st.e.tipo);
+const salvos = () => { const s = guarda.ler('miragem-salvo') || {}; return Object.fromEntries(Object.entries(s).filter(([, x]) => x?.st?.e?.caso && !x.st.e.fim)); };
+function guardaCaso() {
+  const { st } = sala; if (st.fase !== 'jogo' || !st.e?.caso) return;
+  const s = salvos(), k = tipoSalvo(st); if (st.e.fim) delete s[k]; else s[k] = { em: Date.now(), st: { ...st, hist: [], oferta: null, voto: null } };
+  guarda.por('miragem-salvo', s);
+}
+function esqueceCaso(k) { const s = salvos(); delete s[k]; guarda.por('miragem-salvo', s); }
+async function retoma(k) {
+  const x = salvos()[k]; if (!x) return casa();
+  soltaDono ||= await segura('miragem-dono');
+  const { st } = x, turma = soltaDono && guarda.ler('miragem-turma'), p1 = st.jogs.find((j) => j.id === 'p1');
+  // a turma e o placar podem ter mudado depois que o caso foi guardado
+  if (turma) { const tem = new Set(turma.jogs.map((j) => j.id)); st.jogs = [...turma.jogs, ...st.jogs.filter((j) => !tem.has(j.id) && st.quem.includes(j.id))]; st.placar = turma.placar; st.cod = turma.cod; st.prox = Math.max(st.prox, turma.prox); } else if (k !== 'equipe') { st.jogs = [p1]; st.cod = null; }
+  Object.assign(st.jogs.find((j) => j.id === 'p1'), eu()); st.contado = false; st.querem = [];
+  liga(new Dono(null, null, { salvo: st, guardar: !!soltaDono }));
   location.hash = 'mesa'; sala.mudou(); scrollTo(0, 0);
 }
 function fechaSala() { sala?.sair(); sala = null; foto = null; soltaDono?.(); soltaDono = null; trava?.release?.(); }
@@ -127,11 +146,12 @@ async function entra(cod) {
   };
   desenha();
 }
-function desenhaRecado(titulo, texto, cod) {
-  app.innerHTML = `<main class="recado"><h1>${titulo}</h1><p>${texto}</p><div class="linha">${cod ? `<button class="bt" data-g="denovo" data-x="${esc(cod)}">Tentar de novo</button>` : ''}<button class="bt claro" data-g="casa">Voltar ao início</button></div></main>`;
+let chegouPerfil = null;
+function desenhaRecado(titulo, texto, cod, mais = '') {
+  app.innerHTML = `<main class="recado"><h1>${titulo}</h1><p>${texto}</p><div class="linha">${mais}${cod ? `<button class="bt" data-g="denovo" data-x="${esc(cod)}">Tentar de novo</button>` : ''}<button class="bt claro" data-g="casa">Voltar ao início</button></div></main>`;
 }
 function sai() { fechaSala(); casa(); }
-function casa() { if (location.hash) history.replaceState(null, '', location.pathname + location.search); desenhaCasa(); }
+function casa() { if (location.hash) history.replaceState(null, '', location.pathname + location.search); if (perguntaQuem) desenhaPerfis(); else desenhaCasa(); }
 const codigoDoHash = () => /^#sala=([A-Za-z]{5})$/.exec(location.hash)?.[1].toUpperCase();
 async function rota() {
   const cod = codigoDoHash(), salvo = guarda.ler('miragem-dono', sessionStorage);
@@ -144,15 +164,22 @@ async function rota() {
   if (salvo && JOGOS[salvo.jogo] && (location.hash === '#mesa' || (cod && salvo.cod === cod))) { soltaDono = await segura('miragem-dono'); liga(new Dono(null, null, { salvo, guardar: !!soltaDono })); return sala.mudou(); }
   if (cod && perfil && guarda.ler('miragem-turma')?.cod === cod && (soltaDono = await segura('miragem-dono'))) return abreMesa(); // o link da própria turma
   if (cod) return entra(cod);
+  const pacote = /^#perfil=([\w-]+)$/.exec(location.hash)?.[1];
+  if (pacote) {
+    history.replaceState(null, '', location.pathname + location.search); const d = desempacota(pacote);
+    if (!d) desenhaRecado('Esse link de perfil não funcionou', 'Peça para copiar e enviar de novo, inteiro.'); else { chegouPerfil = d; desenhaRecado(`Trazer ${esc(d.avatar)} ${esc(d.nome)} para este aparelho?`, `${esc(resumoCarreira(d.car))}. ${perfis().some((p) => p.id === d.id) ? 'Este perfil já existe aqui: fica o melhor resultado dos dois.' : 'Os outros perfis daqui não mudam.'}`, null, '<button class="bt" data-g="trazer">Trazer perfil</button>'); }
+    return;
+  }
   casa();
 }
 addEventListener('hashchange', rota);
 
 // ---------- chegada de estado ----------
-const perguntaSair = () => (sala.souDono && foto?.cod ? 'Fechar a sala por agora? A turma, o código e o placar ficam guardados.' : 'Sair desta sala? Você pode voltar pela tela inicial.');
+const casoAberto = () => sala.souDono && foto?.fase === 'jogo' && !foto.fim && foto.v?.fase === 'caso';
+const perguntaSair = () => (casoAberto() ? 'Sair agora? O caso fica guardado, e você continua de onde parou.' : sala.souDono && foto?.cod ? 'Fechar a sala por agora? A turma, o código e o placar ficam guardados.' : 'Sair desta sala? Você pode voltar pela tela inicial.');
 function chegou(f) {
   if (!sala.souDono) guarda.por('miragem-visita', { cod: sala.cod, dono: f.jogs.find((j) => j.id === 'p1')?.nome });
-  const antes = foto; foto = f; fotoEm = Date.now(); if (sala.souDono) estado = '';
+  const antes = foto; foto = f; fotoEm = Date.now(); if (sala.souDono) { estado = ''; guardaCaso(); }
   if (f.partida !== ultimaPartida) { local = {}; ultimaPartida = f.partida; }
   if (f.fase !== antes?.fase || (f.partida !== antes?.partida && antes)) scrollTo(0, 0);
   const v = JSON.stringify({ ...f.v, resta: 0 }), novo = v !== ultimoV; ultimoV = v;
@@ -168,17 +195,32 @@ function chegou(f) {
 // ---------- telas ----------
 function desenhaCasa() {
   const turma = guarda.ler('miragem-turma'), visita = guarda.ler('miragem-visita'), car = guarda.ler('miragem-carreira'), n = proximoCap(car), C = CAPITULOS[Math.min(n, CAPITULOS.length - 1)], gente = (turma?.jogs || []).filter((j) => j.id !== 'p1');
+  const S = salvos(), aula = proximaAula(car), novato = !n && aula >= 0 && !S.campanha;
   const cartoes = [
+    S.equipe && `<p><span>Caso em equipe: <b>${esc(nomeDoCaso(S.equipe.st.e))}</b>, ${ondeParou(S.equipe.st.e)}</span> <button class="bt" data-g="retoma" data-x="equipe">Continuar</button></p>`,
     visita && `<p><span>Sala de <b>${esc(visita.dono)}</b></span> <button class="bt" data-g="visita" data-x="${esc(visita.cod)}">Voltar para a sala</button></p>`,
     turma && `<p><span>${gente.length ? `Sua equipe: <b>${esc(lista(gente.map((j) => j.nome)))}</b>` : `Sua sala <b>${esc(turma.cod)}</b>`}</span> <button class="bt" data-g="turma">Abrir a sala</button><button class="discreto" data-g="esquecer">Esquecer esta equipe</button></p>`,
   ].filter(Boolean);
+  // quem deixou um caso pela metade continua dele; os outros começam um novo
+  const bt = (k, titulo, sub, cl = '') => (S[k] ? `<button class="${cl}" data-g="retoma" data-x="${k}"><small>Continuar, ${ondeParou(S[k].st.e)}</small><b>${esc(nomeDoCaso(S[k].st.e))}</b></button>` : `<button class="${cl}" data-g="direto" data-x="${k}">${cl ? `<small>${sub}</small><b>${titulo}</b>` : `<b>${titulo}</b><small>${sub}</small>`}</button>`);
+  const historia = (cl) => bt('campanha', n ? (n >= CAPITULOS.length ? 'Rever a história' : C.t) : cl ? 'Começar a história' : 'História', n >= CAPITULOS.length ? 'História completa' : `Temporada ${C.temp + 1}: ${TEMPORADAS[C.temp].nome}`, cl);
+  const escola = (cl) => (aula < 0 && !S.escola ? '' : bt('escola', cl ? (aula ? ESCOLA[aula].t : 'Escola de agentes') : 'Escola de agentes', cl && !aula ? 'Comece aqui: oito missões curtas' : `${aulasFeitas(car)} de ${ESCOLA.length} missões`, cl));
   app.innerHTML = `<main class="entradaM"><div class="fundoM">${cenaCidade({ id: ['paris', 'agra', 'istambul', 'altavigia', 'londres'][C.temp], fundo: ['cidade', 'cidade', 'mar', 'floresta', 'cidade'][C.temp] }, 21)}</div>
     <header><h1>Rastro da Miragem</h1><p>Siga pistas pelo mundo, desconfie de testemunhas e descubra quem é ela.</p></header>
-    <div class="modosM"><button class="principalM" data-g="direto" data-x="campanha"><small>${n >= CAPITULOS.length ? 'História completa' : `Temporada ${C.temp + 1}: ${TEMPORADAS[C.temp].nome}`}</small><b>${n ? (n >= CAPITULOS.length ? 'Rever a história' : C.t) : 'Começar a história'}</b></button>
-      <button data-g="direto" data-x="dia"><b>Caso do dia</b><small>Igual para todo mundo</small></button><button data-g="direto" data-x="livre"><b>Casos sem fim</b><small>Tudo misturado</small></button><button data-g="abrir" data-x="rastro"><b>Jogar em equipe</b><small>Cada um no seu aparelho</small></button></div>
+    ${perfil ? `<button class="eu" data-g="perfis"><span>${esc(perfil.avatar)}</span><b>${esc(perfil.nome)}<small>${esc(resumoCarreira(car))}</small></b><u>Perfis</u></button>` : ''}
+    <div class="modosM">${novato ? escola('principalM') + historia('') : historia('principalM') + escola('')}
+      ${bt('dia', 'Caso do dia', 'Igual para todo mundo')}${bt('livre', 'Casos sem fim', 'Tudo misturado')}<button data-g="abrir" data-x="rastro"><b>Jogar em equipe</b><small>Cada um no seu aparelho</small></button></div>
     ${cartoes.length ? `<section class="voltar papel">${cartoes.join('')}</section>` : ''}
     <div class="entrada"><form data-s="codigo"><label for="cod">Já tem sala?</label><input id="cod" name="cod" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Código" required pattern="[A-Za-z]{5}" title="As cinco letras do código"><button class="bt claro">Entrar</button></form>
-      ${perfil ? `<button class="eu" data-g="perfil"><span>${esc(perfil.avatar)}</span>${esc(perfil.nome)}<small>trocar</small></button>` : ''}<button class="discreto" data-g="visual">Mudar cores</button></div></main>`;
+      <button class="discreto" data-g="visual">Mudar cores</button></div></main>`;
+}
+function desenhaPerfis() {
+  const l = perfis();
+  app.innerHTML = `<main class="perfisT"><h1>Quem vai jogar?</h1><p>Cada perfil tem a própria história, as estrelas e os casos pela metade.</p>
+    <ul>${l.map((p) => `<li><button class="usaP" data-g="usar" data-x="${p.id}"><span>${esc(p.avatar)}</span><b>${esc(p.nome)}</b><small>${esc(resumoCarreira(carreiraDe(p.id)))}</small></button>
+      <p><button class="discreto" data-g="editar" data-x="${p.id}" aria-label="Editar ${esc(p.nome)}">Editar</button><button class="discreto" data-g="levar" data-x="${p.id}" aria-label="Levar ${esc(p.nome)} para outro aparelho">Levar</button><button class="discreto" data-g="apagar" data-x="${p.id}" aria-label="Apagar ${esc(p.nome)}">Apagar</button></p></li>`).join('')}
+      <li><button class="usaP novoP" data-g="novoPerfil"><span>+</span><b>Novo perfil</b></button></li></ul>
+    <p class="miudo">O progresso mora neste navegador. “Levar” cria um link que abre o perfil em outro aparelho e também serve de cópia de segurança.</p>${perfil && !perguntaQuem ? '<button class="bt claro" data-g="casa">Voltar</button>' : ''}</main>`;
 }
 const jogador = (id) => foto.jogs.find((j) => j.id === id) || { id, nome: 'Alguém', avatar: '👤', cor: '#888' };
 const varios = () => sala.souDono && foto.quem.filter((p) => sala.daqui(p)).length > 1;
@@ -270,7 +312,7 @@ function telaJogo(novo) {
     ${foto.podeVoltar || foto.podeDica ? `<div class="linha ferramentas">${foto.podeVoltar && !foto.oferta ? '<button class="bt claro" data-g="voltarLance" data-k="volta">Voltar lance</button>' : ''}${foto.podeDica ? '<button class="bt claro" data-g="dica" data-k="dica">Dica</button>' : ''}</div>` : ''}
     ${joga ? '' : '<p class="dica">Você está assistindo e entra na próxima partida.</p>'}
     <div class="reacoes">${REACOES.map((r) => `<button data-g="reacao" data-x="${r}" aria-label="Reagir com ${r}">${r}</button>`).join('')}</div>
-    ${foto.fim ? '' : `<p class="linha">${G.empate && joga ? `${foto.oferta ? '' : '<button class="discreto" data-g="ofertar">Oferecer empate</button>'}${foto.quem.length === 2 ? '<button class="discreto" data-g="desistir">Desistir</button>' : ''}` : ''}${dono ? '<button class="discreto" data-g="parar">Parar esta partida</button>' : ''}</p>`}</main>`;
+    ${foto.fim ? '' : `<p class="linha">${G.empate && joga ? `${foto.oferta ? '' : '<button class="discreto" data-g="ofertar">Oferecer empate</button>'}${foto.quem.length === 2 ? '<button class="discreto" data-g="desistir">Desistir</button>' : ''}` : ''}${dono ? `<button class="discreto" data-g="parar">${v.fase === 'qg' ? 'Voltar para a sala' : 'Desistir deste caso'}</button>` : ''}</p>`}</main>`;
 }
 function desenha(novo = false) {
   if (!sala) return;
@@ -293,8 +335,18 @@ const GERAL = {
   tela() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); },
   // da entrada direto para o jogo, sem passar pela sala
   async direto(x) { await abreMesa('rastro'); if (sala) { sala.opcao('tipo', x); sala.iniciar(); } },
-  async perfil() { await pedePerfil(); desenhaCasa(); },
-  sair() { if (!foto || confirm(perguntaSair())) sai(); },
+  perfis: () => { desenhaPerfis(); scrollTo(0, 0); }, retoma: (x) => retoma(x),
+  usar(x) { usar(x); perguntaQuem = false; perfil = perfilAtual(); casa(); },
+  async novoPerfil() { if (await pedePerfil({ titulo: 'Novo perfil', botao: 'Criar' })) casa(); },
+  async editar(x) { if (await pedePerfil({ titulo: 'Editar perfil', atual: perfis().find((p) => p.id === x) })) desenhaPerfis(); },
+  apagar(x) { const p = perfis().find((y) => y.id === x); if (!confirm(`Apagar o perfil ${p.nome}? A história, as estrelas e os casos guardados somem deste aparelho e não dá para desfazer.`)) return; apagar(x); perfil = perfilAtual(); if (!perfis().length) { perguntaQuem = false; casa(); } else desenhaPerfis(); },
+  async levar(x) {
+    const p = perfis().find((y) => y.id === x), url = `${location.origin}${location.pathname}#perfil=${empacota(x)}`;
+    if (navigator.share) { try { await navigator.share({ title: 'Rastro da Miragem', text: `Perfil ${p.nome}`, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(url); avisar('Link copiado. Abra no outro aparelho ou guarde como cópia.'); } catch { prompt('Copie o link:', url); }
+  },
+  trazer() { if (!chegouPerfil) return casa(); recebe(chegouPerfil); chegouPerfil = null; perguntaQuem = false; perfil = perfilAtual(); casa(); },
+  sair() { if (!foto || (sala.souDono && !foto.cod && !casoAberto()) || confirm(perguntaSair())) sai(); },
   turma: () => abreMesa(), visita: (x) => { location.hash = 'sala=' + x; },
   esquecer() { if (confirm('Esquecer esta turma? O código e o placar guardados neste aparelho serão apagados.')) { localStorage.removeItem('miragem-turma'); desenhaCasa(); } },
   zerar() { if (foto.jogs.filter((j) => j.tipo === 'gente' && j.on).length > 1 || confirm('Zerar o placar da turma?')) sala.pede('zerar'); },
@@ -315,7 +367,7 @@ const GERAL = {
   remover: (x) => sala.remover(x), assumir: (x) => sala.assumir(x),
   iniciar() { guarda.por('miragem-ultimo', foto.jogo); sala.iniciar(); },
   lobby: () => sala.lobby(),
-  parar() { if (confirm('Parar esta partida e voltar para a sala?')) sala.lobby(); },
+  parar() { if (foto.v.fase === 'qg' || confirm('Desistir deste caso e voltar para a sala? Para continuar outro dia, use Sair.')) { if (sala.st.e?.caso) esqueceCaso(tipoSalvo(sala.st)); sala.lobby(); } },
 };
 $('#visual').addEventListener('change', (ev) => { muda(ev.target.name, ev.target.value); if (sala) desenha(false); });
 $('#visual').addEventListener('click', (ev) => { if (ev.target.id === 'visual') ev.target.close(); });

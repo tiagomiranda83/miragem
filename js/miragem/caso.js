@@ -4,10 +4,10 @@
 //   conflito  dois destinos possíveis; mandar o parceiro a um deles tira a dúvida
 //   mentora   a ligação verdadeira traz a senha certa (as letras do nome da cidade)
 //   peruca    uma pista de cabelo é desmentida mais adiante
-import { km } from '../dados/mapa.js?v=2be44d9b';
-import { semAcento, seq } from '../util.js?v=2be44d9b';
-import { CIDADES } from '../dados/cidades.js?v=2be44d9b';
-import { IMAGINARIAS, LUGAR } from './imaginario.js?v=2be44d9b';
+import { km } from '../dados/mapa.js?v=de2551a3';
+import { semAcento, seq } from '../util.js?v=de2551a3';
+import { CIDADES } from '../dados/cidades.js?v=de2551a3';
+import { IMAGINARIAS, LUGAR } from './imaginario.js?v=de2551a3';
 
 export const TRACOS = {
   cabelo: { nome: 'Cabelo', v: { ruivo: 'tinha cabelo ruivo', preto: 'tinha cabelo preto', loiro: 'tinha cabelo loiro', grisalho: 'tinha cabelo grisalho' } },
@@ -114,7 +114,8 @@ function gerarFuga(cfg, R) {
     c.culpado = cfg.culpado ?? R.ate(CHEFE); const s = GANGUE[c.culpado], ordem = R.mistura(AT);
     if (reg.peruca) { const o = ['cabelo', ...ordem.filter((k) => k !== 'cabelo')], falso = R.um(Object.keys(TRACOS.cabelo.v).filter((x) => x !== s.cabelo)); for (let i = 0; i < n - 1; i++) pistas.push(i === 0 ? { a: 'cabelo', v: falso } : i < 4 ? { a: o[i], v: s[o[i]], ...(i === 2 ? { peruca: falso } : {}) } : { a: o[1 + (i % 3)], v: s[o[1 + (i % 3)]] }); }
     else for (let i = 0; i < n - 1; i++) pistas.push({ a: ordem[i % 4], v: s[ordem[i % 4]] });
-    if (GANGUE.filter((x) => pistas.every((p) => (reg.peruca && p.a === 'cabelo') || x[p.a] === p.v)).length > 1) return gerarFuga(cfg, R);
+    if (cfg.pronto) pistas.fill(undefined); // na escola, às vezes já se sabe quem é
+    else if (GANGUE.filter((x) => pistas.every((p) => (reg.peruca && p.a === 'cabelo') || x[p.a] === p.v)).length > 1) return gerarFuga(cfg, R);
   } else if (cfg.obj === 'autenticar') {
     const l = fichas(R, PECA, 8); c.culpado = R.ate(8); c.cat = l; const ordem = R.mistura(Object.keys(PECA)); let sobra = seq(8);
     for (let i = 0; i < n - 1; i++) { const a = ordem[i % 4]; pistas.push({ a, v: l[c.culpado][a] }); sobra = sobra.filter((j) => l[j][a] === l[c.culpado][a]); }
@@ -138,7 +139,7 @@ function gerarFuga(cfg, R) {
     const falsos = [], perto = [x, ...(i ? [rota[i - 1]] : []), ...(vai ? [vai] : [])]; for (const y of R.mistura(base)) { if (falsos.length === (vai ? 3 - volta.length : 3)) break; if (!c.rota.includes(y.id) && !c.sosia[y.id] && [...perto, ...falsos.map((z) => LUGAR[z])].every((z) => distinta(y, z))) falsos.push(y.id); }
     c.voos[x.id] = R.mistura([...volta, ...(vai ? [vai.id] : []), ...falsos]); c.lug[x.id] = tresLugares(R);
     if (!vai) { const j = R.ate(3); c.gente[x.id] = seq(3).map((k) => ({ fim: k === j })); return; }
-    const p = pistas[i], dono = R.ate(3), outros = [0, 1, 2].filter((k) => k !== dono), L = c.lug[x.id], gente = L.map((k) => ({ d: LUGARES[k][3], para: vai.id })); gente[dono].p = p;
+    const p = pistas[i], dono = R.ate(3), outros = [0, 1, 2].filter((k) => k !== dono), L = c.lug[x.id], gente = L.map((k) => ({ d: cfg.facil ? 'bandeira' : LUGARES[k][3], para: vai.id })); if (p) gente[dono].p = p;
     if (garfo.has(i)) {
       const s = falsos[0]; c.sosia[s] = vai.id; const [b, q] = R.mistura(seq(3)); gente[b].para = s; gente[[0, 1, 2].find((k) => k !== b && k !== q)] .para = vai.id; gente[q].dois = true;
       c.voos[s] = R.mistura([x.id, vai.id, ...R.mistura(base.filter((y) => !c.rota.includes(y.id) && y.id !== s && !c.sosia[y.id] && distinta(y, vai))).slice(0, 2).map((y) => y.id)]); c.lug[s] = tresLugares(R);
@@ -157,6 +158,7 @@ function gerarFuga(cfg, R) {
   c.ideal = t - INICIO; c.prazo = INICIO + Math.ceil(c.ideal * cfg.folga);
   if (reg.rival) { const f = (cfg.folga - 0.12); c.rival = marca.map((x) => INICIO + Math.round((x - INICIO) * f)); c.rival[0] = INICIO + 1; c.rivalFim = Math.min(c.prazo - 1, INICIO + Math.round(c.ideal * f)); }
   if (reg.pane) { const a = marca[n - 2] - 3; c.pane = [a, marca[n - 1] + 5]; }
+  if (cfg.semPrazo) c.prazo = 9999;
   return c;
 }
 
@@ -194,7 +196,7 @@ const base4 = (R, c, id) => { // cidades fora do caminho também têm voos
 export function destinos(c, T) {
   if (!c.voos[T.cid]) base4(dados(T.cid + c.prazo), c, T.cid);
   let v = c.voos[T.cid]; const antes = T.idas.at(-2);
-  if (antes && !c.rota.includes(T.cid) && !v.includes(antes)) v = [...v, antes]; // sempre dá para voltar
+  if (!c.rota.includes(T.cid)) for (const x of [antes, T.idas.findLast((y) => c.rota.includes(y))]) if (x && x !== T.cid && !v.includes(x)) v = [...v, x]; // sempre dá para voltar, até de dois erros seguidos
   return T.par?.res === 'rastro' && T.par.cid !== T.cid && !v.includes(T.par.cid) ? [...v, T.par.cid] : v;
 }
 export const pego = (c, T, x) => c.hugo?.find(([y, t]) => y === x && t <= T.t && !T.itens.includes(x));

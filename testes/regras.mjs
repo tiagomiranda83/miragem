@@ -1,6 +1,6 @@
 // joga a campanha inteira usando só o que aparece na tela
 import R, { GANGUE } from '../js/jogos/rastro.js'; import assert from 'node:assert';
-import { LUGAR } from '../js/miragem/imaginario.js'; import { FRASE, FATO, ONDE, AGENCIA, gira, letras, quando, dados, voo } from '../js/miragem/caso.js'; import { CAPITULOS, avulso } from '../js/miragem/campanha.js'; import { semAcento } from '../js/util.js';
+import { LUGAR } from '../js/miragem/imaginario.js'; import { FRASE, FATO, ONDE, AGENCIA, gira, letras, quando, dados, voo } from '../js/miragem/caso.js'; import { CAPITULOS, avulso } from '../js/miragem/campanha.js'; import { semAcento } from '../js/util.js'; import { ESCOLA, conselho } from '../js/miragem/escola.js';
 const Q = +process.argv[2] || 300; let maior = 0;
 const conta = (t) => { let m; if ((m = t.match(/^(\d+) − (\d+)$/))) return m[1] - m[2]; if ((m = t.match(/^(\d+) ÷ 3$/))) return m[1] / 3; if ((m = t.match(/raiz quadrada de (\d+)/))) return Math.sqrt(+m[1]); if ((m = t.match(/metade de (\d+)/))) return m[1] / 2; throw t; };
 const abre = (c, ops) => { const r = c.t === 'cesar' ? gira(c.txt, -conta(c.conta)) : c.t === 'espelho' ? [...c.txt].reverse().join('') : null; const l = ops.filter((x) => { const n = semAcento(LUGAR[x].nome); return r ? n === r : n.replace(/[AEIOU]/g, '_') === c.txt; }); assert.equal(l.length, 1, JSON.stringify([c, ops])); return l[0]; };
@@ -8,7 +8,7 @@ const perm = (l) => (l.length < 2 ? [l] : l.flatMap((x, i) => perm([...l.slice(0
 export function joga(e, novato, erra = 0) {
   const mem = { leis: novato ? {} : { ninhoalto: 1, portobruma: 1, santelmo: 1 }, plano: null, erra }; let k = 0;
   while (!e.fim && ++k < 160) {
-    const v = R.visao(e, 'A', 0); maior = Math.max(maior, JSON.stringify(v).length); assert(v.culpado === null && v.rota === null); assert(!/"(mente|falsa|culpado|senhaCerta)":[^n]/.test(JSON.stringify(v)), 'vazou');
+    const v = R.visao(e, 'A', 0); maior = Math.max(maior, JSON.stringify(v).length); if (v.aula !== null) for (const aba of ESCOLA[v.aula].abas) { const [txt] = conselho(v, {}, aba); assert(txt && !/undefined|null/.test(txt), 'conselho vazio'); } assert(v.culpado === null && v.rota === null); assert(!/"(mente|falsa|culpado|senhaCerta)":[^n]/.test(JSON.stringify(v)), 'vazou');
     let m = decide(v, mem); if (m.voa < 0 || m.inv === undefined && m.voa === undefined && m.mand === undefined && m.manda === undefined && !m.espera) { assert(erra, 'sem saída'); m = { voa: Math.floor(Math.random() * v.voos.length) }; } if (m.voa !== undefined && Math.random() < erra) m = { voa: Math.floor(Math.random() * v.voos.length) }; if (m.mand !== undefined && Math.random() < erra / 4) m = { mand: Math.floor(Math.random() * 8) }; R.jogar(e, 'A', m); if (m.mand !== undefined && v.obj === 'prender') { const w = R.visao(e, 'A'); if (!e.fim && w.mandado === null) mem.leis[v.cid] = 1; }
   }
   assert(e.fim, 'não acabou'); return e.times.todos;
@@ -37,7 +37,7 @@ function decide(v, mem) {
   const acha = (n) => (n.cif ? abre(n.cif, ops) : (() => { const l = ops.filter((x) => Object.values(FRASE).some((f) => f(LUGAR[x]) === n.dest)); assert(l.length === 1, 'pista ambígua ' + n.dest); return l[0]; })());
   const dest = new Set(aqui.filter((n) => n.dest || n.cif).map(acha)), dois = aqui.some((n) => n.dois); if (v.ligou && v.ligou.senha === letras(v.cid)) dest.add(v.ligou.para);
   const temTraco = v.notas.some((n) => n.cid === v.cid && n.a), nada = aqui.some((n) => n.nada);
-  if (nada) return { voa: ops.indexOf(v.idas.at(-2)) };
+  if (nada) return { voa: ops.indexOf(v.idas.findLast((x) => x !== v.cid && ops.includes(x) && v.notas.some((n) => n.cid === x && (n.dest || n.cif))) ?? v.idas.at(-2)) };
   if (!v.visto.length && !(dest.size && cand.length === 1)) return { inv: livres[0] };
   if (dest.size && (temTraco || cand.length === 1 || !livres.length) && !(dois && dest.size < 2 && livres.length)) {
     const d = [...dest]; if (d.length > 1 || dois) { const r = v.par?.res; void r; const rec = v.notas.filter((n) => n.par).at(-1); if (rec && d.includes(rec.cid)) return { voa: ops.indexOf(rec.rastro ? rec.cid : d.find((x) => x !== rec.cid) ?? d[0]) }; if (v.par && !v.par.em) { const x = d.find((y) => y !== v.par.cid); return { manda: ops.indexOf(x) }; } return { espera: 1 }; }
@@ -48,6 +48,15 @@ function decide(v, mem) {
 }
 const op = { tipo: 'campanha', modo: 'juntos', ordem: 'todos', memo: 'eu', nivel: 'medio' };
 if (!process.argv[3]) {
+// quem segue só os conselhos da Íris se forma: lê o conselho e faz o que ele aponta
+const segue = (e) => { const L = {}; let aba = 'cidade', n = 0, k = 0, ditos = new Set();
+  while (!e.fim && ++k < 200) { const v = R.visao(e, 'A', 0); if (v.notas.length !== n) { n = v.notas.length; aba = 'cidade'; L.f = null; } const [txt, alvo] = conselho(v, L, aba); ditos.add(txt);
+    if (alvo?.startsWith('ab')) { aba = alvo.slice(2); continue; } if (alvo?.startsWith('l')) { const i = alvo.length > 1 ? +alvo[1] : [0, 1, 2].find((q) => !v.visto.includes(q)); assert(i !== undefined && !v.visto.includes(i), 'conselho aponta lugar já visto: ' + txt); R.jogar(e, 'A', { inv: i }); continue; }
+    if (alvo === 'usa') { L.f = { x: 's' }; continue; } if (alvo === 'r+') { aba = 'mapa'; } if (alvo?.startsWith('c') && !alvo.startsWith('cid')) { L.alm = alvo.slice(1); continue; }
+    const m = decide(v, { leis: {}, plano: null, erra: 0 }), antes = v.cid; if (m.voa !== undefined && ESCOLA[v.aula].reg.includes('mentira') && !v.visto.length) throw new Error('voou cedo'); R.jogar(e, 'A', m); if (R.visao(e, 'A', 0).cid !== antes) { aba = 'cidade'; L.alm = null; } }
+  assert(e.fim, 'os conselhos não levam ao fim: ' + [...ditos].join(' | ')); return e.times.todos.fim; };
+for (let aula = 0; aula < ESCOLA.length; aula++) { const w = {}, g = {}; let nv = 0, h = 0; for (let q = 0; q < Q; q++) { let e = R.criar(['A'], op); R.jogar(e, 'A', { aula }); const T = joga(e); w[T.fim] = (w[T.fim] || 0) + 1; h += T.t - 32; e = R.criar(['A'], op); R.jogar(e, 'A', { aula }); if (joga(e, true, 0.25).fim === 'ok') nv++; e = R.criar(['A'], op); R.jogar(e, 'A', { aula }); const f = segue(e); g[f] = (g[f] || 0) + 1; }
+  console.log('escola', aula + 1, ESCOLA[aula].t.padEnd(22), JSON.stringify(w), 'com a Íris', JSON.stringify(g), 'errando 1 em 4', Math.round((nv / Q) * 100) + '%', Math.round(h / Q) + 'h'); }
 for (let cap = 0; cap < CAPITULOS.length; cap++) { const w = {}; let f = 0, es = 0, nv = 0, h = 0;
   for (let q = 0; q < Q; q++) { const e = R.criar(['A'], op); R.jogar(e, 'A', { cap }); const T = joga(e); w[T.fim] = (w[T.fim] || 0) + 1; f += (e.caso.prazo - T.t) / (e.caso.prazo - 32); es += T.estrelas || 0; h += T.t - 32;
     const e2 = R.criar(['A'], op); R.jogar(e2, 'A', { cap }); if (joga(e2, true, 0.25).fim === 'ok') nv++; }

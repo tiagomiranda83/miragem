@@ -64,7 +64,7 @@ try:
                 if p==q: g.locator('[data-k=comeca]').count() and g.click('[data-k=comeca]'); g.wait_for_selector('.abasR',timeout=9000); foto(g,nome); larg(g,nome)
         assert A.locator('.jornal').count(),'nao acabou'; return A.inner_text('.final h2')
     cap(0,B); foto(B,'203-briefing-cel'); larg(B,'briefing'); foto(A,'204-briefing'); print(ate_o_fim({1:(B,'205-cidade'),4:(B,'206-segunda')})); foto(A,'207-jornal'); foto(B,'208-jornal-cel'); larg(B,'jornal')
-    assert B.evaluate("JSON.parse(localStorage.getItem('miragem-carreira')).est['0']")>0; print('estrela guardada')
+    assert B.evaluate("JSON.parse(localStorage.getItem('miragem-carreira@'+sessionStorage.getItem('miragem-atual'))).est['0']")>0; print('estrela guardada')
     A.click('[data-g=iniciar]'); A.wait_for_selector('.qg'); foto(A,'209-qg2'); assert A.inner_text('.heroiQ h2')=='O cartão do olho'
     cap(4); A.click('[data-k=comeca]'); B.click('[data-k=comeca]')
     c=quadro()['caso']; ci=[(x,j) for x in c['rota'][:-1] for j in range(3) if c['gente'][x][j].get('cif')]
@@ -80,7 +80,7 @@ try:
         if B.inner_text('.fala output')==al(NOME[c['rota'][1]]): break
         B.click('.fala [data-k^="r+"]')
     assert B.inner_text('.fala output')==al(NOME[c['rota'][1]]); foto(B,'211-cifra'); larg(B,'cifra'); print('roda de cifras ok')
-    B.click('[data-k=abcaderno]'); B.fill('[data-k=anota]','Ninho Alto: juiz ruim!'); B.wait_for_timeout(100); assert 'Ninho Alto' in B.evaluate("localStorage.getItem('miragem-anotacoes')"); B.click('[data-a=risca]'); assert B.locator('.riscada').count()==1; foto(B,'212-caderno'); larg(B,'caderno')
+    B.click('[data-k=abcaderno]'); B.fill('[data-k=anota]','Ninho Alto: juiz ruim!'); B.wait_for_timeout(100); assert 'Ninho Alto' in B.evaluate("localStorage.getItem('miragem-anotacoes@'+sessionStorage.getItem('miragem-atual'))"); B.click('[data-a=risca]'); assert B.locator('.riscada').count()==1; foto(B,'212-caderno'); larg(B,'caderno')
     volta=lambda:(A.click('[data-g=parar]'),A.wait_for_selector('.lobby'),A.click('[data-g=iniciar]'),A.wait_for_selector('.qg'),B.wait_for_selector('.qg'))
     volta(); cap(7); foto(B,'213-brief-leilao'); 
     r=ate_o_fim({2:(B,'214-c8')}) if False else None

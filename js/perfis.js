@@ -1,0 +1,59 @@
+// Perfis: cada pessoa que usa este aparelho tem a própria carreira, as próprias anotações
+// e os próprios casos guardados. Cada aba do navegador lembra quem está jogando nela.
+import { AVATARES } from './util.js?v=de2551a3';
+
+const DE_CADA_UM = ['miragem-carreira', 'miragem-anotacoes', 'miragem-salvo'];
+let atual = null;
+export const chave = (k) => (atual && DE_CADA_UM.includes(k) ? `${k}@${atual}` : k);
+export const guarda = {
+  ler(k, onde) { try { return JSON.parse((onde || localStorage).getItem(chave(k))); } catch { return null; } },
+  por(k, v, onde) { try { (onde || localStorage).setItem(chave(k), JSON.stringify(v)); return true; } catch { return false; /* navegação privada ou sem espaço */ } },
+};
+const de = (id, k) => { try { return JSON.parse(localStorage.getItem(`${k}@${id}`)); } catch { return null; } };
+const poe = (id, k, v) => { try { localStorage.setItem(`${k}@${id}`, JSON.stringify(v)); } catch { /* sem espaço */ } };
+const novoId = () => [...crypto.getRandomValues(new Uint8Array(5))].map((b) => b.toString(16).padStart(2, '0')).join('');
+
+export const perfis = () => guarda.ler('miragem-perfis') || [];
+export const perfilAtual = () => perfis().find((p) => p.id === atual) || null;
+export const carreiraDe = (id) => de(id, 'miragem-carreira') || {};
+export function usar(id) { atual = id; try { sessionStorage.setItem('miragem-atual', id); localStorage.setItem('miragem-atual', id); } catch { /* navegação privada */ } }
+export function criar({ nome, avatar }) { const p = { id: novoId(), nome, avatar }; guarda.por('miragem-perfis', [...perfis(), p]); usar(p.id); try { navigator.storage?.persist?.(); } catch { /* nem todo navegador tem */ } return p; }
+export function editar(id, { nome, avatar }) { guarda.por('miragem-perfis', perfis().map((p) => (p.id === id ? { ...p, nome, avatar } : p))); }
+export function apagar(id) {
+  guarda.por('miragem-perfis', perfis().filter((p) => p.id !== id)); DE_CADA_UM.forEach((k) => localStorage.removeItem(`${k}@${id}`));
+  if (atual === id) { const p = perfis()[0]; if (p) usar(p.id); else { atual = null; sessionStorage.removeItem('miragem-atual'); localStorage.removeItem('miragem-atual'); } }
+}
+// true quando é preciso perguntar quem vai jogar
+export function comecar() {
+  if (!guarda.ler('miragem-perfis')) { // antes havia uma pessoa só por aparelho: ela vira o primeiro perfil
+    const velho = guarda.ler('miragem-perfil');
+    if (velho?.nome) { const car = guarda.ler('miragem-carreira'), an = guarda.ler('miragem-anotacoes'), p = criar(velho); if (car) poe(p.id, 'miragem-carreira', car); if (an) poe(p.id, 'miragem-anotacoes', an); }
+  }
+  const l = perfis(), tem = (id) => l.some((p) => p.id === id); let aba = null, ultimo = null;
+  try { aba = sessionStorage.getItem('miragem-atual'); ultimo = localStorage.getItem('miragem-atual'); } catch { /* navegação privada */ }
+  if (tem(aba)) { usar(aba); return false; }
+  atual = tem(ultimo) ? ultimo : l[0]?.id || null; return l.length > 1;
+}
+
+// ---------- levar para outro aparelho: tudo vai dentro do próprio link ----------
+export function empacota(id) {
+  const p = perfis().find((x) => x.id === id), txt = JSON.stringify({ v: 1, id, nome: p.nome, avatar: p.avatar, car: carreiraDe(id), an: de(id, 'miragem-anotacoes') || '' });
+  return btoa(String.fromCharCode(...new TextEncoder().encode(txt))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+const numeros = (l, max) => (Array.isArray(l) ? [...new Set(l.filter((x) => Number.isInteger(x) && x >= 0 && x < max))] : []);
+const palavras = (l) => (Array.isArray(l) ? [...new Set(l.filter((x) => typeof x === 'string' && /^[a-z]{2,20}$/.test(x)))].slice(0, 80) : []);
+const notas = (o) => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([k, x]) => /^\d{1,2}$/.test(k) && [1, 2, 3].includes(x)));
+export function desempacota(cod) { // o link pode ter vindo de qualquer lugar: só passa o que tem a forma certa
+  try {
+    const d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(cod.replace(/-/g, '+').replace(/_/g, '/')), (x) => x.charCodeAt(0)))), nome = String(d.nome || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 14);
+    if (d.v !== 1 || !/^[0-9a-f]{10}$/.test(d.id) || !nome) return null; const c = d.car || {};
+    return { id: d.id, nome, avatar: AVATARES.includes(d.avatar) ? d.avatar : AVATARES[0], an: String(d.an || '').slice(0, 4000), car: { casos: Number.isInteger(c.casos) && c.casos > 0 ? Math.min(c.casos, 99999) : 0, selos: palavras(c.selos), leis: palavras(c.leis), presos: numeros(c.presos, 13), est: notas(c.est), escola: notas(c.escola) } };
+  } catch { return null; }
+}
+export function recebe(d) { // se o perfil já existe aqui, fica o melhor dos dois
+  const c = carreiraDe(d.id), an = de(d.id, 'miragem-anotacoes') || '', junta = (k) => [...new Set([...(c[k] || []), ...d.car[k]])], maior = (k) => { const o = { ...c[k] }; for (const x in d.car[k]) o[x] = Math.max(o[x] || 0, d.car[k][x]); return o; };
+  poe(d.id, 'miragem-carreira', { casos: Math.max(c.casos || 0, d.car.casos), selos: junta('selos'), leis: junta('leis'), presos: junta('presos'), est: maior('est'), escola: maior('escola') });
+  poe(d.id, 'miragem-anotacoes', (an.includes(d.an) ? an : d.an.includes(an) ? d.an : `${an}\n${d.an}`).slice(0, 4000));
+  if (!perfis().some((p) => p.id === d.id)) guarda.por('miragem-perfis', [...perfis(), { id: d.id, nome: d.nome, avatar: d.avatar }]);
+  usar(d.id);
+}
