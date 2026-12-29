@@ -13,56 +13,52 @@
 //   caca      na terceira conversa na mesma cidade, a caçadora de recompensas alcança você
 //   comando   a recruta viaja e já chega conversando com duas pessoas
 //   anonimo   um bilhete ao contrário diz o caminho; em "armadilha", diz o caminho errado
-import { semAcento, seq } from '../util.js?v=8d22237a';
-import { IMAGINARIAS, LUGAR } from './imaginario.js?v=8d22237a';
-import { DIFICIL, REGIOES, cidadesDe, transporte } from './mundo.js?v=8d22237a';
-import { DOLUGAR, ESTRANHO } from './objetos.js?v=8d22237a';
-import { FATO, FRASE, ONDE } from './falas.js?v=8d22237a';
-export { FATO, FRASE, ONDE };
+import { semAcento, seq } from '../util.js?v=de2467c3';
+import { IMAGINARIAS, LUGAR } from './imaginario.js?v=de2467c3';
+import { DIFICIL, REGIOES, cidadesDe, transporte } from './mundo.js?v=de2467c3';
+import { DOLUGAR, ESTRANHO } from './objetos.js?v=de2467c3';
+import { FATO, FRASE, ONDE } from './falas.js?v=de2467c3';
+import { OLHO, TRACOS } from './tracos.js?v=de2467c3';
+export { FATO, FRASE, ONDE, TRACOS };
 
-export const TRACOS = {
-  cabelo: { nome: 'Cabelo', v: { ruivo: 'tinha cabelo ruivo', preto: 'tinha cabelo preto', loiro: 'tinha cabelo loiro', grisalho: 'tinha cabelo grisalho' } },
-  paixao: { nome: 'Paixão', v: { violão: 'carregava um violão nas costas', xadrez: 'resolvia um problema de xadrez no guardanapo', surfe: 'perguntou se dava para surfar por perto', astronomia: 'apontava as constelações pelo nome' } },
-  veiculo: { nome: 'Veículo', v: { moto: 'chegou de moto', balão: 'desceu de um balão', patins: 'veio de patins', conversível: 'estacionou um conversível' } },
-  gosto: { nome: 'Gosto', v: { pimenta: 'pôs pimenta até na sobremesa', sorvete: 'pediu três bolas de sorvete', café: 'tomou cinco cafés seguidos', manga: 'comprou uma sacola de mangas' } },
-  medo: { nome: 'Medo de', v: { galinha: 'saiu correndo de uma galinha', palhaço: 'atravessou a rua para fugir de um palhaço', elevador: 'subiu doze andares de escada só para não pegar elevador', trovão: 'se escondeu embaixo da mesa quando trovejou' } },
-  mania: { nome: 'Mania', v: { assobiar: 'assobiava sem parar', rimar: 'só falava rimando', 'três relógios': 'conferia a hora em três relógios', espirrar: 'espirrou onze vezes seguidas' } },
-};
 export const AT = Object.keys(TRACOS), AT4 = AT.slice(0, 4); const VA = AT.map((k) => Object.keys(TRACOS[k].v));
 const g = (nome, apelido, t, pele, jeito, roupa, estilo, x = {}) => ({ nome, apelido, pele, jeito, roupa, estilo, ...x, ...Object.fromEntries(AT.map((k, i) => [k, VA[i][t[i]]])) });
 const ele = { ele: true };
 // num: a posição no crime. Quem tem número só aparece quando a história chama.
 export const GANGUE = [
-  g('Vera Vulto', 'some no meio da multidão', '000023', 0, 0, '#4f8a6d', 'noite'), g('Armando Cilada', 'nunca entra pela porta', '110222', 2, 1, '#8a4f5e', 'alto', ele), g('Isadora Cofre', 'abre qualquer fechadura', '223030', 4, 3, '#4b6f9c', 'alto'),
-  g('Tito Meia-Noite', 'só trabalha no escuro', '331200', 3, 1, '#3f4663', 'noite', ele), g('Marina Maresia', 'foge pelo mar', '021310', 5, 0, '#2f8c9c', 'agua'), g('Caio Fumaça', 'desaparece em segundos', '102130', 1, 1, '#a0567a', 'recado', ele),
-  g('Dolores Disfarce', 'já usou trezentas perucas', '313110', 1, 3, '#7a5aa0', 'recado'), g('Zeca Atalho', 'conhece todos os becos', '232320', 2, 1, '#c07a3c', 'agua', ele), g('Lola Labirinto', 'deixa pistas falsas', '120303', 4, 2, '#b0484f', 'agua'),
-  g('Barão do Bigode', 'rouba com muita educação', '033221', 0, 1, '#38506b', 'recado', { ...ele, chapeu: 'bigode' }), g('Nina Neblina', 'age em dias nublados', '211101', 5, 2, '#5b7f8c', 'noite'), g('Otto Eco', 'imita qualquer voz', '302002', 3, 1, '#6b8a4a', 'alto', ele),
-  g('Madame Miragem', 'a chefe: quase ninguém a viu de verdade', '320131', 2, 3, '#4b3b78', 'recado', { capa: true, num: 1 }),
-  g('Bóris Blefe', 'aposta até a própria sombra', '011010', 0, 1, '#7a2f3c', 'recado', { ...ele, num: 4, chapeu: 'cartola' }), g('Florindo Falsário', 'troca o original e deixa um erro', '110222', 4, 1, '#4f7f9c', 'alto', { ...ele, num: 3, chapeu: 'monoculo' }),
-  g('Dona Ninguém', 'apaga o próprio rastro', '200011', 5, 2, '#5d5f6e', 'noite', { num: 2, chapeu: 'veu' }), g('Silvano Avesso', 'faz tudo ao contrário', '231113', 3, 1, '#2c4f4a', 'agua', { ...ele, num: 0, chapeu: 'avesso' }),
-  g('Pipa Ventania', 'foge no primeiro vento', '312311', 4, 0, '#d98a3c', 'alto'), g('Juca Jacaré', 'sorri demais para ser honesto', '030102', 1, 1, '#3f7f4f', 'agua', { ...ele, chapeu: 'palha' }), g('Sílvia Silêncio', 'nunca disse uma palavra', '021112', 3, 3, '#6f7f9c', 'noite'),
-  g('Heitor Holofote', 'rouba, mas posa para a foto', '202213', 2, 1, '#c9a02c', 'recado', ele), g('Dora Dobradiça', 'cabe em qualquer mala', '012333', 0, 2, '#b0567a', 'alto'), g('Ravi Relâmpago', 'quando você viu, já foi', '223032', 5, 1, '#c8503f', 'agua', { ...ele, chapeu: 'gorro' }),
-  g('Olga Ostra', 'só coleciona pérolas dos outros', '123303', 2, 3, '#4f8c8a', 'agua', { chapeu: 'flor' }), g('Fausto Fiado', 'promete pagar depois', '301023', 4, 1, '#7f5f3c', 'recado', { ...ele, chapeu: 'boina' }), g('Kiki Quimera', 'conta uma vida diferente por dia', '030300', 0, 0, '#8f4fa0', 'noite'),
-  g('Nestor Nó', 'não há corda que o prenda', '131031', 1, 1, '#5f6f3c', 'alto', ele),
+  g('Vera Vulto', 'some no meio da multidão', '00002343044', 0, 0, '#4f8a6d', 'noite'), g('Armando Cilada', 'nunca entra pela porta', '11022201223', 2, 1, '#8a4f5e', 'alto', ele), g('Isadora Cofre', 'abre qualquer fechadura', '22303022114', 4, 3, '#4b6f9c', 'alto'),
+  g('Tito Meia-Noite', 'só trabalha no escuro', '33120044103', 3, 1, '#3f4663', 'noite', ele), g('Marina Maresia', 'foge pelo mar', '02131030431', 5, 0, '#2f8c9c', 'agua'), g('Caio Fumaça', 'desaparece em segundos', '10213021302', 1, 1, '#a0567a', 'recado', ele),
+  g('Dolores Disfarce', 'já usou trezentas perucas', '31311012140', 1, 3, '#7a5aa0', 'recado'), g('Zeca Atalho', 'conhece todos os becos', '23232030222', 2, 1, '#c07a3c', 'agua', ele), g('Lola Labirinto', 'deixa pistas falsas', '12030313331', 4, 2, '#b0484f', 'agua'),
+  g('Barão do Bigode', 'rouba com muita educação', '03322104010', 0, 1, '#38506b', 'recado', { ...ele, chapeu: 'bigode' }), g('Nina Neblina', 'age em dias nublados', '21110141444', 5, 2, '#5b7f8c', 'noite'), g('Otto Eco', 'imita qualquer voz', '30200233220', 3, 1, '#6b8a4a', 'alto', ele),
+  g('Madame Miragem', 'a chefe: quase ninguém a viu de verdade', '32013122044', 2, 3, '#4b3b78', 'recado', { capa: true, num: 1 }),
+  g('Bóris Blefe', 'aposta até a própria sombra', '01101004212', 0, 1, '#7a2f3c', 'recado', { ...ele, num: 4, chapeu: 'cartola' }), g('Florindo Falsário', 'troca o original e deixa um erro', '11022214031', 4, 1, '#4f7f9c', 'alto', { ...ele, num: 3, chapeu: 'monoculo' }),
+  g('Dona Ninguém', 'apaga o próprio rastro', '20001140123', 5, 2, '#5d5f6e', 'noite', { num: 2, chapeu: 'veu' }), g('Silvano Avesso', 'faz tudo ao contrário', '23111323400', 3, 1, '#2c4f4a', 'agua', { ...ele, num: 0, chapeu: 'avesso' }),
+  g('Pipa Ventania', 'foge no primeiro vento', '31231131330', 4, 0, '#d98a3c', 'alto'), g('Juca Jacaré', 'sorri demais para ser honesto', '03010230413', 1, 1, '#3f7f4f', 'agua', { ...ele, chapeu: 'palha' }), g('Sílvia Silêncio', 'nunca disse uma palavra', '02111242021', 3, 3, '#6f7f9c', 'noite'),
+  g('Heitor Holofote', 'rouba, mas posa para a foto', '20221304312', 2, 1, '#c9a02c', 'recado', ele), g('Dora Dobradiça', 'cabe em qualquer mala', '01233310203', 0, 2, '#b0567a', 'alto'), g('Ravi Relâmpago', 'quando você viu, já foi', '22303223322', 5, 1, '#c8503f', 'agua', { ...ele, chapeu: 'gorro' }),
+  g('Olga Ostra', 'só coleciona pérolas dos outros', '12330332441', 2, 3, '#4f8c8a', 'agua', { chapeu: 'flor' }), g('Fausto Fiado', 'promete pagar depois', '30102301104', 4, 1, '#7f5f3c', 'recado', { ...ele, chapeu: 'boina' }), g('Kiki Quimera', 'conta uma vida diferente por dia', '03030011033', 0, 0, '#8f4fa0', 'noite'),
+  g('Nestor Nó', 'não há corda que o prenda', '13103121402', 1, 1, '#5f6f3c', 'alto', ele),
+  g('Tereza Tramoia', 'tem plano B, C e D', '41545421234', 1, 0, '#5a7a4c', 'recado'), g('Gaspar Gatuno', 'pisa leve e come pesado', '55444540244', 5, 1, '#4a5a86', 'noite', ele), g('Pérola Falsete', 'canta para distrair o guarda', '64355012340', 4, 2, '#b8467a', 'alto'),
+  g('Edgar Engodo', 'já vendeu a mesma ponte três vezes', '54051104113', 0, 1, '#8a6a2c', 'recado', ele), g('Zuleica Ziguezague', 'nunca foge em linha reta', '42404333001', 2, 2, '#3f8a7a', 'alto'), g('Bira Bagunça', 'esquece metade do que rouba', '60533523332', 3, 1, '#c8643c', 'agua', ele),
+  g('Úrsula Último-Trem', 'embarca sempre no último segundo', '45222442122', 5, 3, '#6a4f8f', 'noite'), g('Tonho Trambique', 'dá o troco errado de propósito', '50315230420', 2, 1, '#4f7a8a', 'agua', ele),
 ];
 // jeito de fugir: aparece uma vez por caso, na segunda cidade, e vale como pista
 export const MANIAS = { noite: 'age no escuro', agua: 'foge pela água', alto: 'foge pelo alto', recado: 'deixa recados' };
 // quem trabalha na Agência; a escala do dia muda a cada caso
 export const ESCALA = {
-  turno: { nome: 'Turno', v: ['manhã', 'tarde', 'noite', 'madrugada'], f: (x, n) => `${n ? 'não ' : ''}estava no turno da ${x}` },
-  sala: { nome: 'Sala', v: ['arquivo', 'laboratório', 'garagem', 'rádio'], f: (x, n) => `${n ? 'não ' : ''}tem a chave ${{ arquivo: 'do arquivo', laboratório: 'do laboratório', garagem: 'da garagem', rádio: 'da sala de rádio' }[x]}` },
-  cracha: { nome: 'Crachá', v: ['azul', 'verde', 'roxo', 'branco'], f: (x, n) => `${n ? 'não ' : ''}usa crachá ${x}` },
-  bebida: { nome: 'Bebida', v: ['chá', 'café', 'mate', 'suco'], f: (x, n) => `${n ? 'não toma' : 'só toma'} ${x}` },
+  turno: { nome: 'Turno', sinal: '🕐', p: 'Em que turno?', v: ['manhã', 'tarde', 'noite', 'madrugada'], f: (x, n) => `${n ? 'não ' : ''}estava no turno da ${x}` },
+  sala: { nome: 'Sala', sinal: '🔑', p: 'Que chave tem?', v: ['arquivo', 'laboratório', 'garagem', 'rádio'], f: (x, n) => `${n ? 'não ' : ''}tem a chave ${{ arquivo: 'do arquivo', laboratório: 'do laboratório', garagem: 'da garagem', rádio: 'da sala de rádio' }[x]}` },
+  cracha: { nome: 'Crachá', sinal: '🎫', p: 'E o crachá?', v: ['azul', 'verde', 'roxo', 'branco'], f: (x, n) => `${n ? 'não ' : ''}usa crachá ${x}` },
+  bebida: { nome: 'Bebida', sinal: '☕', p: 'O que bebe?', v: ['chá', 'café', 'mate', 'suco'], f: (x, n) => `${n ? 'não toma' : 'só toma'} ${x}` },
 };
 export const AGENCIA = [
   ['Comissário Brandão', 'assina todas as ordens', 'grisalho', 4, 1, '#38506b'], ['Lia Lacre', 'guarda as provas', 'preto', 3, 0, '#8a4f5e'], ['Beto Rádio', 'cuida das ligações', 'ruivo', 0, 1, '#4f8a6d'], ['Nair Carimbo', 'registra os mandados', 'grisalho', 1, 3, '#7a5aa0'],
   ['Ivo Lupa', 'analisa pegadas', 'preto', 5, 1, '#c07a3c'], ['Cora Chave', 'abre e fecha o prédio', 'loiro', 0, 2, '#2f8c9c'], ['Davi Atlas', 'marca as passagens', 'loiro', 4, 1, '#a0567a'], ['Rute Rolamento', 'conserta os carros', 'ruivo', 2, 0, '#6b8a4a'],
 ].map(([nome, apelido, cabelo, pele, jeito, roupa]) => ({ nome, apelido, cabelo, pele, jeito, roupa }));
 export const PECA = {
-  metal: { nome: 'Metal', v: ['ouro', 'prata', 'cobre', 'aço azul'], f: (x) => `a verdadeira é de ${x}` },
-  pedra: { nome: 'Pedra', v: ['vermelha', 'verde', 'azul', 'amarela'], f: (x) => `a pedra do meio é ${x}` },
-  borda: { nome: 'Borda', v: ['lisa', 'de pontas', 'de bolinhas', 'de cordão'], f: (x) => `a borda é ${x}` },
-  desenho: { nome: 'Desenho', v: ['sol', 'lua', 'estrela', 'onda'], f: (x) => `tem ${{ sol: 'um sol gravado', lua: 'luas gravadas', estrela: 'estrelas gravadas', onda: 'ondas gravadas' }[x]}` },
+  metal: { nome: 'Metal', sinal: '🔔', p: 'De que metal?', v: ['ouro', 'prata', 'cobre', 'aço azul'], f: (x) => `a verdadeira é de ${x}` },
+  pedra: { nome: 'Pedra', sinal: '💎', p: 'E a pedra?', v: ['vermelha', 'verde', 'azul', 'amarela'], f: (x) => `a pedra do meio é ${x}` },
+  borda: { nome: 'Borda', sinal: '⭕', p: 'E a borda?', v: ['lisa', 'de pontas', 'de bolinhas', 'de cordão'], f: (x) => `a borda é ${x}` },
+  desenho: { nome: 'Desenho', sinal: '✏️', p: 'Que desenho?', v: ['sol', 'lua', 'estrela', 'onda'], f: (x) => `tem ${{ sol: 'um sol gravado', lua: 'luas gravadas', estrela: 'estrelas gravadas', onda: 'ondas gravadas' }[x]}` },
 };
 export const LUGARES = [['🏦', 'Banco', 'a gerente', 'moeda'], ['📚', 'Biblioteca', 'o bibliotecário', 'lingua'], ['🍽️', 'Restaurante', 'a cozinheira', 'comida'], ['🏛️', 'Museu', 'a guia', 'marco'], ['✈️', 'Aeroporto', 'o despachante', 'bandeira'], ['⚓', 'Porto', 'um marinheiro', 'geo'], ['🏨', 'Hotel', 'a recepcionista', 'marco'], ['🛍️', 'Mercado', 'um vendedor', 'moeda'], ['🚉', 'Estação', 'o maquinista', 'geo'], ['🎭', 'Teatro', 'a bilheteira', 'lingua'], ['🏟️', 'Estádio', 'a treinadora', 'esporte'], ['⛲', 'Praça', 'o sorveteiro', 'oi'], ['🎬', 'Cinema', 'a diretora', 'famoso'],
   ['🧺', 'Feira', 'a feirante', 'comida'], ['🥖', 'Padaria', 'o padeiro', 'comida'], ['🏫', 'Escola', 'a professora', 'lingua'], ['📻', 'Rádio', 'o locutor', 'famoso'], ['💈', 'Barbearia', 'o barbeiro', 'esporte'], ['📮', 'Correio', 'a moça do correio', 'geo'], ['🧭', 'Turismo', 'a atendente', 'marco'], ['💱', 'Câmbio', 'o moço do câmbio', 'moeda'], ['🏳️', 'Consulado', 'a cônsul', 'bandeira'],
@@ -74,6 +70,16 @@ const TIPO_BR = ['apelido', 'apelido', 'comida', 'marco', 'bandEst', 'geo', 'mar
 export const tipoDe = (k, dentro) => (dentro ? TIPO_BR[k] : LUGARES[k][3]);
 const fatosDe = (dentro) => (dentro ? ['comida', 'bandEst', 'apelido', 'festa', 'brio', 'brio', 'brio'] : ['moeda', 'lingua', 'comida', 'bandeira', 'brio', 'brio', 'brio', 'brio']);
 
+// Cada testemunha repara em duas ou três coisas, conforme o lugar em que trabalha. Vale para qualquer cidade,
+// certa ou errada, e não depende de quem mente. Juntas, as três reparam em tudo o que há na ficha
+export const assuntos = (c) => (c.obj === 'prender' ? c.at : Object.keys(c.obj === 'autenticar' ? PECA : ESCALA));
+export function repara(c, cid) {
+  const L = c.lug[cid], T = assuntos(c), q = T.length > 4 ? 3 : 2, R = dados(`${cid}${L}${T}`), r = [[], [], []], gosta = (j, a) => (OLHO[L[j]].includes(a) ? 2 : 0) + R.n() - r[j].length, melhor = (l) => l.map((x) => [x[0], gosta(...x[1])]).sort((a, b) => b[1] - a[1])[0][0];
+  for (const a of R.mistura(T)) r[melhor([0, 1, 2].filter((j) => r[j].length < q).map((j) => [j, [j, a]]))].push(a);
+  r.forEach((l, j) => { while (l.length < q) l.push(melhor(T.filter((a) => !l.includes(a)).map((a) => [a, [j, a]]))); });
+  return r.map((l) => T.filter((a) => l.includes(a)));
+}
+
 // ---------- relógio ----------
 const DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
 export const INICIO = 32, horaDe = (t) => t % 24;
@@ -82,11 +88,11 @@ export const voo = (a, b) => transporte(a, b).h;
 export const dorme = (t) => { const h = t % 24; return h >= 23 ? t + 24 - h + 7 : h < 7 ? t + 7 - h : t; };
 export const conversa = (cid) => (cid === 'selene' ? 4 : 2);
 export const chega = (t, de, para) => { const x = dorme(t + voo(de, para)); return para === 'mirapasso' && x % 24 >= 18 ? x + 24 - (x % 24) + 7 : x; };
-// a primeira pergunta a alguém leva o tempo da conversa; continuar com a mesma pessoa, só mais 1 hora
+// a conversa diz para onde a pessoa foi; cada pergunta a mais, à mesma testemunha, leva 1 hora
 export const MAIS = 1;
 // não há o que perguntar onde ninguém viu nada, nem quando a pessoa já está ali
 export const direto = (v) => !v.perg || v.notas.some((n) => n.cid === v.cid && (n.nada || n.perto || n.sosia));
-// foto: parecido é ter pelo menos dois dos quatro traços iguais
+// foto: parecido é ter pelo menos dois traços da ficha iguais
 export const parecido = (at, a, b) => at.filter((k) => a[k] === b[k]).length >= 2;
 // na perseguição, puxar conversa com alguém novo custa caro
 export const custo = (c, cid) => conversa(cid) + (c.reg?.persegue ? 2 : 0);
@@ -143,12 +149,13 @@ function falsoTraco(cfg, reg, c, R, p) {
   if (cfg.obj === 'autenticar') return { a: p.a, v: R.um(PECA[p.a].v.filter((v) => v !== p.v)) };
   const s = GANGUE[c.culpado], a = reg.peruca && p.a === 'cabelo' ? R.um(c.at.filter((k) => k !== 'cabelo')) : p.a; return { a, v: R.um(Object.keys(TRACOS[a].v).filter((v) => v !== s[a])) };
 }
-export function gerar(cfg, R) { const c = cfg.obj === 'reunir' ? gerarBusca(cfg, R) : gerarFuga(cfg, R); c.regiao = cfg.regiao || 'mundo'; if (c.todos && !c.reg.comando && !cfg.semPergunta) { c.perg = true; const n = cfg.nivel ?? cfg.temp ?? 0; if (n > 0 && c.obj !== 'autenticar' && !cfg.semFoto) c.foto = true; if (n > 1 && !cfg.semFrente && (c.reg.mentira || c.reg.blefe || c.reg.avesso)) c.frente = true; } c.dentro = !!REGIOES[c.regiao].dentro; return c; }
+export function gerar(cfg, R) { const c = cfg.obj === 'reunir' ? gerarBusca(cfg, R) : gerarFuga(cfg, R); c.regiao = cfg.regiao || 'mundo'; if (c.todos && !c.reg.comando && !cfg.semPergunta) { c.perg = 2; const n = cfg.nivel ?? cfg.temp ?? 0; if (n > 0 && c.obj !== 'autenticar' && !cfg.semFoto) c.foto = true; if (n > 1 && !cfg.semFrente && (c.reg.mentira || c.reg.blefe || c.reg.avesso)) c.frente = true; } c.dentro = !!REGIOES[c.regiao].dentro; return c; }
 
 function gerarFuga(cfg, R) {
   const reg = Object.fromEntries((cfg.reg || []).map((k) => [k, true])), n = cfg.passos, c = { obj: cfg.obj, reg, voos: {}, lug: {}, gente: {}, sosia: {} };
   const cidades = cidadesDe(cfg.regiao), outra = regraDe(cfg.regiao), dentro = !!REGIOES[cfg.regiao || 'mundo'].dentro, comFato = reg.mentira || reg.blefe || reg.avesso, inicio = cfg.de && cidades.find((x) => x.id === cfg.de);
-  c.at = cfg.at || AT4; c.elenco = cfg.elenco || (cfg.culpado === undefined || cfg.obj !== 'prender' ? R.mistura(seq(GANGUE.length)).slice(0, 13) : [cfg.culpado, ...R.mistura(seq(GANGUE.length).filter((i) => i !== cfg.culpado && GANGUE[i].num === undefined)).slice(0, 12)]).sort((a, b) => a - b); if (cfg.rival) c.quemRival = cfg.rival; if (cfg.voz) c.voz = cfg.voz;
+  c.at = cfg.at || AT.filter(((l) => (k) => k === 'cabelo' || l.includes(k))(R.mistura(AT.slice(1)).slice(0, 4))); // a cor do cabelo e mais quatro, sorteados a cada caso
+  c.elenco = cfg.elenco || (cfg.culpado === undefined || cfg.obj !== 'prender' ? R.mistura(seq(GANGUE.length)).slice(0, 14) : [cfg.culpado, ...R.mistura(seq(GANGUE.length).filter((i) => i !== cfg.culpado && GANGUE[i].num === undefined)).slice(0, 13)]).sort((a, b) => a - b); if (cfg.rival) c.quemRival = cfg.rival; if (cfg.voz) c.voz = cfg.voz;
   const menos = cfg.domina?.length ? new Set(cfg.domina) : null, vezes = (x) => cfg.visitas?.[x.id] || 0, menosVista = (op) => { const a = R.um(op), b = R.um(op); return vezes(a) <= vezes(b) ? a : b; }; // cidades menos visitadas saem mais
   // caminho
   let rota;
@@ -169,8 +176,8 @@ function gerarFuga(cfg, R) {
   const pistas = []; // uma por cidade, menos a última
   if (cfg.obj === 'prender') {
     c.culpado = cfg.culpado ?? R.um(c.elenco.filter((i) => GANGUE[i].num === undefined && i !== cfg.preso)); const s = GANGUE[c.culpado], ordem = R.mistura(c.at);
-    if (reg.peruca) { const o = ['cabelo', ...ordem.filter((k) => k !== 'cabelo')], falso = R.um(Object.keys(TRACOS.cabelo.v).filter((x) => x !== s.cabelo)); for (let i = 0; i < n - 1; i++) pistas.push(i === 0 ? { a: 'cabelo', v: falso } : i < 4 ? { a: o[i], v: s[o[i]], ...(i === 2 ? { peruca: falso } : {}) } : { a: o[1 + (i % 3)], v: s[o[1 + (i % 3)]] }); }
-    else for (let i = 0; i < n - 1; i++) pistas.push({ a: ordem[i % 4], v: s[ordem[i % 4]] });
+    if (reg.peruca) { const o = ['cabelo', ...ordem.filter((k) => k !== 'cabelo')], falso = c.peruca = R.um(Object.keys(TRACOS.cabelo.v).filter((x) => x !== s.cabelo && x !== 'careca')); for (let i = 0; i < n - 1; i++) pistas.push(i === 0 ? { a: 'cabelo', v: falso } : i < 4 ? { a: o[i], v: s[o[i]], ...(i === 2 ? { peruca: falso } : {}) } : { a: o[1 + (i % 3)], v: s[o[1 + (i % 3)]] }); }
+    else for (let i = 0; i < n - 1; i++) pistas.push({ a: ordem[i % ordem.length], v: s[ordem[i % ordem.length]] });
     if (cfg.pronto) pistas.fill(undefined); // na escola, às vezes já se sabe quem é
     else if (c.elenco.map((i) => GANGUE[i]).filter((x) => pistas.every((p) => (reg.peruca && p.a === 'cabelo') || x[p.a] === p.v)).length > 1) return gerarFuga(cfg, R);
   } else if (cfg.obj === 'autenticar') {
@@ -188,6 +195,14 @@ function gerarFuga(cfg, R) {
     if (sobra.length > 1) return gerarFuga(cfg, R); while (pistas.length < n - 1) pistas.push(pistas[0]);
   }
   if (reg.plantada) c.alvo = cfg.preso ?? R.um(c.elenco.filter((i) => i !== c.culpado && GANGUE[i].num === undefined)); // o inocente que querem incriminar
+  // a resposta de quem fala a verdade e a de quem mente, assunto por assunto. Antes de acharem a peruca, todo mundo viu a peruca
+  const S = cfg.obj === 'prender' ? GANGUE[c.culpado] : c.cat[c.culpado], nao = cfg.obj === 'traidor' ? Object.fromEntries(Object.keys(ESCALA).map((a) => [a, R.mistura(ESCALA[a].v.filter((v) => v !== S[a]))])) : null;
+  const resposta = (a, i, mente) => {
+    if (nao) { const p = i === n - 2 ? { v: S[a] } : pistas[i].a === a ? pistas[i] : // perto do fim, quem viu já diz o que é, e não só o que não é
+      { v: nao[a][i % 3], nega: true }; return { v: p.v, ...(!!p.nega !== !!mente && { nega: true }) }; }
+    const v = a === 'cabelo' && reg.peruca && i < 2 ? c.peruca : S[a]; if (!mente) return { v }; if (reg.plantada && c.alvo !== undefined) return { v: GANGUE[c.alvo][a] };
+    return { v: R.um((cfg.obj === 'prender' ? Object.keys(TRACOS[a].v) : PECA[a].v).filter((x) => x !== S[a] && x !== v)) };
+  };
   // onde a trilha se divide
   const garfo = new Set(reg.conflito ? R.mistura(seq(n - 1)).slice(0, n > 5 ? 2 : 1) : []);
   const comCifra = new Set(reg.cifra ? R.mistura(seq(n - 1).filter((i) => !garfo.has(i))).slice(0, Math.max(1, Math.floor(n / 2))) : []);
@@ -205,6 +220,7 @@ function gerarFuga(cfg, R) {
     else if (reg.mentira && (cfg.sempreMente || reg.plantada || R.n() < (cfg.mente ?? 0.8))) { const m = R.um(outros); gente[m].mente = true; gente[m].para = R.um(falsos); if (reg.plantada && cfg.obj === 'prender') { const a = R.um(c.at.filter((k) => GANGUE[c.alvo][k] !== GANGUE[c.culpado][k])); gente[m].p = { a, v: GANGUE[c.alvo][a] }; } }
     // todos repararam na pessoa. Quem mente descreve errado; quem fala a verdade diz o mesmo que os outros
     if (p) { c.todos = true; gente.forEach((w) => { if (!w.mente) w.p = p; else if (!w.p) w.p = falsoTraco(cfg, reg, c, R, p); }); }
+    if (p && !reg.comando && !cfg.semPergunta) { const rep = repara(c, x.id); gente.forEach((w, k) => { w.diz = Object.fromEntries(rep[k].map((a) => [a, resposta(a, i, w.mente)])); if (reg.peruca && i === 2 && !w.mente) w.peruca = c.peruca; }); }
     // ninguém mente, mas alguém tem medo de falar: perguntar de novo à mesma pessoa resolve
     if (reg.omite && !cfg.semPergunta && !garfo.has(i) && R.n() < 0.7) { const q = R.um(seq(3).filter((k) => !gente[k].mente)); gente[q].omite = true; }
     if (comCifra.has(i)) { const q = R.um(seq(3).filter((k) => !gente[k].mente)); gente[q].cif = cifra(R, vai.nome, cfg); }
@@ -214,6 +230,11 @@ function gerarFuga(cfg, R) {
     if ((reg.anonimo || reg.armadilha) && (garfo.has(i) || R.n() < 0.75)) (c.anon ||= {})[x.id] = [...semAcento(reg.armadilha ? R.um(falsos.map((y) => LUGAR[y].nome)) : vai.nome)].reverse().join('');
     c.gente[x.id] = gente;
   });
+  // mesmo quem perguntou mal no começo tem saída: a gente honesta da penúltima cidade, sozinha, leva a um nome só
+  if (c.todos && !reg.comando && !cfg.semPergunta) {
+    const F = cfg.obj === 'prender' ? c.elenco.map((i) => GANGUE[i]) : c.cat, d = c.gente[c.rota[n - 2]].filter((w) => !w.mente && w.diz).flatMap((w) => Object.entries(w.diz)).filter(([a]) => !(reg.peruca && a === 'cabelo'));
+    if (F.filter((f) => d.every(([a, x]) => (f[a] === x.v) !== !!x.nega)).length !== 1) return gerarFuga(cfg, R);
+  }
   if (cfg.obj === 'prender' && !cfg.pronto && n > 2) c.estilo = c.rota[1];
   if (reg.mentora) { // liga em quase toda cidade; às vezes é uma imitação
     c.ligou = {}; c.rota.slice(0, -1).forEach((x, i) => { if (garfo.has(i) && R.n() < 0.5) return; if (R.n() > 0.85) return; const falsa = R.n() < 0.45, cs = c.voos[x].filter((y) => y !== c.rota[i + 1]); c.ligou[x] = { para: falsa ? R.um(cs) : c.rota[i + 1], senha: falsa ? letras(x) + R.um([-2, -1, 1, 2]) : letras(x), falsa }; });
@@ -221,6 +242,7 @@ function gerarFuga(cfg, R) {
   // prazo: um bom jogador, com folga
   let t = INICIO; const marca = [INICIO]; const muita = reg.blefe || reg.avesso, fala = reg.comando ? (comFato ? 2 : 1) : muita || comFato ? 2 : 1, mais = reg.comando ? 0 : comFato ? 2 : 1;
   for (let i = 0; i < n; i++) { for (let k = 0; k < (i === n - 1 ? 2 : garfo.has(i) ? 3 : fala); k++) t = dorme(t + custo(c, c.rota[i])); if (garfo.has(i)) t += 4; else if (i < n - 1 && !cfg.pronto) t = dorme(t + (mais + (reg.omite ? 1 : 0)) * MAIS); if (reg.caca && comFato && i < n - 1) t += 1; if (i < n - 1) { t = chega(t, c.rota[i], c.rota[i + 1]); marca.push(t); } }
+  if (c.todos && !reg.comando && !cfg.semPergunta) t += 2 * MAIS; // duas perguntas a mais, para quem escolheu o assunto errado
   if (reg.fora && cfg.obj === 'prender') t = dorme(t + 8);
   c.conta = c.rota.reduce((a, _, i) => a + (i === n - 1 || muita || garfo.has(i) ? 3 : comFato || reg.omite ? 2 : 1), 0) + 1; // conversas que bastam para quem escolhe bem
   c.ideal = t - INICIO; c.prazo = INICIO + Math.ceil(c.ideal * cfg.folga);

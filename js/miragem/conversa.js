@@ -1,9 +1,9 @@
 // Como cada conversa aparece: o mesmo que a testemunha disse, em oito formatos. O formato sai do
 // lugar e do número do caso, nunca do que a pessoa disse: não serve de pista.
-import { B, D, E, T, casa, rp } from './arte.js?v=8d22237a';
-import { FEITA, PALPITE, PERGUNTA, dito, sal } from './falas.js?v=8d22237a';
-import { LUGARES } from './caso.js?v=8d22237a';
-import { cidade } from '../cenario.js?v=8d22237a';
+import { B, D, E, T, casa, rp } from './arte.js?v=de2467c3';
+import { FEITA, PALPITE, PERGUNTA, dito, sal } from './falas.js?v=de2467c3';
+import { LUGARES } from './caso.js?v=de2467c3';
+import { cidade } from '../cenario.js?v=de2467c3';
 
 const F = { a: 'cara', z: 'zap', c: 'camera', p: 'papel', q: 'painel', t: 'tira', r: 'roda', x: 'cochicho' };
 // o que combina com cada lugar, na ordem de LUGARES
@@ -11,7 +11,7 @@ const PODE = 'cax xpa par cax qca art cza rat qct txa qra rtap taz raz apr paz q
 export function formatoDe(v, i) { // nunca repete o formato da conversa anterior
   let antes = ''; const l = v.notas;
   for (let j = 0; j <= i; j++) {
-    const n = l[j]; if (n.par || n.lei || n.olho || n.k === undefined) { if (j === i) return n.par ? 'zap' : n.lei ? 'papel' : 'cara'; continue; }
+    const n = l[j]; if (n.par || n.lei || n.olho || n.sobre || n.k === undefined) { if (j === i) return n.par ? 'zap' : n.lei ? 'papel' : 'cara'; continue; }
     const op = [...(n.cif ? (PODE[n.k].includes('a') ? 'pa' : 'p') : PODE[n.k])], bons = op.filter((x) => x !== antes), usa = bons.length ? bons : op; antes = v.aula != null && v.aula < 2 ? 'a' : usa[sal(v.n, n.cid, n.k) % usa.length];
   }
   return F[antes];
@@ -61,12 +61,12 @@ const quadro = (n, cid, e) => { // o segundo quadro da tirinha e a imagem da câ
 
 // ---------- os oito formatos ----------
 // p: { abre, fato, corpo, traco, fim } já em HTML; quem: nome; rosto(tam): retrato; hora: do relógio
-export function palco(fmt, { n, i, v, p, quem, rosto, cid, hora, quando, objeto, marca = '', foto }) {
+export function palco(fmt, { n, i, v, p, quem, rosto, cid, hora, quando, objeto, marca = '', foto, feita = '' }) {
   const s = sal(v.n, n.cid, n.k ?? i), k = n.k ?? 11, lugar = n.k === undefined ? '' : LUGARES[n.k][1], tudo = [p.abre, p.fato, p.corpo, p.traco].filter(Boolean).join(' '), nome = `<b>${quem}</b>`, noite = hora >= 20 || hora < 6;
   const caixa = (miolo) => `<div class="palco p-${fmt} ${TIPO[k] ? 'dentro' : 'fora'} ${noite ? 'noite' : ''} ${p.fim ? 'comFim' : ''} ${tudo.length > 165 ? 'longa' : ''}" data-novo="f${i}${fmt}${marca}" style="${cores(k, hora)}">${miolo}</div>`;
   const gente = `<div class="genteP">${objeto || rosto('busto')}</div>`, balcao = TIPO[k] && !objeto ? '<i class="balcaoP"></i>' : '';
   if (fmt === 'foto') return caixa(`${fundo(k, cid, hora)}<div class="ditoP">${nome}<p>${tudo}</p></div><div class="genteP comFoto">${rosto('busto')}<figure class="polaP">${foto.retrato}<figcaption>${foto.nome}</figcaption><b class="${foto.sim ? 'sim' : ''}">${foto.sim ? 'Parecido' : 'Nada a ver'}</b></figure></div>${balcao}`);
-  if (fmt === 'zap') return caixa(`<header>${rosto('')}<p>${nome}<small>${n.par ? cid.nome : lugar}, ${quando}</small></p></header><div class="conversaZ">${n.par ? '' : `<p class="minha">${n.ult ? ((l) => l[s % l.length])(FEITA[n.ult === 'onde' ? 'onde' : v.obj] || PERGUNTA) : PERGUNTA[s % PERGUNTA.length]}</p>`}${[[p.abre, p.fato].filter(Boolean).join(' '), p.corpo, p.traco].filter(Boolean).map((x) => `<p>${x}</p>`).join('')}${p.fim || n.k === undefined && !n.par ? p.fim : `<p class="fotoZ" aria-hidden="true">${n.par ? cidade(cid, hora, 'z') : quadro(n, cid, 1)}</p>`}</div>`);
+  if (fmt === 'zap') return caixa(`<header>${rosto('')}<p>${nome}<small>${n.par ? cid.nome : lugar}, ${quando}</small></p></header><div class="conversaZ">${n.par ? '' : `<p class="minha">${feita || (n.ult ? ((l) => l[s % l.length])(FEITA[n.ult === 'onde' ? 'onde' : v.obj] || PERGUNTA) : PERGUNTA[s % PERGUNTA.length])}</p>`}${[[p.abre, p.fato].filter(Boolean).join(' '), p.corpo, p.traco].filter(Boolean).map((x) => `<p>${x}</p>`).join('')}${p.fim || n.k === undefined && !n.par ? p.fim : `<p class="fotoZ" aria-hidden="true">${n.par ? cidade(cid, hora, 'z') : quadro(n, cid, 1)}</p>`}</div>`);
   if (fmt === 'camera') return caixa(`<div class="telaC">${quadro(n, cid, 1)}<small><i></i>Câmera ${1 + (s % 8)}, ${quando}</small></div><div class="legendaC">${rosto('')}<div>${nome}<p>${tudo}</p>${p.fim}</div></div>`);
   if (fmt === 'papel') return caixa(`<div class="folhaP"><p>${tudo}</p>${p.fim}${n.lei ? '' : `<footer>${quem}, ${quando}</footer>`}</div>${n.lei ? '' : `<div class="xicaraP" aria-hidden="true">${casa(k)}</div>${gente}`}`);
   if (fmt === 'painel') return caixa(`<div class="placarP"><header><span>${{ 4: 'Aviso aos passageiros', 8: 'Aviso aos passageiros', 10: 'Aviso à torcida', 16: 'No ar, ao vivo', 19: 'Informações', 20: 'Aviso do guichê' }[k] || lugar}</span><span>${quando}</span></header>${nome}<p>${tudo}</p>${p.fim}</div>${gente}`);

@@ -1,13 +1,14 @@
 // Perfis: cada pessoa que usa este aparelho tem a própria carreira, as próprias anotações
 // e os próprios casos guardados. Cada aba do navegador lembra quem está jogando nela.
-import { AVATARES } from './util.js?v=8d22237a';
+import { AVATARES } from './util.js?v=de2467c3';
 
 const DE_CADA_UM = ['miragem-carreira', 'miragem-anotacoes', 'miragem-salvo', 'miragem-ajustes', 'miragem-familia', 'miragem-torneio'];
-let atual = null;
+let atual = null, avisa = null;
+export const aoGuardar = (f) => { avisa = f; }; // a nuvem quer saber quando o progresso muda
 export const chave = (k) => (atual && DE_CADA_UM.includes(k) ? `${k}@${atual}` : k);
 export const guarda = {
   ler(k, onde) { try { return JSON.parse((onde || localStorage).getItem(chave(k))); } catch { return null; } },
-  por(k, v, onde) { try { (onde || localStorage).setItem(chave(k), JSON.stringify(v)); return true; } catch { return false; /* navegação privada ou sem espaço */ } },
+  por(k, v, onde) { try { (onde || localStorage).setItem(chave(k), JSON.stringify(v)); if (!onde && atual && DE_CADA_UM.includes(k)) avisa?.(atual); return true; } catch { return false; /* navegação privada ou sem espaço */ } },
 };
 const de = (id, k) => { try { return JSON.parse(localStorage.getItem(`${k}@${id}`)); } catch { return null; } };
 const poe = (id, k, v) => { try { localStorage.setItem(`${k}@${id}`, JSON.stringify(v)); } catch { /* sem espaço */ } };
@@ -19,6 +20,8 @@ export const carreiraDe = (id) => de(id, 'miragem-carreira') || {};
 export function usar(id) { atual = id; try { sessionStorage.setItem('miragem-atual', id); localStorage.setItem('miragem-atual', id); } catch { /* navegação privada */ } }
 export function criar({ nome, avatar }) { const p = { id: novoId(), nome, avatar }; guarda.por('miragem-perfis', [...perfis(), p]); usar(p.id); try { navigator.storage?.persist?.(); } catch { /* nem todo navegador tem */ } return p; }
 export function editar(id, { nome, avatar }) { guarda.por('miragem-perfis', perfis().map((p) => (p.id === id ? { ...p, nome, avatar } : p))); }
+export function marca(id, nuvem) { guarda.por('miragem-perfis', perfis().map((p) => (p.id === id ? { ...p, nuvem: nuvem || undefined } : p))); }
+export const salvosDe = (id, x) => (x === undefined ? de(id, 'miragem-salvo') || {} : poe(id, 'miragem-salvo', x));
 export function apagar(id) {
   guarda.por('miragem-perfis', perfis().filter((p) => p.id !== id)); DE_CADA_UM.forEach((k) => localStorage.removeItem(`${k}@${id}`));
   if (atual === id) { const p = perfis()[0]; if (p) usar(p.id); else { atual = null; sessionStorage.removeItem('miragem-atual'); localStorage.removeItem('miragem-atual'); } }
@@ -52,10 +55,10 @@ export function desempacota(cod) { // o link pode ter vindo de qualquer lugar: s
     return { id: d.id, nome, avatar: AVATARES.includes(d.avatar) ? d.avatar : AVATARES[0], an: String(d.an || '').slice(0, 4000), car: { casos: Number.isInteger(c.casos) && c.casos > 0 ? Math.min(c.casos, 99999) : 0, selos: palavras(c.selos), leis: palavras(c.leis), viu: palavras(c.viu), presos: numeros(c.presos, 60), est: notas(c.est), escola: notas(c.escola), equipe: contas(c.equipe), ...Object.fromEntries(CONTAS.map((k) => [k, contas(c[k])])), senhas: contas({ s: c.senhas }).s || 0, medalhas: palavras(c.medalhas), poupou: numeros(c.poupou, 60) } };
   } catch { return null; }
 }
-export function recebe(d) { // se o perfil já existe aqui, fica o melhor dos dois
+export function recebe(d, usa = true) { // se o perfil já existe aqui, fica o melhor dos dois
   const c = carreiraDe(d.id), an = de(d.id, 'miragem-anotacoes') || '', junta = (k) => [...new Set([...(c[k] || []), ...d.car[k]])], maior = (k) => { const o = { ...c[k] }; for (const x in d.car[k]) o[x] = Math.max(o[x] || 0, d.car[k][x]); return o; };
   poe(d.id, 'miragem-carreira', { casos: Math.max(c.casos || 0, d.car.casos), selos: junta('selos'), leis: junta('leis'), viu: junta('viu'), presos: junta('presos'), est: maior('est'), escola: maior('escola'), equipe: maior('equipe'), ...Object.fromEntries(CONTAS.map((k) => [k, maior(k)])), senhas: Math.max(c.senhas || 0, d.car.senhas), medalhas: junta('medalhas'), poupou: junta('poupou'), visitas: c.visitas || {} });
   poe(d.id, 'miragem-anotacoes', (an.includes(d.an) ? an : d.an.includes(an) ? d.an : `${an}\n${d.an}`).slice(0, 4000));
   if (!perfis().some((p) => p.id === d.id)) guarda.por('miragem-perfis', [...perfis(), { id: d.id, nome: d.nome, avatar: d.avatar }]);
-  usar(d.id);
+  if (usa) usar(d.id);
 }

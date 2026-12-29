@@ -24,7 +24,9 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 | `js/miragem/equipe.js` | a equipe: quem entra em que temporada, patentes, o que cada pessoa faz |
 | `js/miragem/quadrinhos.js` | páginas de quadrinhos por `id` de capítulo |
 | `js/miragem/objetos.js` | objetos da paisagem: `ESTRANHO` (fora do lugar) e `DOLUGAR` |
-| `js/miragem/falas.js` | tudo o que se diz de mais de um jeito: pistas, fatos, descrições, temperamento das testemunhas, cartão da cidade a cada visita |
+| `js/miragem/falas.js` | tudo o que se diz de mais de um jeito: pistas, fatos, temperamento das testemunhas, cartão da cidade a cada visita |
+| `js/miragem/tracos.js` | os onze assuntos da ficha dos suspeitos, a pergunta de cada um, as opções e no que se repara mais em cada lugar (`OLHO`) |
+| `js/miragem/ditos.js` | as frases das testemunhas sobre cada opção, de cinco a sete jeitos. Chega depois da abertura (`chegaResto`), como os bichos |
 | `js/miragem/conversa.js` | cenários dos lugares e os oito formatos de conversa |
 | `js/miragem/caso.js` | sorteia e julga os casos: caminho, testemunhas, mentiras, cifras, sósia, rival, parceiro, pane, ligações, prazo |
 | `js/miragem/mundo.js` | regiões de cada temporada, transporte entre cidades, lugares de difícil acesso |
@@ -41,6 +43,7 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 | `js/miragem/bichos.js` | bichos por cidade, o gato que furta chapéus e o vulto ao fundo |
 | `js/caseiro.js` | criar um caso, torneio por link, passa e joga. Só é baixado quando alguém abre |
 | `js/jogos/ladrao.js` | o modo Você é o ladrão, com robôs. Só é baixado quando alguém abre |
+| `js/nuvem.js`, `js/endereco.js` | progresso na nuvem. Desligado enquanto `ENDERECO` estiver vazio |
 | `js/perfis.js` | perfis deste aparelho, onde cada um guarda o progresso, link de levar para outro aparelho |
 | `js/jogos/rastro.js` | jogadas (`jogar`), o que cada um vê (`visao`), robô, todas as telas |
 | `js/monumentos.js` | monumentos das 36 cidades novas e 14 antigos completados |
@@ -101,16 +104,32 @@ Para criar uma complicação: sorteio em `caso.js`, efeito em `rastro.js` (`joga
 - Códigos novos a partir da temporada 5: telefone, luz (Morse) e números, com a tabela na tela.
 
 ## Perguntas, foto e frente a frente
-Valem para `prender`, `autenticar` e `traidor`, menos com `comando` e nas duas primeiras missões da escola. Ligam-se em `gerar()` (`c.perg`, `c.foto`, `c.frente`); casos guardados antes não têm esses campos e seguem com a conversa única.
-- **Pergunta** (sempre): `{inv, q: 'onde'|'como'}`. A primeira leva `conversa(cidade)`; a outra, à mesma pessoa, `MAIS` (1 hora). Todas as testemunhas de uma cidade sabem o mesmo traço; quem mente inventa os dois (`falsoTraco`). A nota é uma só por pessoa: `q` diz a pergunta que falta e `ult` a última resposta. Onde ninguém viu nada, ou a pessoa já está ali, não se pergunta (`direto`).
-- **Foto** (temporada 2 em diante, menos `autenticar`): `{inv, foto}`, 1 hora, uma por testemunha. Parecido = pelo menos dois dos quatro traços de verdade (`parecido`), então peruca não engana. Quem mente responde ao contrário.
-- **Frente a frente** (temporada 3 em diante, só quando pode haver mentira): `{frente: [i, j]}`, uma vez por caso. Quem mentiu se entrega sem gastar tempo e conta uma verdade que faltava: primeiro o traço daquela cidade, depois os que ficaram para trás. Se ninguém mentiu, 1 hora perdida.
+Valem para `prender`, `autenticar` e `traidor`, menos com `comando` e nas duas primeiras missões da escola. Ligam-se em `gerar()` (`c.perg`, `c.foto`, `c.frente`).
+- **A escolha tem de valer a pena.** A versão de dez/2026 perguntava “para onde foi ou como era?”; como sempre se precisa das duas, o dono achou que não funcionava. Hoje (`c.perg === 2`) a testemunha já conta o caminho, e a pessoa escolhe **o assunto**.
+- `repara(c, cidade)` diz em que cada testemunha reparou: três assuntos (dois quando a ficha tem só quatro). Só depende do lugar e da ficha, vale igual em cidade errada e **não denuncia quem mente**. As três juntas cobrem a ficha inteira. Aparece em desenho no cartão do lugar.
+- `{inv: i}` conversa; `{inv: i, q: 'voz'}` pergunta (`MAIS`, 1 hora). As respostas ficam em `w.diz` e nunca vão para a visão. Cada resposta é uma nota a mais, com `sobre`; `daPessoa` junta tudo o que alguém disse, e desconfiar ou selar vale para tudo.
+- Antes de acharem a peruca (terceira cidade), todos descrevem a peruca. Do traidor, quase tudo é “não é”, menos na penúltima cidade.
+- `gerar` garante que a gente honesta da penúltima cidade, sozinha, leva a um nome só.
+- Casos guardados com `c.perg === true` seguem com as duas perguntas antigas (`PERG`); sem `c.perg`, com a conversa única.
+- **Foto** (temporada 2 em diante, menos `autenticar`): `{inv, foto}`, 1 hora, uma por testemunha. Parecido = pelo menos dois traços da ficha, de verdade (`parecido`), então peruca não engana. Quem mente responde ao contrário.
+- **Frente a frente** (temporada 3 em diante, só quando pode haver mentira): `{frente: [i, j]}`, uma vez por caso. Quem mentiu se entrega sem gastar tempo e conta uma verdade que faltava: um assunto da ficha que ainda não se sabe. Se ninguém mentiu, 1 hora perdida.
 - Nos casos sem fim: recruta só pergunta, agente tem foto, lenda tem tudo. `carreira.viu` guarda o que a pessoa já conheceu; o começo do caso explica só o que é novo para ela.
 - Cacau filtra também pelas fotos (`combina`) e avisa “se ninguém mentiu” quando pode haver mentira.
 - O prazo conta uma conversa e meia por cidade, ou duas e mais 2 horas quando alguém mente. Mudou isso? Rode `regras.mjs` e compare a folga e a coluna “errando 1 em 4”.
 
+## Suspeitos
+- São 35 em `GANGUE`. A ficha é um número por assunto, na ordem de `TRACOS`; opção nova só no fim de cada lista. Cada caso sorteia cinco assuntos (`c.at`): a cor do cabelo e mais quatro. A escola usa sempre os quatro primeiros.
+- Frases de `ditos.js`: com humor, sem dizer se é homem ou mulher, sem zombar de corpo ou sotaque, e todas as de uma opção querem dizer a mesma coisa. O retrato mostra o cabelo e a marca do rosto que estão na ficha.
+- Aba Suspeitos: um botão por assunto, que abre as opções; quem combina primeiro, com o que bateu em verde; quem não combina vira uma fila de rostos.
+- **Mandado emitido aparece em quatro lugares**: botão verde, faixa no alto da aba, selo na aba e na paisagem da cidade.
+
+## Nuvem
+- Ideia: Realtime Database do Firebase, plano grátis, sem conta para quem joga. O código do perfil (26 letras) é a chave; as regras (`testes/nuvem-regras.json`) não deixam listar.
+- Para ligar: o dono cria o banco e manda o endereço. Pôr em `ENDERECO` (`endereco.js`) **e** em `connect-src` (`index.html`), publicar e testar em dois aparelhos.
+- Cada perfil escolhe em “Quem vai jogar?”. “Levar” passa a dar um link `#nuvem=`. Antes de mandar, `sincroniza` junta o melhor dos dois lados; caso pela metade, vale o mais novo. Ajustes não sobem: são de cada aparelho.
+
 ## Mundo e viagens
-- Cada temporada tem `regiao`, `aperto` (quanto o prazo encolhe), `elenco` (quem pode ter sido) e `at` (os quatro jeitos de descrever alguém): 1 América do Sul, 2 América do Norte e Central, 3 Brasil, 4 Europa, 5 África, 6 mares e países imaginários, 7 Ásia e Oceania, 8 Brasil de novo, 9 Rota da Seda, 10 mundo todo. A escola é no Brasil. Casos sem fim e caso do dia usam o mundo todo.
+- Cada temporada tem `regiao`, `aperto` (quanto o prazo encolhe) e `elenco` (quem pode ter sido, 14 ou mais): 1 América do Sul, 2 América do Norte e Central, 3 Brasil, 4 Europa, 5 África, 6 mares e países imaginários, 7 Ásia e Oceania, 8 Brasil de novo, 9 Rota da Seda, 10 mundo todo. A escola é no Brasil. Casos sem fim e caso do dia usam o mundo todo.
 - `brio` em `cultura.js` tem duas frases: a que todo morador diz e a barbaridade que entrega quem mente (argentino elogiando Pelé). Pode ter graça, nunca ofender.
 - Pista só vale se separar todos os destinos do mapa (`tresLugares` filtra os tipos). Dentro do Brasil valem `bandEst`, `apelido`, `festa`, `comida`, `marco` e `geo`.
 - Errou a cidade: `destinos()` oferece as outras opções da última cidade boa. Só em `DIFICIL` é preciso voltar.
@@ -120,7 +139,7 @@ Valem para `prender`, `autenticar` e `traidor`, menos com `comando` e nas duas p
 - País novo na escola: dados em `cidades.js`, região `dentro: true` em `mundo.js`, bandeiras, monumentos em `M`, músicas em `ESTILOS`, e liberar em `PAISES`.
 
 ## Conversas e textos que mudam
-- São 31 lugares em `LUGARES` (`caso.js`), três sorteados por cidade. **Lugar novo só no fim da lista** (há casos guardados com o número). Cada um precisa de: desenho em `CASAS` e, se for homem, `HOMEM` (`arte.js`); tipo de pista dentro do Brasil em `TIPO_BR`; paisagem em `SO_EM`, se só existir em algumas; três gestos em `FAZ` (`falas.js`); formatos em `PODE` e cenário em `TIPO` ou `PAISAGEM` (`conversa.js`).
+- São 31 lugares em `LUGARES` (`caso.js`), três sorteados por cidade. Lugar novo também precisa de uma linha em `OLHO` (`tracos.js`). **Lugar novo só no fim da lista** (há casos guardados com o número). Cada um precisa de: desenho em `CASAS` e, se for homem, `HOMEM` (`arte.js`); tipo de pista dentro do Brasil em `TIPO_BR`; paisagem em `SO_EM`, se só existir em algumas; três gestos em `FAZ` (`falas.js`); formatos em `PODE` e cenário em `TIPO` ou `PAISAGEM` (`conversa.js`).
 - `FRASE`, `ONDE` e `FATO` são funções `(cidade, qual)` com `.n` jeitos. O jeito 0 é o texto original. Para reconhecer uma pista, compare com `todas(f, cidade)`, nunca com um texto só. Cada jeito tem de dizer o mesmo que os outros.
 - Formatos: cara a cara, mensagem, câmera, papel, painel, tirinha, roda e cochicho. Saem do lugar e do número do caso, nunca do que a pessoa disse: **o formato e o temperamento não podem servir de pista**. `formatoDe` não repete o anterior. Nas duas primeiras missões da escola é sempre cara a cara. Téo e Cacau mandam mensagem.
 - Cartão da cidade (`cartao`): a primeira visita mostra o fato; as seguintes, um rodízio (gente famosa, hora, marco, tempo, esporte, vitrine do museu, o fato com outras palavras). `carreira.visitas` conta as idas e não vai no link de levar o perfil. Moeda, língua, comida e bandeira ficam de fora, porque servem para pegar mentiroso.
@@ -163,7 +182,7 @@ Valem para `prender`, `autenticar` e `traidor`, menos com `comando` e nas duas p
 - Lugares, ícones das abas e rosto das testemunhas ficam em `js/miragem/arte.js`.
 
 ## Testar e publicar
-1. `node testes/regras.mjs 150`: joga todos os capítulos usando só a tela. Tem que dar 100% `ok`, inclusive na escola (com rival, uns 3 casos em 1.000 falham: o caminho vencedor existe, mas o jogador simulado escolhe mal); a coluna "errando 1 em 4" mostra a dificuldade (hoje entre 62% e 97%). A `folga` do capítulo ajusta o prazo.
+1. `node testes/regras.mjs 150`: joga todos os capítulos usando só a tela. Tem que dar 100% `ok`, inclusive na escola (com rival, um ou outro caso em 1.000 pode falhar: o caminho vencedor existe, mas o jogador simulado escolhe mal); a coluna "errando 1 em 4" mostra a dificuldade (hoje entre 71% e 100%). A `folga` do capítulo ajusta o prazo.
 2. `node testes/telas.mjs`: desenha todas as telas de todos os casos, jogada a jogada, e acusa texto quebrado.
 3. `python3 testes/tela.py [caminho do peerjs]`: três navegadores jogando juntos. Leva de 10 a 25 minutos: deixe em segundo plano e espere o "tudo certo".
 4. `python3 testes/escola.py`: escola, perfis, sair e continuar, levar o perfil para outro aparelho.
@@ -175,7 +194,8 @@ Valem para `prender`, `autenticar` e `traidor`, menos com `comando` e nas duas p
 10. `python3 testes/casa.py`, `node testes/criados.mjs` e `node testes/ladrao.mjs`: casos criados, links, torneio, passa e joga e o ladrão.
 11. `node testes/tamanho.mjs`: peso da primeira visita. `publicar.sh` para se passar do teto. Modo que só alguns usam entra com `import()`.
 12. `python3 testes/semrede.py`: abre, joga e cria um caso com o servidor desligado.
-13. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
+13. `python3 testes/nuvem.py`: dois aparelhos e um banco de mentira que segue as regras.
+14. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
 
 ## Pedidos do dono, por fazer (atualizado no fim de dez/2026)
 Sem complicar, aos poucos, e sem repetir a mesma novidade toda hora.

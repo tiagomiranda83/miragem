@@ -1,7 +1,7 @@
 // Gente que lembra e graça que se espalha: desculpas, postais, epílogos, o diário da Íris, medalhas,
 // classificados e companhia. Nada daqui muda um caso, a não ser os objetos guardados e o recado de
 // quem você poupou, que têm chave nos ajustes.
-import { sal } from './falas.js?v=8d22237a';
+import { sal } from './falas.js?v=de2467c3';
 const um = (l, ...s) => l[sal(...s) % l.length];
 
 // ---------- quem é preso sempre tem uma desculpa (na ordem de GANGUE) ----------
@@ -10,6 +10,7 @@ export const DESCULPA = [
   'Prenderam a peruca errada. Eu sou a de baixo.', 'Desta vez fui eu mesmo. Mas o atalho era ótimo.', 'Eu ia deixar uma pista verdadeira. Me perdi.', 'Roubar, eu? Peguei emprestado com muita educação e sem data para devolver.', 'Culpa do tempo. Com sol, eu sou um amor.', 'Não fui eu. Não fui eu. Fui eu.',
   'Demorou. Já ia mandar um cartão.', 'Aposto que não me prendem. Melhor de três?', 'O original está em casa. Este aqui sou eu ou a cópia?', 'Ninguém roubou nada. Eu estava só. Ninguém.', '.ue iuf euq rezid oreuq oãN', 'Foi o vento. Ele me empurrou com a sacola na mão.', 'Eu estava sorrindo para a câmera. Já que ela filmou, assumo.', '…', 'Saí bem na foto? Então valeu.',
   'Eu cabia na mala. Achei que era um convite.', 'Fui tão rápido que cheguei antes da ideia.', 'Eram só pérolas. O colar é que veio junto.', 'Vou pagar. Anote aí. Não, com lápis.', 'Hoje eu sou a vítima. Amanhã, a testemunha.', 'Eu desato qualquer nó, menos este processo.',
+  'O plano A era este. O B também. No C você não aparecia.', 'Entrei só para pegar um queijo. O cofre estava no caminho da geladeira.', 'Se eu cantar tudo, tem desconto?', 'Vendo a minha confissão. Preço de ocasião.', 'Eu ia fugir, mas a rua era reta.', 'Roubei o quadro e esqueci a parede. Ou foi o contrário?', 'Perdi o trem por um segundo. Justo o último.', 'Pode ficar com o troco.',
 ];
 export const REENCONTRO = ['De novo você? Eu nem desfiz a mala da outra vez.', 'Você outra vez! Já podemos nos tratar por você.', 'A gente precisa parar de se encontrar assim.', 'Se eu soubesse que era você, tinha feito café.', 'Da outra vez você demorou mais. Está melhorando.', 'Mudei tudo: cidade, rota, sapato. Só não mudei você.'];
 // ---------- postais da prisão ----------

@@ -108,7 +108,7 @@ try:
         p+=1; passo(A); A.wait_for_timeout(300)
         if p==6: A.wait_for_selector('.abasR',timeout=9000); foto(A,'231-pais')
     print('tribunal:',A.inner_text('.final h2'))
-    A.click('[data-g=iniciar]'); A.wait_for_selector('.qg'); cap(24); vai(A); vai(B); passo(A); A.wait_for_timeout(300); A.click('[data-k=absuspeitos]'); assert 'Cacau já separou' in A.inner_text('.corpoR'); foto(A,'232-traidor'); B.click('[data-k=absuspeitos]'); foto(B,'233-traidor-cel'); larg(B,'traidor'); print(ate_o_fim())
+    A.click('[data-g=iniciar]'); A.wait_for_selector('.qg'); cap(24); vai(A); vai(B); passo(A); A.wait_for_timeout(300); A.click('.assuntosP button >> nth=0'); A.wait_for_selector('.ditoA'); A.click('[data-k=absuspeitos]'); A.locator('[data-k=usa]').count() and A.click('[data-k=usa]'); assert re.search(r'Sobram? \d+ de 8',A.inner_text('.contaF')),A.inner_text('.contaF'); foto(A,'232-traidor'); B.click('[data-k=absuspeitos]'); foto(B,'233-traidor-cel'); larg(B,'traidor'); print(ate_o_fim())
     A.click('[data-g=iniciar]'); A.wait_for_selector('.qg'); cap(23); vai(A); foto(A,'234-telefone')
     b.close()
 finally:

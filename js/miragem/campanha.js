@@ -11,7 +11,7 @@ export const REGRAS = {
   impr: ['🔧', 'Imprevistos de viagem', 'Avião também espirra. Se algo quebrar no caminho, dá para consertar pensando um pouco e não perder nada, ou esperar 3 horas pelo mecânico.'],
   omite: ['🤐', 'Gente com medo', 'Alguém viu tudo e não quer confusão. Não é mentira: insista com a mesma pessoa, por 1 hora, ou pergunte a outra.'],
   persegue: ['💨', 'Perseguição', 'A pessoa está logo ali na frente. Puxar conversa com alguém novo custa 2 horas a mais; perguntar de novo a quem já parou para falar, só 1.'],
-  pergunta: ['💬', 'Você escolhe a pergunta', (v) => `Para onde foi, ou ${{ prender: 'como era a pessoa', autenticar: 'como é a peça verdadeira', traidor: 'quem anda vazando' }[v.obj]}? Cada conversa começa com uma pergunta só. Fazer a outra à mesma pessoa leva mais 1 hora, em vez de 2.`],
+  assunto: ['💬', 'Você escolhe o assunto', (v) => `Quem trabalha na cidade já conta para onde a pessoa foi. Depois, cada um reparou em ${v.obj === 'prender' && v.at.length > 4 ? 'três coisas' : 'duas coisas'}, que aparecem em desenho no cartão do lugar. Toque no assunto que falta na sua ficha: cada pergunta leva 1 hora.`],
   foto: ['📷', 'Mostrar uma foto', 'Depois de conversar, mostre a foto de alguém: leva 1 hora. “Parecido” quer dizer pelo menos dois traços iguais; “nada a ver”, um ou nenhum. Peruca não engana, mas quem mente responde ao contrário.'],
   frente: ['🎭', 'Frente a frente', 'Uma vez por caso, ponha duas testemunhas da mesma cidade cara a cara. Se alguém mentiu, a pessoa se entrega na hora e conta uma verdade que faltava. Se ninguém mentiu, você ouve desaforo e perde 1 hora.'],
   mentira: ['🤥', 'Alguém mente', 'Em algumas cidades, uma testemunha foi comprada. Quem mente erra um fato sobre a própria cidade ou diz uma barbaridade que ninguém de lá diria. Confira no Almanaque.'],
@@ -41,18 +41,18 @@ export const OBJ = {
   reunir: ['Reunir', 'As peças estão espalhadas. Você conhece as pistas desde o começo: planeje a melhor ordem.'],
   traidor: ['Desmascarar', 'Alguém da Agência passa informações. Junte o que se sabe, elimine nomes e acuse a pessoa certa.'],
 };
-// at: os quatro jeitos de descrever alguém naquela temporada; elenco: quem pode ter sido (índices de GANGUE)
+// elenco: quem pode ter sido (índices de GANGUE)
 export const TEMPORADAS = [
-  { nome: 'A quadrilha', frase: 'Tesouros somem pela América do Sul. Prenda quem levou.', cor: 't2', regiao: 'sul', aperto: 0.82, heroi: 'santiago', elenco: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
-  { nome: 'O atlas partido', frase: 'Ela não rouba qualquer coisa. Reúna o que ela procura e enfrente o Número 4.', cor: 't3', regiao: 'americas', aperto: 0.62, heroi: 'novaorleans', elenco: [0, 1, 2, 4, 5, 7, 8, 9, 10, 11, 13, 17, 18] },
-  { nome: 'Festa em casa', frase: 'De festa em festa, de norte a sul, alguém bagunça o Brasil.', cor: 'sol', regiao: 'brasil', aperto: 0.6, heroi: 'recife', at: ['cabelo', 'paixao', 'medo', 'gosto'], elenco: [1, 3, 5, 7, 8, 17, 18, 19, 20, 21, 22, 24] },
-  { nome: 'Dois caminhos', frase: 'Nem sempre dá para estar no lugar certo sozinho. O Número 3 sabe disso.', cor: 't5', regiao: 'europa', aperto: 0.6, heroi: 'veneza', at: ['cabelo', 'veiculo', 'mania', 'gosto'], elenco: [0, 2, 3, 5, 9, 11, 12, 14, 19, 20, 23, 25] },
-  { nome: 'O rio de sal', frase: 'Caravanas, manuscritos e a Número 2, que ninguém consegue descrever.', cor: 't2', regiao: 'africa', aperto: 0.58, heroi: 'zanzibar', at: ['cabelo', 'medo', 'veiculo', 'paixao'], elenco: [1, 4, 7, 10, 15, 17, 21, 22, 23, 24, 25, 26] },
-  { nome: 'Fora do mapa', frase: 'Países que nenhum atlas mostra, com leis que é bom lembrar. E, no fim deles, a Número 1.', cor: 't4', regiao: 'mares', aperto: 0.62, heroi: 'altavigia', at: ['cabelo', 'paixao', 'mania', 'gosto'], elenco: [0, 1, 3, 4, 5, 8, 10, 12, 18, 20, 22, 26] },
-  { nome: 'A senha', frase: 'Há uma voz falsa dentro da Agência.', cor: 't6', regiao: 'asia', aperto: 0.74, heroi: 'toquio', at: ['cabelo', 'medo', 'mania', 'veiculo'], elenco: [2, 6, 7, 9, 11, 12, 14, 19, 21, 23, 24, 25] },
-  { nome: 'Erro seu', frase: 'Você prendeu a pessoa errada. Agora é consertar, de volta ao Brasil.', cor: 'sol', regiao: 'brasil', aperto: 0.52, heroi: 'saoluis', at: ['cabelo', 'gosto', 'medo', 'mania'], elenco: [1, 3, 5, 7, 8, 13, 17, 18, 20, 22, 24, 26] },
-  { nome: 'O Avesso', frase: 'O amigo dos bilhetes nunca foi amigo. A maior inimiga dele está do outro lado do telefone.', cor: 't5', regiao: 'seda', aperto: 0.56, heroi: 'samarcanda', at: ['cabelo', 'paixao', 'medo', 'mania'], elenco: [0, 2, 6, 10, 11, 14, 16, 19, 21, 23, 25, 26] },
-  { nome: 'A grande fuga', frase: 'Os portões da prisão se abriram por dentro. Todo mundo voltou, e todo mundo lembra de você.', cor: 't4', regiao: 'mundo', aperto: 0.56, heroi: 'praga', elenco: [3, 6, 8, 9, 12, 13, 14, 15, 16, 17, 20, 22, 25] },
+  { nome: 'A quadrilha', frase: 'Tesouros somem pela América do Sul. Prenda quem levou.', cor: 't2', regiao: 'sul', aperto: 0.82, heroi: 'santiago', elenco: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 28] },
+  { nome: 'O atlas partido', frase: 'Ela não rouba qualquer coisa. Reúna o que ela procura e enfrente o Número 4.', cor: 't3', regiao: 'americas', aperto: 0.62, heroi: 'novaorleans', elenco: [0, 1, 2, 4, 5, 7, 8, 9, 10, 11, 13, 17, 18, 27, 32] },
+  { nome: 'Festa em casa', frase: 'De festa em festa, de norte a sul, alguém bagunça o Brasil.', cor: 'sol', regiao: 'brasil', aperto: 0.6, heroi: 'recife', elenco: [1, 3, 5, 7, 8, 17, 18, 19, 20, 21, 22, 24, 29, 34] },
+  { nome: 'Dois caminhos', frase: 'Nem sempre dá para estar no lugar certo sozinho. O Número 3 sabe disso.', cor: 't5', regiao: 'europa', aperto: 0.6, heroi: 'veneza', elenco: [0, 2, 3, 5, 9, 11, 12, 14, 19, 20, 23, 25, 30, 33] },
+  { nome: 'O rio de sal', frase: 'Caravanas, manuscritos e a Número 2, que ninguém consegue descrever.', cor: 't2', regiao: 'africa', aperto: 0.58, heroi: 'zanzibar', elenco: [1, 4, 7, 10, 15, 17, 21, 22, 23, 24, 25, 26, 31, 28] },
+  { nome: 'Fora do mapa', frase: 'Países que nenhum atlas mostra, com leis que é bom lembrar. E, no fim deles, a Número 1.', cor: 't4', regiao: 'mares', aperto: 0.62, heroi: 'altavigia', elenco: [0, 1, 3, 4, 5, 8, 10, 12, 18, 20, 22, 26, 32, 34] },
+  { nome: 'A senha', frase: 'Há uma voz falsa dentro da Agência.', cor: 't6', regiao: 'asia', aperto: 0.74, heroi: 'toquio', elenco: [2, 6, 7, 9, 11, 12, 14, 19, 21, 23, 24, 25, 27, 29, 33] },
+  { nome: 'Erro seu', frase: 'Você prendeu a pessoa errada. Agora é consertar, de volta ao Brasil.', cor: 'sol', regiao: 'brasil', aperto: 0.52, heroi: 'saoluis', elenco: [1, 3, 5, 7, 8, 13, 17, 18, 20, 22, 24, 26, 28, 31, 34] },
+  { nome: 'O Avesso', frase: 'O amigo dos bilhetes nunca foi amigo. A maior inimiga dele está do outro lado do telefone.', cor: 't5', regiao: 'seda', aperto: 0.56, heroi: 'samarcanda', elenco: [0, 2, 6, 10, 11, 14, 16, 19, 21, 23, 25, 26, 27, 30, 33] },
+  { nome: 'A grande fuga', frase: 'Os portões da prisão se abriram por dentro. Todo mundo voltou, e todo mundo lembra de você.', cor: 't4', regiao: 'mundo', aperto: 0.56, heroi: 'praga', elenco: [3, 6, 8, 9, 12, 13, 14, 15, 16, 17, 20, 22, 25, 29, 31, 32] },
 ];
 // id: nome fixo do capítulo, usado para guardar as estrelas. Pode mudar a ordem, nunca o id.
 const k = (id, temp, t, obj, tam, reg, folga, abre, fecha, extra = {}) => ({ id, temp, t, obj, [obj === 'reunir' ? 'pecas' : 'passos']: tam, reg, folga, abre, fecha, ...extra });
@@ -162,8 +162,8 @@ export function avulso(nivel, R, tam) {
   const n = { recruta: 0, agente: 1, lenda: 2 }[nivel], obj = R.um(['prender', 'prender', 'autenticar', 'reunir', 'traidor']); let reg = [];
   for (const x of R.mistura(POOL[obj])) if (reg.length < (tam === '3' ? 1 : [1, 2, 4][n]) && !BRIGA.some((b) => b.includes(x) && reg.some((y) => y !== x && b.includes(y)))) reg.push(x);
   if (reg.includes('rival') && obj === 'reunir') reg = reg.filter((x) => x !== 'parceiro'); if (reg.includes('parceiro') && obj !== 'reunir') reg.push('conflito'); if (reg.includes('plantada') && !reg.includes('mentira')) reg.push('mentira');
-  const passos = ({ 3: 3, 10: 5, 30: 7 }[tam] || [4, 5, 7][n]) + (obj === 'traidor' || reg.includes('peruca') ? 1 : 0), at = R.um([['cabelo', 'paixao', 'veiculo', 'gosto'], ['cabelo', 'medo', 'mania', 'gosto'], ['cabelo', 'paixao', 'medo', 'veiculo'], ['cabelo', 'veiculo', 'mania', 'gosto']]);
-  return { t: '', nivel: n, obj, reg, passos, at, pecas: tam === '3' ? 3 : reg.includes('rival') ? [3, 5, 5][n] : tam === '30' ? 5 : [3, 4, 5][n], folga: [1.9, 1.65, 1.42][n] + (reg.includes('fora') ? 0.15 : 0) + (obj === 'reunir' ? 0.5 : 0), tesouro: COISA[obj] && R.um(COISA[obj]), ...(reg.includes('rival') && { rival: R.um(['hugo', 'ingrid', 'ramon']) }) };
+  const passos = ({ 3: 3, 10: 5, 30: 7 }[tam] || [4, 5, 7][n]) + (obj === 'traidor' || reg.includes('peruca') ? 1 : 0);
+  return { t: '', nivel: n, obj, reg, passos, pecas: tam === '3' ? 3 : reg.includes('rival') ? [3, 5, 5][n] : tam === '30' ? 5 : [3, 4, 5][n], folga: [1.9, 1.65, 1.42][n] + (reg.includes('fora') ? 0.15 : 0) + (obj === 'reunir' ? 0.5 : 0), tesouro: COISA[obj] && R.um(COISA[obj]), ...(reg.includes('rival') && { rival: R.um(['hugo', 'ingrid', 'ramon']) }) };
 }
 // o caso do dia tem cara de dia da semana (0 é domingo)
 export const SEMANA = [
@@ -172,7 +172,7 @@ export const SEMANA = [
 ];
 export function doDia(dia, R) { // dia: aaaa-m-d
   const [a, m, d] = dia.split('-').map(Number), S = SEMANA[new Date(Date.UTC(a, m - 1, d)).getUTCDay()], c = avulso(S.nivel, R); if (!S.obj) return { ...c, t: S.nome };
-  const x = { ...c, t: S.nome, obj: S.obj, reg: S.reg, regiao: S.regiao, passos: S.passos, pecas: 4, folga: { recruta: 1.9, agente: 1.6 }[S.nivel] + (S.obj === 'reunir' ? 0.8 : 0) }; delete x.rival; x.tesouro = COISA[S.obj] && R.um(COISA[S.obj]); if (S.obj !== 'prender') return x; x.at = c.at; return x;
+  const x = { ...c, t: S.nome, obj: S.obj, reg: S.reg, regiao: S.regiao, passos: S.passos, pecas: 4, folga: { recruta: 1.9, agente: 1.6 }[S.nivel] + (S.obj === 'reunir' ? 0.8 : 0) }; delete x.rival; x.tesouro = COISA[S.obj] && R.um(COISA[S.obj]); return x;
 }
 // o que vem por aí, mostrado no Quartel-General
 export const EM_BREVE = [['🏫', 'Escola em mais países', 'México, Portugal, Egito, Índia e Japão, com a cultura de cada um.']];

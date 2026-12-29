@@ -1,11 +1,11 @@
 // Em casa e por link: criar um caso, torneio de cinco casos e o passa e joga. Só é baixado quando alguém abre.
 // Tudo o que chega por link passa por `limpo` e `confere`: só entra o que tem a forma certa.
-import { esc } from './util.js?v=8d22237a';
-import { LUGAR } from './miragem/imaginario.js?v=8d22237a';
-import { REGIOES, cidadesDe } from './miragem/mundo.js?v=8d22237a';
-import { GANGUE, dados, distinta } from './miragem/caso.js?v=8d22237a';
-import { BRIGA, REGRAS } from './miragem/campanha.js?v=8d22237a';
-import { retrato } from './cenario.js?v=8d22237a';
+import { esc } from './util.js?v=de2467c3';
+import { LUGAR } from './miragem/imaginario.js?v=de2467c3';
+import { REGIOES, cidadesDe } from './miragem/mundo.js?v=de2467c3';
+import { GANGUE, dados, distinta } from './miragem/caso.js?v=de2467c3';
+import { BRIGA, REGRAS } from './miragem/campanha.js?v=de2467c3';
+import { retrato } from './cenario.js?v=de2467c3';
 
 const limpo = (t, n) => String(t ?? '').replace(/[<>&"`\u0000-\u001f]/g, '').trim().slice(0, n);
 const codigo = (o) => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -35,7 +35,7 @@ export const leCaso = (c) => confere(abreCodigo(c));
 // o que vai para a partida: textos já limpos e a configuração do sorteio
 export function paraJogo(k) {
   const R = dados(k.s + 'e'), todos = GANGUE.map((_, i) => i).filter((i) => GANGUE[i].num === undefined || i === k.c), culpado = k.c >= 0 ? k.c : R.um(todos);
-  return { s: k.s, texto: { t: k.t, de: k.de, av: k.av, abre: k.abre, fecha: k.fecha, nomes: k.nomes, niver: k.niver, temp: undefined, obj: 'prender' }, cfg: { obj: 'prender', rota: k.rota, passos: k.rota.length, reg: k.reg, regiao: k.r, culpado, at: R.um([['cabelo', 'paixao', 'veiculo', 'gosto'], ['cabelo', 'medo', 'mania', 'gosto'], ['cabelo', 'paixao', 'medo', 'veiculo']]), nivel: k.d, folga: [2.1, 1.7, 1.42][k.d], tesouro: k.tes } };
+  return { s: k.s, texto: { t: k.t, de: k.de, av: k.av, abre: k.abre, fecha: k.fecha, nomes: k.nomes, niver: k.niver, temp: undefined, obj: 'prender' }, cfg: { obj: 'prender', rota: k.rota, passos: k.rota.length, reg: k.reg, regiao: k.r, culpado, nivel: k.d, folga: [2.1, 1.7, 1.42][k.d], tesouro: k.tes } };
 }
 const campo = (id, nome, v, n, dica, longo) => `<label class="campoC"><b>${nome}</b>${longo ? `<textarea data-ed="${id}" data-k="ed${id}" rows="2" maxlength="${n}" placeholder="${dica}">${esc(v)}</textarea>` : `<input data-ed="${id}" data-k="ed${id}" maxlength="${n}" placeholder="${dica}" value="${esc(v)}">`}</label>`;
 export function editor(k, aberto) {

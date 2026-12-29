@@ -1,7 +1,7 @@
 // O jogo do jeito de cada um. Tudo o que pode ser ligado, desligado ou dosado mora aqui.
 // `regra`: muda o caso, e por isso vale o que está no aparelho de quem começou. O resto é só de quem olha.
 // O caso do dia ignora as regras daqui: ele é igual para todo mundo.
-import { guarda } from '../perfis.js?v=8d22237a';
+import { guarda } from '../perfis.js?v=de2467c3';
 
 const L = (id, nome, dica, x = {}) => ({ id, nome, dica, padrao: true, ...x }), R = { regra: true };
 const N = (id, nome, dica, op, padrao, x = {}) => ({ id, nome, dica, op, padrao, ...x });
@@ -10,7 +10,7 @@ export const GRUPOS = [
   { id: 'mentira', sinal: '🤥', nome: 'Mentiras e testemunhas', itens: [
     N('mentira', 'Quanto as testemunhas mentem', '“Muito” põe mentira também em casos que não tinham.', [['nada', 'Ninguém mente'], ['pouca', 'Pouco'], ['normal', 'Normal'], ['muita', 'Muito']], 'normal', R),
     L('blefe', 'Cidades em que duas mentem', 'Desligado, no máximo uma pessoa mente por cidade.', R), L('avesso', 'Quem acerta tudo é que mente', 'A regra da temporada 9.', R), L('plantada', 'Pistas plantadas contra um inocente', '', R), L('omite', 'Gente que esconde o que viu', 'Ninguém mente, mas é preciso insistir. A partir da temporada 7.', R),
-    L('pergunta', 'Escolher a pergunta', 'Desligado, cada testemunha conta tudo de uma vez.', R), L('foto', 'Mostrar foto', 'A partir da temporada 2.', R), L('frente', 'Frente a frente', 'A partir da temporada 3.', R),
+    L('pergunta', 'Escolher o assunto', 'Cada testemunha repara em algumas coisas, e você escolhe. Desligado, ela conta tudo de uma vez.', R), L('foto', 'Mostrar foto', 'A partir da temporada 2.', R), L('frente', 'Frente a frente', 'A partir da temporada 3.', R),
   ] },
   { id: 'complica', sinal: '🧩', nome: 'Complicações', itens: [
     L('cifra', 'Bilhetes em código', '', R), L('cifras', 'Códigos novos', 'Teclado de telefone, código de luz e números, a partir da temporada 5.', R), L('peruca', 'Perucas', '', R), L('cena', 'Coisas fora do lugar na paisagem', '', R), L('rival', 'Detetives rivais', '', R), L('parceiro', 'Téo e trilhas divididas', '', R), L('pane', 'Sistema de mandados fora do ar', '', R),

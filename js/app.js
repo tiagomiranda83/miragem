@@ -1,19 +1,20 @@
-import { JOGOS, MODOS, carregaJogo } from './jogos/lista.js?v=8d22237a';
-import { Convidado, Dono, MAX_GENTE } from './sala.js?v=8d22237a';
-import { desenho } from './desenhos.js?v=8d22237a';
-import { monta } from './monta.js?v=8d22237a';
-import { carrega, muda, painel, visual } from './aparencia.js?v=8d22237a';
-import { LUZES, cena as cenaCidade, usaMotor } from './cenario.js?v=8d22237a';
-import { podeGL } from './cena.js?v=8d22237a';
-import * as trilha from './trilha.js?v=8d22237a';
-import { musica, nivelPatente, nomeDoCaso, ondeParou, rosto, proximoCap, resumoCarreira } from './jogos/rastro.js?v=8d22237a';
-import { ESCOLA, aulasFeitas, proximaAula } from './miragem/escola.js?v=8d22237a';
-import { apagar, carreiraDe, chave, comecar, criar, desempacota, editar, empacota, guarda, perfilAtual, perfis, recebe, usar } from './perfis.js?v=8d22237a';
-import { ZULMIRA } from './miragem/memoria.js?v=8d22237a';
-import * as ajustes from './miragem/ajustes.js?v=8d22237a';
-import { LUGAR } from './miragem/imaginario.js?v=8d22237a';
-import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=8d22237a';
-import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=8d22237a';
+import { JOGOS, MODOS, carregaJogo } from './jogos/lista.js?v=de2467c3';
+import { Convidado, Dono, MAX_GENTE } from './sala.js?v=de2467c3';
+import { desenho } from './desenhos.js?v=de2467c3';
+import { monta } from './monta.js?v=de2467c3';
+import { carrega, muda, painel, visual } from './aparencia.js?v=de2467c3';
+import { LUZES, cena as cenaCidade, usaMotor } from './cenario.js?v=de2467c3';
+import { podeGL } from './cena.js?v=de2467c3';
+import * as trilha from './trilha.js?v=de2467c3';
+import { chegaResto, musica, nivelPatente, nomeDoCaso, ondeParou, rosto, proximoCap, resumoCarreira } from './jogos/rastro.js?v=de2467c3';
+import { ESCOLA, aulasFeitas, proximaAula } from './miragem/escola.js?v=de2467c3';
+import { NUVEM } from './endereco.js?v=de2467c3';
+import { aoGuardar, apagar, carreiraDe, chave, comecar, criar, desempacota, editar, empacota, guarda, perfilAtual, perfis, recebe, usar } from './perfis.js?v=de2467c3';
+import { ZULMIRA } from './miragem/memoria.js?v=de2467c3';
+import * as ajustes from './miragem/ajustes.js?v=de2467c3';
+import { LUGAR } from './miragem/imaginario.js?v=de2467c3';
+import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=de2467c3';
+import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=de2467c3';
 
 // Quem já jogava dentro do Quintal (mesmo endereço) traz o apelido e a carreira
 try { for (const k of ['perfil', 'carreira', 'anotacoes', 'som']) if (!localStorage.getItem('miragem-' + k) && localStorage.getItem('quintal-' + k)) localStorage.setItem('miragem-' + k, localStorage.getItem('quintal-' + k)); } catch { /* navegação privada */ }
@@ -110,6 +111,10 @@ function guardaCaso() {
   const s = salvos(), k = tipoSalvo(st); if (st.e.fim) delete s[k]; else s[k] = { em: Date.now(), st: { ...st, hist: [], oferta: null, voto: null } };
   guarda.por('miragem-salvo', s);
 }
+// ---------- nuvem: só existe com um endereço em endereco.js, e só para o perfil que a pessoa ligar ----------
+let N$, nuvemT, nuvemE = ''; const nuvem$ = async () => (N$ ||= await import('./nuvem.js?v=de2467c3')), naNuvem = (id) => NUVEM && perfis().find((p) => p.id === id)?.nuvem;
+async function sobe(id = perfilAtual()?.id) { clearTimeout(nuvemT); nuvemT = null; if (!naNuvem(id)) return; try { const chegou = await (await nuvem$()).sincroniza(id); nuvemE = ''; if (chegou && !sala && $('.entradaM')) desenhaCasa(); } catch { nuvemE = 'Sem contato com a nuvem agora. O progresso está guardado aqui e sobe depois.'; } if ($('.perfisT')) desenhaPerfis(); }
+if (NUVEM) { aoGuardar((id) => { if (naNuvem(id)) { clearTimeout(nuvemT); nuvemT = setTimeout(sobe, 4000, id); } }); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' || nuvemT) sobe(); }); addEventListener('online', () => sobe()); }
 function esqueceCaso(k) { const s = salvos(); delete s[k]; guarda.por('miragem-salvo', s); }
 async function retoma(k) {
   const x = salvos()[k]; if (!x) return casa();
@@ -168,6 +173,12 @@ async function rota() {
     if (!d) desenhaRecado('Esse link de perfil não funcionou', 'Peça para copiar e enviar de novo, inteiro.'); else { chegouPerfil = d; desenhaRecado(`Trazer ${esc(d.avatar)} ${esc(d.nome)} para este aparelho?`, `${esc(resumoCarreira(d.car))}. ${perfis().some((p) => p.id === d.id) ? 'Este perfil já existe aqui: fica o melhor resultado dos dois.' : 'Os outros perfis daqui não mudam.'}`, null, '<button class="bt" data-g="trazer">Trazer perfil</button>'); }
     return;
   }
+  const cloud = NUVEM && /^#nuvem=(\w+)$/.exec(location.hash)?.[1];
+  if (cloud) {
+    history.replaceState(null, '', location.pathname + location.search); let d = null, rede = true; try { d = await (await nuvem$()).espia(cloud); } catch { rede = false; }
+    if (!d) return desenhaRecado(rede ? 'Não achei esse perfil na nuvem' : 'A nuvem não respondeu', rede ? 'Peça para copiar e enviar o link de novo, inteiro.' : 'Confira a internet e abra o link outra vez.');
+    chegouPerfil = Object.assign(d, { cloud }); return desenhaRecado(`Jogar como ${esc(d.avatar)} ${esc(d.nome)} neste aparelho também?`, `${esc(resumoCarreira(d.car))}. O progresso passa a andar junto nos dois aparelhos.`, null, '<button class="bt" data-g="trazer">Trazer perfil</button>');
+  }
   const porLink = /^#(caso|torneio|dia)=(.+)$/.exec(location.hash); if (porLink) { history.replaceState(null, '', location.pathname + location.search); return CHEGA[porLink[1]](decodeURIComponent(porLink[2])); }
   casa();
 }
@@ -223,9 +234,9 @@ function desenhaPerfis() {
   const l = perfis();
   app.innerHTML = `<main class="perfisT"><h1>Quem vai jogar?</h1><p>Cada perfil tem a própria história, as estrelas e os casos pela metade.</p>
     <ul>${l.map((p) => `<li><button class="usaP" data-g="usar" data-x="${p.id}"><span>${esc(p.avatar)}</span><b>${esc(p.nome)}</b><small>${esc(resumoCarreira(carreiraDe(p.id)))}</small></button>
-      <p><button class="discreto" data-g="editar" data-x="${p.id}" aria-label="Editar ${esc(p.nome)}">Editar</button><button class="discreto" data-g="levar" data-x="${p.id}" aria-label="Levar ${esc(p.nome)} para outro aparelho">Levar</button><button class="discreto" data-g="apagar" data-x="${p.id}" aria-label="Apagar ${esc(p.nome)}">Apagar</button></p></li>`).join('')}
+      <p><button class="discreto" data-g="editar" data-x="${p.id}" aria-label="Editar ${esc(p.nome)}">Editar</button><button class="discreto" data-g="levar" data-x="${p.id}" aria-label="Levar ${esc(p.nome)} para outro aparelho">Levar</button><button class="discreto" data-g="apagar" data-x="${p.id}" aria-label="Apagar ${esc(p.nome)}">Apagar</button>${NUVEM ? `<button class="discreto nuvemP" data-g="nuvem" data-x="${p.id}" aria-pressed="${!!p.nuvem}">${p.nuvem ? '☁️ Na nuvem' : 'Guardar na nuvem'}</button>` : ''}</p></li>`).join('')}
       <li><button class="usaP novoP" data-g="novoPerfil"><span>+</span><b>Novo perfil</b></button></li></ul>
-    <p class="miudo">O progresso mora neste navegador. “Levar” cria um link que abre o perfil em outro aparelho e também serve de cópia de segurança.</p>${perfil && !perguntaQuem ? '<button class="bt claro" data-g="casa">Voltar</button>' : ''}</main>`;
+    <p class="miudo">${nuvemE || (l.some((p) => p.nuvem) && NUVEM ? 'Quem está na nuvem continua de onde parou em qualquer aparelho: use “Levar” e abra o link no outro. O link é a chave do perfil, então mande só para quem joga com ele.' : 'O progresso mora neste navegador. “Levar” cria um link que abre o perfil em outro aparelho e também serve de cópia de segurança.')}</p>${perfil && !perguntaQuem ? '<button class="bt claro" data-g="casa">Voltar</button>' : ''}</main>`;
 }
 const jogador = (id) => foto.jogs.find((j) => j.id === id) || { id, nome: 'Alguém', avatar: '👤', cor: '#888' };
 const varios = () => sala.souDono && foto.quem.filter((p) => sala.daqui(p)).length > 1;
@@ -349,7 +360,7 @@ const AJ = {
 };
 // ---------- em casa e por link: criar um caso, torneio, passa e joga ----------
 let C$ = null, rasc = null, listaAberta = false, roda = [{ n: '', k: false }, { n: '', k: false }], chegouCaso = null, telaC = null;
-const casa$ = async () => (C$ ||= await import('./caseiro.js?v=8d22237a'));
+const casa$ = async () => (C$ ||= await import('./caseiro.js?v=de2467c3'));
 const desenhaC = () => { if (sala) return; monta(app, telaC === 'editor' ? C$.editor(rasc, listaAberta) : telaC === 'passa' ? C$.passa(roda) : C$.torneio(guarda.ler('miragem-torneio'), perfil.nome)); };
 async function abreC(t) { if (!perfil && !(await pedePerfil())) return; await casa$(); telaC = t; if (t === 'editor') rasc ||= { ...C$.vazio(), ...(guarda.ler('miragem-rascunho') || {}) }; if (t === 'passa') while (roda.length < 3) roda.push({ n: '', k: false }); app.innerHTML = ''; desenhaC(); scrollTo(0, 0); }
 async function envia(titulo, texto, url) { if (navigator.share) { try { await navigator.share({ title: titulo, text: texto, url }); return; } catch (e) { if (e.name === 'AbortError') return; } } try { await navigator.clipboard.writeText(`${texto} ${url}`); avisar('Link copiado. É só colar na conversa.'); } catch { prompt('Copie o link:', url); } }
@@ -382,16 +393,20 @@ const GERAL = {
   tempo: (x) => GERAL.direto('livre', { tempo: x }),
   async diaDe(x) { if (sala && foto?.quem.length > 1) return avisar('Os casos do arquivo são para jogar sozinho.'); if (sala) { sala.opcao('tipo', 'dia'); sala.opcao('diaDe', x); sala.lobby(); sala.iniciar(); } else await GERAL.direto('dia', { diaDe: x }); },
   perfis: () => { desenhaPerfis(); scrollTo(0, 0); }, retoma: (x) => retoma(x),
-  usar(x) { usar(x); perguntaQuem = false; perfil = perfilAtual(); ajustes.veste(); casa(); },
+  usar(x) { usar(x); perguntaQuem = false; perfil = perfilAtual(); ajustes.veste(); casa(); sobe(x); },
   async novoPerfil() { if (await pedePerfil({ titulo: 'Novo perfil', botao: 'Criar' })) casa(); },
   async editar(x) { if (await pedePerfil({ titulo: 'Editar perfil', atual: perfis().find((p) => p.id === x) })) desenhaPerfis(); },
   apagar(x) { const p = perfis().find((y) => y.id === x); if (!confirm(`Apagar o perfil ${p.nome}? A história, as estrelas e os casos guardados somem deste aparelho e não dá para desfazer.`)) return; apagar(x); perfil = perfilAtual(); if (!perfis().length) { perguntaQuem = false; casa(); } else desenhaPerfis(); },
   async levar(x) {
-    const p = perfis().find((y) => y.id === x), url = `${location.origin}${location.pathname}#perfil=${empacota(x)}`;
+    const p = perfis().find((y) => y.id === x), url = `${location.origin}${location.pathname}#${naNuvem(x) ? `nuvem=${p.nuvem}` : `perfil=${empacota(x)}`}`;
     if (navigator.share) { try { await navigator.share({ title: 'Rastro da Miragem', text: `Perfil ${p.nome}`, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
     try { await navigator.clipboard.writeText(url); avisar('Link copiado. Abra no outro aparelho ou guarde como cópia.'); } catch { prompt('Copie o link:', url); }
   },
-  trazer() { if (!chegouPerfil) return casa(); recebe(chegouPerfil); chegouPerfil = null; perguntaQuem = false; perfil = perfilAtual(); casa(); },
+  async nuvem(x) {
+    const p = perfis().find((y) => y.id === x); if (p.nuvem && !confirm(`Tirar ${p.nome} da nuvem? O progresso continua neste aparelho, e os outros param de receber.`)) return;
+    try { const n = await nuvem$(); await (p.nuvem ? n.desliga(x) : n.liga(x)); avisar(p.nuvem ? 'Fora da nuvem.' : 'Pronto: guardado na nuvem.'); } catch { avisar('A nuvem não respondeu. Tente de novo daqui a pouco.'); } desenhaPerfis();
+  },
+  async trazer() { if (!chegouPerfil) return casa(); const d = chegouPerfil; try { if (d.cloud) await (await nuvem$()).traz(d.cloud, d); else recebe(d); } catch { avisar('O perfil veio, mas a nuvem não respondeu. Ela tenta de novo sozinha.'); } chegouPerfil = null; perguntaQuem = false; perfil = perfilAtual(); casa(); },
   sair() { if (!foto || (sala.souDono && !foto.cod && !casoAberto()) || confirm(perguntaSair())) sai(); },
   turma: () => abreMesa(), visita: (x) => { location.hash = 'sala=' + x; },
   esquecer() { if (confirm('Esquecer esta turma? O código e o placar guardados neste aparelho serão apagados.')) { localStorage.removeItem('miragem-turma'); desenhaCasa(); } },
@@ -458,3 +473,4 @@ addEventListener('keydown', (ev) => {
 // guarda o jogo no aparelho, para abrir sem internet
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || new URLSearchParams(location.search).has('sw'))) setTimeout(() => navigator.serviceWorker.register('sw.js').catch(() => { /* sem ele, só precisa de internet */ }), 2500);
 rota();
+chegaResto(); sobe();

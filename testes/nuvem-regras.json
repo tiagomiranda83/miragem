@@ -1,0 +1,15 @@
+{
+  "rules": {
+    "perfis": {
+      "$codigo": {
+        ".read": "$codigo.length === 26",
+        ".write": "$codigo.length === 26",
+        ".validate": "newData.hasChildren(['em', 'd', 's'])",
+        "em": { ".validate": "newData.isNumber()" },
+        "d": { ".validate": "newData.isString() && newData.val().length < 60000" },
+        "s": { ".validate": "newData.isString() && newData.val().length < 200000" },
+        "$outro": { ".validate": false }
+      }
+    }
+  }
+}
