@@ -99,7 +99,7 @@ try:
         p+=1; passo(A); A.wait_for_timeout(300)
         if p==6: A.wait_for_selector('.abasR',timeout=9000); foto(A,'231-pais')
     print('tribunal:',A.inner_text('.final h2'))
-    A.click('[data-g=iniciar]'); A.wait_for_selector('.qg'); cap(24); A.click('[data-k=comeca]'); B.click('[data-k=comeca]'); passo(A); A.wait_for_timeout(300); A.click('[data-k=absuspeitos]'); A.click('[data-a=usa]'); foto(A,'232-traidor'); B.click('[data-k=absuspeitos]'); foto(B,'233-traidor-cel'); larg(B,'traidor'); print(ate_o_fim())
+    A.click('[data-g=iniciar]'); A.wait_for_selector('.qg'); cap(24); A.click('[data-k=comeca]'); B.click('[data-k=comeca]'); passo(A); A.wait_for_timeout(300); A.click('[data-k=absuspeitos]'); assert 'Cacau já separou' in A.inner_text('.corpoR'); foto(A,'232-traidor'); B.click('[data-k=absuspeitos]'); foto(B,'233-traidor-cel'); larg(B,'traidor'); print(ate_o_fim())
     A.click('[data-g=iniciar]'); A.wait_for_selector('.qg'); cap(23); A.click('[data-k=comeca]'); foto(A,'234-telefone')
     b.close()
 finally:

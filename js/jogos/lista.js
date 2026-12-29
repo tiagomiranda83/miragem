@@ -1,3 +1,3 @@
-import rastro from './rastro.js?v=2143b0e2';
+import rastro from './rastro.js?v=620dd2ce';
 
 export const JOGOS = { rastro };

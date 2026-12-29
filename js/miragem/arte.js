@@ -15,7 +15,7 @@ export function peca({ metal, pedra, borda, desenho }) {
     <g fill="${E}" stroke="${E}" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round">${volta(3, (g) => `<g transform="rotate(${g} 60 60)">${marca}</g>`)}</g><circle cx="60" cy="60" r="17" fill="${PEDRA[pedra]}" stroke="${b}" stroke-width="4"/><path d="M50 56a11 11 0 0 1 9-8" stroke="#fff" stroke-width="3.500" fill="none" stroke-linecap="round" opacity=".8"/></svg>`;
 }
 export const ELENCO = {
-  iris: { nome: 'Íris Valença', cabelo: 'preto', pele: 5, jeito: 3, roupa: '#2f7d74' }, hugo: { nome: 'Hugo Presságio', cabelo: 'preto', pele: 4, jeito: 1, roupa: '#8a3d3d' }, teo: { nome: 'Téo Compasso', cabelo: 'ruivo', pele: 0, jeito: 1, roupa: '#3e6fb0' },
+  iris: { nome: 'Íris Valença', cabelo: 'preto', pele: 5, jeito: 3, roupa: '#2f7d74' }, hugo: { nome: 'Hugo Presságio', cabelo: 'preto', pele: 4, jeito: 1, roupa: '#8a3d3d' }, teo: { nome: 'Téo Compasso', cabelo: 'ruivo', pele: 0, jeito: 1, roupa: '#3e6fb0' }, cacau: { nome: 'Cacau, sua recruta', cabelo: 'preto', pele: 3, jeito: 0, roupa: '#e08a2e' },
 };
 // as ilhas dos países imaginários, no mapa
 const FORMA = ['M-13 2c-2-8 6-12 13-11s15 1 14 8-7 10-15 9-11 1-12-6z', 'M-10-8c7-6 18-2 20 5s-3 12-11 11-7-4-13-3-6-7 4-13z', 'M-14 4c0-6 5-6 7-11s13-5 15 1 8 5 5 10-8 3-13 5-14 2-14-5z'];

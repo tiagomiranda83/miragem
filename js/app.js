@@ -1,16 +1,16 @@
-import { JOGOS } from './jogos/lista.js?v=2143b0e2';
-import { Convidado, Dono, MAX_GENTE } from './sala.js?v=2143b0e2';
-import { desenho } from './desenhos.js?v=2143b0e2';
-import { monta } from './monta.js?v=2143b0e2';
-import { carrega, muda, painel, visual } from './aparencia.js?v=2143b0e2';
-import { LUZES, cena as cenaCidade, usaMotor } from './cenario.js?v=2143b0e2';
-import { podeGL } from './cena.js?v=2143b0e2';
-import * as trilha from './trilha.js?v=2143b0e2';
-import { musica, nomeDoCaso, ondeParou, proximoCap, resumoCarreira } from './jogos/rastro.js?v=2143b0e2';
-import { ESCOLA, aulasFeitas, proximaAula } from './miragem/escola.js?v=2143b0e2';
-import { apagar, carreiraDe, comecar, criar, desempacota, editar, empacota, guarda, perfilAtual, perfis, recebe, usar } from './perfis.js?v=2143b0e2';
-import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=2143b0e2';
-import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=2143b0e2';
+import { JOGOS } from './jogos/lista.js?v=620dd2ce';
+import { Convidado, Dono, MAX_GENTE } from './sala.js?v=620dd2ce';
+import { desenho } from './desenhos.js?v=620dd2ce';
+import { monta } from './monta.js?v=620dd2ce';
+import { carrega, muda, painel, visual } from './aparencia.js?v=620dd2ce';
+import { LUZES, cena as cenaCidade, usaMotor } from './cenario.js?v=620dd2ce';
+import { podeGL } from './cena.js?v=620dd2ce';
+import * as trilha from './trilha.js?v=620dd2ce';
+import { musica, nomeDoCaso, ondeParou, proximoCap, resumoCarreira } from './jogos/rastro.js?v=620dd2ce';
+import { ESCOLA, aulasFeitas, proximaAula } from './miragem/escola.js?v=620dd2ce';
+import { apagar, carreiraDe, comecar, criar, desempacota, editar, empacota, guarda, perfilAtual, perfis, recebe, usar } from './perfis.js?v=620dd2ce';
+import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=620dd2ce';
+import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=620dd2ce';
 
 // Quem já jogava dentro do Quintal (mesmo endereço) traz o apelido e a carreira
 try { for (const k of ['perfil', 'carreira', 'anotacoes', 'som']) if (!localStorage.getItem('miragem-' + k) && localStorage.getItem('quintal-' + k)) localStorage.setItem('miragem-' + k, localStorage.getItem('quintal-' + k)); } catch { /* navegação privada */ }
@@ -239,7 +239,7 @@ const icone = (g, ic, nome, extra = '') => `<button data-g="${g}" data-k="b${g}"
 function barra() {
   return `<header class="barra"><button class="marca-site" data-g="sair" aria-label="Sair da sala"><em class="longo">Rastro da&nbsp;</em>Miragem</button>
     <span>${foto.rede === 'on' && foto.cod ? `<i class="cod">${foto.cod}</i>` : ''}${icone('regras', 'regras', 'Regras', `aria-expanded="${regrasAbertas}"`)}${icone('visual', 'visual', 'Ajustes')}${icone('som', som ? 'som' : 'mudo', som ? 'Som' : 'Mudo', `aria-pressed="${som}"`)}${document.fullscreenEnabled ? icone('tela', 'tela', 'Tela cheia') : ''}${icone('sair', 'sair', 'Sair')}</span></header>
-    ${regrasAbertas ? `<section class="papel regras"><ul>${JOGOS[foto.jogo].regras.map((r) => `<li>${r}</li>`).join('')}</ul></section>` : ''}
+    ${regrasAbertas ? `<section class="papel regras"><ul>${JOGOS[foto.jogo].regras.map((r) => `<li>${r}</li>`).join('')}</ul>${sala.souDono && foto.fase === 'jogo' && !foto.fim && foto.v?.fase === 'caso' ? '<p class="linha"><button class="bt claro" data-g="parar">Desistir deste caso</button></p>' : ''}</section>` : ''}
     ${estado ? `<p class="faixa-aviso">${estado}</p>` : ''}${faixaVoto()}${faixaEmpate()}`;
 }
 function faixaVoto() {

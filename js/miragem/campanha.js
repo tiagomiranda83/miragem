@@ -19,11 +19,11 @@ export const OBJ = {
   traidor: ['Desmascarar', 'Alguém da Agência passa informações. Junte o que se sabe, elimine nomes e acuse a pessoa certa.'],
 };
 export const TEMPORADAS = [
-  { nome: 'A quadrilha', frase: 'Tesouros somem pelo mundo. Prenda quem levou.', cor: 't2' },
-  { nome: 'O atlas partido', frase: 'Ela não rouba qualquer coisa. Reúna o que ela procura.', cor: 't3' },
-  { nome: 'Dois caminhos', frase: 'Nem sempre dá para estar no lugar certo sozinho.', cor: 't5' },
-  { nome: 'Fora do mapa', frase: 'Países que nenhum atlas mostra, com leis que é bom lembrar.', cor: 't4' },
-  { nome: 'A senha', frase: 'Há uma voz falsa dentro da Agência.', cor: 't6' },
+  { nome: 'A quadrilha', frase: 'Tesouros somem pela América do Sul. Prenda quem levou.', cor: 't2', regiao: 'sul', aperto: 0.9 },
+  { nome: 'O atlas partido', frase: 'Ela não rouba qualquer coisa. Reúna o que ela procura.', cor: 't3', regiao: 'americas', aperto: 0.68 },
+  { nome: 'Dois caminhos', frase: 'Nem sempre dá para estar no lugar certo sozinho.', cor: 't5', regiao: 'europa', aperto: 0.72 },
+  { nome: 'Fora do mapa', frase: 'Países que nenhum atlas mostra, com leis que é bom lembrar.', cor: 't4', regiao: 'africa', aperto: 0.66 },
+  { nome: 'A senha', frase: 'Há uma voz falsa dentro da Agência.', cor: 't6', regiao: 'asia', aperto: 0.8 },
 ];
 const k = (temp, t, obj, tam, reg, folga, abre, fecha, extra = {}) => ({ temp, t, obj, [obj === 'reunir' ? 'pecas' : 'passos']: tam, reg, folga, abre, fecha, ...extra });
 export const CAPITULOS = [
@@ -41,7 +41,7 @@ export const CAPITULOS = [
   k(1, 'O atlas completo', 'autenticar', 6, ['rival', 'mentira'], 1.35, 'Falta a capa. Hugo sabe disso.', 'Com a capa no lugar, o atlas mostra seis países que nenhum mapa do mundo tem.', { tesouro: 'a capa do atlas' }),
 
   k(2, 'Téo Compasso', 'prender', 5, ['parceiro', 'conflito'], 1.80, 'Este é Téo, seu parceiro. A partir de hoje, vocês podem ir para lados diferentes.', 'Enquanto você perseguia um vulto, Téo viu outro igual do outro lado do mundo.', { novo: ['parceiro', 'conflito'] }),
-  k(2, 'Quatro cofres', 'reunir', 4, ['parceiro'], 1.78, 'Quatro cofres abrem ao mesmo tempo. Uma pessoa só não consegue: divida o mapa com Téo.', 'Nos cofres, passagens aéreas pagas pela própria Agência. Estranho.', { tesouro: 'o conteúdo dos quatro cofres' }),
+  k(2, 'Quatro cofres', 'reunir', 4, ['parceiro'], 2.4, 'Quatro cofres abrem ao mesmo tempo. Uma pessoa só não consegue: divida o mapa com Téo.', 'Nos cofres, passagens aéreas pagas pela própria Agência. Estranho.', { tesouro: 'o conteúdo dos quatro cofres' }),
   k(2, 'Fora do ar', 'prender', 5, ['pane', 'mentira'], 1.38, 'O sistema de mandados anda caindo. Não deixe para a última hora.', 'A pane não foi defeito. Alguém desligou o sistema por dentro.', { novo: ['pane'] }),
   k(2, 'Empate técnico', 'prender', 6, ['parceiro', 'conflito', 'rival'], 1.69, 'Hugo está no caso, e a trilha se divide. Você tem Téo. Ele, não.', 'Hugo ligou depois: "Também me mandaram para o lado errado. A ordem veio de cima."'),
   k(2, 'Bilhetes cruzados', 'autenticar', 6, ['parceiro', 'conflito', 'cifra'], 1.66, 'Dois mensageiros iguais, dois bilhetes. Só um leva à chave mestra.', 'A chave mestra abre qualquer porta da Agência. Existiam duas.', { tesouro: 'a chave mestra' }),
@@ -68,6 +68,8 @@ export function avulso(nivel, R) {
   if (reg.includes('pane') && reg.includes('fora')) reg = reg.filter((x) => x !== 'pane'); if (reg.includes('rival') && obj === 'reunir') reg = reg.filter((x) => x !== 'parceiro');
   if (reg.includes('parceiro') && obj !== 'reunir') reg.push('conflito');
   const passos = [4, 5, 7][n] + (obj === 'traidor' || reg.includes('peruca') ? 1 : 0);
-  return { t: '', obj, reg, passos, pecas: reg.includes('rival') ? [3, 5, 5][n] : [3, 4, 5][n], folga: [1.9, 1.65, 1.42][n] + (reg.includes('fora') ? 0.15 : 0), tesouro: COISA[obj] && R.um(COISA[obj]) };
+  return { t: '', obj, reg, passos, pecas: reg.includes('rival') ? [3, 5, 5][n] : [3, 4, 5][n], folga: [1.9, 1.65, 1.42][n] + (reg.includes('fora') ? 0.15 : 0) + (obj === 'reunir' ? 0.5 : 0), tesouro: COISA[obj] && R.um(COISA[obj]) };
 }
 export const HISTORIA = CAPITULOS.length;
+// o que vem por aí, mostrado no Quartel-General
+export const EM_BREVE = [['🌍', 'Temporada 6: A grande fuga', 'Os portões da prisão se abrem e a quadrilha inteira volta ao tabuleiro, no mundo todo.'], ['🥷', 'Você é o ladrão', 'Fuja, plante pistas falsas e tente escapar da sala. Falta gente? Robôs completam o grupo.'], ['✉️', 'Crie um caso', 'Monte um mistério e mande por link para alguém resolver.']];

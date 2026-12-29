@@ -4,10 +4,9 @@
 //   conflito  dois destinos possíveis; mandar o parceiro a um deles tira a dúvida
 //   mentora   a ligação verdadeira traz a senha certa (as letras do nome da cidade)
 //   peruca    uma pista de cabelo é desmentida mais adiante
-import { km } from '../dados/mapa.js?v=2143b0e2';
-import { semAcento, seq } from '../util.js?v=2143b0e2';
-import { CIDADES } from '../dados/cidades.js?v=2143b0e2';
-import { IMAGINARIAS, LUGAR } from './imaginario.js?v=2143b0e2';
+import { semAcento, seq } from '../util.js?v=620dd2ce';
+import { IMAGINARIAS, LUGAR } from './imaginario.js?v=620dd2ce';
+import { DIFICIL, REGIOES, cidadesDe, transporte } from './mundo.js?v=620dd2ce';
 
 export const TRACOS = {
   cabelo: { nome: 'Cabelo', v: { ruivo: 'tinha cabelo ruivo', preto: 'tinha cabelo preto', loiro: 'tinha cabelo loiro', grisalho: 'tinha cabelo grisalho' } },
@@ -24,6 +23,9 @@ export const GANGUE = [
   g('Barão do Bigode', 'rouba com muita educação', [0, 3, 3, 2], 0, 1, '#38506b'), g('Nina Neblina', 'age em dias nublados', [2, 1, 1, 1], 5, 2, '#5b7f8c'), g('Otto Eco', 'imita qualquer voz', [3, 0, 2, 0], 3, 1, '#6b8a4a'),
   g('Madame Miragem', 'a chefe: quase ninguém a viu de verdade', [3, 2, 0, 1], 2, 3, '#4b3b78', true),
 ];
+// jeito de fugir: aparece uma vez por caso, na segunda cidade, e vale como pista
+export const MANIAS = { noite: 'age no escuro', agua: 'foge pela água', alto: 'foge pelo alto', recado: 'deixa recados' };
+['noite', 'alto', 'alto', 'noite', 'agua', 'recado', 'recado', 'agua', 'agua', 'recado', 'noite', 'alto', 'recado'].forEach((x, i) => { GANGUE[i].mania = x; });
 export const CHEFE = GANGUE.length - 1;
 // quem trabalha na Agência; a escala do dia muda a cada caso
 export const ESCALA = {
@@ -46,19 +48,25 @@ export const LUGARES = [['🏦', 'Banco', 'a gerente', 'moeda'], ['📚', 'Bibli
 const para = (x) => x.geo.replace(/^perto/, 'para perto');
 export const FRASE = {
   moeda: (x) => `trocou todo o dinheiro por ${x.moeda}`, lingua: (x) => `treinava frases em ${x.lingua}`, comida: (x) => `não via a hora de provar ${x.comida}`,
+  bandEst: (x) => `levava uma bandeirinha ${x.bandEst}`, apelido: (x) => `tinha escrito na mão: ${x.apelido}`, festa: (x) => `não queria perder ${x.festa}`,
   marco: (x) => `queria ver de perto ${x.marco}`, bandeira: (x) => `embarcou num avião com a bandeira ${x.bandeira}`, geo: (x) => `disse que ia ${para(x)}`,
 };
 export const ONDE = {
   moeda: (x) => `está onde se paga com ${x.moeda}`, lingua: (x) => `está onde se fala ${x.lingua}`, comida: (x) => `está onde o prato da casa é ${x.comida}`,
+  bandEst: (x) => `está no estado da bandeira ${x.bandEst}`, apelido: (x) => `está na cidade que chamam de ${x.apelido}`, festa: (x) => `está onde a tradição é ${x.festa}`,
   marco: (x) => `está perto de ${x.marco}`, bandeira: (x) => `está sob a bandeira ${x.bandeira}`, geo: (x) => `foi levada ${para(x)}`,
 };
-export const FATO = { moeda: (x) => `Aqui na cidade a gente paga em ${x.moeda}`, lingua: (x) => `Aqui na cidade se fala ${x.lingua}`, comida: (x) => `O orgulho da nossa cozinha é ${x.comida}`, bandeira: (x) => `A nossa bandeira? ${x.bandeira[0].toUpperCase()}${x.bandeira.slice(1)}` };
+export const FATO = { moeda: (x) => `Aqui na cidade a gente paga em ${x.moeda}`, lingua: (x) => `Aqui na cidade se fala ${x.lingua}`, comida: (x) => `O orgulho da nossa cozinha é ${x.comida}`, bandeira: (x) => `A nossa bandeira? ${x.bandeira[0].toUpperCase()}${x.bandeira.slice(1)}`, bandEst: (x) => `A bandeira do nosso estado é ${x.bandEst}`, apelido: (x) => `Muita gente chama a nossa cidade de ${x.apelido}`, festa: (x) => `Aqui ninguém perde ${x.festa}` };
+// dentro do Brasil, moeda, língua e bandeira do país não separam uma cidade da outra
+const TIPO_BR = ['apelido', 'apelido', 'comida', 'marco', 'bandEst', 'geo', 'marco', 'comida', 'geo', 'festa'];
+export const tipoDe = (k, dentro) => (dentro ? TIPO_BR[k] : LUGARES[k][3]);
+const fatosDe = (dentro) => (dentro ? ['comida', 'bandEst', 'apelido', 'festa'] : ['moeda', 'lingua', 'comida', 'bandeira']);
 
 // ---------- relógio ----------
 const DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
 export const INICIO = 32, horaDe = (t) => t % 24;
 export const quando = (t) => `${DIAS[Math.floor(t / 24) % 7]}, ${String(t % 24).padStart(2, '0')}h`;
-export const voo = (a, b) => 2 + Math.round(km(LUGAR[a].c, LUGAR[b].c) / 1700);
+export const voo = (a, b) => transporte(a, b).h;
 export const dorme = (t) => { const h = t % 24; return h >= 23 ? t + 24 - h + 7 : h < 7 ? t + 7 - h : t; };
 export const conversa = (cid) => (cid === 'selene' ? 4 : 2);
 export const chega = (t, de, para) => { const x = dorme(t + voo(de, para)); return para === 'mirapasso' && x % 24 >= 18 ? x + 24 - (x % 24) + 7 : x; };
@@ -71,6 +79,8 @@ export function dados(semente) {
   const ate = (k) => Math.floor(n() * k), mistura = (l) => { const x = [...l]; for (let i = x.length - 1; i > 0; i--) { const j = ate(i + 1); [x[i], x[j]] = [x[j], x[i]]; } return x; };
   return { n, ate, um: (l) => l[ate(l.length)], mistura };
 }
+// no mundo todo, também moeda e língua diferem; numa região basta outro país; no Brasil, outra cidade
+const regraDe = (r) => (!r || r === 'mundo' ? distinta : REGIOES[r].dentro ? (a, b) => a.id !== b.id : (a, b) => a.id !== b.id && a.pais !== b.pais);
 export const distinta = (a, b) => a.id !== b.id && a.pais !== b.pais && a.moeda !== b.moeda && a.lingua !== b.lingua;
 
 export function cifra(R, nome) {
@@ -83,22 +93,24 @@ export function cifra(R, nome) {
 export const gira = (txt, k) => txt.replace(/[A-Z]/g, (x) => String.fromCharCode(65 + ((x.charCodeAt(0) - 65 + k + 260) % 26)));
 
 // três lugares com pistas de tipos diferentes
-const tresLugares = (R) => { const tipos = new Set(), l = []; for (const k of R.mistura(seq(LUGARES.length))) { if (l.length === 3) break; if (!tipos.has(LUGARES[k][3])) { tipos.add(LUGARES[k][3]); l.push(k); } } return l; };
+const tresLugares = (R, cid, dentro, ops = []) => { // só valem os tipos de pista que separam todos os destinos daquele mapa
+  const tipos = new Set(), l = [], serve = (d) => new Set(ops.map((y) => LUGAR[y][d])).size === ops.length; for (const k of R.mistura(seq(LUGARES.length))) { const d = tipoDe(k, dentro); if (l.length === 3) break; if (k === 5 && !['mar', 'floresta'].includes(LUGAR[cid].fundo)) continue; if (!tipos.has(d) && serve(d)) { tipos.add(d); l.push(k); } } return l; };
 const deCodigo = (def, l) => Object.fromEntries(Object.keys(def).map((k, i) => [k, def[k].v[l[i]]]));
 // oito fichas, duas a duas com no máximo dois itens iguais
 function fichas(R, def, n) {
   for (;;) { const l = []; for (let q = 0; q < 400 && l.length < n; q++) { const x = seq(4).map(() => R.ate(4)); if (l.every((y) => x.filter((a, i) => a === y[i]).length <= 2)) l.push(x); } if (l.length === n) return l.map((x) => deCodigo(def, x)); }
 }
 
-export function gerar(cfg, R) { return cfg.obj === 'reunir' ? gerarBusca(cfg, R) : gerarFuga(cfg, R); }
+export function gerar(cfg, R) { const c = cfg.obj === 'reunir' ? gerarBusca(cfg, R) : gerarFuga(cfg, R); c.regiao = cfg.regiao || 'mundo'; c.dentro = !!REGIOES[c.regiao].dentro; return c; }
 
 function gerarFuga(cfg, R) {
   const reg = Object.fromEntries((cfg.reg || []).map((k) => [k, true])), n = cfg.passos, c = { obj: cfg.obj, reg, voos: {}, lug: {}, gente: {}, sosia: {} };
+  const cidades = cidadesDe(cfg.regiao), outra = regraDe(cfg.regiao), dentro = !!REGIOES[cfg.regiao || 'mundo'].dentro;
   // caminho
   let rota;
   for (;;) {
-    rota = [R.um(CIDADES)]; const imag = R.mistura(IMAGINARIAS), quer = reg.fora ? Math.min(n - 1, 4) : 0, onde = new Set(R.mistura(seq(n - 1).map((i) => i + 1)).slice(0, quer));
-    for (let i = 1; i < n; i++) { const op = (onde.has(i) ? imag : CIDADES).filter((x) => rota.every((y) => distinta(x, y))); if (!op.length) break; rota.push(R.um(op)); }
+    rota = [R.um(cidades)]; const imag = R.mistura(IMAGINARIAS), quer = reg.fora ? Math.min(n - 1, 4) : 0, onde = new Set(R.mistura(seq(n - 1).map((i) => i + 1)).slice(0, quer));
+    for (let i = 1; i < n; i++) { const op = (onde.has(i) ? imag : cidades).filter((x) => rota.every((y) => outra(x, y))); if (!op.length) break; rota.push(R.um(op)); }
     if (rota.length < n) continue;
     if (reg.fora && cfg.obj === 'prender') { // sempre há onde pedir o mandado depois de juntar as pistas
       const u = rota[n - 1], p = rota[n - 2]; if (!(u.imag && u.id !== 'ninhoalto') && !(p.imag && p.id !== 'ninhoalto')) continue;
@@ -107,7 +119,7 @@ function gerarFuga(cfg, R) {
     break;
   }
   c.rota = rota.map((x) => x.id); c.tesouro = cfg.tesouro || rota[0].tesouro;
-  const base = reg.fora ? [...CIDADES, ...IMAGINARIAS] : CIDADES;
+  const base = reg.fora ? [...cidades, ...IMAGINARIAS] : cidades;
   // quem procurar e quais pistas
   const pistas = []; // uma por cidade, menos a última
   if (cfg.obj === 'prender') {
@@ -136,18 +148,19 @@ function gerarFuga(cfg, R) {
   rota.forEach((x, i) => {
     const volta = i ? [rota[i - 1].id] : [], vai = rota[i + 1];
     // os destinos do mesmo mapa nunca se confundem: moeda, língua e país diferentes
-    const falsos = [], perto = [x, ...(i ? [rota[i - 1]] : []), ...(vai ? [vai] : [])]; for (const y of R.mistura(base)) { if (falsos.length === (vai ? 3 - volta.length : 3)) break; if (!c.rota.includes(y.id) && !c.sosia[y.id] && [...perto, ...falsos.map((z) => LUGAR[z])].every((z) => distinta(y, z))) falsos.push(y.id); }
-    c.voos[x.id] = R.mistura([...volta, ...(vai ? [vai.id] : []), ...falsos]); c.lug[x.id] = tresLugares(R);
+    const falsos = [], perto = [x, ...(i ? [rota[i - 1]] : []), ...(vai ? [vai] : [])]; for (const y of R.mistura(base)) { if (falsos.length === (vai ? 3 - volta.length : 3)) break; if (!c.rota.includes(y.id) && !c.sosia[y.id] && [...perto, ...falsos.map((z) => LUGAR[z])].every((z) => outra(y, z))) falsos.push(y.id); }
+    c.voos[x.id] = R.mistura([...volta, ...(vai ? [vai.id] : []), ...falsos]); c.lug[x.id] = tresLugares(R, x.id, dentro, [...new Set([...c.voos[x.id], ...(reg.parceiro ? c.rota.filter((y) => y !== x.id) : [])])]); // o parceiro pode abrir um destino a mais
     if (!vai) { const j = R.ate(3); c.gente[x.id] = seq(3).map((k) => ({ fim: k === j })); return; }
-    const p = pistas[i], dono = R.ate(3), outros = [0, 1, 2].filter((k) => k !== dono), L = c.lug[x.id], gente = L.map((k) => ({ d: cfg.facil ? 'bandeira' : LUGARES[k][3], para: vai.id })); if (p) gente[dono].p = p;
+    const p = pistas[i], dono = R.ate(3), outros = [0, 1, 2].filter((k) => k !== dono), L = c.lug[x.id], gente = L.map((k) => ({ d: cfg.facil ? (dentro ? 'bandEst' : 'bandeira') : tipoDe(k, dentro), para: vai.id })); if (p) gente[dono].p = p;
     if (garfo.has(i)) {
       const s = falsos[0]; c.sosia[s] = vai.id; const [b, q] = R.mistura(seq(3)); gente[b].para = s; gente[[0, 1, 2].find((k) => k !== b && k !== q)] .para = vai.id; gente[q].dois = true;
-      c.voos[s] = R.mistura([x.id, vai.id, ...R.mistura(base.filter((y) => !c.rota.includes(y.id) && y.id !== s && !c.sosia[y.id] && distinta(y, vai))).slice(0, 2).map((y) => y.id)]); c.lug[s] = tresLugares(R);
+      c.voos[s] = R.mistura([x.id, vai.id, ...R.mistura(base.filter((y) => !c.rota.includes(y.id) && y.id !== s && !c.sosia[y.id] && outra(y, vai) && outra(y, x))).slice(0, 2).map((y) => y.id)]); c.lug[s] = tresLugares(R, s, dentro, [...new Set([...c.voos[s], ...c.rota])]);
     } else if (reg.mentira && (cfg.sempreMente || R.n() < 0.8)) { const m = R.um(outros); gente[m].mente = true; gente[m].para = R.um(falsos); }
     if (comCifra.has(i)) { const q = R.um(seq(3).filter((k) => !gente[k].mente)); gente[q].cif = cifra(R, vai.nome); }
-    if (reg.mentira) gente.forEach((w) => { const d = R.um(Object.keys(FATO)), de = w.mente ? R.um(CIDADES.filter((y) => distinta(y, x) && y.bandeira !== x.bandeira && y.comida !== x.comida)) : x; w.fato = FATO[d](de); });
+    if (reg.mentira) gente.forEach((w) => { const d = R.um(fatosDe(dentro)), de = w.mente ? R.um(cidades.filter((y) => y[d] && y[d] !== x[d])) : x; w.fato = FATO[d](de); });
     c.gente[x.id] = gente;
   });
+  if (cfg.obj === 'prender' && !cfg.pronto && n > 2) c.mania = c.rota[1];
   if (reg.mentora) { // liga em quase toda cidade; às vezes é uma imitação
     c.ligou = {}; c.rota.slice(0, -1).forEach((x, i) => { if (garfo.has(i) && R.n() < 0.5) return; if (R.n() > 0.85) return; const falsa = R.n() < 0.45, cs = c.voos[x].filter((y) => y !== c.rota[i + 1]); c.ligou[x] = { para: falsa ? R.um(cs) : c.rota[i + 1], senha: falsa ? letras(x) + R.um([-2, -1, 1, 2]) : letras(x), falsa }; });
   }
@@ -165,13 +178,13 @@ function gerarFuga(cfg, R) {
 const permuta = (l) => (l.length < 2 ? [l] : l.flatMap((x, i) => permuta([...l.slice(0, i), ...l.slice(i + 1)]).map((r) => [x, ...r])));
 const percurso = (de, ordem, dorminhoco = true) => { let t = INICIO, a = de; const h = []; for (const x of ordem) { t = dorminhoco ? chega(t, a, x) : t + voo(a, x); for (let k = 0; k < 2; k++) t = dorminhoco ? dorme(t + conversa(x)) : t + 2; h.push(t); a = x; } return h; };
 function gerarBusca(cfg, R) {
-  const reg = Object.fromEntries((cfg.reg || []).map((k) => [k, true])), m = cfg.pecas, base = R.mistura(reg.fora ? [...R.mistura(IMAGINARIAS).slice(0, 5), ...R.mistura(CIDADES).slice(0, 14)] : CIDADES), nos = [];
+  const reg = Object.fromEntries((cfg.reg || []).map((k) => [k, true])), m = cfg.pecas, cidades = cidadesDe(cfg.regiao), outra = regraDe(cfg.regiao), dentro = !!REGIOES[cfg.regiao || 'mundo'].dentro, base = R.mistura(reg.fora ? [...R.mistura(IMAGINARIAS).slice(0, 5), ...R.mistura(cidades).slice(0, 14)] : cidades), nos = [];
   const quer = m + 4; if (reg.fora) base.sort((a, b) => !!b.imag - !!a.imag);
-  for (const x of base) if (nos.length < quer && nos.every((y) => distinta(x, y))) nos.push(x); if (nos.length < quer) return gerarBusca(cfg, R);
+  for (const x of base) if (nos.length < quer && nos.every((y) => outra(x, y))) nos.push(x); if (nos.length < quer) return gerarBusca(cfg, R);
   const mist = R.mistura(nos), ini = reg.fora ? mist.find((x) => !x.imag) || mist[0] : mist[0], alvos = R.mistura(mist.filter((x) => x !== ini)).slice(0, m);
   const c = { obj: 'reunir', reg, inicio: ini.id, nos: nos.map((x) => x.id), alvos: alvos.map((x) => x.id), tesouro: cfg.tesouro, voos: {}, lug: {}, gente: {}, sosia: {} };
-  for (const x of nos) { c.voos[x.id] = nos.filter((y) => y !== x).map((y) => y.id); c.lug[x.id] = tresLugares(R); const j = R.ate(3); c.gente[x.id] = seq(3).map((k) => (alvos.includes(x) ? (k === j ? { peca: true } : { em: c.lug[x.id][j] }) : {})); }
-  const tipos = R.mistura(['moeda', 'lingua', 'comida', 'marco', 'bandeira', 'geo']); c.cartas = alvos.map((x, i) => (reg.cifra && i % 2 ? { cif: cifra(R, x.nome) } : { txt: ONDE[tipos[i % 6]](x) }));
+  for (const x of nos) { c.voos[x.id] = nos.filter((y) => y !== x).map((y) => y.id); c.lug[x.id] = tresLugares(R, x.id, dentro); const j = R.ate(3); c.gente[x.id] = seq(3).map((k) => (alvos.includes(x) ? (k === j ? { peca: true } : { em: c.lug[x.id][j] }) : {})); }
+  const tipos = R.mistura(dentro ? ['comida', 'marco', 'bandEst', 'geo', 'apelido', 'festa'] : ['moeda', 'lingua', 'comida', 'marco', 'bandeira', 'geo']).filter((d) => new Set(nos.map((x) => x[d])).size === nos.length); c.cartas = alvos.map((x, i) => (reg.cifra && i % 2 ? { cif: cifra(R, x.nome) } : { txt: ONDE[tipos[i % tipos.length]](x) }));
   const ps = permuta(c.alvos), h = ps.map((o) => percurso(ini.id, o)), melhor = Math.min(...h.map((x) => x.at(-1))); c.meta = m; c.rota = ps[h.findIndex((x) => x.at(-1) === melhor)];
   let alvo = melhor;
   if (reg.parceiro) for (const o of ps) for (let k = 1; k < m; k++) alvo = Math.min(alvo, Math.max(percurso(ini.id, o.slice(0, k)).at(-1), percurso(ini.id, o.slice(k), false).at(-1)));
@@ -179,8 +192,8 @@ function gerarBusca(cfg, R) {
     c.meta = Math.ceil((m + 1) / 2); let de = ini.id, falta = [...c.alvos], t = 0; const o = [];
     while (falta.length) { const longe = falta.sort((a, b) => voo(de, a) - voo(de, b))[o.length ? 0 : Math.min(1, falta.length - 1)]; t += voo(de, longe) + 4; o.push([longe, t]); de = longe; falta = falta.filter((x) => x !== longe); }
     // velocidade ajustada para sempre existir um caminho que ganha com folga
-    let f = 1; for (; f < 6; f += 0.1) { const at = Object.fromEntries(o.map(([x, q]) => [x, INICIO + Math.round(q * f)])), fim = INICIO + Math.round(o[c.meta - 1][1] * f); if (ps.some((p, i) => { let k = 0, quandoFoi = 0; p.forEach((x, j) => { if (k < c.meta && INICIO + (h[i][j] - INICIO) * 1.3 < at[x]) { k++; quandoFoi = h[i][j]; } }); return k >= c.meta && INICIO + (quandoFoi - INICIO) * 1.3 < fim; })) break; }
-    if (f >= 6) return gerarBusca(cfg, R);
+    let f = 1; for (; f < 9; f += 0.1) { const at = Object.fromEntries(o.map(([x, q]) => [x, INICIO + Math.round(q * f)])), fim = INICIO + Math.round(o[c.meta - 1][1] * f); if (ps.some((p, i) => { let k = 0, quandoFoi = 0; p.forEach((x, j) => { if (k < c.meta && INICIO + (h[i][j] - INICIO) * 1.5 < at[x]) { k++; quandoFoi = h[i][j]; } }); return k >= c.meta && INICIO + (quandoFoi - INICIO) * 1.5 < fim; })) break; }
+    if (f >= 9) return gerarBusca(cfg, R);
     c.hugo = o.map(([x, q]) => [x, INICIO + Math.round(q * f)]); alvo = Math.min(...h.map((x) => x[c.meta - 1]));
   }
   c.ideal = alvo - INICIO; c.prazo = c.hugo ? INICIO + Math.round(c.ideal * 2.4) : INICIO + Math.ceil(c.ideal * cfg.folga);
@@ -189,15 +202,15 @@ function gerarBusca(cfg, R) {
 
 // ---------- partida ----------
 export const novoTime = (c) => ({ cid: c.inicio || c.rota[0], t: INICIO, visto: {}, notas: [], mandado: null, log: [], fim: null, idas: [c.inicio || c.rota[0]], achou: 0, erros: 0, itens: [], leis: [], ...(c.reg.parceiro ? { par: { cid: c.inicio || c.rota[0], em: 0, res: null } } : {}) });
-const base4 = (R, c, id) => { // cidades fora do caminho também têm voos
-  const de = Object.entries(c.voos).filter(([, v]) => v.includes(id)).map(([k]) => k).slice(0, 2);
-  c.voos[id] = R.mistura([...de, ...R.mistura(CIDADES.filter((x) => x.id !== id && !de.includes(x.id) && !c.rota.includes(x.id) && !c.sosia[x.id])).slice(0, 4 - de.length).map((x) => x.id)]); c.lug[id] = tresLugares(R);
-};
+// Errou a cidade? As pistas continuam valendo: dá para seguir direto para as outras opções
+// que havia antes. Só de lugares de difícil acesso é preciso voltar por onde se entrou.
+export const perdido = (c, T) => !c.voos[T.cid];
 export function destinos(c, T) {
-  if (!c.voos[T.cid]) base4(dados(T.cid + c.prazo), c, T.cid);
-  let v = c.voos[T.cid]; const antes = T.idas.at(-2);
-  if (!c.rota.includes(T.cid)) for (const x of [antes, T.idas.findLast((y) => c.rota.includes(y))]) if (x && x !== T.cid && !v.includes(x)) v = [...v, x]; // sempre dá para voltar, até de dois erros seguidos
-  return T.par?.res === 'rastro' && T.par.cid !== T.cid && !v.includes(T.par.cid) ? [...v, T.par.cid] : v;
+  if (perdido(c, T)) {
+    c.lug[T.cid] ||= tresLugares(dados(T.cid + c.prazo), T.cid, c.dentro); const boa = T.idas.findLast((y) => c.voos[y]) || T.idas[0];
+    return DIFICIL.has(T.cid) ? [boa] : [boa, ...c.voos[boa].filter((y) => y !== T.cid && (c.voos[y] || !T.idas.includes(y)))];
+  }
+  const v = c.voos[T.cid]; return T.par?.res === 'rastro' && T.par.cid !== T.cid && !v.includes(T.par.cid) ? [...v, T.par.cid] : v;
 }
 export const pego = (c, T, x) => c.hugo?.find(([y, t]) => y === x && t <= T.t && !T.itens.includes(x));
 export const doRival = (c, T) => (c.hugo || []).filter(([x]) => pego(c, T, x)).length;

@@ -1,8 +1,8 @@
 // Motor das cenas: ilumina em WebGL os mesmos desenhos de cenario.js. O céu, as nuvens, a água, a chuva
 // e o globo dos voos são calculados aqui. Quem não tem WebGL 2 (ou escolhe "Leves") vê a cena em SVG.
-import { clima, ehNoite, partes } from './cenario.js?v=2143b0e2';
-import { LUGAR } from './miragem/imaginario.js?v=2143b0e2';
-import { TERRA, volta } from './dados/mapa.js?v=2143b0e2';
+import { clima, ehNoite, partes } from './cenario.js?v=620dd2ce';
+import { LUGAR } from './miragem/imaginario.js?v=620dd2ce';
+import { TERRA, volta } from './dados/mapa.js?v=620dd2ce';
 
 const calmo = matchMedia('(prefers-reduced-motion: reduce)');
 let gl = null, tela = null, prog = {}, ruido = null, mundo = null, escala = 1, lentos = 0, ultimo = 0, quebrou = false, sofre = 0, semDesistir = false;
@@ -148,7 +148,7 @@ const vivas = document.getElementsByClassName('cenaV'), mem = new WeakMap(); let
 addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
 addEventListener('deviceorientation', (e) => { if (e.gamma != null) { mx = Math.max(-0.5, Math.min(0.5, e.gamma / 50)); my = 0; } }, { passive: true });
 function usa(P, w, h) { if (tela.width !== w || tela.height !== h) { tela.width = w; tela.height = h; } gl.viewport(0, 0, w, h); gl.useProgram(P.p); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, ruido); gl.uniform1i(P.u.N, 4); }
-const janela = (a) => { let w = a >= 2 ? 780 : Math.max(a < 0.75 ? 400 : 560, 400 * a), h = w / a; if (a < 2 && w > 780) { w = 780; h = w / a; } return [400 - w / 2, 400 - h, w, h]; };
+const janela = (a) => { let w = a >= 2 ? 780 : Math.max(a < 0.75 ? 400 : 500, 400 * a), h = w / a; if (a < 2 && w > 780) { w = 780; h = w / a; } return [400 - w / 2, 400 - h, w, h]; };
 function desenhaCena(el, m, agora, dt) {
   const [id, fundo, hora, cl, parada] = el.dataset.cena.split('|'), alvo = +hora, parado = parada === '1' || calmo.matches;
   if (m.id !== id) { m.id = id; m.h = alvo; m.vivo = null; m.feito = ''; }

@@ -37,6 +37,8 @@ function decide(v, mem) {
   const acha = (n) => (n.cif ? abre(n.cif, ops) : (() => { const l = ops.filter((x) => Object.values(FRASE).some((f) => f(LUGAR[x]) === n.dest)); assert(l.length === 1, 'pista ambígua ' + n.dest); return l[0]; })());
   const dest = new Set(aqui.filter((n) => n.dest || n.cif).map(acha)), dois = aqui.some((n) => n.dois); if (v.ligou && v.ligou.senha === letras(v.cid)) dest.add(v.ligou.para);
   const temTraco = v.notas.some((n) => n.cid === v.cid && n.a), nada = aqui.some((n) => n.nada);
+  if (nada) { // errou: as pistas da última cidade boa continuam valendo
+    if (ops.length === 1) return { voa: 0 }; const boa = v.idas.findLast((x) => x !== v.cid && v.notas.some((n) => n.cid === x && (n.dest || n.cif))); const l = notas.filter((n) => n.cid === boa && !n.par && !n.sosia && (n.dest || n.cif)).map((n) => (n.cif ? (() => { try { return abre(n.cif, ops); } catch { return null; } })() : ops.find((x) => Object.values(FRASE).some((f) => f(LUGAR[x]) === n.dest)))).filter((x) => x && x !== boa); if (l.length) return { voa: ops.indexOf(l[0]) }; }
   if (nada) return { voa: ops.indexOf(v.idas.findLast((x) => x !== v.cid && ops.includes(x) && v.notas.some((n) => n.cid === x && (n.dest || n.cif))) ?? v.idas.at(-2)) };
   if (!v.visto.length && !(dest.size && cand.length === 1)) return { inv: livres[0] };
   if (dest.size && (temTraco || cand.length === 1 || !livres.length) && !(dois && dest.size < 2 && livres.length)) {
