@@ -33,9 +33,11 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 | `js/miragem/escola.js` | pré-temporada: as oito missões da Escola de Agentes e os conselhos da Íris (`conselho`) |
 | `js/miragem/ajustes.js` | o jogo do jeito de cada um: tudo o que liga, desliga ou se dosa, os jeitos prontos e a página de ajustes |
 | `js/miragem/viagem.js` | garagem da Agência e imprevistos de viagem |
-| `js/miragem/desafios.js` | os treze desafios curtos no meio do caso |
+| `js/miragem/desafios.js` | os quinze desafios curtos no meio do caso |
 | `js/miragem/ajudas.js` | ajudas conquistadas, dicas da Íris, glossário e voz alta |
 | `js/miragem/memoria.js` | desculpas, postais, jornal, epílogos, diário, medalhas, objetos guardados, lembranças da equipe |
+| `js/miragem/calendario.js` | festas no dia certo, estações do ano por hemisfério e o enfeite das cenas |
+| `sw.js` | guarda o jogo no aparelho para abrir sem internet. `V` e `LISTA` são preenchidos por `publicar.sh`: não edite à mão |
 | `js/miragem/bichos.js` | bichos por cidade, o gato que furta chapéus e o vulto ao fundo |
 | `js/caseiro.js` | criar um caso, torneio por link, passa e joga. Só é baixado quando alguém abre |
 | `js/jogos/ladrao.js` | o modo Você é o ladrão, com robôs. Só é baixado quando alguém abre |
@@ -94,6 +96,8 @@ Para criar uma complicação: sorteio em `caso.js`, efeito em `rastro.js` (`joga
 - Imprevisto: aparece ao chegar (`T.impr`) e trava as outras jogadas até `{impr: i}` (certo: nada se perde) ou `{impr: 'espera'}` (3 horas). Só a partir da temporada 2 e de cinco casos resolvidos, uma vez por caso; "sempre" vai até três.
 - Desafio: `c.desa[cidade]`, sorteado à parte (`semeia`) para não mexer no caso; `{desa: resposta}`. Prêmio `rumo` diz a próxima cidade; `horas` dá 3 horas. Errar custa 1 hora. **Resposta única e tudo na tela**: `testes/resolve.mjs` resolve cada tipo como uma pessoa faria. `certa` nunca vai para a visão.
 - `omite` (gente com medo): a primeira resposta é um "não quero confusão"; insistir com a mesma pessoa, 1 hora, resolve. `persegue`: conversa nova custa 2 horas a mais.
+- `clima` só existe quando dois destinos ficam do outro lado do equador: aparece pouco, de propósito.
+- Se Téo já espera na cidade certa, a viagem até lá sai pela metade (`metade` em `rastro.js`).
 - Códigos novos a partir da temporada 5: telefone, luz (Morse) e números, com a tabela na tela.
 
 ## Perguntas, foto e frente a frente
@@ -138,6 +142,8 @@ Valem para `prender`, `autenticar` e `traidor`, menos com `comando` e nas duas p
 - `cena(cidade, hora, {tempo, parada})` devolve um `.cenaV` com `data-vivo`: o `monta()` só atualiza os `data-*`, e `cena.js` cuida do resto. Sem WebGL 2, ou com Ajustes > Cenários > Leves, `cena()` devolve o SVG de `cidade()`. Aparelho que não acompanha cai sozinho para as leves.
 - `partes()` separa cada cidade em fundo, monumento, primeiro plano e janelas (viram texturas) e no que se mexe (fica em SVG por cima). `#fe01fe` marca o que acende à noite.
 - `clima(cidade, dia)` decide o tempo; vale para a imagem e para o som. As cores de cada hora ficam em `HORAS`.
+- A cena para de se mexer depois de 45 segundos sem toque e volta no primeiro gesto: poupa bateria.
+- Festas e estações são enfeite e usam a data do aparelho: nunca dão pista.
 - Cidade nova: monumento em `M`, sorte do tempo em `SORTE` ou `SEMPRE`, música em `ESTILOS`.
 
 ## Trilha
@@ -159,7 +165,7 @@ Valem para `prender`, `autenticar` e `traidor`, menos com `comando` e nas duas p
 ## Testar e publicar
 1. `node testes/regras.mjs 150`: joga todos os capítulos usando só a tela. Tem que dar 100% `ok`, inclusive na escola (com rival, uns 3 casos em 1.000 falham: o caminho vencedor existe, mas o jogador simulado escolhe mal); a coluna "errando 1 em 4" mostra a dificuldade (hoje entre 62% e 97%). A `folga` do capítulo ajusta o prazo.
 2. `node testes/telas.mjs`: desenha todas as telas de todos os casos, jogada a jogada, e acusa texto quebrado.
-3. `python3 testes/tela.py [caminho do peerjs]`: três navegadores jogando juntos.
+3. `python3 testes/tela.py [caminho do peerjs]`: três navegadores jogando juntos. Leva de 10 a 25 minutos: deixe em segundo plano e espere o "tudo certo".
 4. `python3 testes/escola.py`: escola, perfis, sair e continuar, levar o perfil para outro aparelho.
 5. `node testes/trilha.mjs`: padrões, variedade e afinação dos instrumentos.
 6. `node testes/falas.mjs`: todas as variações de texto e a troca de formatos.
@@ -168,13 +174,14 @@ Valem para `prender`, `autenticar` e `traidor`, menos com `comando` e nas duas p
 9. `node testes/medida.mjs`: toques por caso e frases repetidas, para comparar antes e depois.
 10. `python3 testes/casa.py`, `node testes/criados.mjs` e `node testes/ladrao.mjs`: casos criados, links, torneio, passa e joga e o ladrão.
 11. `node testes/tamanho.mjs`: peso da primeira visita. `publicar.sh` para se passar do teto. Modo que só alguns usam entra com `import()`.
-12. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
+12. `python3 testes/semrede.py`: abre, joga e cria um caso com o servidor desligado.
+13. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
 
 ## Pedidos do dono, por fazer (atualizado no fim de dez/2026)
 Sem complicar, aos poucos, e sem repetir a mesma novidade toda hora.
 1. **Mais países na escola**: México, Portugal, Egito, Índia, Japão.
-2. **Monumentos**: ainda no desenho antigo, sem companhia: Salvador, Cusco, Cidade do México, Nova York, São Francisco, Toronto, Havana, Londres, Amsterdã, Reykjavik, Marrakech, Cabo, Dubai, Pequim, Tóquio, Bangkok, Singapura, Sydney e os seis imaginários.
-3. **Chegar ao 10**: ouvir o que ele achar das dez temporadas antes de acrescentar mais regras.
+2. **Chegar ao 10**: ouvir o que ele achar das dez temporadas e dos ajustes antes de acrescentar mais regras.
+3. **Do plano de 114 melhorias, ainda por fazer**: 30 (caso contado de trás para a frente), 33 (duas equipes na mesma sala), 49 (três fatos por cidade, conferidos em fonte), 53, 59, 61 e 71 (os maiores, deixados na reserva). Pela metade: 16 (falta a criança que descreve com gestos), 39 (a conversa entre duas pessoas é curta), 108 (arte por região ainda vem toda na primeira visita). Dependem dele: 60 (cidades que a família pedir) e 76 (dois aparelhos em redes diferentes).
 
 ## Outras ideias
 - Vozes.

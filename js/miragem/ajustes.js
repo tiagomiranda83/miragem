@@ -1,13 +1,11 @@
 // O jogo do jeito de cada um. Tudo o que pode ser ligado, desligado ou dosado mora aqui.
 // `regra`: muda o caso, e por isso vale o que está no aparelho de quem começou. O resto é só de quem olha.
 // O caso do dia ignora as regras daqui: ele é igual para todo mundo.
-import { guarda } from '../perfis.js?v=e21f6c10';
+import { guarda } from '../perfis.js?v=8d22237a';
 
 const L = (id, nome, dica, x = {}) => ({ id, nome, dica, padrao: true, ...x }), R = { regra: true };
 const N = (id, nome, dica, op, padrao, x = {}) => ({ id, nome, dica, op, padrao, ...x });
 const QUANTO = [['nunca', 'Nunca'], ['pouco', 'Às vezes'], ['muito', 'Sempre que der']];
-// ainda por fazer: não aparecem na tela
-const FALTA = new Set('festas'.split(' '));
 export const GRUPOS = [
   { id: 'mentira', sinal: '🤥', nome: 'Mentiras e testemunhas', itens: [
     N('mentira', 'Quanto as testemunhas mentem', '“Muito” põe mentira também em casos que não tinham.', [['nada', 'Ninguém mente'], ['pouca', 'Pouco'], ['normal', 'Normal'], ['muita', 'Muito']], 'normal', R),
@@ -25,7 +23,7 @@ export const GRUPOS = [
   ] },
   { id: 'desafio', sinal: '🎯', nome: 'Desafios no meio do caso', itens: [
     N('desafio', 'Com que frequência aparecem', 'São sempre opcionais. Acertou, ganha tempo ou a direção certa.', QUANTO, 'pouco', R),
-    L('d_sombra', 'Sombra de monumento', '', R), L('d_som', 'Música para reconhecer', 'Sempre com a descrição por escrito.', R), L('d_papel', 'Papel achado no chão', '', R), L('d_caminho', 'Direção e horas de viagem', '', R), L('d_mala', 'O que havia na mala', '', R), L('d_intruso', 'O que não é daqui', '', R),
+    L('d_sombra', 'Sombra de monumento', '', R), L('d_som', 'Música para reconhecer', 'Sempre com a descrição por escrito.', R), L('d_papel', 'Papel achado no chão', '', R), L('d_caminho', 'Direção e horas de viagem', '', R), L('d_mala', 'O que havia na mala', '', R), L('d_clima', 'Inverno aqui, verão lá', '', R), L('d_metade', 'Bilhete rasgado', '', R), L('d_intruso', 'O que não é daqui', '', R),
     L('d_cofre', 'Cofre com senha', '', R), L('d_retrato', 'Retrato falado', '', R), L('d_ordem', 'Linha do tempo', '', R), L('d_alibi', 'Álibi impossível', '', R), L('d_choque', 'Frases que não combinam', '', R), L('d_aula', 'Cacau pergunta, você ensina', '', R), L('d_prova', 'A prova que convence o juiz', '', R),
   ] },
   { id: 'equipe', sinal: '🧑‍🤝‍🧑', nome: 'Ajuda da equipe', itens: [
@@ -44,7 +42,7 @@ export const GRUPOS = [
   { id: 'honra', sinal: '🏅', nome: 'Desafios de honra', itens: [
     L('semalm', 'Jogar sem Almanaque', '', { padrao: false, regra: true }), L('semequipe', 'Jogar sem chamar a equipe', '', { padrao: false, regra: true }), L('oito', 'No máximo oito conversas por caso', '', { padrao: false, regra: true }), L('trocada', 'Temporada trocada', 'Os mesmos capítulos, cada um com uma regra diferente.', { padrao: false, regra: true }),
   ] },
-].map((g) => ({ ...g, itens: g.itens.filter((x) => !FALTA.has(x.id)) })).filter((g) => g.itens.length);
+];
 export const ITENS = GRUPOS.flatMap((g) => g.itens), PADRAO = Object.fromEntries(ITENS.map((x) => [x.id, x.padrao]));
 const REGRA = ITENS.filter((x) => x.regra).map((x) => x.id);
 const vale = (id, v) => { const x = ITENS.find((y) => y.id === id); return !!x && (x.op ? x.op.some(([k]) => k === v) : typeof v === 'boolean'); };

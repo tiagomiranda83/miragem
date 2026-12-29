@@ -1,8 +1,8 @@
 // A sala. Um aparelho é o "dono": guarda o jogo de verdade, confere as jogadas
 // e manda para cada pessoa só o que ela pode ver. Os outros são "convidados".
 // A conversa entre aparelhos é direta (WebRTC); o PeerJS só apresenta um ao outro.
-import { JOGOS } from './jogos/lista.js?v=e21f6c10';
-import { Aviso, CORES, REACOES, sorteia, seq } from './util.js?v=e21f6c10';
+import { JOGOS } from './jogos/lista.js?v=8d22237a';
+import { Aviso, CORES, REACOES, sorteia, seq } from './util.js?v=8d22237a';
 
 const PREFIXO = 'miragem-jogo-';
 const LETRAS = 'BCDFGHJKLMNPQRSTVWXZ';

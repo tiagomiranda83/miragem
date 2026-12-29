@@ -1,19 +1,19 @@
-import { JOGOS, MODOS, carregaJogo } from './jogos/lista.js?v=e21f6c10';
-import { Convidado, Dono, MAX_GENTE } from './sala.js?v=e21f6c10';
-import { desenho } from './desenhos.js?v=e21f6c10';
-import { monta } from './monta.js?v=e21f6c10';
-import { carrega, muda, painel, visual } from './aparencia.js?v=e21f6c10';
-import { LUZES, cena as cenaCidade, usaMotor } from './cenario.js?v=e21f6c10';
-import { podeGL } from './cena.js?v=e21f6c10';
-import * as trilha from './trilha.js?v=e21f6c10';
-import { musica, nivelPatente, nomeDoCaso, ondeParou, rosto, proximoCap, resumoCarreira } from './jogos/rastro.js?v=e21f6c10';
-import { ESCOLA, aulasFeitas, proximaAula } from './miragem/escola.js?v=e21f6c10';
-import { apagar, carreiraDe, chave, comecar, criar, desempacota, editar, empacota, guarda, perfilAtual, perfis, recebe, usar } from './perfis.js?v=e21f6c10';
-import { ZULMIRA } from './miragem/memoria.js?v=e21f6c10';
-import * as ajustes from './miragem/ajustes.js?v=e21f6c10';
-import { LUGAR } from './miragem/imaginario.js?v=e21f6c10';
-import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=e21f6c10';
-import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=e21f6c10';
+import { JOGOS, MODOS, carregaJogo } from './jogos/lista.js?v=8d22237a';
+import { Convidado, Dono, MAX_GENTE } from './sala.js?v=8d22237a';
+import { desenho } from './desenhos.js?v=8d22237a';
+import { monta } from './monta.js?v=8d22237a';
+import { carrega, muda, painel, visual } from './aparencia.js?v=8d22237a';
+import { LUZES, cena as cenaCidade, usaMotor } from './cenario.js?v=8d22237a';
+import { podeGL } from './cena.js?v=8d22237a';
+import * as trilha from './trilha.js?v=8d22237a';
+import { musica, nivelPatente, nomeDoCaso, ondeParou, rosto, proximoCap, resumoCarreira } from './jogos/rastro.js?v=8d22237a';
+import { ESCOLA, aulasFeitas, proximaAula } from './miragem/escola.js?v=8d22237a';
+import { apagar, carreiraDe, chave, comecar, criar, desempacota, editar, empacota, guarda, perfilAtual, perfis, recebe, usar } from './perfis.js?v=8d22237a';
+import { ZULMIRA } from './miragem/memoria.js?v=8d22237a';
+import * as ajustes from './miragem/ajustes.js?v=8d22237a';
+import { LUGAR } from './miragem/imaginario.js?v=8d22237a';
+import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=8d22237a';
+import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=8d22237a';
 
 // Quem já jogava dentro do Quintal (mesmo endereço) traz o apelido e a carreira
 try { for (const k of ['perfil', 'carreira', 'anotacoes', 'som']) if (!localStorage.getItem('miragem-' + k) && localStorage.getItem('quintal-' + k)) localStorage.setItem('miragem-' + k, localStorage.getItem('quintal-' + k)); } catch { /* navegação privada */ }
@@ -349,7 +349,7 @@ const AJ = {
 };
 // ---------- em casa e por link: criar um caso, torneio, passa e joga ----------
 let C$ = null, rasc = null, listaAberta = false, roda = [{ n: '', k: false }, { n: '', k: false }], chegouCaso = null, telaC = null;
-const casa$ = async () => (C$ ||= await import('./caseiro.js?v=e21f6c10'));
+const casa$ = async () => (C$ ||= await import('./caseiro.js?v=8d22237a'));
 const desenhaC = () => { if (sala) return; monta(app, telaC === 'editor' ? C$.editor(rasc, listaAberta) : telaC === 'passa' ? C$.passa(roda) : C$.torneio(guarda.ler('miragem-torneio'), perfil.nome)); };
 async function abreC(t) { if (!perfil && !(await pedePerfil())) return; await casa$(); telaC = t; if (t === 'editor') rasc ||= { ...C$.vazio(), ...(guarda.ler('miragem-rascunho') || {}) }; if (t === 'passa') while (roda.length < 3) roda.push({ n: '', k: false }); app.innerHTML = ''; desenhaC(); scrollTo(0, 0); }
 async function envia(titulo, texto, url) { if (navigator.share) { try { await navigator.share({ title: titulo, text: texto, url }); return; } catch (e) { if (e.name === 'AbortError') return; } } try { await navigator.clipboard.writeText(`${texto} ${url}`); avisar('Link copiado. É só colar na conversa.'); } catch { prompt('Copie o link:', url); } }
@@ -455,4 +455,6 @@ addEventListener('keydown', (ev) => {
   if (JOGOS[foto.jogo].tecla?.(contexto(false), visaoAgora(), ev.key)) ev.preventDefault();
 });
 
+// guarda o jogo no aparelho, para abrir sem internet
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || new URLSearchParams(location.search).has('sw'))) setTimeout(() => navigator.serviceWorker.register('sw.js').catch(() => { /* sem ele, só precisa de internet */ }), 2500);
 rota();

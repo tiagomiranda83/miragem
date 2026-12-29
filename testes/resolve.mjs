@@ -16,6 +16,8 @@ export function resolveDesafio(d, cid) {
     case 'papel': return so(quais(d.op, (y) => `2 × ${LUGAR[y].comida.split(',')[0]}` === d.papel.itens[0]), d);
     case 'caminho': { const l = quais(d.op, (y) => rumo(cid, y) === d.rumo); assert.equal(transporte(cid, d.op[l[0]]).h, d.h); return so(l, d); }
     case 'mala': { const M = { 'frio e gelo': /casaco|luvas|cachecol/, deserto: /cantil|areia|escuros/, 'beira de água': /chinelos|boia|protetor/, montanha: /botas|corda|agasalho/, 'mata e chuva': /repelente|capa|lanterna/, savana: /binóculo|aba larga|câmera/, 'cidade grande': /metrô|sapato|mapa/ }; return so(quais(d.pais, (p) => d.itens.every((x) => M[p].test(x))), d); }
+    case 'clima': { const sul = (y) => LUGAR[y].c[1] < 0; return so(quais(d.op, (y) => (d.mes === 'julho') === sul(y) === d.frio), d); }
+    case 'metade': return so(quais(d.op, (y) => { const n = LUGAR[y].nome.replace(/ /g, '').toLowerCase(); return n.slice(1, 3) === d.resto[0] && n.endsWith(d.resto[1]); }), d);
     case 'intruso': return so(quais(d.op, (x) => !Object.values(LUGAR[cid]).includes(x)), d);
     case 'cofre': return so(quais(d.op, (t) => { const [a, b, c] = t.split(' ').map(Number); return d.dicas.every((x) => (/dobro/.test(x) ? b === 2 * a : /mais/.test(x) ? c === a + +x.match(/\d+/)[0] : a + b + c === +x.match(/\d+/)[0])); }), d);
     case 'retrato': return so(quais(d.op, (p) => d.dicas.every((x) => FALA(p).includes(x))), d);

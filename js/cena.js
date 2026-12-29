@@ -1,8 +1,8 @@
 // Motor das cenas: ilumina em WebGL os mesmos desenhos de cenario.js. O céu, as nuvens, a água, a chuva
 // e o globo dos voos são calculados aqui. Quem não tem WebGL 2 (ou escolhe "Leves") vê a cena em SVG.
-import { clima, ehNoite, partes } from './cenario.js?v=e21f6c10';
-import { LUGAR } from './miragem/imaginario.js?v=e21f6c10';
-import { TERRA, absoluto, volta } from './dados/mapa.js?v=e21f6c10';
+import { clima, ehNoite, partes } from './cenario.js?v=8d22237a';
+import { LUGAR } from './miragem/imaginario.js?v=8d22237a';
+import { TERRA, absoluto, volta } from './dados/mapa.js?v=8d22237a';
 
 const menosMov = matchMedia('(prefers-reduced-motion: reduce)'), calmo = { get matches() { return menosMov.matches || document.documentElement.classList.contains('calmo'); } };
 let gl = null, tela = null, prog = {}, ruido = null, mundo = null, escala = 1, lentos = 0, ultimo = 0, quebrou = false, sofre = 0, semDesistir = false;
@@ -193,14 +193,16 @@ function desenhaVoo(el, m, agora, dt) {
   x.font = `700 ${15 * un1}px Figtree, sans-serif`; x.textAlign = 'center'; for (const [v, nome] of [[A, LUGAR[de].nome], [B, LUGAR[para].nome]]) { const s = proj(v.map((z) => z * 1.004)); if (!s[2]) continue; x.beginPath(); x.fillStyle = '#fff'; x.arc(s[0], s[1], 4.5 * un1, 0, 7); x.fill(); x.beginPath(); x.strokeStyle = 'rgba(255,255,255,.6)'; x.lineWidth = 1.5 * un1; x.arc(s[0], s[1], (7 + ((agora / 60) % 14)) * un1, 0, 7); x.stroke(); x.strokeStyle = 'rgba(10,14,40,.85)'; x.lineWidth = 4 * un1; x.lineJoin = 'round'; x.strokeText(nome, s[0], s[1] + 24 * un1); x.fillText(nome, s[0], s[1] + 24 * un1); }
   const s = ponta(t), s2 = ponta(Math.min(1, t + 0.012)), s0 = ponta(Math.max(0, t - 0.012)); x.save(); x.translate(s[0], s[1]); x.rotate(Math.atan2(s2[1] - s0[1], s2[0] - s0[0])); x.scale(un1 * 1.25, un1 * 1.25); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 8; x.fillStyle = '#fff'; x.fill(new Path2D('M16 0Q14-2.600 8-2.600L1-2.600L-6-14H-10L-6-2.600L-12-2.200L-15.500-7H-18L-16 0L-18 7H-15.500L-12 2.200L-6 2.600L-10 14H-6L1 2.600L8 2.600Q14 2.600 16 0z')); x.restore(); return true;
 }
+// sem ninguém mexendo por 45 segundos, a paisagem anda devagar e a bateria agradece
+let tocado = 0; for (const e of ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart']) if (typeof addEventListener === 'function') addEventListener(e, () => { tocado = performance.now(); }, { passive: true });
 function quadro(agora) {
   if (quebrou && !vivas.length) return; requestAnimationFrame(quadro); if (document.hidden || gl.isContextLost()) return;
-  const pas = agora - ultimo; if (pas < 24) return; const dt = Math.min(0.1, pas / 1000); ultimo = agora; let fez = false, mexe = false;
+  const pas = agora - ultimo, descansa = agora - tocado > 45000 && !vivas[0]?.dataset.voo; if (pas < (descansa ? 400 : 24)) return; const dt = Math.min(0.1, pas / 1000); ultimo = agora; let fez = false, mexe = false;
   for (const el of [...vivas]) {
     let m = mem.get(el); if (!m) { const cv = el.querySelector('canvas'); m = { cv, cx: cv.getContext('2d'), sv: el.querySelector('.vivoC'), sb: el.querySelector('.acesoC') }; mem.set(el, m); }
     try { const ok = el.dataset.voo ? desenhaVoo(el, m, agora, dt) : desenhaCena(el, m, agora, dt); if (ok) { fez = true; mexe ||= !calmo.matches; if (!m.ja) { m.ja = true; el.classList.add('pronta'); } } } catch (e) { console.error(e); quebrou = true; }
   }
   // aparelho lento: primeiro menos pontos, sem perder o movimento
-  if (fez && mexe) { lentos = lentos * 0.92 + pas * 0.08; if (lentos > 46 && escala > 0.36) { escala *= 0.8; lentos = 30; } else if (lentos > 120 && escala <= 0.36 && ++sofre > 90 && !semDesistir) { quebrou = true; dispatchEvent(new Event('cenas-leves')); } else if (lentos < 27 && lentos > 1 && escala < 1) escala = Math.min(1, escala * 1.004); }
+  if (fez && mexe && !descansa && pas < 380) { lentos = lentos * 0.92 + pas * 0.08; if (lentos > 46 && escala > 0.36) { escala *= 0.8; lentos = 30; } else if (lentos > 120 && escala <= 0.36 && ++sofre > 90 && !semDesistir) { quebrou = true; dispatchEvent(new Event('cenas-leves')); } else if (lentos < 27 && lentos > 1 && escala < 1) escala = Math.min(1, escala * 1.004); }
 }
 export const forcaEscala = (x) => { escala = x; semDesistir = true; };

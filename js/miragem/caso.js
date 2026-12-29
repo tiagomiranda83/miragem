@@ -13,11 +13,11 @@
 //   caca      na terceira conversa na mesma cidade, a caçadora de recompensas alcança você
 //   comando   a recruta viaja e já chega conversando com duas pessoas
 //   anonimo   um bilhete ao contrário diz o caminho; em "armadilha", diz o caminho errado
-import { semAcento, seq } from '../util.js?v=e21f6c10';
-import { IMAGINARIAS, LUGAR } from './imaginario.js?v=e21f6c10';
-import { DIFICIL, REGIOES, cidadesDe, transporte } from './mundo.js?v=e21f6c10';
-import { DOLUGAR, ESTRANHO } from './objetos.js?v=e21f6c10';
-import { FATO, FRASE, ONDE } from './falas.js?v=e21f6c10';
+import { semAcento, seq } from '../util.js?v=8d22237a';
+import { IMAGINARIAS, LUGAR } from './imaginario.js?v=8d22237a';
+import { DIFICIL, REGIOES, cidadesDe, transporte } from './mundo.js?v=8d22237a';
+import { DOLUGAR, ESTRANHO } from './objetos.js?v=8d22237a';
+import { FATO, FRASE, ONDE } from './falas.js?v=8d22237a';
 export { FATO, FRASE, ONDE };
 
 export const TRACOS = {

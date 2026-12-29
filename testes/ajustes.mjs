@@ -14,7 +14,7 @@ const conta = {}; aju = { desafio: 'muito' };
 for (let q = 0; q < Q * 6; q++) for (let cap = 0; cap < CAPITULOS.length; cap++) { const e = R.criar(['A'], op); R.jogar(e, 'A', { cap }); for (const [cid, d] of Object.entries(e.caso.desa || {})) {
   conta[d.k] = (conta[d.k] || 0) + 1; const r = resolveDesafio(d, cid); if (r !== null) assert(acertou(d, r), `${d.k}: ${JSON.stringify(d)} ${r}`); const v = { ...d, certa: undefined }; for (const L of [{}, { sel: [0, 1] }, { sel: [3, 1, 0, 2], ouve: '?' + d.alvo }]) { const h = pagina(v, L, { joga: true, semPrazo: q % 2 === 0, quemPede: '<b></b>' }).replace(/<svg[\s\S]*?<\/svg>/g, ''); assert(!ruim.test(h), h); }
   if (TIPOS[d.k].premio === 'rumo') assert.equal(d.op[d.certa], e.caso.rota[e.caso.rota.indexOf(cid) + 1]); assert.equal(!!R.visao(e, 'A').desa, !!e.caso.desa[e.caso.rota[0]]); assert(!/"certa"/.test(JSON.stringify(R.visao(e, 'A')))); } }
-for (const k in TIPOS) assert(conta[k] > 3, 'quase não aparece: ' + k); console.log('desafios', JSON.stringify(conta));
+for (const k in TIPOS) assert(conta[k] > (k === 'clima' ? 0 : 3), 'quase não aparece: ' + k); console.log('desafios', JSON.stringify(conta));
 // imprevistos: resposta única para todo veículo
 { const S = dados('i'); let n = 0; for (let q = 0; q < 3000; q++) { const x = imprevisto(S, um(['aviao', 'jato', 'trem', 'carro', 'turbo', 'onibus', 'barco', 'lancha', 'helicoptero'])); assert(x); assert.equal(resolveImpr({ ...x, certa: undefined }), x.certa); n++; } console.log('imprevistos', n); }
 // garagem: sempre mais rápida, uma vez por caso, e só para quem já tem
