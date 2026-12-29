@@ -13,12 +13,12 @@
 //   caca      na terceira conversa na mesma cidade, a caçadora de recompensas alcança você
 //   comando   a recruta viaja e já chega conversando com duas pessoas
 //   anonimo   um bilhete ao contrário diz o caminho; em "armadilha", diz o caminho errado
-import { semAcento, seq } from '../util.js?v=de2467c3';
-import { IMAGINARIAS, LUGAR } from './imaginario.js?v=de2467c3';
-import { DIFICIL, REGIOES, cidadesDe, transporte } from './mundo.js?v=de2467c3';
-import { DOLUGAR, ESTRANHO } from './objetos.js?v=de2467c3';
-import { FATO, FRASE, ONDE } from './falas.js?v=de2467c3';
-import { OLHO, TRACOS } from './tracos.js?v=de2467c3';
+import { semAcento, seq } from '../util.js?v=222dd864';
+import { IMAGINARIAS, LUGAR } from './imaginario.js?v=222dd864';
+import { DIFICIL, REGIOES, cidadesDe, transporte } from './mundo.js?v=222dd864';
+import { DOLUGAR, ESTRANHO } from './objetos.js?v=222dd864';
+import { FATO, FRASE, ONDE } from './falas.js?v=222dd864';
+import { OLHO, TRACOS } from './tracos.js?v=222dd864';
 export { FATO, FRASE, ONDE, TRACOS };
 
 export const AT = Object.keys(TRACOS), AT4 = AT.slice(0, 4); const VA = AT.map((k) => Object.keys(TRACOS[k].v));

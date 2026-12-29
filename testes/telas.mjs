@@ -3,7 +3,7 @@
 import { CAPITULOS, HISTORIA, PEDIDOS } from '../js/miragem/campanha.js'; import { ESCOLA } from '../js/miragem/escola.js'; import { EQUIPE } from '../js/miragem/equipe.js'; import { HQ, NA_HQ } from '../js/miragem/quadrinhos.js'; import { ELENCO } from '../js/miragem/arte.js'; import { LUGAR } from '../js/miragem/imaginario.js'; import { ESTILOS } from '../js/trilha.js';
 import assert from 'node:assert';
 let car; globalThis.localStorage = { getItem: (k) => (/carreira/.test(k) ? JSON.stringify(car) : k === 'miragem-perfis' ? '[{"id":"aaaaaaaaaa","nome":"A","avatar":"🐼"}]' : null), setItem() {}, removeItem() {} }; globalThis.sessionStorage = { getItem: () => 'aaaaaaaaaa', setItem() {}, removeItem() {} };
-const { default: R, musica, chegaResto } = await import('../js/jogos/rastro.js'); await chegaResto();
+const { default: R, musica, chegaResto } = await import('../js/jogos/rastro.js'); await chegaResto(); for (const f of ['tecla', 'desenhar', 'terminou', 'denovo', 'bot', 'visao', 'jogar']) assert.equal(typeof R[f], 'function', 'sumiu: ' + f);
 const Q = +process.argv[2] || 3, op = { tipo: 'campanha', modo: 'juntos', ordem: 'todos', memo: 'agencia', nivel: 'medio' }, vistos = {}; let telas = 0;
 const est = Object.fromEntries(CAPITULOS.slice(0, -1).map((c) => [c.id, 2]));
 car = { casos: 30, est, equipe: { cacau: 12, taina: 11, bento: 3 }, presos: [1, 13], selos: ['paris'], leis: ['selene'], escola: {} };

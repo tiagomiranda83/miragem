@@ -1,34 +1,34 @@
-import { NIVEL, acaso, erro, esc, inteiro, jm, seq, sorteia } from '../util.js?v=de2467c3';
-import { FRONTEIRAS, TERRA, ponto } from '../dados/mapa.js?v=de2467c3';
-import { CALMAS, ESTILO_FUGA, EVENTOS, FUGAS, cena as cenaCidade, clima, retrato, trajeto, voo as globo } from '../cenario.js?v=de2467c3';
-import { IMAGINARIAS, LUGAR, TODAS } from '../miragem/imaginario.js?v=de2467c3';
-import { AGENCIA, AT4, ESCALA, FRASE, GANGUE, INICIO, LUGARES, MAIS, MANIAS, MORSE, PECA, TECLAS, TRACOS, andar, assuntos, chega, conversa, custo, dados, destinos, direto, doRival, dorme, fechado, gerar, gira, horaDe, letras, novoTime, parecido, pego, perdido, quando, repara, tipoDe, voo } from '../miragem/caso.js?v=de2467c3';
-import { DIFICIL, MODO, REGIOES, bandeira, cidadesDe, terraDe, transporte } from '../miragem/mundo.js?v=de2467c3';
-import { BRIGA, POOL, CAPITULOS, EM_BREVE, HISTORIA, OBJ, PEDIDOS, REGRAS, RIVAIS, TEMPORADAS, abertoAte, arruma, avulso, doDia, idDe, posicao, proximoCap } from '../miragem/campanha.js?v=de2467c3';
-import { ESCOLA, PAISES, aulasFeitas, conselho, proximaAula } from '../miragem/escola.js?v=de2467c3';
-import { EQUIPE, RECRUTA_EM, chamadas, cresce, liberados, membro, patenteDe, proximaPatente } from '../miragem/equipe.js?v=de2467c3';
-import { HQ, NA_HQ } from '../miragem/quadrinhos.js?v=de2467c3';
-import { DOLUGAR, ESTRANHO, OBJETOS, camada } from '../miragem/objetos.js?v=de2467c3';
-import { resmunga } from '../trilha.js?v=de2467c3';
-import { guarda as cofre } from '../perfis.js?v=de2467c3';
-import { ELENCO, casa, iconeAba, ilha, peca, testemunha } from '../miragem/arte.js?v=de2467c3';
-import { abre, cartao, dito as jeito, faz, sal } from '../miragem/falas.js?v=de2467c3';
-import { chegamDitos, dizTraco, ficha } from '../miragem/tracos.js?v=de2467c3';
-import * as ajustes from '../miragem/ajustes.js?v=de2467c3';
-import { GARAGEM, garagemDe, horasCom, imprevisto, paginaImprevisto, veiculo } from '../miragem/viagem.js?v=de2467c3';
-import { HORAS, TIPOS, acertou, pagina as paginaDesafio, quantos, semeia } from '../miragem/desafios.js?v=de2467c3';
-import { CARINHO, CENAS, DESCULPA, DIARIO, DICIONARIO, EPILOGO, GUARDADOS, MEDALHAS, REENCONTRO, conversaDe, etiqueta, livro, miudezas, novas, numeros, postal, subtitulo, trunfoDe } from '../miragem/memoria.js?v=de2467c3';
-import { dizEstacao, enfeite, festaDe, tempoReal } from '../miragem/calendario.js?v=de2467c3';
-import { km } from '../dados/mapa.js?v=de2467c3';
-import { SABE, TEMA, abreSo, aponta, aprendeu, dica, domina, explica, leia, significado } from '../miragem/ajudas.js?v=de2467c3';
-import { formatoDe, frenteAFrente, mensagens, palco, vitrine } from '../miragem/conversa.js?v=de2467c3';
+import { NIVEL, acaso, erro, esc, inteiro, jm, seq, sorteia } from '../util.js?v=222dd864';
+import { FRONTEIRAS, TERRA, ponto } from '../dados/mapa.js?v=222dd864';
+import { CALMAS, ESTILO_FUGA, EVENTOS, FUGAS, cena as cenaCidade, clima, retrato, trajeto, voo as globo } from '../cenario.js?v=222dd864';
+import { IMAGINARIAS, LUGAR, TODAS } from '../miragem/imaginario.js?v=222dd864';
+import { AGENCIA, AT4, ESCALA, FRASE, GANGUE, INICIO, LUGARES, MAIS, MANIAS, MORSE, PECA, TECLAS, TRACOS, andar, assuntos, chega, conversa, custo, dados, destinos, direto, doRival, dorme, fechado, gerar, gira, horaDe, letras, novoTime, parecido, pego, perdido, quando, repara, tipoDe, voo } from '../miragem/caso.js?v=222dd864';
+import { DIFICIL, MODO, REGIOES, bandeira, cidadesDe, terraDe, transporte } from '../miragem/mundo.js?v=222dd864';
+import { BRIGA, POOL, CAPITULOS, EM_BREVE, HISTORIA, OBJ, PEDIDOS, REGRAS, RIVAIS, TEMPORADAS, abertoAte, arruma, avulso, doDia, idDe, posicao, proximoCap } from '../miragem/campanha.js?v=222dd864';
+import { ESCOLA, PAISES, aulasFeitas, conselho, proximaAula } from '../miragem/escola.js?v=222dd864';
+import { EQUIPE, RECRUTA_EM, chamadas, cresce, liberados, membro, patenteDe, proximaPatente } from '../miragem/equipe.js?v=222dd864';
+import { HQ, NA_HQ } from '../miragem/quadrinhos.js?v=222dd864';
+import { DOLUGAR, ESTRANHO, OBJETOS, camada } from '../miragem/objetos.js?v=222dd864';
+import { resmunga } from '../trilha.js?v=222dd864';
+import { guarda as cofre } from '../perfis.js?v=222dd864';
+import { ELENCO, casa, iconeAba, ilha, peca, testemunha } from '../miragem/arte.js?v=222dd864';
+import { abre, cartao, dito as jeito, faz, sal } from '../miragem/falas.js?v=222dd864';
+import { chegamDitos, dizTraco, ficha } from '../miragem/tracos.js?v=222dd864';
+import * as ajustes from '../miragem/ajustes.js?v=222dd864';
+import { GARAGEM, garagemDe, horasCom, imprevisto, paginaImprevisto, veiculo } from '../miragem/viagem.js?v=222dd864';
+import { HORAS, TIPOS, acertou, pagina as paginaDesafio, quantos, semeia } from '../miragem/desafios.js?v=222dd864';
+import { CARINHO, CENAS, DESCULPA, DIARIO, DICIONARIO, EPILOGO, GUARDADOS, MEDALHAS, REENCONTRO, conversaDe, etiqueta, livro, miudezas, novas, numeros, postal, subtitulo, trunfoDe } from '../miragem/memoria.js?v=222dd864';
+import { dizEstacao, enfeite, festaDe, tempoReal } from '../miragem/calendario.js?v=222dd864';
+import { km } from '../dados/mapa.js?v=222dd864';
+import { SABE, TEMA, abreSo, aponta, aprendeu, dica, domina, explica, leia, significado } from '../miragem/ajudas.js?v=222dd864';
+import { formatoDe, frenteAFrente, mensagens, palco, vitrine } from '../miragem/conversa.js?v=222dd864';
 
 // Rastro da Miragem: campanha de detetive em temporadas, caso do dia e casos sem fim.
 // As regras dos casos ficam em miragem/caso.js; a história, em miragem/campanha.js.
 export { GANGUE, TRACOS, proximoCap };
 // frases e bichos chegam depois da primeira tela, sem ninguém esperar por eles
 let passa = () => '', quemPassa = () => null;
-export const chegaResto = () => Promise.all([chegamDitos(), import('../miragem/bichos.js?v=de2467c3').then((m) => { ({ passa, quemPassa } = m); }).catch(() => { /* enfeite: o jogo segue sem */ })]);
+export const chegaResto = () => Promise.all([chegamDitos(), import('../miragem/bichos.js?v=222dd864').then((m) => { ({ passa, quemPassa } = m); }).catch(() => { /* enfeite: o jogo segue sem */ })]);
 const FICHAS = { prender: TRACOS, autenticar: PECA, traidor: ESCALA };
 const quem = (c) => (c.obj === 'prender' ? GANGUE : c.cat);
 const FIM = { ok: { prender: 'Caso resolvido!', autenticar: 'Peça recuperada!', reunir: 'Coleção completa!', traidor: 'Traidor descoberto!' }, errado: 'Escolha errada: o caso escapou!', prazo: 'O prazo acabou!' };
@@ -357,7 +357,13 @@ export default {
       <div class="corpoR" data-novo="${aba}">${['mapa', 'almanaque'].includes(aba) ? pistaNaMao(v, ctx) : ''}${corpo}</div>${aba === 'cidade' ? fichaDoCaso(v) : ''}</div></div>
       ${v.outros ? `<p class="dica">${v.js.map((p) => `${esc(ctx.nome(p, true))}: ${v.outros[p]}`).join('. ')}</p>` : v.ult && v.js.length > 1 ? `<p class="dica">${esc(ctx.nome(v.ult.pid))} ${v.ult.voo ? `escolheu ir para ${LUGAR[v.ult.voo].nome}` : v.ult.par ? `mandou Téo para ${LUGAR[v.ult.par].nome}` : `escolheu ${(v.obj === 'prender' ? GANGUE : AGENCIA)[v.ult.m].nome}`}.</p>` : ''}</div>`;
   },
-  acoes: {
+  tecla(ctx, v, k) {
+    if (v.fase !== 'caso') return false; const serve = (b) => b.offsetParent && !b.disabled && b.getAttribute('aria-disabled') !== 'true', D = document;
+    if (/^[1-9]$/.test(k)) { const g = ['.indaga:not(.depois) button', '.desafioF :is(.opD, .rostosD) button:not(.ouveD)', '.lugares button', '.voos .vooL > button:first-child', '.ganguE button'].map((q) => [...D.querySelectorAll(`.corpoR ${q}`)].filter(serve)).find((l) => l.length); g?.[k - 1]?.click(); return !!g?.[k - 1]; }
+    if (k === 'ArrowLeft' || k === 'ArrowRight') { const l = [...D.querySelectorAll('.abasR button')], i = l.findIndex((b) => b.getAttribute('aria-selected') === 'true'); l[(i + (k === 'ArrowRight' ? 1 : l.length - 1)) % l.length]?.click(); return true; }
+    if (k === 'Escape' || k === 'Enter') { const b = [...D.querySelectorAll(k === 'Escape' ? '.pulaB, [data-k=volta], [data-k=fica]' : '.pulaB, [data-k=comeca], [data-k=hq]')].find(serve); if (k === 'Enter' && D.activeElement?.closest?.('button')) return false; b?.click(); return !!b; }
+    return false;
+  },  acoes: {
     ajuda(ctx) { ctx.local.ajuda = !ctx.local.ajuda; ctx.redesenhar(); },
     comeca(ctx) { ctx.local.viu = true; ctx.redesenhar(); },
     hq(ctx) { ctx.local.hq = true; ctx.local.rehq = false; ctx.redesenhar(); },

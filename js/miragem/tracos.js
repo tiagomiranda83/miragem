@@ -23,6 +23,6 @@ export const TRACOS = {
 // de cada lugar, no que se repara mais: o barbeiro olha o cabelo; a feirante sente o cheiro. Na ordem de LUGARES
 export const OLHO = ['sapato marca', 'voz paixao', 'gosto cheiro', 'paixao marca', 'companhia medo', 'cheiro marca', 'companhia medo', 'gosto sapato', 'mania veiculo', 'voz mania', 'paixao medo', 'gosto companhia', 'paixao mania', 'cheiro gosto', 'gosto mania', 'voz medo', 'voz paixao', 'cabelo cheiro', 'mania sapato', 'veiculo companhia', 'marca voz', 'voz marca', 'paixao mania', 'sapato marca', 'companhia medo', 'veiculo cheiro', 'veiculo medo', 'paixao marca', 'sapato medo', 'companhia veiculo', 'sapato companhia'].map((x) => x.split(' '));
 let DITOS = {}, vindo = null;
-export const chegamDitos = () => (vindo ||= import('./ditos.js?v=de2467c3').then((m) => { DITOS = m.DITOS; }).catch(() => { vindo = null; /* sem internet: por ora, fica a ficha */ }));
+export const chegamDitos = () => (vindo ||= import('./ditos.js?v=222dd864').then((m) => { DITOS = m.DITOS; }).catch(() => { vindo = null; /* sem internet: por ora, fica a ficha */ }));
 export const ficha = (a, v) => TRACOS[a]?.v[v] ?? v; // como aparece na ficha do suspeito
 export const dizTraco = (a, v, n) => { const l = DITOS[a]?.[v]; if (!l) chegamDitos(); return l ? l[n % l.length] : `reparei bem: ${ficha(a, v)}`; };

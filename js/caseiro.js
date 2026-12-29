@@ -1,11 +1,11 @@
 // Em casa e por link: criar um caso, torneio de cinco casos e o passa e joga. Só é baixado quando alguém abre.
 // Tudo o que chega por link passa por `limpo` e `confere`: só entra o que tem a forma certa.
-import { esc } from './util.js?v=de2467c3';
-import { LUGAR } from './miragem/imaginario.js?v=de2467c3';
-import { REGIOES, cidadesDe } from './miragem/mundo.js?v=de2467c3';
-import { GANGUE, dados, distinta } from './miragem/caso.js?v=de2467c3';
-import { BRIGA, REGRAS } from './miragem/campanha.js?v=de2467c3';
-import { retrato } from './cenario.js?v=de2467c3';
+import { esc } from './util.js?v=222dd864';
+import { LUGAR } from './miragem/imaginario.js?v=222dd864';
+import { REGIOES, cidadesDe } from './miragem/mundo.js?v=222dd864';
+import { GANGUE, dados, distinta } from './miragem/caso.js?v=222dd864';
+import { BRIGA, REGRAS } from './miragem/campanha.js?v=222dd864';
+import { retrato } from './cenario.js?v=222dd864';
 
 const limpo = (t, n) => String(t ?? '').replace(/[<>&"`\u0000-\u001f]/g, '').trim().slice(0, n);
 const codigo = (o) => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');

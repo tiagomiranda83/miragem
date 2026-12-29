@@ -173,7 +173,8 @@ Valem para `prender`, `autenticar` e `traidor`, menos com `comando` e nas duas p
 ## Telas
 - A página do caso nunca rola: cena em cima, painel no meio com rolagem própria, abas embaixo. Cidade e Viajar devem caber inteiras num celular de 390x740. Cena vira faixa fina fora da aba Cidade.
 - Altura da tela: use sempre `var(--alt)`, nunca `100dvh`. Em tela cheia o celular reserva uma faixa para a câmera, e `--alt` já desconta. Para testar, `Emulation.setSafeAreaInsetsOverride` com 35 no alto, em 384x853.
-- Na aba Cidade os três lugares crescem até ocupar o painel; com menos de 365 px de altura, ficam lado a lado (`@container corpo`).
+- Na aba Cidade os três lugares crescem até ocupar o painel; com menos de 500 px de altura num celular, ficam lado a lado (`@container corpo`).
+- Na conversa, **os assuntos nunca saem da tela** no celular: quem cede é a conversa (rola por dentro) e a paisagem, que encolhe. Confira em 384x712, que é o celular do dono dentro do aplicativo do Google, e em 384x853 em tela cheia.
 - Celular e tablet em pé: uma coluna. Tablet deitado e computador (900 px ou mais, mais largo que alto): cena em `.ladoA`, abas e página em `.ladoB`, cada uma com sua rolagem.
 
 ## Movimento
