@@ -1,5 +1,5 @@
-@font-face { font-family: 'Bricolage'; src: url('../vendor/titulo.woff2?v=bbb2d95b') format('woff2'); font-weight: 200 800; font-display: swap; }
-@font-face { font-family: 'Figtree'; src: url('../vendor/texto.woff2?v=bbb2d95b') format('woff2'); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: 'Bricolage'; src: url('../vendor/titulo.woff2?v=d1ea0812') format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url('../vendor/texto.woff2?v=d1ea0812') format('woff2'); font-weight: 300 900; font-display: swap; }
 :root { --alt: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); --piso: #174652; --piso2: #103843; --luz: #335b66; --texto: #f8f4ea; --papel: #fffdf8; --tinta: #12323c; --sol: #ffb977; --sol2: #ae8b63; --status: #ffc48c; --borda: #cbd1cf; --fraco: #eeefeb; --sombra: rgba(0,0,0,.34); --lado: min(94vw, 560px, 76vh); --r: 14px; }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none; }
@@ -701,3 +701,5 @@ html.contraste { --borda: var(--tinta); --papel: #fff; --tinta: #14101c; --fraco
 /* clicou, seguiu: o avião atravessa o próprio mapa */
 .rapidoV { animation-duration: .62s; } .indoV { pointer-events: none; } .indoV .vooL:not(.escolhidoV) { opacity: .4; } .escolhidoV > button:first-child { box-shadow: inset 0 0 0 3px var(--sol2); }
 @media (prefers-reduced-motion: reduce) { .plantaoP, .novaP, .ledP, .olhosP, .faixaP, .cenaVP .cenaVe { animation: none !important; } } html.calmo :is(.novaP, .ledP, .olhosP, .faixaP) { animation: none !important; }
+/* tablet deitado estreito: o nome do lugar vale mais do que o desenho */
+@media (min-width: 900px) and (max-width: 1240px) and (min-aspect-ratio: 1/1) { .mini :is(.casaL, .cenaVe) { display: none; } .mini button { flex-direction: column; gap: 1px; padding: 5px 4px; } .mini .txtV { justify-items: center; text-align: center; } .mini .olhosL { justify-content: center; } }

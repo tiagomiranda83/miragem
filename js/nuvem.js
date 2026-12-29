@@ -1,8 +1,8 @@
 // Progresso na nuvem, para quem quiser. Cada perfil guardado tem um código comprido e secreto: quem tem o
 // código lê e escreve aquele perfil, e ninguém consegue listar os outros. Não há conta, senha nem e-mail.
 // Dois aparelhos com o mesmo perfil nunca se apagam: antes de mandar, junta o melhor dos dois.
-import { NUVEM } from './endereco.js?v=bbb2d95b';
-import { desempacota, empacota, marca, perfis, recebe, salvosDe } from './perfis.js?v=bbb2d95b';
+import { NUVEM } from './endereco.js?v=d1ea0812';
+import { desempacota, empacota, marca, perfis, recebe, salvosDe } from './perfis.js?v=d1ea0812';
 
 const LETRAS = 'abcdefghijkmnpqrstuvwxyz23456789', novoCodigo = () => [...crypto.getRandomValues(new Uint8Array(26))].map((b) => LETRAS[b % 32]).join('');
 export const codigoBom = (c) => /^[a-km-np-z2-9]{26}$/.test(c || '');

@@ -2,12 +2,12 @@
 // flagrantes de esquina. E os vestígios: um lugar sem ninguém, com uma prova.
 // Duas regras valem para tudo daqui: **nunca mente** e **nunca resolve sozinho** (sempre sobram pelo menos duas saídas).
 // Chega depois da abertura, junto com as frases (`chegaResto`).
-import { semAcento } from '../util.js?v=bbb2d95b';
-import { ponto } from '../dados/mapa.js?v=bbb2d95b';
-import { LUGAR } from './imaginario.js?v=bbb2d95b';
-import { MODO, transporte } from './mundo.js?v=bbb2d95b';
-import { ESCALA, GANGUE, INICIO, LUGARES, PECA, TRACOS, assuntos, letras, quando } from './caso.js?v=bbb2d95b';
-import { sal } from './falas.js?v=bbb2d95b';
+import { semAcento } from '../util.js?v=d1ea0812';
+import { ponto } from '../dados/mapa.js?v=d1ea0812';
+import { LUGAR } from './imaginario.js?v=d1ea0812';
+import { MODO, transporte } from './mundo.js?v=d1ea0812';
+import { ESCALA, GANGUE, INICIO, LUGARES, PECA, TRACOS, assuntos, letras, quando } from './caso.js?v=d1ea0812';
+import { sal } from './falas.js?v=d1ea0812';
 
 export const FONTES = ['policia', 'agente', 'tv', 'ladrao', 'malandro'];
 const maiu = (s) => s[0].toUpperCase() + s.slice(1), FICHA = (obj) => ({ prender: TRACOS, autenticar: PECA, traidor: ESCALA })[obj], valores = (F, a) => (Array.isArray(F[a].v) ? F[a].v : Object.keys(F[a].v));
