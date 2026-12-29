@@ -1,6 +1,6 @@
 // joga a campanha inteira usando só o que aparece na tela
 import R, { GANGUE } from '../js/jogos/rastro.js'; import assert from 'node:assert';
-import { LUGAR } from '../js/miragem/imaginario.js'; import { FRASE, FATO, ONDE, AGENCIA, gira, letras, quando, dados, voo } from '../js/miragem/caso.js'; import { CAPITULOS, PEDIDOS, arruma, avulso, proximoCap, abertoAte } from '../js/miragem/campanha.js'; import { ESTRANHO } from '../js/miragem/objetos.js'; import { semAcento } from '../js/util.js'; import { EQUIPE } from '../js/miragem/equipe.js'; import { ESCOLA, conselho } from '../js/miragem/escola.js';
+import { LUGAR } from '../js/miragem/imaginario.js'; import { FRASE, FATO, ONDE, AGENCIA, gira, letras, quando, dados, voo } from '../js/miragem/caso.js'; import { CAPITULOS, PEDIDOS, arruma, avulso, proximoCap, abertoAte } from '../js/miragem/campanha.js'; import { ESTRANHO } from '../js/miragem/objetos.js'; import { todas } from '../js/miragem/falas.js'; import { semAcento } from '../js/util.js'; import { EQUIPE } from '../js/miragem/equipe.js'; import { ESCOLA, conselho } from '../js/miragem/escola.js';
 const Q = +process.argv[2] || 300; let maior = 0;
 const conta = (t) => { let m; if ((m = t.match(/^(\d+) − (\d+)$/))) return m[1] - m[2]; if ((m = t.match(/^(\d+) ÷ 3$/))) return m[1] / 3; if ((m = t.match(/raiz quadrada de (\d+)/))) return Math.sqrt(+m[1]); if ((m = t.match(/metade de (\d+)/))) return m[1] / 2; throw t; };
 const abre = (c, ops) => { const r = c.t === 'cesar' ? gira(c.txt, -conta(c.conta)) : c.t === 'espelho' ? [...c.txt].reverse().join('') : null; const l = ops.filter((x) => { const n = semAcento(LUGAR[x].nome); return r ? n === r : n.replace(/[AEIOU]/g, '_') === c.txt; }); assert.equal(l.length, 1, JSON.stringify([c, ops])); return l[0]; };
@@ -16,7 +16,7 @@ export function joga(e, novato, erra = 0) {
 function decide(v, mem) {
   const ops = v.voos.map(([x]) => x), h = v.t % 24, livres = [0, 1, 2].filter((i) => !v.visto.includes(i) && !v.fechado.includes(i));
   if (v.obj === 'reunir') {
-    const nos = [...ops, v.cid]; mem.alvos ||= v.cartas.map((c) => (c.cif ? abre(c.cif, nos) : (() => { const l = nos.filter((x) => Object.values(ONDE).some((f) => f(LUGAR[x]) === c.txt)); assert.equal(l.length, 1); return l[0]; })()));
+    const nos = [...ops, v.cid]; mem.alvos ||= v.cartas.map((c) => (c.cif ? abre(c.cif, nos) : (() => { const l = nos.filter((x) => Object.values(ONDE).some((f) => todas(f, LUGAR[x]).includes(c.txt))); assert.equal(l.length, 1); return l[0]; })()));
     const levou = new Set(v.hugo?.levou || []), falta = mem.alvos.filter((x) => !v.itens.includes(x) && !levou.has(x) && x !== v.par?.cid), aqui = v.notas.filter((n) => n.cid === v.cid && !n.par);
     if (falta.includes(v.cid)) { const d = aqui.find((n) => n.em !== undefined); return { inv: d ? v.lug.indexOf(d.em) : livres[0] }; }
     if (v.par && !v.par.em && falta.length > 1) { const x = [...falta].sort((a, b) => v.voos.find(([y]) => y === b)[1] - v.voos.find(([y]) => y === a)[1])[0]; if (ops.includes(x) && x !== v.par.cid) return { manda: ops.indexOf(x) }; }
@@ -27,7 +27,7 @@ function decide(v, mem) {
   }
   if (v.olho && !v.olho.ok && !(mem.erra && Math.random() < 0.5)) return { olha: v.olho.l.findIndex((x) => ESTRANHO.includes(x)) };
   // pistas de quem é. A tinta some? Quem joga lembra do que leu
-  const certo = (n) => Object.entries(FATO).some(([d, f]) => (d !== 'brio' || LUGAR[n.cid].brio) && f(LUGAR[n.cid]) === n.fato), hon = (n) => !n.fato || n.selo === true || (v.reg.includes('avesso') ? !certo(n) || v.notas.some((x) => x.cid === n.cid && x.dois) : certo(n));
+  const certo = (n) => Object.entries(FATO).some(([d, f]) => (d !== 'brio' || LUGAR[n.cid].brio) && todas(f, LUGAR[n.cid]).includes(n.fato)), hon = (n) => !n.fato || n.selo === true || (v.reg.includes('avesso') ? !certo(n) || v.notas.some((x) => x.cid === n.cid && x.dois) : certo(n));
   v.notas.forEach((n, i) => { if (n.a) mem.tr[i] = n; }); const lidas = v.notas.map((n, i) => (n.sumiu ? { ...n, ...mem.tr[i], sumiu: false } : n)), notas = lidas.filter(hon), per = notas.filter((n) => n.peruca).map((n) => n.peruca), tr = notas.filter((n) => n.a && !(n.a === 'cabelo' && per.includes(n.v))), fichas = v.obj === 'prender' ? GANGUE : v.cat;
   const cand = (v.obj === 'prender' ? v.elenco : fichas.map((_, i) => i)).filter((i) => tr.filter((n) => !(v.reg.includes('peruca') && n.a === 'cabelo')).every((n) => (fichas[i][n.a] === n.v) !== !!n.nega));
   const pode = v.obj === 'traidor' || (v.obj === 'prender' && (!v.tribunal || (LUGAR[v.cid].imag && !(v.cid === 'ninhoalto' && mem.leis.ninhoalto) && !(v.cid === 'portobruma' && mem.leis.portobruma && h >= 14) && !(v.cid === 'santelmo' && mem.leis.santelmo && new Set(v.notas.filter((n) => n.a).map((n) => n.a)).size < 3)))) && !v.pane;
@@ -36,11 +36,11 @@ function decide(v, mem) {
   const aqui = notas.filter((n) => n.cid === v.cid && !n.par), perto = v.notas.some((n) => n.cid === v.cid && n.perto);
   if (perto || (v.sinal && !v.visto.length && v.idas.length >= v.total - 1 && 0)) { if (v.mandado === null && v.obj !== 'autenticar') return v.pane || (v.tribunal && LUGAR[v.cid].imag && v.cid !== 'ninhoalto') ? { espera: 1 } : v.tribunal && v.cid === 'ninhoalto' ? { voa: ops.findIndex((x) => LUGAR[x].imag) >= 0 ? ops.findIndex((x) => LUGAR[x].imag) : 0 } : { inv: livres[0] }; return { inv: livres[0] }; }
   if (v.idas.length >= v.total && !v.visto.length && v.sinal && v.mandado === null && v.obj === 'prender' && v.pane) return { espera: 1 };
-  const acha = (n) => (n.cif ? abre(n.cif, ops) : (() => { const l = ops.filter((x) => Object.values(FRASE).some((f) => f(LUGAR[x]) === n.dest)); assert(l.length === 1, 'pista ambígua ' + n.dest + ' ' + ops + ' em ' + v.cid + ' achou ' + l); return l[0]; })());
+  const acha = (n) => (n.cif ? abre(n.cif, ops) : (() => { const l = ops.filter((x) => Object.values(FRASE).some((f) => todas(f, LUGAR[x]).includes(n.dest))); assert(l.length === 1, 'pista ambígua ' + n.dest + ' ' + ops + ' em ' + v.cid + ' achou ' + l); return l[0]; })());
   const dest = new Set(aqui.filter((n) => n.dest || n.cif).map(acha)), dois = aqui.some((n) => n.dois); if (v.ligou && v.ligou.senha === letras(v.cid)) dest.add(v.ligou.para); if (v.anon && v.reg.includes('anonimo')) dest.add(ops.find((x) => semAcento(LUGAR[x].nome) === [...v.anon].reverse().join('')) ?? assert.fail('bilhete sem destino'));
   const temTraco = notas.some((n) => n.cid === v.cid && n.a), nada = aqui.some((n) => n.nada);
   if (nada) { // errou: as pistas da última cidade boa continuam valendo
-    if (ops.length === 1) return { voa: 0 }; const boa = v.idas.findLast((x) => x !== v.cid && v.notas.some((n) => n.cid === x && (n.dest || n.cif))); const l = notas.filter((n) => n.cid === boa && !n.par && !n.sosia && (n.dest || n.cif)).map((n) => (n.cif ? (() => { try { return abre(n.cif, ops); } catch { return null; } })() : ops.find((x) => Object.values(FRASE).some((f) => f(LUGAR[x]) === n.dest)))).filter((x) => x && x !== boa); if (l.length) return { voa: ops.indexOf(l[0]) }; }
+    if (ops.length === 1) return { voa: 0 }; const boa = v.idas.findLast((x) => x !== v.cid && v.notas.some((n) => n.cid === x && (n.dest || n.cif))); const l = notas.filter((n) => n.cid === boa && !n.par && !n.sosia && (n.dest || n.cif)).map((n) => (n.cif ? (() => { try { return abre(n.cif, ops); } catch { return null; } })() : ops.find((x) => Object.values(FRASE).some((f) => todas(f, LUGAR[x]).includes(n.dest))))).filter((x) => x && x !== boa); if (l.length) return { voa: ops.indexOf(l[0]) }; }
   if (nada) return { voa: ops.indexOf(v.idas.findLast((x) => x !== v.cid && ops.includes(x) && v.notas.some((n) => n.cid === x && (n.dest || n.cif))) ?? v.idas.at(-2)) };
   if (!v.visto.length && !(dest.size && cand.length === 1)) return { inv: livres[0] };
   if (dest.size && (temTraco || cand.length === 1 || !livres.length) && !(dois && dest.size < 2 && livres.length)) {

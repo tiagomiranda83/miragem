@@ -1,16 +1,18 @@
-import { NIVEL, acaso, erro, esc, inteiro, jm, seq, sorteia } from '../util.js?v=6ba7e862';
-import { FRONTEIRAS, TERRA, ponto } from '../dados/mapa.js?v=6ba7e862';
-import { CALMAS, ESTILO_FUGA, EVENTOS, FUGAS, cena as cenaCidade, clima, retrato, trajeto, voo as globo } from '../cenario.js?v=6ba7e862';
-import { IMAGINARIAS, LUGAR, TODAS } from '../miragem/imaginario.js?v=6ba7e862';
-import { AGENCIA, AT4, ESCALA, FRASE, GANGUE, INICIO, LUGARES, MANIAS, PECA, TRACOS, andar, chega, conversa, dados, destinos, doRival, dorme, fechado, gerar, gira, horaDe, letras, novoTime, pego, perdido, quando, tipoDe, voo } from '../miragem/caso.js?v=6ba7e862';
-import { DIFICIL, MODO, REGIOES, bandeira, cidadesDe, terraDe, transporte } from '../miragem/mundo.js?v=6ba7e862';
-import { CAPITULOS, EM_BREVE, HISTORIA, OBJ, PEDIDOS, REGRAS, RIVAIS, TEMPORADAS, abertoAte, arruma, avulso, idDe, posicao, proximoCap } from '../miragem/campanha.js?v=6ba7e862';
-import { ESCOLA, PAISES, aulasFeitas, conselho, proximaAula } from '../miragem/escola.js?v=6ba7e862';
-import { EQUIPE, RECRUTA_EM, chamadas, cresce, liberados, membro, patenteDe, proximaPatente } from '../miragem/equipe.js?v=6ba7e862';
-import { HQ, NA_HQ } from '../miragem/quadrinhos.js?v=6ba7e862';
-import { DOLUGAR, ESTRANHO, OBJETOS, camada } from '../miragem/objetos.js?v=6ba7e862';
-import { guarda as cofre } from '../perfis.js?v=6ba7e862';
-import { ELENCO, casa, iconeAba, ilha, peca, testemunha } from '../miragem/arte.js?v=6ba7e862';
+import { NIVEL, acaso, erro, esc, inteiro, jm, seq, sorteia } from '../util.js?v=44f70e41';
+import { FRONTEIRAS, TERRA, ponto } from '../dados/mapa.js?v=44f70e41';
+import { CALMAS, ESTILO_FUGA, EVENTOS, FUGAS, cena as cenaCidade, clima, retrato, trajeto, voo as globo } from '../cenario.js?v=44f70e41';
+import { IMAGINARIAS, LUGAR, TODAS } from '../miragem/imaginario.js?v=44f70e41';
+import { AGENCIA, AT4, ESCALA, FRASE, GANGUE, INICIO, LUGARES, MANIAS, PECA, TRACOS, andar, chega, conversa, dados, destinos, doRival, dorme, fechado, gerar, gira, horaDe, letras, novoTime, pego, perdido, quando, tipoDe, voo } from '../miragem/caso.js?v=44f70e41';
+import { DIFICIL, MODO, REGIOES, bandeira, cidadesDe, terraDe, transporte } from '../miragem/mundo.js?v=44f70e41';
+import { CAPITULOS, EM_BREVE, HISTORIA, OBJ, PEDIDOS, REGRAS, RIVAIS, TEMPORADAS, abertoAte, arruma, avulso, idDe, posicao, proximoCap } from '../miragem/campanha.js?v=44f70e41';
+import { ESCOLA, PAISES, aulasFeitas, conselho, proximaAula } from '../miragem/escola.js?v=44f70e41';
+import { EQUIPE, RECRUTA_EM, chamadas, cresce, liberados, membro, patenteDe, proximaPatente } from '../miragem/equipe.js?v=44f70e41';
+import { HQ, NA_HQ } from '../miragem/quadrinhos.js?v=44f70e41';
+import { DOLUGAR, ESTRANHO, OBJETOS, camada } from '../miragem/objetos.js?v=44f70e41';
+import { guarda as cofre } from '../perfis.js?v=44f70e41';
+import { ELENCO, casa, iconeAba, ilha, peca, testemunha } from '../miragem/arte.js?v=44f70e41';
+import { abre, cartao, dito as jeito, dizTraco, faz, sal } from '../miragem/falas.js?v=44f70e41';
+import { formatoDe, mensagens, palco, vitrine } from '../miragem/conversa.js?v=44f70e41';
 
 // Rastro da Miragem: campanha de detetive em temporadas, caso do dia e casos sem fim.
 // As regras dos casos ficam em miragem/caso.js; a história, em miragem/campanha.js.
@@ -73,18 +75,18 @@ function investiga(e, T, i, pid) {
 }
 function escuta(e, T, i, pid) {
   const c = e.caso, id = T.cid; destinos(c, T); if (id === 'selene') aprende(T, id);
-  const w = c.gente[id]?.[i], nota = { cid: id, k: c.lug[id][i], pid }; T.notas.push(nota);
+  const w = c.gente[id]?.[i], nota = { cid: id, k: c.lug[id][i], pid, t: T.t }, q = sal(e.dia || e.n, id, i); T.notas.push(nota);
   if (c.obj === 'reunir') {
     if (w.peca) { if (pego(c, T, id)) nota.levou = true; else if (T.itens.includes(id)) nota.nada = true; else { T.itens.push(id); nota.peca = true; } } else if (w.em !== undefined && !T.itens.includes(id)) nota.em = w.em; else nota.nada = true;
     return;
   }
-  if (!w) { if (c.sosia[id]) { nota.sosia = true; nota.dest = FRASE[tipoDe(nota.k, c.dentro)](LUGAR[c.sosia[id]]); } else nota.nada = true; return; }
+  if (!w) { if (c.sosia[id]) { nota.sosia = true; nota.dest = FRASE[tipoDe(nota.k, c.dentro)](LUGAR[c.sosia[id]], q); } else nota.nada = true; return; }
   if (w.fim !== undefined) {
     if (!w.fim) { nota.perto = true; return; }
     nota.achou = true; if (c.obj === 'autenticar') { T.leilao = true; return; }
     return encerra(e, pid, T, T.mandado === c.culpado ? 'ok' : 'errado');
   }
-  if (w.fato) nota.fato = w.fato; if (w.dois) nota.dois = true; else if (w.cif) nota.cif = w.cif; else nota.dest = FRASE[w.d](LUGAR[w.para]);
+  if (w.fato) nota.fato = w.fato; if (w.dois) nota.dois = true; else if (w.cif) nota.cif = w.cif; else nota.dest = FRASE[w.d](LUGAR[w.para], q);
   if (w.p) { nota.a = w.p.a; nota.v = w.p.v; if (w.p.nega) nota.nega = true; if (w.p.peruca) nota.peruca = w.p.peruca; }
 }
 const confere = (e, pid, T) => { // relógio, parceiro, rival e metas
@@ -210,6 +212,7 @@ export default {
   terminou(v, ctx, guarda) {
     if (!v.js.includes(ctx.eu) || v.fase !== 'caso') return;
     const c = arruma(guarda.ler('miragem-carreira')), C = capDe(v); subiram = [];
+    for (const x of v.idas) c.visitas[x] = Math.min(9999, (c.visitas[x] || (c.selos.includes(x) ? 1 : 0)) + 1);
     c.selos = [...new Set([...c.selos, ...v.idas])]; c.leis = [...new Set([...c.leis, ...v.leis])];
     if (v.aula != null) { abaQG = -1; if (v.meu === 'ok') c.escola = { ...c.escola, [v.aula]: Math.max(c.escola[v.aula] || 0, v.estrelas) }; }
     else if (v.meu === 'ok') { abaQG = null; [c.equipe, subiram] = cresce(c); c.casos++; if (v.obj === 'prender') c.presos = [...new Set([...c.presos, v.culpado])]; if (C) c.est = { ...c.est, [C.id]: Math.max(c.est[C.id] || 0, v.estrelas) }; if (v.cap != null) c.ult = { id: C.id, cid: v.cid }; }
@@ -248,6 +251,7 @@ export default {
     ajuda(ctx) { ctx.local.ajuda = !ctx.local.ajuda; ctx.redesenhar(); },
     comeca(ctx) { ctx.local.viu = true; ctx.redesenhar(); },
     hq(ctx) { ctx.local.hq = true; ctx.redesenhar(); },
+    reve(ctx, x) { ctx.local.fala = +x; ctx.redesenhar(); }, // reler uma conversa já feita
     aba(ctx, x) { ctx.local.aba = x; ctx.local.fala = null; ctx.redesenhar(); },
     sala(ctx, x) { ctx.local.sala = x; ctx.redesenhar(); },
     temp(ctx, x) { ctx.local.temp = +x; ctx.redesenhar(); },
@@ -331,23 +335,37 @@ function caixaCifra(cif, id, ctx, claro) {
   const como = { cesar: `Cada letra andou para a frente no alfabeto. Quantas casas? <b>${cif.conta}</b>.`, espelho: 'Este bilhete só faz sentido diante de um espelho.', vogais: 'Alguém comeu as vogais.' }[cif.t];
   return `<div class="cifra"><code>${cif.txt}</code><p>${como}</p>${cif.t === 'cesar' ? `<div class="rodaC"><button data-k="r-${id}" data-a="roda" data-x="${id}:-1" aria-label="Voltar uma casa">−</button><b>${k}</b><button class="${brilha(ctx, 'r+')}" data-k="r+${id}" data-a="roda" data-x="${id}:1" aria-label="Avançar uma casa">+</button><output>${gira(cif.txt, -k)}</output></div>` : ''}</div>`;
 }
-const VI = ['Vi, sim.', 'Passou por aqui.', 'Claro que vi.', 'Lembro bem.', 'Falei com essa pessoa.', 'Vi, e achei estranho.', 'Ficou uns cinco minutos.'];
-function textoNota(n, i, v, ctx) {
-  if (n.lei) return `⚖️ <b>${LUGAR[n.lei].nome}:</b> ${LUGAR[n.lei].lei}`;
-  if (n.par) return `🧭 <b>Téo, de ${LUGAR[n.cid].nome}:</b> “${n.peca ? 'Achei! A peça está comigo.' : n.rastro ? `É por aqui! ${n.perto ? 'A pessoa está nesta cidade.' : `Já vai sair: ${n.dest}.`} Venha para cá.` : n.sosia ? 'Era só um sósia! O caminho certo é o outro.' : v.obj === 'reunir' ? 'Revirei tudo. Não há nada aqui.' : 'Ninguém viu nada por aqui.'}”`;
-  const [, , q] = LUGARES[n.k] || [], F = FICHAS[v.obj], alvo = v.obj === 'reunir';
-  const traco = n.a ? (v.obj === 'prender' ? `Ah, e ${TRACOS[n.a].v[n.v]}.` : v.obj === 'autenticar' ? `Sei como é: ${F[n.a].f(n.v)}.` : `Quem vazou ${F[n.a].f(n.v, n.nega)}.`) : '';
-  if (n.olho) return `👀 <b>Fora do lugar:</b> ${OBJETOS[n.olho][0]}! Alguém deixou cair uma pista ali. ${n.sumiu ? '<em>A tinta sumiu.</em>' : traco}${n.peruca ? ` E, embaixo, uma peruca. Cabelo ${n.peruca}!` : ''}`;
-  const selo = n.selo === undefined ? '' : n.selo ? '<span class="seloB">Bento: falou a verdade</span>' : '<span class="seloB mentiu">Bento: mentiu</span>';
-  const txt = [n.fato && `${n.fato}.`, n.peca && 'Era você que vinha buscar? Está aqui, pode levar!', n.levou && `Tarde demais: ${RIVAIS[v.rival].nome} já levou.`, n.em !== undefined && `Não está comigo, mas vi esconderem: ${LUGARES[n.em][1]}.`, n.nada && (alvo ? 'Não sei de nada disso por aqui.' : 'Não vi ninguém estranho por aqui. Acho que você está na cidade errada.'), n.perto && 'Cuidado! Vi alguém suspeito aqui perto agora mesmo. Está na cidade!', n.achou && 'O leilão é aqui. Entre e escolha.', n.sosia && `Vi alguém de capa, mas era um sósia! Ele riu e contou que o outro ${n.dest}.`, n.dois && 'Vi duas pessoas iguais, uma para cada lado! Não sei qual era a verdadeira.', n.cif && 'Deixou cair este bilhete:', n.dest && !n.sosia && `${VI[(i * 5 + n.k + v.n) % VI.length]} ${maiu(n.dest)}.`, n.sumiu ? '<em>(Aqui dizia como a pessoa é. A tinta sumiu.)</em>' : traco, n.peruca && `E veja o que achei no lixo: uma peruca. Cabelo ${n.peruca}!`].filter(Boolean).join(' ');
-  return `<b>${maiu(q)}:</b> “${txt}”${selo}${n.cif ? caixaCifra(n.cif, `n${i}`, ctx, n.claro) : ''}`;
+const VI = ['Vi, sim.', 'Passou por aqui.', 'Claro que vi.', 'Lembro bem.', 'Falei com essa pessoa.', 'Vi, e achei estranho.', 'Ficou uns cinco minutos.', 'Estava com pressa.', 'Olhou para os lados e entrou.', 'Conversou um pouco comigo.', 'Sentou bem ali.', 'Saiu sem pegar o troco.', 'Quase derrubou o vaso.', 'Usava óculos escuros. De noite.'];
+// o que cada nota diz, em partes. `ao vivo` traz também o jeito de falar da testemunha
+function partesNota(n, v, aoVivo) {
+  const F = FICHAS[v.obj], s = sal(v.n, n.cid, n.k), alvo = v.obj === 'reunir', viu = n.dest || n.cif, solta = aoVivo && viu && !n.sosia && s % 3;
+  const corpo = [n.peca && jeito('peca', s), n.levou && `Tarde demais: ${RIVAIS[v.rival].nome} já levou.`, n.em !== undefined && `Não está comigo, mas vi esconderem: ${LUGARES[n.em][1]}.`, n.nada && jeito(alvo ? 'nadaBusca' : 'nada', s), n.perto && jeito('perto', s), n.achou && jeito('leilao', s), n.sosia && `Vi alguém de capa, mas era um sósia! Ele riu e contou que o outro ${n.dest}.`, n.dois && jeito('dois', s), n.cif && jeito('bilhete', s), n.dest && !n.sosia && `${solta ? '' : `${VI[s % (VI.length - (horaDe(n.t ?? 12) < 19 ? 1 : 0))]} `}${maiu(n.dest)}.`].filter(Boolean).join(' ');
+  const traco = !n.a ? '' : n.sumiu ? '<em>(Aqui dizia como a pessoa é. A tinta sumiu.)</em>' : v.obj === 'prender' ? `${jeito('ah', s >>> 3)} ${dizTraco(n.a, n.v, s >>> 5)}.` : v.obj === 'autenticar' ? `Sei como é: ${F[n.a].f(n.v)}.` : `Quem vazou ${F[n.a].f(n.v, n.nega)}.`;
+  return { abre: solta ? abre(n.cid, n.k, s >>> 7) : '', fato: n.fato ? `${n.fato}.` : '', corpo, traco: [n.sumiu && !n.a ? '<em>(Aqui dizia como a pessoa é. A tinta sumiu.)</em>' : traco, n.peruca && `E veja o que achei no lixo: uma peruca. Cabelo ${n.peruca}!`].filter(Boolean).join(' ') };
 }
+const recadoTeo = (n, v) => (n.peca ? 'Achei! A peça está comigo.' : n.rastro ? `É por aqui! ${n.perto ? 'A pessoa está nesta cidade.' : `Já vai sair: ${n.dest}.`} Venha para cá.` : n.sosia ? 'Era só um sósia! O caminho certo é o outro.' : v.obj === 'reunir' ? 'Revirei tudo. Não há nada aqui.' : 'Ninguém viu nada por aqui.');
+const achadoOlho = (n, v) => { const p = partesNota({ ...n, peruca: null }, v); return `${maiu(OBJETOS[n.olho][0])}! Alguém deixou cair uma pista ali. ${n.sumiu ? '<em>A tinta sumiu.</em>' : p.traco}${n.peruca ? ` E, embaixo, uma peruca. Cabelo ${n.peruca}!` : ''}`; };
+const seloDe = (n) => (n.selo === undefined ? '' : n.selo ? '<span class="seloB">Bento: falou a verdade</span>' : '<span class="seloB mentiu">Bento: mentiu</span>');
+function textoNota(n, i, v, ctx) { // no caderno e nas mensagens da recruta
+  if (n.lei) return `⚖️ <b>${LUGAR[n.lei].nome}:</b> ${LUGAR[n.lei].lei}`;
+  if (n.par) return `🧭 <b>Téo, de ${LUGAR[n.cid].nome}:</b> “${recadoTeo(n, v)}”`;
+  if (n.olho) return `👀 <b>Fora do lugar:</b> ${achadoOlho(n, v)}`;
+  const p = partesNota(n, v); return `<b>${maiu(LUGARES[n.k][2])}:</b> “${[p.fato, p.corpo, p.traco].filter(Boolean).join(' ')}”${seloDe(n)}${n.cif ? caixaCifra(n.cif, `n${i}`, ctx, n.claro) : ''}`;
+}
+// a conversa aberta, no formato que combina com o lugar
+function conversaAberta(n, i, v, ctx) {
+  const t = n.t ?? v.t, cid = LUGAR[n.cid || n.lei || v.cid], fim = `${seloDe(n)}${n.cif ? caixaCifra(n.cif, `n${i}`, ctx, n.claro) : ''}`, eu = n.par ? ELENCO.teo : n.lei || n.olho ? null : testemunha(n.cid, n.k), parte = n.lei ? { corpo: LUGAR[n.lei].lei } : n.par ? { corpo: recadoTeo(n, v) } : n.olho ? { corpo: achadoOlho(n, v) } : partesNota(n, v, true);
+  return palco(formatoDe(v, i), { n, i, v, p: { ...parte, fim }, quem: n.lei ? `⚖️ Lei de ${cid.nome}` : n.par ? 'Téo' : n.olho ? 'Fora do lugar' : maiu(LUGARES[n.k][2]), cid, hora: horaDe(t), quando: quando(t), rosto: (tam, outro) => (eu ? retrato(outro ? testemunha(`${n.cid}${outro}`, n.k + outro * 3) : eu, tam) : ''), objeto: n.olho ? `<svg class="objR" viewBox="-46 -72 92 84" aria-hidden="true"><g transform="${n.olho === 'ovni' ? 'translate(0 118)' : ''}">${OBJETOS[n.olho][1]}</g></svg>` : '' });
+}
+const jaEsteve = (v, ctx) => { const c = arruma(ctx.guarda.ler('miragem-carreira')); return Math.max(c.visitas[v.cid] || 0, c.selos.includes(v.cid) ? 1 : 0) + v.idas.filter((x) => x === v.cid).length - 1; };
 function paginaCidade(v, ctx, joga, cid) {
-  const i = ctx.local.fala, n = i != null ? v.notas[i] : null, espera = v.par?.em || v.pane || v.tribunal, varias = v.reg.includes('comando') && !(n && n.par) ? v.notas.map((x, k) => [x, k]).filter(([x]) => x.cid === v.cid && !x.par && !x.lei) : null;
-  const rosto = (x, m = '') => (x.lei ? '' : x.olho ? `<svg class="retrato objR ${m}" viewBox="-46 -72 92 84" aria-hidden="true"><g transform="${x.olho === 'ovni' ? 'translate(0 118)' : ''}">${OBJETOS[x.olho][1]}</g></svg>` : retrato(x.par ? ELENCO.teo : testemunha(x.cid, x.k), m));
-  return `${varias?.length ? varias.map(([x, k]) => `<div class="fala comRosto curta" data-novo="f${k}">${rosto(x)}<div>${textoNota(x, k, v, ctx)}</div></div>`).join('') : n ? `<div class="fala ${n.lei ? '' : 'comRosto'}" data-novo="f${i}">${rosto(n)}<div>${textoNota(n, i, v, ctx)}</div></div>` : v.olho && !v.olho.ok ? '<p class="sabia"><b>Olhe a paisagem.</b> Se houver algo que não devia estar aqui, toque.</p>' : `<p class="sabia"><b>Você sabia?</b> ${cid.sabia}${cid.imag ? ' <small>(País imaginário.)</small>' : ''}</p>`}
+  const i = ctx.local.fala, n = i != null ? v.notas[i] : null, espera = v.par?.em || v.pane || v.tribunal, h = horaDe(v.t), daqui = v.notas.map((x, k) => [x, k]).filter(([x]) => x.cid === v.cid && !x.par && !x.lei), varias = v.reg.includes('comando') && !(n && n.par) && daqui.length;
+  const C = varias || n ? null : v.olho && !v.olho.ok ? { fig: 28, titulo: 'Olhe a paisagem.', txt: 'Se houver algo que não devia estar aqui, toque.' } : cartao(cid, jaEsteve(v, ctx), { hora: h, tempo: tempoDe(v, v.cid), dentro: !!REGIOES[v.regiao].dentro, roubado: v.tesouro });
+  const lugar = (k, j) => { const [, nome, quem] = LUGARES[k], ja = v.visto.includes(j), foi = v.fechado.includes(j), qual = daqui.find(([x]) => x.k === k)?.[1], preco = v.semPrazo ? 'conversar' : v.reg.includes('caca') && v.visto.length === 2 && !v.notas.some((x) => x.cid === v.cid && x.perto) ? `${conversa(v.cid)} horas, mais 3 com a Jane` : `${C ? '<i>investigar, </i>' : ''}${conversa(v.cid)} horas`;
+    return `<button data-k="l${j}" ${joga && !ja && !foi ? `data-m="${jm({ inv: j })}"` : ja && qual !== undefined && !varias ? `data-a="reve" data-x="${qual}" ${i === qual ? 'aria-current="true"' : ''}` : 'aria-disabled="true"'} class="${ja || foi ? 'ja' : brilha(ctx, 'l') || brilha(ctx, `l${j}`)}">${C ? vitrine(k, h, retrato(testemunha(v.cid, k), 'busto')) : casa(k)}<span class="txtV"><b>${nome}</b>${C ? `<em>${foi ? 'Não há mais ninguém aqui.' : `${maiu(quem)} ${ja ? 'já contou o que sabe' : faz(k, sal(v.n, v.cid, k))}.`}</em>` : ''}<small>${ja ? (varias ? 'já ouvida' : C ? 'ver de novo' : 'rever') : foi ? `${RIVAIS[v.rival].curto} passou antes` : preco}</small></span></button>`; };
+  return `${varias ? mensagens('Cacau', retrato(ELENCO.cacau), `na rua, em ${cid.nome}`, daqui.map(([x, k]) => [x.olho ? '' : retrato(testemunha(x.cid, x.k)), textoNota(x, k, v, ctx)]), cid, h) : n ? conversaAberta(n, i, v, ctx) : v.ligou ? '' : `<div class="cartaoC">${casa(C.fig)}<p>${C.titulo ? `<b>${C.titulo}</b> ` : ''}${C.txt}${cid.imag && C.k === 'sabia' ? ' <small>(País imaginário.)</small>' : ''}</p></div>`}
     ${v.ligou ? fala(v.voz, `<em>ao telefone</em> “O caminho é ${LUGAR[v.ligou.para].nome}. Senha: ${v.ligou.senha}.”`) : ''}
-    ${v.leilao ? '<div class="linha"><button class="bt grande" data-a="aba" data-x="suspeitos">Escolher a peça verdadeira</button></div>' : `<div class="lugares ${v.reg.includes('comando') && v.visto.length === 3 ? 'todas' : ''}">${v.lug.map((k, j) => { const [, nome] = LUGARES[k], ja = v.visto.includes(j), foi = v.fechado.includes(j); return `<button data-k="l${j}" ${joga && !ja && !foi ? `data-m="${jm({ inv: j })}"` : 'aria-disabled="true"'} class="${ja || foi ? 'ja' : brilha(ctx, 'l') || brilha(ctx, `l${j}`)}">${casa(k)}<b>${nome}</b><small>${ja ? 'conversa anotada' : foi ? `${RIVAIS[v.rival].curto} passou antes` : v.semPrazo ? 'conversar' : v.reg.includes('caca') && v.visto.length === 2 && !v.notas.some((n) => n.cid === v.cid && n.perto) ? `${conversa(v.cid)} horas, mais 3 com a Jane` : `investigar, ${conversa(v.cid)} horas`}</small></button>`; }).join('')}</div>`}
+    ${v.leilao ? '<div class="linha"><button class="bt grande" data-a="aba" data-x="suspeitos">Escolher a peça verdadeira</button></div>' : `<div class="lugares ${C ? 'vit' : 'mini'} ${varias && v.visto.length === 3 ? 'todas' : ''}">${v.lug.map(lugar).join('')}</div>`}
     <div class="linha">${v.visto.length && !v.leilao ? '<button class="bt" data-a="aba" data-x="mapa">Escolher o destino</button>' : ''}${espera && joga && !v.leilao ? `<button class="bt claro" data-k="espera" data-m="${jm({ espera: 1 })}">Esperar 3 horas</button>` : ''}</div>`;
 }
 // Mapa recortado em volta dos pontos que interessam

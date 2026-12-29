@@ -81,9 +81,9 @@ try:
     vai(B); B.click(f'[data-k=l{q[0]}]'); B.wait_for_selector('.rodaC'); 
     al=lambda t:''.join(__import__('unicodedata').normalize('NFD',t).encode('ascii','ignore').decode().upper())
     for z in range(12):
-        if B.inner_text('.fala output')==al(NOME[c['rota'][1]]): break
-        B.click('.fala [data-k^="r+"]')
-    assert B.inner_text('.fala output')==al(NOME[c['rota'][1]]); foto(B,'211-cifra'); larg(B,'cifra'); print('roda de cifras ok')
+        if B.inner_text('.palco output')==al(NOME[c['rota'][1]]): break
+        B.click('.palco [data-k^="r+"]')
+    assert B.inner_text('.palco output')==al(NOME[c['rota'][1]]); foto(B,'211-cifra'); larg(B,'cifra'); print('roda de cifras ok')
     B.click('[data-k=abcaderno]'); B.fill('[data-k=anota]','Ninho Alto: juiz ruim!'); B.wait_for_timeout(100); assert 'Ninho Alto' in B.evaluate("localStorage.getItem('miragem-anotacoes@'+sessionStorage.getItem('miragem-atual'))"); B.click('[data-a=risca]'); assert B.locator('.riscada').count()==1; foto(B,'212-caderno'); larg(B,'caderno')
     volta=lambda:(A.click('[data-g=parar]'),A.wait_for_selector('.lobby'),A.click('[data-g=iniciar]'),A.wait_for_selector('.qg'),B.wait_for_selector('.qg'))
     volta(); cap(7); foto(B,'213-brief-leilao'); 

@@ -1,6 +1,6 @@
 // Perfis: cada pessoa que usa este aparelho tem a própria carreira, as próprias anotações
 // e os próprios casos guardados. Cada aba do navegador lembra quem está jogando nela.
-import { AVATARES } from './util.js?v=6ba7e862';
+import { AVATARES } from './util.js?v=44f70e41';
 
 const DE_CADA_UM = ['miragem-carreira', 'miragem-anotacoes', 'miragem-salvo'];
 let atual = null;
@@ -37,7 +37,7 @@ export function comecar() {
 
 // ---------- levar para outro aparelho: tudo vai dentro do próprio link ----------
 export function empacota(id) {
-  const p = perfis().find((x) => x.id === id), txt = JSON.stringify({ v: 1, id, nome: p.nome, avatar: p.avatar, car: carreiraDe(id), an: de(id, 'miragem-anotacoes') || '' });
+  const p = perfis().find((x) => x.id === id), txt = JSON.stringify({ v: 1, id, nome: p.nome, avatar: p.avatar, car: { ...carreiraDe(id), visitas: undefined }, an: de(id, 'miragem-anotacoes') || '' });
   return btoa(String.fromCharCode(...new TextEncoder().encode(txt))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 const numeros = (l, max) => (Array.isArray(l) ? [...new Set(l.filter((x) => Number.isInteger(x) && x >= 0 && x < max))] : []);
@@ -53,7 +53,7 @@ export function desempacota(cod) { // o link pode ter vindo de qualquer lugar: s
 }
 export function recebe(d) { // se o perfil já existe aqui, fica o melhor dos dois
   const c = carreiraDe(d.id), an = de(d.id, 'miragem-anotacoes') || '', junta = (k) => [...new Set([...(c[k] || []), ...d.car[k]])], maior = (k) => { const o = { ...c[k] }; for (const x in d.car[k]) o[x] = Math.max(o[x] || 0, d.car[k][x]); return o; };
-  poe(d.id, 'miragem-carreira', { casos: Math.max(c.casos || 0, d.car.casos), selos: junta('selos'), leis: junta('leis'), presos: junta('presos'), est: maior('est'), escola: maior('escola'), equipe: maior('equipe') });
+  poe(d.id, 'miragem-carreira', { casos: Math.max(c.casos || 0, d.car.casos), selos: junta('selos'), leis: junta('leis'), presos: junta('presos'), est: maior('est'), escola: maior('escola'), equipe: maior('equipe'), visitas: c.visitas || {} });
   poe(d.id, 'miragem-anotacoes', (an.includes(d.an) ? an : d.an.includes(an) ? d.an : `${an}\n${d.an}`).slice(0, 4000));
   if (!perfis().some((p) => p.id === d.id)) guarda.por('miragem-perfis', [...perfis(), { id: d.id, nome: d.nome, avatar: d.avatar }]);
   usar(d.id);

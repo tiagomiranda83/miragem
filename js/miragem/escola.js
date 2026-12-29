@@ -1,8 +1,9 @@
 // Pré-temporada: a Escola de Agentes. Missões curtas; cada uma acrescenta uma coisa só.
 // Campos além dos de um capítulo: abas (as que já foram ensinadas), pronto (o mandado já vem
 // assinado), semPrazo (sem relógio) e facil (todas as pistas são bandeiras).
-import { LUGAR } from './imaginario.js?v=6ba7e862';
-import { FATO, GANGUE } from './caso.js?v=6ba7e862';
+import { LUGAR } from './imaginario.js?v=44f70e41';
+import { FATO, GANGUE } from './caso.js?v=44f70e41';
+import { todas } from './falas.js?v=44f70e41';
 
 const m = (curso, sinal, t, aprende, tam, abas, abre, fecha, extra = {}) => ({ curso, sinal, t, aprende, obj: 'prender', regiao: 'brasil', reg: [], elenco: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], folga: 2.2, tesouro: 'a mala de treino', abas, abre, fecha, [extra.obj === 'reunir' ? 'pecas' : 'passos']: tam, ...extra });
 const A = ['cidade', 'mapa'], B = [...A, 'almanaque'], C = [...A, 'caderno', 'suspeitos', 'almanaque'];
@@ -30,7 +31,7 @@ export function conselho(v, L, aba) {
     if (v.idas.length > 1) return ['Pergunte aos moradores se a metade está por aqui.', vai('cidade') || 'l'];
     return aba === 'mapa' ? ['Leia as duas cartas e descubra as cidades, com o Almanaque se precisar. Depois olhe as horas de viagem: por qual vale a pena começar?', null] : ['As duas cartas estão na aba Viajar. Nesta cidade não há nada para procurar.', 'abmapa'];
   }
-  const mente = (n) => n.fato && !Object.values(FATO).some((f) => f(LUGAR[n.cid]) === n.fato), boas = v.notas.filter((n) => !mente(n)), tr = boas.filter((n) => n.a), cand = v.elenco.filter((i) => tr.every((n) => GANGUE[i][n.a] === n.v));
+  const mente = (n) => n.fato && !Object.values(FATO).some((f) => todas(f, LUGAR[n.cid]).includes(n.fato)), boas = v.notas.filter((n) => !mente(n)), tr = boas.filter((n) => n.a), cand = v.elenco.filter((i) => tr.every((n) => GANGUE[i][n.a] === n.v));
   const alguem = tem('suspeitos') && cand.length === 1, trocado = v.mandado !== null && tr.length && !cand.includes(v.mandado);
   const pede = () => (trocado ? ['Esse mandado não combina com todas as pistas. Confira e peça outro.', vai('suspeitos')] : aba === 'suspeitos' ? ['Toque em “Usar minhas pistas”. Quem não combina fica apagado: emita o mandado para quem sobrou.', L.f && Object.keys(L.f).length ? null : 'usa'] : ['Suas pistas já combinam com uma pessoa só. Abra Suspeitos e peça o mandado.', 'absuspeitos']);
   if (aqui.some((n) => n.perto)) return v.mandado === null || trocado ? (alguem || trocado ? pede() : ['A pessoa está aqui, mas você ainda não sabe quem é. Reveja suas pistas antes de seguir.', vai('caderno')]) : ['Está bem perto! Procure nos outros lugares desta cidade.', vai('cidade') || 'l'];
@@ -45,7 +46,7 @@ export function conselho(v, L, aba) {
   if (n.cif && aba === 'cidade') return [{ cesar: 'Faça a conta do bilhete e gire a roda no + até esse número: o nome da cidade aparece ao lado.', espelho: 'Leia de trás para a frente, letra por letra.', vogais: 'Complete as vogais. O destino é uma das cidades da aba Viajar.' }[n.cif.t] + (semCara ? ' Depois, converse com mais alguém: falta saber como a pessoa é.' : ''), semCara ? 'l' : n.cif.t === 'cesar' ? 'r+' : 'abmapa'];
   if (semCara) return ['Você já sabe para onde ir, mas ninguém disse como a pessoa é. Converse com mais alguém.', vai('cidade') || 'l'];
   if (alguem && v.mandado === null) return pede();
-  if (v.aula === 0) return aba === 'mapa' ? [`A testemunha viu ${dest.dest.replace(/^(embarcou num avião com|levava) /, '')}. Qual destino tem essa bandeira?`, null] : ['Você já tem a pista. Leia a bandeira e abra Viajar.', 'abmapa'];
+  if (v.aula === 0) return aba === 'mapa' ? [`A testemunha viu ${dest.dest.replace(/^.*?(?=bandeir)/, 'uma ')}. Qual destino tem essa bandeira?`, null] : ['Você já tem a pista. Leia a bandeira e abra Viajar.', 'abmapa'];
   if (aba === 'almanaque') return ['Os destinos que saem daqui vêm logo depois da sua cidade. Abra um por um e procure o que a testemunha disse.', null];
   if (aba === 'mapa') return v.aula === 3 ? ['Veja as horas de cada viagem e do prazo. Escolha pela pista, não pela distância.', null] : ['Não sabe qual é? Procure a pista no Almanaque.', 'abalmanaque'];
   return [v.aula === 3 ? 'Já dá para partir. Ouvir as outras pessoas custaria mais 2 horas cada.' : 'Boa pista! Descubra no Almanaque de que cidade ela fala, depois abra Viajar.', v.aula === 3 ? 'abmapa' : 'abalmanaque'];

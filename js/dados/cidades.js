@@ -110,6 +110,6 @@ br('florianopolis', 'sc', 'Santa Catarina', 'vermelha e branca, com um losango v
 br('curitiba', 'pr', 'Paraná', 'verde, com uma faixa branca inclinada e um globo azul', 'Cidade Sorriso', 'o coral de crianças nas janelas, no Natal');
 br('corumba', 'ms', 'Mato Grosso do Sul', 'verde, branca e azul, com uma estrela amarela', 'Cidade Branca', 'o Banho de São João no rio');
 br('vitoria', 'es', 'Espírito Santo', 'azul, branca e cor-de-rosa, com um lema no meio', 'Cidade Presépio', 'a Festa da Penha');
-import { CULTURA } from './cultura.js?v=6ba7e862';
+import { CULTURA } from './cultura.js?v=44f70e41';
 CIDADES.forEach((x) => Object.assign(x, CULTURA[x.id]));
 export const CIDADE = Object.fromEntries(CIDADES.map((x) => [x.id, x]));

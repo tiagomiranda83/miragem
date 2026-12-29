@@ -24,6 +24,8 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 | `js/miragem/equipe.js` | a equipe: quem entra em que temporada, patentes, o que cada pessoa faz |
 | `js/miragem/quadrinhos.js` | páginas de quadrinhos por `id` de capítulo |
 | `js/miragem/objetos.js` | objetos da paisagem: `ESTRANHO` (fora do lugar) e `DOLUGAR` |
+| `js/miragem/falas.js` | tudo o que se diz de mais de um jeito: pistas, fatos, descrições, temperamento das testemunhas, cartão da cidade a cada visita |
+| `js/miragem/conversa.js` | cenários dos lugares e os oito formatos de conversa |
 | `js/miragem/caso.js` | sorteia e julga os casos: caminho, testemunhas, mentiras, cifras, sósia, rival, parceiro, pane, ligações, prazo |
 | `js/miragem/mundo.js` | regiões de cada temporada, transporte entre cidades, lugares de difícil acesso |
 | `js/miragem/imaginario.js` | os seis países inventados e suas leis |
@@ -39,7 +41,7 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 | `js/app.js`, `js/sala.js` | entrada, sala, rede; quem cria a sala manda na partida |
 | `js/aparencia.js`, `css/estilo.css` | paletas e estilos (o CSS ainda traz regras de outros jogos do Quintal que podem ser limpas) |
 
-Sem compilação: módulos ES puros. Dados do jogador ficam em `localStorage` com prefixo `miragem-`. `miragem-carreira`, `miragem-anotacoes` e `miragem-salvo` são de cada perfil (a chave termina em `@id`): use sempre `guarda` de `perfis.js`, nunca `localStorage` direto. `miragem-carreira` guarda `{casos, selos, presos, est: {capítulo: estrelas}, leis, escola: {missão: estrelas}}`. `miragem-salvo` guarda um caso pela metade de cada tipo (`campanha`, `escola`, `dia`, `livre`, `equipe`): Sair guarda, Desistir apaga. `est` usa o `id` do capítulo ou do pedido: a ordem pode mudar, **o `id` nunca**. Leia a carreira sempre com `arruma(...)`, que converte as estrelas antigas (guardadas por número até dez/2026).
+Sem compilação: módulos ES puros. Dados do jogador ficam em `localStorage` com prefixo `miragem-`. `miragem-carreira`, `miragem-anotacoes` e `miragem-salvo` são de cada perfil (a chave termina em `@id`): use sempre `guarda` de `perfis.js`, nunca `localStorage` direto. `miragem-carreira` guarda `{casos, selos, presos, est: {capítulo: estrelas}, leis, escola: {missão: estrelas}, visitas: {cidade: vezes}}`. `miragem-salvo` guarda um caso pela metade de cada tipo (`campanha`, `escola`, `dia`, `livre`, `equipe`): Sair guarda, Desistir apaga. `est` usa o `id` do capítulo ou do pedido: a ordem pode mudar, **o `id` nunca**. Leia a carreira sempre com `arruma(...)`, que converte as estrelas antigas (guardadas por número até dez/2026).
 
 ## Objetivos e complicações
 Objetivos: `prender`, `autenticar`, `reunir`, `traidor`. Complicações (`reg`): `mentira`, `cifra`, `peruca`, `rival`, `parceiro`, `conflito`, `pane`, `fora`, `mentora`, `blefe` (duas mentem), `cena` (olhar a paisagem), `comando` (a recruta viaja), `caca` (Jane Laço), `sabota` (Valdo troca o mandado), `apaga` (a descrição some), `plantada` (descrevem um inocente; precisa de `mentira`), `avesso` (quem acerta o fato mente), `anonimo` e `armadilha` (bilhete ao contrário, certo ou errado). As que não combinam estão em `BRIGA`. `prender` com `fora` liga os tribunais. `conflito` precisa de `parceiro`; `peruca` precisa de 5 cidades ou mais.
@@ -55,6 +57,13 @@ Para criar uma complicação: sorteio em `caso.js`, efeito em `rastro.js` (`joga
 - `estilo` (jeito de fugir; não confundir com o traço `mania`) aparece na chegada à segunda cidade certa e filtra suspeitos. São quatro estilos divididos entre os treze, para não entregar o nome.
 - Cacau, a recruta, entra com 4 casos resolvidos (`RECRUTA_EM`): separa suspeitos e oferece o mandado quando sobra um. Ela só usa o que está nas pistas.
 - País novo na escola: dados em `cidades.js`, região `dentro: true` em `mundo.js`, bandeiras, monumentos em `M`, músicas em `ESTILOS`, e liberar em `PAISES`.
+
+## Conversas e textos que mudam
+- São 31 lugares em `LUGARES` (`caso.js`), três sorteados por cidade. **Lugar novo só no fim da lista** (há casos guardados com o número). Cada um precisa de: desenho em `CASAS` e, se for homem, `HOMEM` (`arte.js`); tipo de pista dentro do Brasil em `TIPO_BR`; paisagem em `SO_EM`, se só existir em algumas; três gestos em `FAZ` (`falas.js`); formatos em `PODE` e cenário em `TIPO` ou `PAISAGEM` (`conversa.js`).
+- `FRASE`, `ONDE` e `FATO` são funções `(cidade, qual)` com `.n` jeitos. O jeito 0 é o texto original. Para reconhecer uma pista, compare com `todas(f, cidade)`, nunca com um texto só. Cada jeito tem de dizer o mesmo que os outros.
+- Formatos: cara a cara, mensagem, câmera, papel, painel, tirinha, roda e cochicho. Saem do lugar e do número do caso, nunca do que a pessoa disse: **o formato e o temperamento não podem servir de pista**. `formatoDe` não repete o anterior. Nas duas primeiras missões da escola é sempre cara a cara. Téo e Cacau mandam mensagem.
+- Cartão da cidade (`cartao`): a primeira visita mostra o fato; as seguintes, um rodízio (gente famosa, hora, marco, tempo, esporte, vitrine do museu, o fato com outras palavras). `carreira.visitas` conta as idas e não vai no link de levar o perfil. Moeda, língua, comida e bandeira ficam de fora, porque servem para pegar mentiroso.
+- Lugar já ouvido pode ser tocado de novo (`reve`): só mostra outra vez, sem gastar horas.
 
 ## Personagens e história
 - Números do crime: 4 Bóris Blefe (temporada 2), 3 Florindo Falsário (4), 2 Dona Ninguém (5), 1 Madame Miragem (6). Silvano Avesso é o inimigo dela: ajuda você por bilhetes nas temporadas 3 a 6, é o alvo na 9 e solta todo mundo na 10. Quem tem `num` em `GANGUE` só é culpado quando a história manda.
@@ -81,6 +90,8 @@ Para criar uma complicação: sorteio em `caso.js`, efeito em `rastro.js` (`joga
 
 ## Telas
 - A página do caso nunca rola: cena em cima, painel no meio com rolagem própria, abas embaixo. Cidade e Viajar devem caber inteiras num celular de 390x740. Cena vira faixa fina fora da aba Cidade.
+- Altura da tela: use sempre `var(--alt)`, nunca `100dvh`. Em tela cheia o celular reserva uma faixa para a câmera, e `--alt` já desconta. Para testar, `Emulation.setSafeAreaInsetsOverride` com 35 no alto, em 384x853.
+- Na aba Cidade os três lugares crescem até ocupar o painel; com menos de 365 px de altura, ficam lado a lado (`@container corpo`).
 - Celular e tablet em pé: uma coluna. Tablet deitado e computador (900 px ou mais, mais largo que alto): cena em `.ladoA`, abas e página em `.ladoB`, cada uma com sua rolagem.
 
 ## Movimento
@@ -89,12 +100,13 @@ Para criar uma complicação: sorteio em `caso.js`, efeito em `rastro.js` (`joga
 - Lugares, ícones das abas e rosto das testemunhas ficam em `js/miragem/arte.js`.
 
 ## Testar e publicar
-1. `node testes/regras.mjs 150`: joga todos os capítulos usando só a tela. Tem que dar 100% `ok`, inclusive na escola (nos casos sem fim, umas 4 em 9.000 falham em `reunir` com rival: a ordem vencedora existe, mas o jogador simulado escolhe mal); a coluna "errando 1 em 4" mostra a dificuldade (hoje entre 62% e 97%). A `folga` do capítulo ajusta o prazo.
+1. `node testes/regras.mjs 150`: joga todos os capítulos usando só a tela. Tem que dar 100% `ok`, inclusive na escola (com rival, uns 3 casos em 1.000 falham: o caminho vencedor existe, mas o jogador simulado escolhe mal); a coluna "errando 1 em 4" mostra a dificuldade (hoje entre 62% e 97%). A `folga` do capítulo ajusta o prazo.
 2. `node testes/telas.mjs`: desenha todas as telas de todos os casos, jogada a jogada, e acusa texto quebrado.
 3. `python3 testes/tela.py [caminho do peerjs]`: três navegadores jogando juntos.
 4. `python3 testes/escola.py`: escola, perfis, sair e continuar, levar o perfil para outro aparelho.
 5. `node testes/trilha.mjs`: padrões, variedade e afinação dos instrumentos.
-6. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
+6. `node testes/falas.mjs`: todas as variações de texto e a troca de formatos.
+7. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
 
 ## Pedidos do dono, por fazer (atualizado no fim de dez/2026)
 Sem complicar, aos poucos, e sem repetir a mesma novidade toda hora.

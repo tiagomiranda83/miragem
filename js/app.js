@@ -1,17 +1,17 @@
-import { JOGOS } from './jogos/lista.js?v=6ba7e862';
-import { Convidado, Dono, MAX_GENTE } from './sala.js?v=6ba7e862';
-import { desenho } from './desenhos.js?v=6ba7e862';
-import { monta } from './monta.js?v=6ba7e862';
-import { carrega, muda, painel, visual } from './aparencia.js?v=6ba7e862';
-import { LUZES, cena as cenaCidade, usaMotor } from './cenario.js?v=6ba7e862';
-import { podeGL } from './cena.js?v=6ba7e862';
-import * as trilha from './trilha.js?v=6ba7e862';
-import { musica, nomeDoCaso, ondeParou, proximoCap, resumoCarreira } from './jogos/rastro.js?v=6ba7e862';
-import { ESCOLA, aulasFeitas, proximaAula } from './miragem/escola.js?v=6ba7e862';
-import { apagar, carreiraDe, comecar, criar, desempacota, editar, empacota, guarda, perfilAtual, perfis, recebe, usar } from './perfis.js?v=6ba7e862';
-import { LUGAR } from './miragem/imaginario.js?v=6ba7e862';
-import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=6ba7e862';
-import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=6ba7e862';
+import { JOGOS } from './jogos/lista.js?v=44f70e41';
+import { Convidado, Dono, MAX_GENTE } from './sala.js?v=44f70e41';
+import { desenho } from './desenhos.js?v=44f70e41';
+import { monta } from './monta.js?v=44f70e41';
+import { carrega, muda, painel, visual } from './aparencia.js?v=44f70e41';
+import { LUZES, cena as cenaCidade, usaMotor } from './cenario.js?v=44f70e41';
+import { podeGL } from './cena.js?v=44f70e41';
+import * as trilha from './trilha.js?v=44f70e41';
+import { musica, nomeDoCaso, ondeParou, proximoCap, resumoCarreira } from './jogos/rastro.js?v=44f70e41';
+import { ESCOLA, aulasFeitas, proximaAula } from './miragem/escola.js?v=44f70e41';
+import { apagar, carreiraDe, comecar, criar, desempacota, editar, empacota, guarda, perfilAtual, perfis, recebe, usar } from './perfis.js?v=44f70e41';
+import { LUGAR } from './miragem/imaginario.js?v=44f70e41';
+import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=44f70e41';
+import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=44f70e41';
 
 // Quem já jogava dentro do Quintal (mesmo endereço) traz o apelido e a carreira
 try { for (const k of ['perfil', 'carreira', 'anotacoes', 'som']) if (!localStorage.getItem('miragem-' + k) && localStorage.getItem('quintal-' + k)) localStorage.setItem('miragem-' + k, localStorage.getItem('quintal-' + k)); } catch { /* navegação privada */ }
