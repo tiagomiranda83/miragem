@@ -149,7 +149,7 @@ export const posicao = (id) => POS[id] ?? -1;
 // até dezembro de 2026 as estrelas eram guardadas pela ordem dos 28 capítulos de então
 const ANTES = 'primeiro cartao palavra sinos letras perucas tres iguais pressagio bussola completo teo cofres foradoar empate cruzados voz seispaises ninho portoes moeda ajuda olhos senha luz devolta plantada ab'.split(' ');
 export const idDe = (x) => (/^\d+$/.test(x) ? ANTES[x] : x);
-export const arruma = (car) => { const c = { casos: 0, selos: [], presos: [], est: {}, leis: [], escola: {}, equipe: {}, visitas: {}, viu: [], ...(car || {}) }; c.visitas = { ...c.visitas }; c.est = Object.fromEntries(Object.entries(c.est).map(([x, n]) => [idDe(x), n]).filter(([x]) => x)); return c; };
+export const arruma = (car) => { const c = { casos: 0, selos: [], presos: [], est: {}, leis: [], escola: {}, equipe: {}, visitas: {}, viu: [], dom: {}, cifras: {}, regs: {}, placar: {}, vezes: {}, senhas: 0, ...(car || {}) }; for (const k of ['visitas', 'dom', 'cifras', 'regs', 'placar', 'vezes']) c[k] = { ...c[k] }; c.est = Object.fromEntries(Object.entries(c.est).map(([x, n]) => [idDe(x), n]).filter(([x]) => x)); return c; };
 // até onde a história está aberta, e qual capítulo vem agora (o primeiro que ainda falta)
 export const abertoAte = (car) => { const e = arruma(car).est; return Math.min(HISTORIA - 1, Math.max(-1, ...CAPITULOS.map((c, i) => (e[c.id] ? i : -1))) + 1); };
 export const proximoCap = (car) => { const e = arruma(car).est, i = CAPITULOS.findIndex((c) => !e[c.id]); return i < 0 ? HISTORIA : i; };

@@ -1,9 +1,9 @@
 // Como cada conversa aparece: o mesmo que a testemunha disse, em oito formatos. O formato sai do
 // lugar e do número do caso, nunca do que a pessoa disse: não serve de pista.
-import { B, D, E, T, casa, rp } from './arte.js?v=8223fe98';
-import { FEITA, PALPITE, PERGUNTA, dito, sal } from './falas.js?v=8223fe98';
-import { LUGARES } from './caso.js?v=8223fe98';
-import { cidade } from '../cenario.js?v=8223fe98';
+import { B, D, E, T, casa, rp } from './arte.js?v=afac2e17';
+import { FEITA, PALPITE, PERGUNTA, dito, sal } from './falas.js?v=afac2e17';
+import { LUGARES } from './caso.js?v=afac2e17';
+import { cidade } from '../cenario.js?v=afac2e17';
 
 const F = { a: 'cara', z: 'zap', c: 'camera', p: 'papel', q: 'painel', t: 'tira', r: 'roda', x: 'cochicho' };
 // o que combina com cada lugar, na ordem de LUGARES

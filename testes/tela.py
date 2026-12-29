@@ -41,6 +41,7 @@ try:
         e=quadro(); T=e['times']['todos']; c=e['caso']; cid=T['cid']; vis=T['visto'].get(cid,[])
         if g.locator('[data-k=comeca], [data-a=hq]').count(): vai(g)
         g.wait_for_selector('.abasR',timeout=9000)
+        if T.get('impr'): g.wait_for_selector('.imprF',timeout=9000); g.click(f"[data-k=im{T['impr']['certa']}]"); return
         def aba(k): g.click(f'[data-k=ab{k}]')
         def voa(x):
             aba('mapa'); nomes=g.locator('[data-k^=v]').evaluate_all("e=>e.filter(x=>/^v[0-9]+$/.test(x.dataset.k)).map(x=>[x.dataset.k,x.querySelector('b').innerText])")

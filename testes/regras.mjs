@@ -3,7 +3,8 @@ import R, { GANGUE } from '../js/jogos/rastro.js'; import assert from 'node:asse
 import { LUGAR } from '../js/miragem/imaginario.js'; import { ESCALA, FRASE, FATO, ONDE, AGENCIA, direto, parecido, gira, letras, quando, dados, voo } from '../js/miragem/caso.js'; import { CAPITULOS, PEDIDOS, arruma, avulso, proximoCap, abertoAte } from '../js/miragem/campanha.js'; import { ESTRANHO } from '../js/miragem/objetos.js'; import { todas } from '../js/miragem/falas.js'; import { semAcento } from '../js/util.js'; import { EQUIPE } from '../js/miragem/equipe.js'; import { ESCOLA, conselho } from '../js/miragem/escola.js';
 import { resolveImpr } from './resolve.mjs'; import { decifra } from '../js/miragem/caso.js';
 // uma pessoa com muitos casos nas costas: garagem aberta, equipe completa e imprevistos no caminho
-globalThis.localStorage = { getItem: (k) => (/carreira/.test(k) ? '{"casos":40}' : null), setItem() {}, removeItem() {} };
+const CHEIA = JSON.stringify({ casos: 40, est: Object.fromEntries(CAPITULOS.slice(0, -1).map((c) => [c.id, 2])) });
+globalThis.localStorage = { getItem: (k) => (/carreira/.test(k) ? CHEIA : null), setItem() {}, removeItem() {} };
 const Q = +process.argv[2] || 300; let maior = 0;
 const conta = (t) => { let m; if ((m = t.match(/^(\d+) − (\d+)$/))) return m[1] - m[2]; if ((m = t.match(/^(\d+) ÷ 3$/))) return m[1] / 3; if ((m = t.match(/raiz quadrada de (\d+)/))) return Math.sqrt(+m[1]); if ((m = t.match(/metade de (\d+)/))) return m[1] / 2; throw t; };
 const abre = (c, ops) => { const r = c.t === 'cesar' ? gira(c.txt, -conta(c.conta)) : c.t === 'espelho' ? [...c.txt].reverse().join('') : c.t === 'vogais' ? null : decifra(c); const l = ops.filter((x) => { const n = semAcento(LUGAR[x].nome); return r ? n === r : n.replace(/[AEIOU]/g, '_') === c.txt; }); assert.equal(l.length, 1, JSON.stringify([c, ops])); return l[0]; };

@@ -34,6 +34,7 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 | `js/miragem/ajustes.js` | o jogo do jeito de cada um: tudo o que liga, desliga ou se dosa, os jeitos prontos e a página de ajustes |
 | `js/miragem/viagem.js` | garagem da Agência e imprevistos de viagem |
 | `js/miragem/desafios.js` | os treze desafios curtos no meio do caso |
+| `js/miragem/ajudas.js` | ajudas conquistadas, dicas da Íris, glossário e voz alta |
 | `js/perfis.js` | perfis deste aparelho, onde cada um guarda o progresso, link de levar para outro aparelho |
 | `js/jogos/rastro.js` | jogadas (`jogar`), o que cada um vê (`visao`), robô, todas as telas |
 | `js/monumentos.js` | monumentos das 36 cidades novas e 14 antigos completados |
@@ -57,6 +58,13 @@ Para criar uma complicação: sorteio em `caso.js`, efeito em `rastro.js` (`joga
 - `ajusta(cfg, aj)` mexe no caso antes do sorteio: tira ou troca complicações, dosa mentiras, ritmo. **Escola e caso do dia ignoram as regras** (iguais para todos).
 - `JEITOS` são os prontos: Como veio, Mochila, Poltrona, Lupa na mão. A janela fica em Ajustes (`#visual`), com duas abas, e abre de qualquer tela.
 - No briefing entram no máximo duas novidades por vez (`ineditas`).
+
+## Ajudas conquistadas (`ajudas.js`)
+- **O jogo só faz pela pessoa o que ela já provou que sabe.** `carreira.dom` conta pistas certas por assunto (oito: o jogo traduz e passa a sortear mais os outros assuntos), `carreira.cifras` conta códigos abertos (três: Amara manda pronto), `carreira.senhas` conta ligações (cinco: Cacau confere). `aprendeu(v)` faz essa conta no fim do caso; `aponta(n, destinos)` descobre para onde uma pista aponta, só comparando textos.
+- Por temporada alcançada (`v.ate`): Cacau ouve outra pessoa (3), Bento marca mentira boba (6), perguntar as duas coisas de uma vez (8), Kenji oferece o embarque (9). Modo raiz desliga tudo.
+- Dica da Íris: `{dica: 1}`, três degraus por cidade; o terceiro entrega a resposta e custa uma estrela.
+- `carreira.regs` conta as regras já vistas: depois de duas vezes, viram só um rótulo no briefing. Quadrinho de capítulo já resolvido não abre sozinho.
+- Teclado: 1 a 9 escolhem, setas trocam de aba, Esc volta.
 
 ## Garagem, imprevistos e desafios
 - `GARAGEM`: turbo (6 casos), lancha (10), helicóptero (16), jato (26). Cada um serve a certos trechos, uma vez por caso: `{voa: i, com: 'jato'}`.
@@ -134,7 +142,9 @@ Valem para `prender`, `autenticar` e `traidor`, menos com `comando` e nas duas p
 6. `node testes/falas.mjs`: todas as variações de texto e a troca de formatos.
 7. `node testes/perguntas.mjs`: pergunta, foto, frente a frente e casos antigos.
 8. `node testes/ajustes.mjs`: combinações de ajustes ao acaso, garagem, imprevistos, desafios e códigos.
-9. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
+9. `node testes/medida.mjs`: toques por caso e frases repetidas, para comparar antes e depois.
+10. `node testes/tamanho.mjs`: peso da primeira visita. `publicar.sh` para se passar do teto. Modo que só alguns usam entra com `import()`.
+11. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
 
 ## Pedidos do dono, por fazer (atualizado no fim de dez/2026)
 Sem complicar, aos poucos, e sem repetir a mesma novidade toda hora.

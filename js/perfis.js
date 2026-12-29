@@ -1,6 +1,6 @@
 // Perfis: cada pessoa que usa este aparelho tem a própria carreira, as próprias anotações
 // e os próprios casos guardados. Cada aba do navegador lembra quem está jogando nela.
-import { AVATARES } from './util.js?v=8223fe98';
+import { AVATARES } from './util.js?v=afac2e17';
 
 const DE_CADA_UM = ['miragem-carreira', 'miragem-anotacoes', 'miragem-salvo', 'miragem-ajustes'];
 let atual = null;
@@ -43,17 +43,18 @@ export function empacota(id) {
 const numeros = (l, max) => (Array.isArray(l) ? [...new Set(l.filter((x) => Number.isInteger(x) && x >= 0 && x < max))] : []);
 const palavras = (l) => (Array.isArray(l) ? [...new Set(l.filter((x) => typeof x === 'string' && /^[a-z]{2,20}$/.test(x)))].slice(0, 200) : []);
 const notas = (o) => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([k, x]) => /^([a-z]{2,20}|\d{1,2})$/.test(k) && [1, 2, 3].includes(x)));
-const contas = (o) => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([k, x]) => /^[a-z]{2,12}$/.test(k) && Number.isInteger(x) && x >= 0 && x < 1e5));
+const contas = (o) => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([k, x]) => /^[a-zA-Z0-9]{1,12}$/.test(k) && Number.isInteger(x) && x >= 0 && x < 1e5));
+const CONTAS = ['dom', 'cifras', 'regs', 'placar', 'vezes']; // contagens que vão junto com o perfil
 export function desempacota(cod) { // o link pode ter vindo de qualquer lugar: só passa o que tem a forma certa
   try {
     const d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(cod.replace(/-/g, '+').replace(/_/g, '/')), (x) => x.charCodeAt(0)))), nome = String(d.nome || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 14);
     if (d.v !== 1 || !/^[0-9a-f]{10}$/.test(d.id) || !nome) return null; const c = d.car || {};
-    return { id: d.id, nome, avatar: AVATARES.includes(d.avatar) ? d.avatar : AVATARES[0], an: String(d.an || '').slice(0, 4000), car: { casos: Number.isInteger(c.casos) && c.casos > 0 ? Math.min(c.casos, 99999) : 0, selos: palavras(c.selos), leis: palavras(c.leis), viu: palavras(c.viu), presos: numeros(c.presos, 60), est: notas(c.est), escola: notas(c.escola), equipe: contas(c.equipe) } };
+    return { id: d.id, nome, avatar: AVATARES.includes(d.avatar) ? d.avatar : AVATARES[0], an: String(d.an || '').slice(0, 4000), car: { casos: Number.isInteger(c.casos) && c.casos > 0 ? Math.min(c.casos, 99999) : 0, selos: palavras(c.selos), leis: palavras(c.leis), viu: palavras(c.viu), presos: numeros(c.presos, 60), est: notas(c.est), escola: notas(c.escola), equipe: contas(c.equipe), ...Object.fromEntries(CONTAS.map((k) => [k, contas(c[k])])), senhas: contas({ s: c.senhas }).s || 0 } };
   } catch { return null; }
 }
 export function recebe(d) { // se o perfil já existe aqui, fica o melhor dos dois
   const c = carreiraDe(d.id), an = de(d.id, 'miragem-anotacoes') || '', junta = (k) => [...new Set([...(c[k] || []), ...d.car[k]])], maior = (k) => { const o = { ...c[k] }; for (const x in d.car[k]) o[x] = Math.max(o[x] || 0, d.car[k][x]); return o; };
-  poe(d.id, 'miragem-carreira', { casos: Math.max(c.casos || 0, d.car.casos), selos: junta('selos'), leis: junta('leis'), viu: junta('viu'), presos: junta('presos'), est: maior('est'), escola: maior('escola'), equipe: maior('equipe'), visitas: c.visitas || {} });
+  poe(d.id, 'miragem-carreira', { casos: Math.max(c.casos || 0, d.car.casos), selos: junta('selos'), leis: junta('leis'), viu: junta('viu'), presos: junta('presos'), est: maior('est'), escola: maior('escola'), equipe: maior('equipe'), ...Object.fromEntries(CONTAS.map((k) => [k, maior(k)])), senhas: Math.max(c.senhas || 0, d.car.senhas), visitas: c.visitas || {} });
   poe(d.id, 'miragem-anotacoes', (an.includes(d.an) ? an : d.an.includes(an) ? d.an : `${an}\n${d.an}`).slice(0, 4000));
   if (!perfis().some((p) => p.id === d.id)) guarda.por('miragem-perfis', [...perfis(), { id: d.id, nome: d.nome, avatar: d.avatar }]);
   usar(d.id);

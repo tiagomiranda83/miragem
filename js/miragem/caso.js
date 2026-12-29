@@ -13,11 +13,11 @@
 //   caca      na terceira conversa na mesma cidade, a caçadora de recompensas alcança você
 //   comando   a recruta viaja e já chega conversando com duas pessoas
 //   anonimo   um bilhete ao contrário diz o caminho; em "armadilha", diz o caminho errado
-import { semAcento, seq } from '../util.js?v=8223fe98';
-import { IMAGINARIAS, LUGAR } from './imaginario.js?v=8223fe98';
-import { DIFICIL, REGIOES, cidadesDe, transporte } from './mundo.js?v=8223fe98';
-import { DOLUGAR, ESTRANHO } from './objetos.js?v=8223fe98';
-import { FATO, FRASE, ONDE } from './falas.js?v=8223fe98';
+import { semAcento, seq } from '../util.js?v=afac2e17';
+import { IMAGINARIAS, LUGAR } from './imaginario.js?v=afac2e17';
+import { DIFICIL, REGIOES, cidadesDe, transporte } from './mundo.js?v=afac2e17';
+import { DOLUGAR, ESTRANHO } from './objetos.js?v=afac2e17';
+import { FATO, FRASE, ONDE } from './falas.js?v=afac2e17';
 export { FATO, FRASE, ONDE };
 
 export const TRACOS = {
@@ -128,8 +128,9 @@ export function cifra(R, nome, cfg = {}) {
 export const gira = (txt, k) => txt.replace(/[A-Z]/g, (x) => String.fromCharCode(65 + ((x.charCodeAt(0) - 65 + k + 260) % 26)));
 
 // três lugares com pistas de tipos diferentes
-const tresLugares = (R, cid, dentro, ops = []) => { // só valem os tipos de pista que separam todos os destinos daquele mapa
-  const tipos = new Set(), l = [], serve = (d) => LUGAR[cid][d] !== undefined && ops.every((y) => LUGAR[y][d]) && new Set(ops.map((y) => LUGAR[y][d])).size === ops.length; for (const k of R.mistura([...seq(LUGARES.length), ...Object.keys(SO_EM).map(Number)])) { const d = tipoDe(k, dentro); if (l.length === 3) break; if (!d || (SO_EM[k] && !SO_EM[k].includes(LUGAR[cid].fundo))) continue; if (!tipos.has(d) && serve(d)) { tipos.add(d); l.push(k); } } return l; };
+const tresLugares = (R, cid, dentro, ops = [], menos = null) => { // só valem os tipos de pista que separam todos os destinos daquele mapa
+  const tipos = new Set(), l = [], serve = (d) => LUGAR[cid][d] !== undefined && ops.every((y) => LUGAR[y][d]) && new Set(ops.map((y) => LUGAR[y][d])).size === ops.length; const fila = R.mistura([...seq(LUGARES.length), ...Object.keys(SO_EM).map(Number)]); if (menos?.size && R.n() < 0.5) fila.sort((a, b) => menos.has(tipoDe(a, dentro)) - menos.has(tipoDe(b, dentro))); // o que a pessoa já domina aparece menos
+  for (const k of fila) { const d = tipoDe(k, dentro); if (l.length === 3) break; if (!d || (SO_EM[k] && !SO_EM[k].includes(LUGAR[cid].fundo))) continue; if (!tipos.has(d) && serve(d)) { tipos.add(d); l.push(k); } } return l; };
 const deCodigo = (def, l) => Object.fromEntries(Object.keys(def).map((k, i) => [k, def[k].v[l[i]]]));
 // oito fichas, duas a duas com no máximo dois itens iguais
 function fichas(R, def, n) {
@@ -148,11 +149,12 @@ function gerarFuga(cfg, R) {
   const reg = Object.fromEntries((cfg.reg || []).map((k) => [k, true])), n = cfg.passos, c = { obj: cfg.obj, reg, voos: {}, lug: {}, gente: {}, sosia: {} };
   const cidades = cidadesDe(cfg.regiao), outra = regraDe(cfg.regiao), dentro = !!REGIOES[cfg.regiao || 'mundo'].dentro, comFato = reg.mentira || reg.blefe || reg.avesso, inicio = cfg.de && cidades.find((x) => x.id === cfg.de);
   c.at = cfg.at || AT4; c.elenco = cfg.elenco || R.mistura(seq(GANGUE.length)).slice(0, 13).sort((a, b) => a - b); if (cfg.rival) c.quemRival = cfg.rival; if (cfg.voz) c.voz = cfg.voz;
+  const menos = cfg.domina?.length ? new Set(cfg.domina) : null, vezes = (x) => cfg.visitas?.[x.id] || 0, menosVista = (op) => { const a = R.um(op), b = R.um(op); return vezes(a) <= vezes(b) ? a : b; }; // cidades menos visitadas saem mais
   // caminho
   let rota;
   for (;;) {
-    rota = [inicio || R.um(cidades)]; const imag = R.mistura(IMAGINARIAS), quer = reg.fora ? Math.min(n - 1, 4) : 0, onde = new Set(R.mistura(seq(n - 1).map((i) => i + 1)).slice(0, quer));
-    for (let i = 1; i < n; i++) { const op = (onde.has(i) ? imag : cidades).filter((x) => rota.every((y) => outra(x, y))); if (!op.length) break; rota.push(R.um(op)); }
+    rota = [inicio || menosVista(cidades)]; const imag = R.mistura(IMAGINARIAS), quer = reg.fora ? Math.min(n - 1, 4) : 0, onde = new Set(R.mistura(seq(n - 1).map((i) => i + 1)).slice(0, quer));
+    for (let i = 1; i < n; i++) { const op = (onde.has(i) ? imag : cidades).filter((x) => rota.every((y) => outra(x, y))); if (!op.length) break; rota.push(menosVista(op)); }
     if (rota.length < n) continue;
     if (reg.fora && cfg.obj === 'prender') { // sempre há onde pedir o mandado depois de juntar as pistas
       const u = rota[n - 1], p = rota[n - 2]; if (!(u.imag && u.id !== 'ninhoalto') && !(p.imag && p.id !== 'ninhoalto')) continue;
@@ -192,7 +194,7 @@ function gerarFuga(cfg, R) {
     const volta = i ? [rota[i - 1].id] : [], vai = rota[i + 1];
     // os destinos do mesmo mapa nunca se confundem: moeda, língua e país diferentes
     const falsos = [], perto = [x, ...(i ? [rota[i - 1]] : []), ...(vai ? [vai] : [])]; for (const y of R.mistura(base)) { if (falsos.length === (vai ? 3 - volta.length : 3)) break; if (!c.rota.includes(y.id) && !c.sosia[y.id] && [...perto, ...falsos.map((z) => LUGAR[z])].every((z) => outra(y, z))) falsos.push(y.id); }
-    c.voos[x.id] = R.mistura([...volta, ...(vai ? [vai.id] : []), ...falsos]); c.lug[x.id] = tresLugares(R, x.id, dentro, [...new Set([...c.voos[x.id], ...(reg.parceiro ? c.rota.filter((y) => y !== x.id) : [])])]); // o parceiro pode abrir um destino a mais
+    c.voos[x.id] = R.mistura([...volta, ...(vai ? [vai.id] : []), ...falsos]); c.lug[x.id] = tresLugares(R, x.id, dentro, [...new Set([...c.voos[x.id], ...(reg.parceiro ? c.rota.filter((y) => y !== x.id) : [])])], menos); // o parceiro pode abrir um destino a mais
     if (!vai) { const j = R.ate(3); c.gente[x.id] = seq(3).map((k) => ({ fim: k === j })); return; }
     const p = pistas[i], dono = R.ate(3), outros = [0, 1, 2].filter((k) => k !== dono), L = c.lug[x.id], gente = L.map((k) => ({ d: cfg.facil ? (dentro ? 'bandEst' : 'bandeira') : tipoDe(k, dentro), para: vai.id })); if (p) gente[dono].p = p;
     if (garfo.has(i)) {

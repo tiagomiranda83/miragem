@@ -1,18 +1,18 @@
-import { JOGOS } from './jogos/lista.js?v=8223fe98';
-import { Convidado, Dono, MAX_GENTE } from './sala.js?v=8223fe98';
-import { desenho } from './desenhos.js?v=8223fe98';
-import { monta } from './monta.js?v=8223fe98';
-import { carrega, muda, painel, visual } from './aparencia.js?v=8223fe98';
-import { LUZES, cena as cenaCidade, usaMotor } from './cenario.js?v=8223fe98';
-import { podeGL } from './cena.js?v=8223fe98';
-import * as trilha from './trilha.js?v=8223fe98';
-import { musica, nomeDoCaso, ondeParou, proximoCap, resumoCarreira } from './jogos/rastro.js?v=8223fe98';
-import { ESCOLA, aulasFeitas, proximaAula } from './miragem/escola.js?v=8223fe98';
-import { apagar, carreiraDe, comecar, criar, desempacota, editar, empacota, guarda, perfilAtual, perfis, recebe, usar } from './perfis.js?v=8223fe98';
-import * as ajustes from './miragem/ajustes.js?v=8223fe98';
-import { LUGAR } from './miragem/imaginario.js?v=8223fe98';
-import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=8223fe98';
-import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=8223fe98';
+import { JOGOS } from './jogos/lista.js?v=afac2e17';
+import { Convidado, Dono, MAX_GENTE } from './sala.js?v=afac2e17';
+import { desenho } from './desenhos.js?v=afac2e17';
+import { monta } from './monta.js?v=afac2e17';
+import { carrega, muda, painel, visual } from './aparencia.js?v=afac2e17';
+import { LUZES, cena as cenaCidade, usaMotor } from './cenario.js?v=afac2e17';
+import { podeGL } from './cena.js?v=afac2e17';
+import * as trilha from './trilha.js?v=afac2e17';
+import { musica, nivelPatente, nomeDoCaso, ondeParou, proximoCap, resumoCarreira } from './jogos/rastro.js?v=afac2e17';
+import { ESCOLA, aulasFeitas, proximaAula } from './miragem/escola.js?v=afac2e17';
+import { apagar, carreiraDe, comecar, criar, desempacota, editar, empacota, guarda, perfilAtual, perfis, recebe, usar } from './perfis.js?v=afac2e17';
+import * as ajustes from './miragem/ajustes.js?v=afac2e17';
+import { LUGAR } from './miragem/imaginario.js?v=afac2e17';
+import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=afac2e17';
+import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=afac2e17';
 
 // Quem já jogava dentro do Quintal (mesmo endereço) traz o apelido e a carreira
 try { for (const k of ['perfil', 'carreira', 'anotacoes', 'som']) if (!localStorage.getItem('miragem-' + k) && localStorage.getItem('quintal-' + k)) localStorage.setItem('miragem-' + k, localStorage.getItem('quintal-' + k)); } catch { /* navegação privada */ }
@@ -43,8 +43,9 @@ const eu = () => ({ token, nome: perfil.nome, avatar: perfil.avatar });
 let tAviso;
 function avisar(msg) {
   const a = $('#aviso'); a.textContent = msg; a.className = 'mostra';
-  clearTimeout(tAviso); tAviso = setTimeout(() => { a.className = ''; }, 3200);
+  clearTimeout(tAviso); tAviso = setTimeout(() => { a.className = ''; }, Math.max(3200, 1400 + msg.length * 62)); // tempo de ler com calma; um toque tira antes
 }
+$('#aviso').addEventListener('click', () => { clearTimeout(tAviso); $('#aviso').className = ''; });
 trilha.liga(som);
 const toca = (l) => trilha.notas(l);
 // a música acompanha a tela: início, sala, cidade, voo, final
@@ -204,7 +205,7 @@ function desenhaCasa() {
   const escola = (cl) => (aula < 0 && !S.escola ? '' : bt('escola', cl ? (aula ? ESCOLA[aula].t : 'Escola de agentes') : 'Escola de agentes', cl && !aula ? 'Comece aqui: oito missões curtas' : `${aulasFeitas(car)} de ${ESCOLA.length} missões`, cl));
   app.innerHTML = `<main class="entradaM"><div class="fundoM">${cenaCidade(LUGAR[TEMPORADAS[C.temp].heroi], new Date().getHours() + new Date().getMinutes() / 60, { tempo: 'sol' })}</div>
     <header><h1>Rastro da Miragem</h1><p>Siga pistas pelo mundo, desconfie de testemunhas e descubra quem é ela.</p></header>
-    ${perfil ? `<button class="eu" data-g="perfis"><span>${esc(perfil.avatar)}</span><b>${esc(perfil.nome)}<small>${esc(resumoCarreira(car))}</small></b><u>Perfis</u></button>` : ''}
+    ${perfil ? `<button class="eu" data-g="perfis"><span class="aro${nivelPatente(car?.casos || 0)}">${esc(perfil.avatar)}</span><b>${esc(perfil.nome)}<small>${esc(resumoCarreira(car))}</small></b><u>Perfis</u></button>` : ''}
     <div class="modosM">${novato ? escola('principalM') + historia('') : historia('principalM') + escola('')}
       ${bt('dia', 'Caso do dia', 'Igual para todo mundo')}${bt('livre', 'Casos sem fim', 'Tudo misturado')}<button data-g="abrir" data-x="rastro"><b>Jogar em equipe</b><small>Cada um no seu aparelho</small></button></div>
     ${cartoes.length ? `<section class="voltar papel">${cartoes.join('')}</section>` : ''}
@@ -241,7 +242,7 @@ const icone = (g, ic, nome, extra = '') => `<button data-g="${g}" data-k="b${g}"
 function barra() {
   return `<header class="barra"><button class="marca-site" data-g="sair" aria-label="Sair da sala"><em class="longo">Rastro da&nbsp;</em>Miragem</button>
     <span>${foto.rede === 'on' && foto.cod ? `<i class="cod">${foto.cod}</i>` : ''}${icone('regras', 'regras', 'Regras', `aria-expanded="${regrasAbertas}"`)}${icone('visual', 'visual', 'Ajustes')}${icone('som', som ? 'som' : 'mudo', som ? 'Som' : 'Mudo', `aria-pressed="${som}"`)}${document.fullscreenEnabled ? icone('tela', 'tela', 'Tela cheia') : ''}${icone('sair', 'sair', 'Sair')}</span></header>
-    ${regrasAbertas ? `<section class="papel regras"><ul>${JOGOS[foto.jogo].regras.map((r) => `<li>${r}</li>`).join('')}</ul>${sala.souDono && foto.fase === 'jogo' && !foto.fim && foto.v?.fase === 'caso' ? '<p class="linha"><button class="bt claro" data-g="parar">Desistir deste caso</button></p>' : ''}</section>` : ''}
+    ${regrasAbertas ? `<section class="papel regras"><ul>${JOGOS[foto.jogo].regras.map((r) => `<li>${r}</li>`).join('')}</ul>${sala.souDono && foto.fase === 'jogo' && !foto.fim && foto.v?.fase === 'caso' ? '<p class="linha"><button class="bt claro" data-g="parar">Desistir deste caso</button><button class="discreto" data-g="estranho">Algo estranho? Copiar o caso</button></p>' : ''}</section>` : ''}
     ${estado ? `<p class="faixa-aviso">${estado}</p>` : ''}${faixaVoto()}${faixaEmpate()}`;
 }
 function faixaVoto() {
@@ -365,6 +366,8 @@ const GERAL = {
   som() { som = !som; guarda.por('miragem-som', som); trilha.liga(som); desenha(); },
   regras() { regrasAbertas = !regrasAbertas; desenha(); },
   reacao: (x) => sala.reacao(x),
+  // quem achar um defeito manda este texto: ele traz o caso inteiro, sem nada da pessoa
+  async estranho() { const e = sala.st.e, txt = `Rastro da Miragem, caso para conferir (${nomeDoCaso(e)}):\n${btoa(unescape(encodeURIComponent(JSON.stringify({ ...e, js: e.js.length }))))}`; try { await navigator.clipboard.writeText(txt); avisar('Caso copiado. Cole na conversa com quem cuida do jogo.'); } catch { prompt('Copie o caso:', txt); } },
   convidar: () => sala.convidar(),
   async link(x) {
     if (navigator.share) { try { await navigator.share({ title: 'Rastro da Miragem', text: `Preciso de reforço num caso! Código ${foto.cod}`, url: x }); return; } catch (e) { if (e.name === 'AbortError') return; } }

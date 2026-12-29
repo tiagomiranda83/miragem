@@ -1,13 +1,13 @@
 // O jogo do jeito de cada um. Tudo o que pode ser ligado, desligado ou dosado mora aqui.
 // `regra`: muda o caso, e por isso vale o que está no aparelho de quem começou. O resto é só de quem olha.
 // O caso do dia ignora as regras daqui: ele é igual para todo mundo.
-import { guarda } from '../perfis.js?v=8223fe98';
+import { guarda } from '../perfis.js?v=afac2e17';
 
 const L = (id, nome, dica, x = {}) => ({ id, nome, dica, padrao: true, ...x }), R = { regra: true };
 const N = (id, nome, dica, op, padrao, x = {}) => ({ id, nome, dica, op, padrao, ...x });
 const QUANTO = [['nunca', 'Nunca'], ['pouco', 'Às vezes'], ['muito', 'Sempre que der']];
 // ainda por fazer: não aparecem na tela
-const FALTA = new Set('dupla dominio amara bento senha kenji fila dicas confirma voz resmungo legenda comparar telegrama glossario jornal gato postais livros zulmira bichos festas objetos chefe poupar trocada'.split(' '));
+const FALTA = new Set('jornal gato postais livros zulmira bichos festas objetos chefe poupar trocada'.split(' '));
 export const GRUPOS = [
   { id: 'mentira', sinal: '🤥', nome: 'Mentiras e testemunhas', itens: [
     N('mentira', 'Quanto as testemunhas mentem', '“Muito” põe mentira também em casos que não tinham.', [['nada', 'Ninguém mente'], ['pouca', 'Pouco'], ['normal', 'Normal'], ['muita', 'Muito']], 'normal', R),
@@ -35,7 +35,7 @@ export const GRUPOS = [
   ] },
   { id: 'ritmo', sinal: '👓', nome: 'Ritmo e leitura', itens: [
     N('ritmo', 'Ritmo', '', [['passeio', 'Passeio, sem prazo'], ['normal', 'Normal'], ['correria', 'Correria']], 'normal', R), N('letra', 'Tamanho da letra', '', [['normal', 'Normal'], ['grande', 'Grande'], ['enorme', 'Enorme']], 'normal'),
-    L('voz', 'Ler as conversas em voz alta', 'Com a voz do próprio aparelho.', { padrao: false }), L('resmungo', 'Resmungos dos personagens', 'Cada pessoa murmura no próprio tom.'), L('calmo', 'Menos movimento', '', { padrao: false }), L('contraste', 'Contraste alto e botões maiores', '', { padrao: false }), L('legenda', 'Descrever as peças por escrito', 'Nos leilões, metal, pedra, borda e desenho aparecem em palavras.'),
+    L('voz', 'Ler as conversas em voz alta', 'Com a voz do próprio aparelho.', { padrao: false }), L('resmungo', 'Resmungos dos personagens', 'Cada pessoa murmura no próprio tom.'), L('calmo', 'Menos movimento', '', { padrao: false }), L('contraste', 'Contraste alto e botões maiores', '', { padrao: false }), L('legenda', 'Descrever as peças por escrito', 'Nos leilões, metal, pedra, borda e desenho aparecem em palavras.', { padrao: false }),
     L('comparar', 'Comparar os destinos na pista', 'Toque na pista para ver só aquele assunto em cada destino.'), L('telegrama', 'Caderno resumido', 'As pistas em poucas palavras, com a frase inteira a um toque.'), L('glossario', 'Explicar palavra difícil', 'Palavra sublinhada tem explicação.'),
   ] },
   { id: 'graca', sinal: '🎩', nome: 'Graça e memória', itens: [
@@ -61,8 +61,8 @@ const APARENCIA = ['letra', 'voz', 'calmo', 'contraste', 'confirma', 'ritmo', 'r
 export const JEITOS = [
   { id: 'padrao', sinal: '🧳', nome: 'Como veio', frase: 'O jogo como foi pensado.', a: {} },
   { id: 'mochila', sinal: '🎒', nome: 'Mochila', frase: 'Dez anos ou mais, ou quem está começando.', a: { mentira: 'pouca', desafio: 'pouco' } },
-  { id: 'poltrona', sinal: '🛋️', nome: 'Poltrona', frase: 'Calma, letra grande e café.', a: { ritmo: 'passeio', letra: 'grande', voz: true, calmo: true, contraste: true, confirma: true, impr: 'nunca' } },
-  { id: 'lupa', sinal: '🔎', nome: 'Lupa na mão', frase: 'Para quem reclama que está fácil.', a: { raiz: true, ritmo: 'correria', dicas: false, mentira: 'muita', desafio: 'muito', impr: 'muito', comparar: false, glossario: false, cacau: false, dominio: false, legenda: false } },
+  { id: 'poltrona', sinal: '🛋️', nome: 'Poltrona', frase: 'Calma, letra grande e café.', a: { ritmo: 'passeio', letra: 'grande', voz: true, calmo: true, contraste: true, confirma: true, legenda: true, impr: 'nunca' } },
+  { id: 'lupa', sinal: '🔎', nome: 'Lupa na mão', frase: 'Para quem reclama que está fácil.', a: { raiz: true, ritmo: 'correria', dicas: false, mentira: 'muita', desafio: 'muito', impr: 'muito', comparar: false, glossario: false, cacau: false, dominio: false } },
 ];
 // um jeito pronto mexe só no que ele trata; o resto dos seus ajustes fica
 export const comJeito = (id, a = ler()) => ({ ...a, ...Object.fromEntries(APARENCIA.map((k) => [k, PADRAO[k]])), ...JEITOS.find((x) => x.id === id).a });
