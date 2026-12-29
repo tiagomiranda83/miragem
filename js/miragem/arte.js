@@ -20,7 +20,7 @@ export const ELENCO = {
   // rivais e gente que disputa os casos
   hugo: f('Hugo Presságio', 'preto', 4, 1, '#8a3d3d'), ingrid: f('Ingrid Norte', 'loiro', 0, 2, '#5f8fb0', 'gorro'), ramon: f('Ramón Rapidez', 'preto', 2, 1, '#c9982f', 'boina'), jane: f('Jane Laço', 'ruivo', 4, 0, '#a8623a', 'vaqueiro'), valdo: f('Valdo Vantagem', 'loiro', 2, 1, '#4a4f63', 'gel'), brandao: f('Comissário Brandão', 'grisalho', 4, 1, '#38506b'),
   // a equipe
-  taina: f('Tainá Rios', 'preto', 5, 2, '#2f8c6b', 'flor'), bento: f('Bento Faro', 'grisalho', 0, 1, '#7a5a8c', 'boina'), amara: f('Amara Diallo', 'preto', 3, 3, '#d98a2c', 'turbante'), kenji: f('Kenji Mori', 'preto', 4, 1, '#c03f4f', 'capacete'), zofia: f('Zofia Nowak', 'loiro', 0, 3, '#6b4fb0', 'fone'),
+  taina: f('Tainá Rios', 'preto', 5, 2, '#2f8c6b', 'flor'), bento: f('Bento Faro', 'grisalho', 0, 1, '#7a5a8c', 'boina'), amara: f('Amara Diallo', 'preto', 3, 3, '#d98a2c', 'turbante'), kenji: f('Kenji Mori', 'preto', 4, 1, '#c03f4f', 'capacete'), zofia: f('Zofia Nowak', 'loiro', 0, 3, '#6b4fb0', 'fone'), zeca: f('Zeca Atalho', 'grisalho', 2, 1, '#c07a3c', 'cracha'),
   // amigos
   zulmira: f('Dona Zulmira', 'grisalho', 3, 3, '#c9486b', 'flor'), vitinho: f('Vitinho', 'preto', 1, 2, '#f0b33f', 'boina'), carmo: f('Mestre Carmo', 'grisalho', 1, 1, '#4f7f5a', 'palha'),
 };

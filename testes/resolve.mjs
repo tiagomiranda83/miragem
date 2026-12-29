@@ -1,5 +1,5 @@
 // Como uma pessoa atenta resolveria cada desafio e cada imprevisto, só com o que está na tela
-import assert from 'node:assert/strict'; import { LUGAR } from '../js/miragem/imaginario.js'; import { FATO, todas } from '../js/miragem/falas.js'; import { descreveMusica, TIPOS } from '../js/miragem/desafios.js'; import { transporte } from '../js/miragem/mundo.js'; import { sombra } from '../js/cenario.js';
+import assert from 'node:assert/strict'; import { LUGAR } from '../js/miragem/imaginario.js'; import { FATO, FRASE, todas } from '../js/miragem/falas.js'; import { descreveMusica, TIPOS } from '../js/miragem/desafios.js'; import { transporte } from '../js/miragem/mundo.js'; import { sombra } from '../js/cenario.js';
 const so = (l, o) => { assert.equal(l.length, 1, `resposta não é única: ${JSON.stringify(o)} → ${l}`); return l[0]; }, quais = (op, f) => op.map((x, i) => (f(x, i) ? i : -1)).filter((i) => i >= 0);
 const rumo = (a, b) => { const [x1, y1] = LUGAR[a].c, [x2, y2] = LUGAR[b].c, dx = ((x2 - x1 + 540) % 360) - 180, k = Math.cos((y1 + y2) / 2 * Math.PI / 180), g = (Math.atan2(y2 - y1, dx * k) * 180 / Math.PI + 360) % 360; return ['leste', 'nordeste', 'norte', 'noroeste', 'oeste', 'sudoeste', 'sul', 'sudeste'][Math.round(g / 45) % 8]; };
 const FEIRA = { 'Pneu furado': /macaco/, 'Rede na hélice': /faca/, 'Um pássaro curioso': /tela/ }, INICIO = { 'Trem de pouso teimoso': '1. avisar a torre; 2. baixar a velocidade; 3. girar a manivela das rodas; 4. pousar', 'Freio cantando': '1. descer do trem; 2. achar a roda que range; 3. pôr graxa; 4. testar o freio', 'O motor ferveu': '1. desligar o motor; 2. esperar esfriar; 3. pôr água; 4. ligar de novo' };
@@ -27,4 +27,5 @@ export function resolveDesafio(d, cid) {
     default: throw new Error('desafio sem jeito de resolver: ' + d.k);
   }
 }
+export const resolveChefe = (x) => so(quais(x.op, (y) => x.dicas.every((d) => Object.values(FRASE).some((f) => todas(f, LUGAR[y]).includes(d)))), x);
 export { TIPOS };

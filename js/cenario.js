@@ -1,6 +1,6 @@
 // Cenas das cidades: céu conforme a hora, fundo, monumento e primeiro plano.
 // Os monumentos são desenhados em volta de x=0, com o chão em y=0.
-import { monumentos } from './monumentos.js?v=afac2e17';
+import { monumentos } from './monumentos.js?v=a63a2e64';
 const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 const r = (x, y, w, h, c, e = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${e}/>`;
 const p = (d, c, e = '') => `<path d="${d}" fill="${c}" ${e}/>`;

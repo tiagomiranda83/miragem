@@ -1,18 +1,19 @@
-import { JOGOS } from './jogos/lista.js?v=afac2e17';
-import { Convidado, Dono, MAX_GENTE } from './sala.js?v=afac2e17';
-import { desenho } from './desenhos.js?v=afac2e17';
-import { monta } from './monta.js?v=afac2e17';
-import { carrega, muda, painel, visual } from './aparencia.js?v=afac2e17';
-import { LUZES, cena as cenaCidade, usaMotor } from './cenario.js?v=afac2e17';
-import { podeGL } from './cena.js?v=afac2e17';
-import * as trilha from './trilha.js?v=afac2e17';
-import { musica, nivelPatente, nomeDoCaso, ondeParou, proximoCap, resumoCarreira } from './jogos/rastro.js?v=afac2e17';
-import { ESCOLA, aulasFeitas, proximaAula } from './miragem/escola.js?v=afac2e17';
-import { apagar, carreiraDe, comecar, criar, desempacota, editar, empacota, guarda, perfilAtual, perfis, recebe, usar } from './perfis.js?v=afac2e17';
-import * as ajustes from './miragem/ajustes.js?v=afac2e17';
-import { LUGAR } from './miragem/imaginario.js?v=afac2e17';
-import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=afac2e17';
-import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=afac2e17';
+import { JOGOS } from './jogos/lista.js?v=a63a2e64';
+import { Convidado, Dono, MAX_GENTE } from './sala.js?v=a63a2e64';
+import { desenho } from './desenhos.js?v=a63a2e64';
+import { monta } from './monta.js?v=a63a2e64';
+import { carrega, muda, painel, visual } from './aparencia.js?v=a63a2e64';
+import { LUZES, cena as cenaCidade, usaMotor } from './cenario.js?v=a63a2e64';
+import { podeGL } from './cena.js?v=a63a2e64';
+import * as trilha from './trilha.js?v=a63a2e64';
+import { musica, nivelPatente, nomeDoCaso, ondeParou, proximoCap, resumoCarreira } from './jogos/rastro.js?v=a63a2e64';
+import { ESCOLA, aulasFeitas, proximaAula } from './miragem/escola.js?v=a63a2e64';
+import { apagar, carreiraDe, comecar, criar, desempacota, editar, empacota, guarda, perfilAtual, perfis, recebe, usar } from './perfis.js?v=a63a2e64';
+import { ZULMIRA } from './miragem/memoria.js?v=a63a2e64';
+import * as ajustes from './miragem/ajustes.js?v=a63a2e64';
+import { LUGAR } from './miragem/imaginario.js?v=a63a2e64';
+import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=a63a2e64';
+import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=a63a2e64';
 
 // Quem já jogava dentro do Quintal (mesmo endereço) traz o apelido e a carreira
 try { for (const k of ['perfil', 'carreira', 'anotacoes', 'som']) if (!localStorage.getItem('miragem-' + k) && localStorage.getItem('quintal-' + k)) localStorage.setItem('miragem-' + k, localStorage.getItem('quintal-' + k)); } catch { /* navegação privada */ }
@@ -208,6 +209,7 @@ function desenhaCasa() {
     ${perfil ? `<button class="eu" data-g="perfis"><span class="aro${nivelPatente(car?.casos || 0)}">${esc(perfil.avatar)}</span><b>${esc(perfil.nome)}<small>${esc(resumoCarreira(car))}</small></b><u>Perfis</u></button>` : ''}
     <div class="modosM">${novato ? escola('principalM') + historia('') : historia('principalM') + escola('')}
       ${bt('dia', 'Caso do dia', 'Igual para todo mundo')}${bt('livre', 'Casos sem fim', 'Tudo misturado')}<button data-g="abrir" data-x="rastro"><b>Jogar em equipe</b><small>Cada um no seu aparelho</small></button></div>
+    ${novato ? '' : `<div class="tempoM"><span>Quanto tempo você tem?</span>${[['3', '3 min'], ['10', '10 min'], ['30', 'Meia hora']].map(([k, n]) => `<button data-g="tempo" data-x="${k}">${n}</button>`).join('')}</div>`}
     ${cartoes.length ? `<section class="voltar papel">${cartoes.join('')}</section>` : ''}
     <div class="entrada"><form data-s="codigo"><label for="cod">Já tem sala?</label><input id="cod" name="cod" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Código" required pattern="[A-Za-z]{5}" title="As cinco letras do código"><button class="bt claro">Entrar</button></form>
       <button class="discreto" data-g="visual" data-x="jogo">Do seu jeito: ajustes, cores e som</button></div></main>`;
@@ -326,6 +328,9 @@ function desenha(novo = false) {
 }
 function contar() { app.querySelectorAll('[data-conta]').forEach((x) => { const s = Math.max(0, Math.ceil((x.ate - Date.now()) / 1000)); x.textContent = `${(s / 60) | 0}:${String(s % 60).padStart(2, '0')}`; }); }
 setInterval(contar, 500);
+// depois de 45 minutos de jogo seguidos, Dona Zulmira telefona. Uma pausa de dez minutos zera a conta
+let jogandoEm = 0, tocouEm = Date.now(), ligou = 0; addEventListener('pointerdown', () => { if (Date.now() - tocouEm > 6e5) jogandoEm = Date.now(); tocouEm = Date.now(); }, { passive: true });
+setInterval(() => { if (!sala || foto?.fase !== 'jogo' || document.hidden) { jogandoEm = 0; return; } jogandoEm ||= Date.now(); if (Date.now() - jogandoEm > 27e5 && ajustes.liga('zulmira')) { jogandoEm = Date.now(); avisar(`☎️ Dona Zulmira: “${ZULMIRA[ligou++ % ZULMIRA.length]}”`); } }, 60000);
 
 // ---------- ajustes: o jogo do jeito de cada um, e a aparência ----------
 let abaAj = 'jogo', grupoAj = null;
@@ -343,7 +348,9 @@ const GERAL = {
   visual(x) { abaAj = x || abaAj; desenhaAjustes(); const d = $('#visual'); if (!d.open) d.showModal(); }, voltarLance: () => sala.pede('volta', foto.eu), dica: () => sala.pede('dica', foto.eu),
   tela() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); },
   // da entrada direto para o jogo, sem passar pela sala
-  async direto(x) { await abreMesa('rastro'); if (sala) { sala.opcao('tipo', x); sala.iniciar(); } },
+  async direto(x, mais = {}) { await abreMesa('rastro'); if (sala) { for (const [k, v] of Object.entries({ tempo: 'tanto', diaDe: null, ...mais })) sala.opcao(k, v); sala.opcao('tipo', x); sala.iniciar(); } },
+  tempo: (x) => GERAL.direto('livre', { tempo: x }),
+  async diaDe(x) { if (sala && foto?.quem.length > 1) return avisar('Os casos do arquivo são para jogar sozinho.'); if (sala) { sala.opcao('tipo', 'dia'); sala.opcao('diaDe', x); sala.lobby(); sala.iniciar(); } else await GERAL.direto('dia', { diaDe: x }); },
   perfis: () => { desenhaPerfis(); scrollTo(0, 0); }, retoma: (x) => retoma(x),
   usar(x) { usar(x); perguntaQuem = false; perfil = perfilAtual(); ajustes.veste(); casa(); },
   async novoPerfil() { if (await pedePerfil({ titulo: 'Novo perfil', botao: 'Criar' })) casa(); },

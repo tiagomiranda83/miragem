@@ -1,9 +1,9 @@
 // Ajudas que a pessoa conquista: o jogo só faz por ela o que ela já provou que sabe fazer.
 // Também moram aqui a dica da Íris em três degraus, o glossário e a leitura em voz alta.
-import { semAcento } from '../util.js?v=afac2e17';
-import { LUGAR } from './imaginario.js?v=afac2e17';
-import { FRASE, todas } from './falas.js?v=afac2e17';
-import { decifra } from './caso.js?v=afac2e17';
+import { semAcento } from '../util.js?v=a63a2e64';
+import { LUGAR } from './imaginario.js?v=a63a2e64';
+import { FRASE, todas } from './falas.js?v=a63a2e64';
+import { decifra } from './caso.js?v=a63a2e64';
 
 export const SABE = { dominio: 8, cifra: 3, senha: 5 };
 // assunto de cada pista, com o que ela conta

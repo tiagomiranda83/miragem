@@ -1,7 +1,7 @@
 // A sua equipe: alguém novo entra a cada uma ou duas temporadas, e quem já estava sobe de patente
 // a cada caso resolvido. Fora a Cacau, que cuida da papelada o tempo todo, cada pessoa pode ser
 // chamada quando a coisa aperta. Ninguém faz nada que a própria pessoa não pudesse descobrir na tela.
-import { CAPITULOS, abertoAte, arruma } from './campanha.js?v=afac2e17';
+import { CAPITULOS, abertoAte, arruma } from './campanha.js?v=a63a2e64';
 export const RECRUTA_EM = 4;
 const semClaro = (v) => v.notas.findIndex((n) => n.cid === v.cid && n.cif && !n.claro), cartaFechada = (v) => (v.cartas || []).findIndex((c) => c.cif && !c.claro);
 export const EQUIPE = [
@@ -11,6 +11,8 @@ export const EQUIPE = [
   { id: 'amara', temp: 4, de: 'Dacar', faz: 'Lê códigos como quem lê jornal: decifra um bilhete.', serve: (v) => semClaro(v) >= 0 || cartaFechada(v) >= 0 },
   { id: 'kenji', temp: 6, de: 'Tóquio', faz: 'Dirige, pilota e rema: a próxima viagem leva metade do tempo.', serve: (v) => !v.turbo && !v.leilao },
   { id: 'zofia', temp: 8, de: 'Cracóvia', faz: 'Fala com a chefia no tom certo: mais 6 horas de prazo.', serve: (v) => !v.semPrazo && !v.leilao },
+  { id: 'zeca', temp: 8, de: 'todos os becos', faz: 'Informante. Conhece todo mundo: diz em que porta vale a pena bater.', serve: (v) => v.visto.length < 3 && !v.leilao && !v.notas.some((n) => n.cid === v.cid && n.nada) },
+  { id: 'vitinho', temp: 9, de: 'depois da aula', faz: 'Estagiário. Aposta num destino e nunca acertou nenhum. Isso ajuda.', serve: (v) => v.voos.length > 1 && !v.dificil && !v.leilao },
 ];
 export const membro = (id) => EQUIPE.find((x) => x.id === id);
 const COMECO = EQUIPE.map((x) => CAPITULOS.findIndex((c) => c.temp === x.temp));

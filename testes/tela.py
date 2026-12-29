@@ -41,6 +41,7 @@ try:
         e=quadro(); T=e['times']['todos']; c=e['caso']; cid=T['cid']; vis=T['visto'].get(cid,[])
         if g.locator('[data-k=comeca], [data-a=hq]').count(): vai(g)
         g.wait_for_selector('.abasR',timeout=9000)
+        if T.get('chefe'): g.wait_for_selector('.chefeF',timeout=9000); g.click('[data-k=chnao]'); return
         if T.get('impr'): g.wait_for_selector('.imprF',timeout=9000); g.click(f"[data-k=im{T['impr']['certa']}]"); return
         def aba(k): g.click(f'[data-k=ab{k}]')
         def voa(x):

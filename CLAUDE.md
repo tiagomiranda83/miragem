@@ -35,6 +35,8 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 | `js/miragem/viagem.js` | garagem da Agência e imprevistos de viagem |
 | `js/miragem/desafios.js` | os treze desafios curtos no meio do caso |
 | `js/miragem/ajudas.js` | ajudas conquistadas, dicas da Íris, glossário e voz alta |
+| `js/miragem/memoria.js` | desculpas, postais, jornal, epílogos, diário, medalhas, objetos guardados, lembranças da equipe |
+| `js/miragem/bichos.js` | bichos por cidade, o gato que furta chapéus e o vulto ao fundo |
 | `js/perfis.js` | perfis deste aparelho, onde cada um guarda o progresso, link de levar para outro aparelho |
 | `js/jogos/rastro.js` | jogadas (`jogar`), o que cada um vê (`visao`), robô, todas as telas |
 | `js/monumentos.js` | monumentos das 36 cidades novas e 14 antigos completados |
@@ -65,6 +67,15 @@ Para criar uma complicação: sorteio em `caso.js`, efeito em `rastro.js` (`joga
 - Dica da Íris: `{dica: 1}`, três degraus por cidade; o terceiro entrega a resposta e custa uma estrela.
 - `carreira.regs` conta as regras já vistas: depois de duas vezes, viram só um rótulo no briefing. Quadrinho de capítulo já resolvido não abre sozinho.
 - Teclado: 1 a 9 escolhem, setas trocam de aba, Esc volta.
+
+## Graça e memória
+- A sala Troféus virou uma estante (`estante`): troféus e números, passaporte com data, pratos, medalhas, diário da Íris e casos do dia dos últimos trinta dias (`op.diaDe`).
+- `carreira.conta` guarda números (km, falas, erros…), `datas` o dia do primeiro carimbo, `dias` as estrelas de cada caso do dia (`d` + número do dia), `medalhas`, `poupou` e `vezes` (quantas vezes cada pessoa foi presa). Tudo vai no link de levar o perfil.
+- Prender ou seguir (`c.chefe`, temporada 4 em diante): `{chefe: i}` ou `{chefe: 'nao'}`. Quem foi preso já conta; seguir vale uma estrela a mais ou a menos.
+- Objetos guardados (`GUARDADOS`): um capítulo resolvido dá 5 horas em outro. Pena leve: quem foi poupado volta e inocenta alguém (`e.recado`).
+- Temporada trocada: `trocada(cfg)` acrescenta sempre a mesma complicação a cada capítulo.
+- Bichos, gato e vulto são enfeite: nunca dão pista. Ficam no meio da cena (x entre 220 e 580) para aparecer também no tablet.
+- Quem joga escolhe o tempo que tem: `op.tempo` 3, 10 ou 30 minutos, em casos sem fim.
 
 ## Garagem, imprevistos e desafios
 - `GARAGEM`: turbo (6 casos), lancha (10), helicóptero (16), jato (26). Cada um serve a certos trechos, uma vez por caso: `{voa: i, com: 'jato'}`.
@@ -102,7 +113,7 @@ Valem para `prender`, `autenticar` e `traidor`, menos com `comando` e nas duas p
 ## Personagens e história
 - Números do crime: 4 Bóris Blefe (temporada 2), 3 Florindo Falsário (4), 2 Dona Ninguém (5), 1 Madame Miragem (6). Silvano Avesso é o inimigo dela: ajuda você por bilhetes nas temporadas 3 a 6, é o alvo na 9 e solta todo mundo na 10. Quem tem `num` em `GANGUE` só é culpado quando a história manda.
 - Disputam o caso: Hugo, Ingrid e Ramón (outras agências, `rival: 'ingrid'`), Jane Laço (caçadora de recompensas) e Valdo Vantagem (colega sabotador). O Comissário Brandão é o traidor da temporada 7.
-- Equipe: Cacau (4 casos), Tainá (temporada 3), Bento (4), Amara (5), Kenji (7), Zofia (9). Uma ajuda por caso; duas quando alguém chega a Detetive. Fora da escola e do caso do dia.
+- Equipe: Cacau (4 casos), Tainá (temporada 3), Bento (4), Amara (5), Kenji (7), Zofia (9). Zeca, informante (9), e Vitinho, estagiário que sempre erra (10). Uma ajuda por caso; duas quando alguém chega a Detetive. Fora da escola e do caso do dia.
 - `segue: true` faz o capítulo começar na cidade em que o anterior acabou. `preso` começa com o mandado contra um inocente. `voz: 'miragem'` troca quem telefona.
 
 ## Escola de Agentes (pré-temporada)
