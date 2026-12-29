@@ -7,7 +7,7 @@ export const RIVAIS = { // detetives que disputam o caso com você
 };
 export const REGRAS = {
   desafio: ['🎯', 'Desafios no caminho', 'Às vezes a cidade traz um quebra-cabeça curto: uma sombra, um cofre, um retrato falado. É opcional. Acertou, ganha tempo ou descobre para onde ir; errou, perde 1 hora.'],
-  plantao: ['📻', 'Plantão da cidade', 'Polícia, agente local, TV e até quem foge mandam recados, na chegada ou depois da primeira conversa. Nenhum mente, mas nenhum conta tudo. E há flagrantes de esquina: ajude, e alguém conta o que viu.'],
+  plantao: ['📻', 'Plantão da cidade', (v) => (v.obj === 'reunir' ? 'Ao chegar a uma cidade, o agente local pode avisar qual lugar já dá para pular, e a TV conta se há festa: com festa, as conversas são mais curtas. Ninguém daqui mente.' : 'Polícia, agente local, TV e até quem foge mandam recados, na chegada ou depois da primeira conversa. Nenhum mente, mas nenhum conta tudo. E há flagrantes de esquina: ajude, e alguém conta o que viu.')],
   vestigio: ['🔍', 'Vestígios', 'Às vezes não há ninguém, e sim uma prova: pegadas, um bilhete, um lenço. Examinar leva 1 hora. Vestígio não mente.'],
   frota: ['🏎️', 'A garagem da Agência', 'Quem resolve casos ganha as chaves: carro ultrarrápido, lancha, helicóptero e jato. Cada um pode ser usado uma vez por caso, na aba Viajar.'],
   impr: ['🔧', 'Imprevistos de viagem', 'Avião também espirra. Se algo quebrar no caminho, dá para consertar pensando um pouco e não perder nada, ou esperar 3 horas pelo mecânico.'],

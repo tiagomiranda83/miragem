@@ -122,7 +122,7 @@ Object.assign(M, {
 });
 // os monumentos das outras cidades chegam logo depois da primeira tela; nenhum caso começa sem eles
 let vindoM = null; export const temMonumento = (id) => !!vindoM?.pronto && !!M[id];
-export const chegamMonumentos = () => (vindoM ||= Object.assign(import('./monumentos.js?v=28b2c9f0').then((m) => { Object.assign(M, m.monumentos({ rep, r, p, li, o, jan, mv, C, tom, palmeira, morador, copa, M })); vindoM.pronto = true; }).catch((e) => { vindoM = null; throw e; }), { pronto: false }));
+export const chegamMonumentos = () => (vindoM ||= Object.assign(import('./monumentos.js?v=bbb2d95b').then((m) => { Object.assign(M, m.monumentos({ rep, r, p, li, o, jan, mv, C, tom, palmeira, morador, copa, M })); vindoM.pronto = true; }).catch((e) => { vindoM = null; throw e; }), { pronto: false }));
 export const fuga = () => `<svg class="fugaC" viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g transform="translate(0 336) scale(1.15)"><g class="mv corre"><g class="mv passo"><g class="mv capa"><path d="M4-62C-22-52-40-30-58-22c12 6 20 4 28 2-6 8-12 12-18 14 22 4 44-4 54-22z" fill="#4b2f7f"/></g><path class="mv perna" d="M6-26L-4 0" stroke="#1d1530" stroke-width="7" stroke-linecap="round"/><path class="mv perna dois" d="M6-26L16 0" stroke="#1d1530" stroke-width="7" stroke-linecap="round"/><path d="M-5-64q9-7 18 0l4 40H-7z" fill="#2a1d47"/><circle cx="6" cy="-73" r="9.500" fill="#d79a6b"/><path d="M-12-77h38q-6-5-9-5l-2-14H-1l-2 14q-4 0-9 5z" fill="#1d1530"/><path d="M-1-75h17v5H-1z" fill="#1d1530"/></g></g></g></svg>`;
 
 // ---------- gente ----------
