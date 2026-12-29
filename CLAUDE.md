@@ -20,7 +20,10 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 ## Arquivos
 | Onde | O quê |
 | --- | --- |
-| `js/miragem/campanha.js` | temporadas, capítulos (`k(temporada, título, objetivo, tamanho, complicações, folga, abertura, fecho, extra)`), textos das regras, casos avulsos |
+| `js/miragem/campanha.js` | dez temporadas (região, aperto, elenco, jeitos de descrever), 59 capítulos (`k(id, temporada, título, objetivo, tamanho, complicações, folga, abertura, fecho, extra)`), pedidos de amigos (`PEDIDOS`), detetives rivais (`RIVAIS`), textos das regras, casos avulsos |
+| `js/miragem/equipe.js` | a equipe: quem entra em que temporada, patentes, o que cada pessoa faz |
+| `js/miragem/quadrinhos.js` | páginas de quadrinhos por `id` de capítulo |
+| `js/miragem/objetos.js` | objetos da paisagem: `ESTRANHO` (fora do lugar) e `DOLUGAR` |
 | `js/miragem/caso.js` | sorteia e julga os casos: caminho, testemunhas, mentiras, cifras, sósia, rival, parceiro, pane, ligações, prazo |
 | `js/miragem/mundo.js` | regiões de cada temporada, transporte entre cidades, lugares de difícil acesso |
 | `js/miragem/imaginario.js` | os seis países inventados e suas leis |
@@ -28,28 +31,36 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 | `js/miragem/escola.js` | pré-temporada: as oito missões da Escola de Agentes e os conselhos da Íris (`conselho`) |
 | `js/perfis.js` | perfis deste aparelho, onde cada um guarda o progresso, link de levar para outro aparelho |
 | `js/jogos/rastro.js` | jogadas (`jogar`), o que cada um vê (`visao`), robô, todas as telas |
-| `js/cenario.js` | cenas das 53 cidades, retratos, fugas e chegadas, viagens por terra e mar, em SVG |
+| `js/monumentos.js` | monumentos das 36 cidades novas e 14 antigos completados |
+| `js/cenario.js` | cenas das 89 cidades, retratos, chapéus (`ENFEITE`), o que os outros aprontam (`EVENTOS`), fugas e chegadas, viagens por terra e mar, em SVG |
 | `js/cena.js` | motor das cenas em WebGL 2: céu, nuvens, luz, água, chuva, neve e o globo dos voos |
-| `js/trilha.js`, `js/oficina.js` | trilha composta na hora (62 estilos), sons do lugar e efeitos; a oficina sintetiza os instrumentos num Worker |
-| `js/dados/` | cidades (fatos reais) e mapa |
+| `js/trilha.js`, `js/oficina.js` | trilha composta na hora (99 estilos), sons do lugar e efeitos; a oficina sintetiza os instrumentos num Worker |
+| `js/dados/` | cidades (fatos reais), `cultura.js` (gente famosa, esporte, obrigado ou gíria, orgulho local) e mapa |
 | `js/app.js`, `js/sala.js` | entrada, sala, rede; quem cria a sala manda na partida |
 | `js/aparencia.js`, `css/estilo.css` | paletas e estilos (o CSS ainda traz regras de outros jogos do Quintal que podem ser limpas) |
 
-Sem compilação: módulos ES puros. Dados do jogador ficam em `localStorage` com prefixo `miragem-`. `miragem-carreira`, `miragem-anotacoes` e `miragem-salvo` são de cada perfil (a chave termina em `@id`): use sempre `guarda` de `perfis.js`, nunca `localStorage` direto. `miragem-carreira` guarda `{casos, selos, presos, est: {capítulo: estrelas}, leis, escola: {missão: estrelas}}`. `miragem-salvo` guarda um caso pela metade de cada tipo (`campanha`, `escola`, `dia`, `livre`, `equipe`): Sair guarda, Desistir apaga. **Não renumere capítulos** sem converter `est`.
+Sem compilação: módulos ES puros. Dados do jogador ficam em `localStorage` com prefixo `miragem-`. `miragem-carreira`, `miragem-anotacoes` e `miragem-salvo` são de cada perfil (a chave termina em `@id`): use sempre `guarda` de `perfis.js`, nunca `localStorage` direto. `miragem-carreira` guarda `{casos, selos, presos, est: {capítulo: estrelas}, leis, escola: {missão: estrelas}}`. `miragem-salvo` guarda um caso pela metade de cada tipo (`campanha`, `escola`, `dia`, `livre`, `equipe`): Sair guarda, Desistir apaga. `est` usa o `id` do capítulo ou do pedido: a ordem pode mudar, **o `id` nunca**. Leia a carreira sempre com `arruma(...)`, que converte as estrelas antigas (guardadas por número até dez/2026).
 
 ## Objetivos e complicações
-Objetivos: `prender`, `autenticar`, `reunir`, `traidor`. Complicações (`reg`): `mentira`, `cifra`, `peruca`, `rival`, `parceiro`, `conflito`, `pane`, `fora`, `mentora`. `prender` com `fora` liga os tribunais. `conflito` precisa de `parceiro`; `peruca` precisa de 5 cidades ou mais.
+Objetivos: `prender`, `autenticar`, `reunir`, `traidor`. Complicações (`reg`): `mentira`, `cifra`, `peruca`, `rival`, `parceiro`, `conflito`, `pane`, `fora`, `mentora`, `blefe` (duas mentem), `cena` (olhar a paisagem), `comando` (a recruta viaja), `caca` (Jane Laço), `sabota` (Valdo troca o mandado), `apaga` (a descrição some), `plantada` (descrevem um inocente; precisa de `mentira`), `avesso` (quem acerta o fato mente), `anonimo` e `armadilha` (bilhete ao contrário, certo ou errado). As que não combinam estão em `BRIGA`. `prender` com `fora` liga os tribunais. `conflito` precisa de `parceiro`; `peruca` precisa de 5 cidades ou mais.
 
 Para criar uma complicação: sorteio em `caso.js`, efeito em `rastro.js` (`jogar`, `visao`, tela), explicação em `REGRAS`, e ensinar o jogador simulado em `testes/regras.mjs` a lidar com ela.
 
 ## Mundo e viagens
-- Cada temporada tem `regiao` e `aperto` (quanto o prazo encolhe): 1 América do Sul, 2 As Américas, 3 Europa, 4 África com os países imaginários, 5 Ásia e Oceania. A escola é no Brasil. Casos sem fim e caso do dia usam o mundo todo.
+- Cada temporada tem `regiao`, `aperto` (quanto o prazo encolhe), `elenco` (quem pode ter sido) e `at` (os quatro jeitos de descrever alguém): 1 América do Sul, 2 América do Norte e Central, 3 Brasil, 4 Europa, 5 África, 6 mares e países imaginários, 7 Ásia e Oceania, 8 Brasil de novo, 9 Rota da Seda, 10 mundo todo. A escola é no Brasil. Casos sem fim e caso do dia usam o mundo todo.
+- `brio` em `cultura.js` tem duas frases: a que todo morador diz e a barbaridade que entrega quem mente (argentino elogiando Pelé). Pode ter graça, nunca ofender.
 - Pista só vale se separar todos os destinos do mapa (`tresLugares` filtra os tipos). Dentro do Brasil valem `bandEst`, `apelido`, `festa`, `comida`, `marco` e `geo`.
 - Errou a cidade: `destinos()` oferece as outras opções da última cidade boa. Só em `DIFICIL` é preciso voltar.
 - `transporte(a, b)` escolhe avião, trem, ônibus, carro ou barco e as horas. Só rotas que façam sentido na vida real.
-- `mania` (estilo de fuga) aparece na chegada à segunda cidade certa e filtra suspeitos. São quatro estilos divididos entre os treze, para não entregar o nome.
+- `estilo` (jeito de fugir; não confundir com o traço `mania`) aparece na chegada à segunda cidade certa e filtra suspeitos. São quatro estilos divididos entre os treze, para não entregar o nome.
 - Cacau, a recruta, entra com 4 casos resolvidos (`RECRUTA_EM`): separa suspeitos e oferece o mandado quando sobra um. Ela só usa o que está nas pistas.
 - País novo na escola: dados em `cidades.js`, região `dentro: true` em `mundo.js`, bandeiras, monumentos em `M`, músicas em `ESTILOS`, e liberar em `PAISES`.
+
+## Personagens e história
+- Números do crime: 4 Bóris Blefe (temporada 2), 3 Florindo Falsário (4), 2 Dona Ninguém (5), 1 Madame Miragem (6). Silvano Avesso é o inimigo dela: ajuda você por bilhetes nas temporadas 3 a 6, é o alvo na 9 e solta todo mundo na 10. Quem tem `num` em `GANGUE` só é culpado quando a história manda.
+- Disputam o caso: Hugo, Ingrid e Ramón (outras agências, `rival: 'ingrid'`), Jane Laço (caçadora de recompensas) e Valdo Vantagem (colega sabotador). O Comissário Brandão é o traidor da temporada 7.
+- Equipe: Cacau (4 casos), Tainá (temporada 3), Bento (4), Amara (5), Kenji (7), Zofia (9). Uma ajuda por caso; duas quando alguém chega a Detetive. Fora da escola e do caso do dia.
+- `segue: true` faz o capítulo começar na cidade em que o anterior acabou. `preso` começa com o mandado contra um inocente. `voz: 'miragem'` troca quem telefona.
 
 ## Escola de Agentes (pré-temporada)
 - Cada missão ensina **uma** coisa e só mostra as abas já ensinadas. `pronto`: o mandado já vem assinado; `semPrazo`: sem relógio; `facil`: só pistas de bandeira; `calada`: ajuda só quando a pessoa pede.
@@ -79,22 +90,19 @@ Para criar uma complicação: sorteio em `caso.js`, efeito em `rastro.js` (`joga
 
 ## Testar e publicar
 1. `node testes/regras.mjs 150`: joga todos os capítulos usando só a tela. Tem que dar 100% `ok`, inclusive na escola (nos casos sem fim, umas 4 em 9.000 falham em `reunir` com rival: a ordem vencedora existe, mas o jogador simulado escolhe mal); a coluna "errando 1 em 4" mostra a dificuldade (hoje entre 62% e 97%). A `folga` do capítulo ajusta o prazo.
-2. `python3 testes/tela.py [caminho do peerjs]`: três navegadores jogando juntos.
-3. `python3 testes/escola.py`: escola, perfis, sair e continuar, levar o perfil para outro aparelho.
-4. `node testes/trilha.mjs`: padrões, variedade e afinação dos instrumentos.
-5. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
+2. `node testes/telas.mjs`: desenha todas as telas de todos os casos, jogada a jogada, e acusa texto quebrado.
+3. `python3 testes/tela.py [caminho do peerjs]`: três navegadores jogando juntos.
+4. `python3 testes/escola.py`: escola, perfis, sair e continuar, levar o perfil para outro aparelho.
+5. `node testes/trilha.mjs`: padrões, variedade e afinação dos instrumentos.
+6. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
 
-## Pedidos do dono, por fazer (dez/2026)
+## Pedidos do dono, por fazer (atualizado no fim de dez/2026)
 Sem complicar, aos poucos, e sem repetir a mesma novidade toda hora.
-1. **Olhar a cena** (a partir da temporada 3): achar algo fora do lugar no cenário, como um objeto moderno onde não devia haver.
-2. **Temporada 4, consequências**: perucas e pistas plantadas para você errar; um inocente é preso e a missão seguinte é consertar o erro.
-3. **Casos conectados**: uma coisa puxa a outra, só de vez em quando, para continuar sendo novidade.
-4. **Temporada 6, A grande fuga** (mundo todo): uma ação geral abre a prisão de segurança máxima e todos voltam ao tabuleiro querendo vingança.
-5. **Papéis que mudam**: o ajudante assume pistas, suspeitos e mandado em certos momentos, e o jogador faz outra coisa.
-6. **Você é o ladrão**: alguém da sala foge e planta pistas; robôs completam grupos pequenos.
-7. **Criar o próprio caso** e mandar por link, na mesma linha do jogo em grupo.
-8. **Monumentos**: redesenhar os 38 primeiros no nível dos 15 novos; mais locais por cidade.
-9. **Mais mundo**: cinco países na escola (México, Portugal, Egito, Índia, Japão), mais cidades na África, Ásia e Europa.
+1. **Você é o ladrão**: alguém da sala foge e planta pistas; robôs completam grupos pequenos.
+2. **Criar o próprio caso** e mandar por link, na mesma linha do jogo em grupo.
+3. **Mais países na escola**: México, Portugal, Egito, Índia, Japão.
+4. **Monumentos**: ainda no desenho antigo, sem companhia: Salvador, Cusco, Cidade do México, Nova York, São Francisco, Toronto, Havana, Londres, Amsterdã, Reykjavik, Marrakech, Cabo, Dubai, Pequim, Tóquio, Bangkok, Singapura, Sydney e os seis imaginários.
+5. **Chegar ao 10**: ouvir o que ele achar das dez temporadas antes de acrescentar mais regras.
 
 ## Outras ideias
 - Vozes.

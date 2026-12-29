@@ -1,18 +1,23 @@
 // Regiões de cada temporada e jeitos de viajar entre as cidades.
-import { km } from '../dados/mapa.js?v=620dd2ce';
-import { CIDADES } from '../dados/cidades.js?v=620dd2ce';
-import { LUGAR } from './imaginario.js?v=620dd2ce';
+import { km } from '../dados/mapa.js?v=6ba7e862';
+import { CIDADES } from '../dados/cidades.js?v=6ba7e862';
+import { LUGAR } from './imaginario.js?v=6ba7e862';
 
-const BR = CIDADES.filter((x) => x.uf).map((x) => x.id), SO_REGIAO = new Set(['saopaulo', 'brasilia', 'recife', 'ouropreto', 'belem', 'foz', 'portoalegre', 'fortaleza']);
+const BR = CIDADES.filter((x) => x.uf).map((x) => x.id), SO_REGIAO = new Set(['saopaulo', 'brasilia', 'recife', 'ouropreto', 'belem', 'foz', 'portoalegre', 'fortaleza', 'natal', 'saoluis', 'florianopolis', 'curitiba', 'corumba', 'vitoria']);
 const SUL = ['buenosaires', 'cusco', 'montevideu', 'santiago', 'lapaz', 'cartagena', 'quito', 'assuncao', 'caracas'];
-const ASIA = ['dubai', 'agra', 'pequim', 'toquio', 'bangkok', 'singapura', 'sydney', 'istambul', 'moscou', 'cairo'];
+const MEIO = ['mexico', 'novayork', 'saofrancisco', 'toronto', 'havana', 'novaorleans', 'panama', 'sanjose', 'antigua', 'kingston', 'santodomingo', 'nassau'];
+const EUROPA = ['lisboa', 'barcelona', 'paris', 'londres', 'amsterda', 'roma', 'atenas', 'reykjavik', 'istambul', 'moscou', 'veneza', 'berlim', 'viena', 'praga', 'estocolmo', 'cracovia', 'dublin'];
+const AFRICA = ['cairo', 'marrakech', 'nairobi', 'cabo', 'luanda', 'lagos', 'acra', 'dacar', 'lalibela', 'zanzibar', 'antananarivo', 'maputo', 'tombuctu'];
+const ASIA = ['dubai', 'agra', 'pequim', 'toquio', 'bangkok', 'singapura', 'sydney', 'moscou', 'seul', 'hanoi', 'angkor', 'katmandu', 'petra', 'samarcanda', 'bali', 'auckland'];
 export const REGIOES = {
   brasil: { nome: 'Brasil', l: BR, dentro: true },
   sul: { nome: 'América do Sul', l: [...BR, ...SUL] },
-  americas: { nome: 'As Américas', l: ['salvador', 'rio', 'manaus', 'saopaulo', 'foz', ...SUL, 'mexico', 'novayork', 'saofrancisco', 'toronto', 'havana'] },
-  europa: { nome: 'Europa', l: ['lisboa', 'barcelona', 'paris', 'londres', 'amsterda', 'roma', 'atenas', 'reykjavik', 'istambul', 'moscou', 'marrakech'] },
-  africa: { nome: 'África', l: ['cairo', 'marrakech', 'nairobi', 'cabo', 'luanda', 'dubai', 'lisboa'] },
+  americas: { nome: 'América do Norte e Central', l: [...MEIO, 'cartagena', 'quito', 'caracas', 'manaus', 'belem'] },
+  europa: { nome: 'Europa', l: EUROPA },
+  africa: { nome: 'África', l: AFRICA },
+  mares: { nome: 'Sete mares e países imaginários', l: ['lisboa', 'dacar', 'cabo', 'zanzibar', 'maputo', 'luanda', 'kingston', 'nassau', 'auckland', 'sydney', 'reykjavik', 'dublin', 'singapura', 'bali', 'salvador', 'havana', 'montevideu', 'panama'] },
   asia: { nome: 'Ásia e Oceania', l: ASIA },
+  seda: { nome: 'A Rota da Seda', l: ['veneza', 'viena', 'praga', 'cracovia', 'berlim', 'moscou', 'istambul', 'atenas', 'cairo', 'petra', 'dubai', 'samarcanda', 'agra', 'katmandu', 'pequim', 'seul', 'toquio', 'hanoi'] },
   mundo: { nome: 'O mundo todo', l: CIDADES.filter((x) => !SO_REGIAO.has(x.id)).map((x) => x.id) },
 };
 export const cidadesDe = (r) => REGIOES[r || 'mundo'].l.map((x) => LUGAR[x]);
@@ -21,10 +26,10 @@ export const bandeira = (c, r) => `img/bandeiras/${r === 'brasil' && c.uf ? c.uf
 export const terraDe = (c, r) => (r === 'brasil' && c.estado ? c.estado : c.pais);
 
 // ---------- transporte: perto se vai por terra ou por água ----------
-const CHAO = {}; for (const [k, l] of Object.entries({ sul: [...BR, ...SUL], norte: ['mexico', 'novayork', 'saofrancisco', 'toronto'], europa: ['lisboa', 'barcelona', 'paris', 'londres', 'amsterda', 'roma', 'atenas', 'istambul', 'moscou'], africa: ['cairo', 'marrakech', 'nairobi', 'cabo', 'luanda'], asia: ['dubai', 'agra', 'pequim', 'bangkok', 'singapura'] })) l.forEach((x) => { CHAO[x] = k; });
-const TRILHO = new Set(['paris', 'londres', 'amsterda', 'barcelona', 'roma']), AGUA = new Set(['buenosaires-montevideu']);
+const CHAO = {}; for (const [k, l] of Object.entries({ sul: [...BR, ...SUL], norte: ['mexico', 'novayork', 'saofrancisco', 'toronto', 'novaorleans', 'antigua'], centro: ['panama', 'sanjose'], europa: EUROPA.filter((x) => !['reykjavik', 'dublin', 'estocolmo'].includes(x)), africa: AFRICA.filter((x) => !['zanzibar', 'antananarivo'].includes(x)), asia: ['dubai', 'agra', 'pequim', 'bangkok', 'singapura', 'hanoi', 'angkor', 'katmandu', 'samarcanda'] })) l.forEach((x) => { CHAO[x] = k; });
+const TRILHO = new Set(['paris', 'londres', 'amsterda', 'barcelona', 'roma', 'veneza', 'berlim', 'viena', 'praga', 'cracovia']), AGUA = new Set(['buenosaires-montevideu', 'nairobi-zanzibar', 'havana-nassau', 'havana-kingston', 'kingston-santodomingo', 'bali-singapura']);
 // cidades de onde só se sai por onde se entrou, se a pessoa errou o caminho
-export const DIFICIL = new Set(['manaus', 'cusco', 'reykjavik', 'sydney', 'selene', 'mirapasso']);
+export const DIFICIL = new Set(['manaus', 'cusco', 'reykjavik', 'sydney', 'selene', 'mirapasso', 'corumba', 'katmandu', 'tombuctu', 'antananarivo', 'auckland']);
 export function transporte(a, b) {
   const d = km(LUGAR[a].c, LUGAR[b].c), par = [a, b].sort().join('-'), junto = CHAO[a] && CHAO[a] === CHAO[b];
   if (AGUA.has(par)) return { modo: 'barco', h: Math.max(3, Math.round(d / 75)) };

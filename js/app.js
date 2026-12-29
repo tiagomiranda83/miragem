@@ -1,16 +1,17 @@
-import { JOGOS } from './jogos/lista.js?v=620dd2ce';
-import { Convidado, Dono, MAX_GENTE } from './sala.js?v=620dd2ce';
-import { desenho } from './desenhos.js?v=620dd2ce';
-import { monta } from './monta.js?v=620dd2ce';
-import { carrega, muda, painel, visual } from './aparencia.js?v=620dd2ce';
-import { LUZES, cena as cenaCidade, usaMotor } from './cenario.js?v=620dd2ce';
-import { podeGL } from './cena.js?v=620dd2ce';
-import * as trilha from './trilha.js?v=620dd2ce';
-import { musica, nomeDoCaso, ondeParou, proximoCap, resumoCarreira } from './jogos/rastro.js?v=620dd2ce';
-import { ESCOLA, aulasFeitas, proximaAula } from './miragem/escola.js?v=620dd2ce';
-import { apagar, carreiraDe, comecar, criar, desempacota, editar, empacota, guarda, perfilAtual, perfis, recebe, usar } from './perfis.js?v=620dd2ce';
-import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=620dd2ce';
-import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=620dd2ce';
+import { JOGOS } from './jogos/lista.js?v=6ba7e862';
+import { Convidado, Dono, MAX_GENTE } from './sala.js?v=6ba7e862';
+import { desenho } from './desenhos.js?v=6ba7e862';
+import { monta } from './monta.js?v=6ba7e862';
+import { carrega, muda, painel, visual } from './aparencia.js?v=6ba7e862';
+import { LUZES, cena as cenaCidade, usaMotor } from './cenario.js?v=6ba7e862';
+import { podeGL } from './cena.js?v=6ba7e862';
+import * as trilha from './trilha.js?v=6ba7e862';
+import { musica, nomeDoCaso, ondeParou, proximoCap, resumoCarreira } from './jogos/rastro.js?v=6ba7e862';
+import { ESCOLA, aulasFeitas, proximaAula } from './miragem/escola.js?v=6ba7e862';
+import { apagar, carreiraDe, comecar, criar, desempacota, editar, empacota, guarda, perfilAtual, perfis, recebe, usar } from './perfis.js?v=6ba7e862';
+import { LUGAR } from './miragem/imaginario.js?v=6ba7e862';
+import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=6ba7e862';
+import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=6ba7e862';
 
 // Quem já jogava dentro do Quintal (mesmo endereço) traz o apelido e a carreira
 try { for (const k of ['perfil', 'carreira', 'anotacoes', 'som']) if (!localStorage.getItem('miragem-' + k) && localStorage.getItem('quintal-' + k)) localStorage.setItem('miragem-' + k, localStorage.getItem('quintal-' + k)); } catch { /* navegação privada */ }
@@ -200,7 +201,7 @@ function desenhaCasa() {
   const bt = (k, titulo, sub, cl = '') => (S[k] ? `<button class="${cl}" data-g="retoma" data-x="${k}"><small>Continuar, ${ondeParou(S[k].st.e)}</small><b>${esc(nomeDoCaso(S[k].st.e))}</b></button>` : `<button class="${cl}" data-g="direto" data-x="${k}">${cl ? `<small>${sub}</small><b>${titulo}</b>` : `<b>${titulo}</b><small>${sub}</small>`}</button>`);
   const historia = (cl) => bt('campanha', n ? (n >= CAPITULOS.length ? 'Rever a história' : C.t) : cl ? 'Começar a história' : 'História', n >= CAPITULOS.length ? 'História completa' : `Temporada ${C.temp + 1}: ${TEMPORADAS[C.temp].nome}`, cl);
   const escola = (cl) => (aula < 0 && !S.escola ? '' : bt('escola', cl ? (aula ? ESCOLA[aula].t : 'Escola de agentes') : 'Escola de agentes', cl && !aula ? 'Comece aqui: oito missões curtas' : `${aulasFeitas(car)} de ${ESCOLA.length} missões`, cl));
-  app.innerHTML = `<main class="entradaM"><div class="fundoM">${cenaCidade({ id: ['paris', 'agra', 'istambul', 'altavigia', 'londres'][C.temp], fundo: ['cidade', 'cidade', 'mar', 'floresta', 'cidade'][C.temp] }, new Date().getHours() + new Date().getMinutes() / 60, { tempo: 'sol' })}</div>
+  app.innerHTML = `<main class="entradaM"><div class="fundoM">${cenaCidade(LUGAR[TEMPORADAS[C.temp].heroi], new Date().getHours() + new Date().getMinutes() / 60, { tempo: 'sol' })}</div>
     <header><h1>Rastro da Miragem</h1><p>Siga pistas pelo mundo, desconfie de testemunhas e descubra quem é ela.</p></header>
     ${perfil ? `<button class="eu" data-g="perfis"><span>${esc(perfil.avatar)}</span><b>${esc(perfil.nome)}<small>${esc(resumoCarreira(car))}</small></b><u>Perfis</u></button>` : ''}
     <div class="modosM">${novato ? escola('principalM') + historia('') : historia('principalM') + escola('')}
@@ -378,7 +379,7 @@ addEventListener('pointermove', (ev) => {
 addEventListener('pointerup', () => { dedo = null; });
 app.addEventListener('click', (ev) => {
   if (foto?.fase === 'jogo' && !foto.fim && ev.target.closest('[data-mapa]')) return JOGOS[foto.jogo].toque?.(contexto(false), ev, visaoAgora());
-  const b = ev.target.closest('button');
+  const b = ev.target.closest('button, .objetosC [data-m]');
   if (!b || b.disabled || (b.type === 'submit' && b.form)) return;
   const { g, m, a, x } = b.dataset;
   if (g) return GERAL[g](x);
@@ -386,6 +387,7 @@ app.addEventListener('click', (ev) => {
   if (m) { local.promo = local.val = local.ponta = null; return sala.enviar(JSON.parse(m)); }
   if (a) JOGOS[foto.jogo].acoes[a](contexto(false), x, visaoAgora());
 });
+app.addEventListener('keydown', (ev) => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.closest?.('.objetosC [data-m]')) { ev.preventDefault(); ev.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); } }); // objetos da paisagem também pelo teclado
 app.addEventListener('submit', (ev) => {
   ev.preventDefault();
   const f = ev.target, dados = Object.fromEntries(new FormData(f));

@@ -1,6 +1,6 @@
 # Joga pela tela com três navegadores. Precisa de: pip install playwright (e "playwright install chromium") e npm install peer.
 # Uso: python3 testes/tela.py [caminho do comando peerjs]. As fotos ficam em testes/fotos (fora do git).
-import subprocess, time, sys, os
+import json, subprocess, time, sys, os
 from playwright.sync_api import sync_playwright
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); F=R+'/testes/fotos'; os.makedirs(F,exist_ok=True); PEER=sys.argv[1] if len(sys.argv)>1 else 'peerjs'
 ps=[subprocess.Popen(['python3','-m','http.server','8123','-d',R],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL),
@@ -8,6 +8,10 @@ ps=[subprocess.Popen(['python3','-m','http.server','8123','-d',R],stdout=subproc
 time.sleep(2)
 U='http://localhost:8123/?servidor=localhost:9123'
 erros=[]
+# os números abaixo são os dos 28 capítulos de antes; aqui viram a posição de hoje
+CAPS=json.loads(subprocess.check_output(['node','-e',"import('%s/js/miragem/campanha.js').then(m=>console.log(JSON.stringify(Array.from({length:28},(_,i)=>{const n=m.posicao(m.idDe(String(i)));return [n,m.CAPITULOS[n].temp]}))))"%R]))
+def vai(g): # passa pelos quadrinhos, se houver, e aceita o caso
+    g.wait_for_selector('.hq, .briefing'); g.locator('[data-a=hq]').count() and g.click('[data-a=hq]'); g.click('[data-k=comeca]')
 try:
   with sync_playwright() as p:
     b=p.chromium.launch(args=['--disable-features=WebRtcHideLocalIpsWithMdns'])
@@ -23,7 +27,7 @@ try:
     est=lambda g=None:(g or A).evaluate("JSON.parse(sessionStorage.getItem('miragem-dono'))")
     # entrada em varios tamanhos, sozinho, direto para a historia
     for t in (320,390,920,1280): g=novo(f'casa{t}',t,800); foto(g,f'100-casa-{t}',False); larg(g,f'casa{t}')
-    g.click('[data-g=direto][data-x=campanha]'); perfil(g,'Ana'); g.click('[data-k=cont]'); g.click('[data-k=comeca]'); g.wait_for_selector('.lugares'); g.click('[data-g=visual]'); foto(g,'101-cores',False); g.locator('input[name=paleta][value=giz]').evaluate('e=>e.click()'); g.click('#visual header .bt'); foto(g,'102-giz')
+    g.click('[data-g=direto][data-x=campanha]'); perfil(g,'Ana'); g.click('[data-k=cont]'); vai(g); g.wait_for_selector('.lugares'); g.click('[data-g=visual]'); foto(g,'101-cores',False); g.locator('input[name=paleta][value=giz]').evaluate('e=>e.click()'); g.click('#visual header .bt'); foto(g,'102-giz')
     g.click('[data-g=sair]'); g.wait_for_selector('.modosM'); g.click('[data-g=direto][data-x=dia]'); g.wait_for_selector('.briefing'); assert 'Caso do dia' in g.inner_text('.briefing'); print('entrada direta ok')
     # sala com tres pessoas
     A=novo('A',1280,800); A.click('[data-g=abrir]'); perfil(A,'Pai'); A.click('[data-g=convidar]'); A.wait_for_selector('.convite strong',timeout=15000); cod=A.inner_text('.convite strong')
@@ -32,7 +36,7 @@ try:
     def quadro(): return est()['e']
     def passo(g):
         e=quadro(); T=e['times']['todos']; c=e['caso']; cid=T['cid']; vis=T['visto'].get(cid,[])
-        if g.locator('[data-k=comeca]').count(): g.click('[data-k=comeca]')
+        if g.locator('[data-k=comeca], [data-a=hq]').count(): vai(g)
         g.wait_for_selector('.abasR',timeout=9000)
         def aba(k): g.click(f'[data-k=ab{k}]')
         def voa(x):
@@ -55,18 +59,18 @@ try:
     NOME=js_.loads(sp.check_output(['node','--input-type=module','-e',"import {TODAS} from '"+R+"/js/miragem/imaginario.js';console.log(JSON.stringify(Object.fromEntries(TODAS.map(x=>[x.id,x.nome]))))"]))
     foto(A,'200-lobby'); A.locator('[data-k=oordemtodos]').evaluate('e=>e.click()'); A.click('[data-g=iniciar]'); B.wait_for_selector('.qg'); foto(A,'201-qg'); foto(B,'202-qg-cel'); larg(B,'qg')
     def cap(n,quem=None):
-        g=quem or A; t=[0,6,11,17,23,28]; tt=[i for i in range(5) if t[i]<=n<t[i+1]][0]; g.click(f'[data-k=t{tt}]'); g.click(f'[data-k=cap{n}]'); B.wait_for_selector('.briefing')
+        g=quem or A; n,tt=CAPS[n]; g.click(f'[data-k=t{tt}]'); g.click(f'[data-k=cap{n}]'); [(x.wait_for_selector('.hq, .briefing'), x.locator('[data-a=hq]').count() and x.click('[data-a=hq]')) for x in (A,B)]; B.wait_for_selector('.briefing')
     def ate_o_fim(fotos={}):
         p=0
         while not A.locator('.jornal').count() and p<60:
             p+=1; passo(A if p%2 else B); A.wait_for_timeout(260)
             for q,(g,nome) in list(fotos.items()):
-                if p==q: g.locator('[data-k=comeca]').count() and g.click('[data-k=comeca]'); g.wait_for_selector('.abasR',timeout=9000); foto(g,nome); larg(g,nome)
+                if p==q: g.locator('[data-k=comeca], [data-a=hq]').count() and vai(g); g.wait_for_selector('.abasR',timeout=9000); foto(g,nome); larg(g,nome)
         assert A.locator('.jornal').count(),'nao acabou'; return A.inner_text('.final h2')
     cap(0,B); foto(B,'203-briefing-cel'); larg(B,'briefing'); foto(A,'204-briefing'); print(ate_o_fim({1:(B,'205-cidade'),4:(B,'206-segunda')})); foto(A,'207-jornal'); foto(B,'208-jornal-cel'); larg(B,'jornal')
-    assert B.evaluate("JSON.parse(localStorage.getItem('miragem-carreira@'+sessionStorage.getItem('miragem-atual'))).est['0']")>0; print('estrela guardada')
+    assert B.evaluate("JSON.parse(localStorage.getItem('miragem-carreira@'+sessionStorage.getItem('miragem-atual'))).est['primeiro']")>0; print('estrela guardada')
     A.click('[data-g=iniciar]'); A.wait_for_selector('.qg'); foto(A,'209-qg2'); assert A.inner_text('.heroiQ h2')=='O cartão do olho'
-    cap(4); A.click('[data-k=comeca]'); B.click('[data-k=comeca]')
+    cap(4); vai(A); vai(B)
     c=quadro()['caso']; ci=[(x,j) for x in c['rota'][:-1] for j in range(3) if c['gente'][x][j].get('cif')]
     print(ate_o_fim({9:(B,'210-cap5')})); A.click('[data-g=iniciar]'); A.wait_for_selector('.qg')
     # bilhete cifrado: roda no caderno
@@ -74,7 +78,7 @@ try:
         cap(4); c=quadro()['caso']; x0=c['rota'][0]; q=[j for j in range(3) if c['gente'][x0][j].get('cif',{}).get('t')=='cesar']
         if q: break
         A.click('[data-g=parar]'); A.wait_for_selector('.lobby'); A.click('[data-g=iniciar]'); A.wait_for_selector('.qg')
-    B.click('[data-k=comeca]'); B.click(f'[data-k=l{q[0]}]'); B.wait_for_selector('.rodaC'); 
+    vai(B); B.click(f'[data-k=l{q[0]}]'); B.wait_for_selector('.rodaC'); 
     al=lambda t:''.join(__import__('unicodedata').normalize('NFD',t).encode('ascii','ignore').decode().upper())
     for z in range(12):
         if B.inner_text('.fala output')==al(NOME[c['rota'][1]]): break
@@ -86,21 +90,21 @@ try:
     r=ate_o_fim({2:(B,'214-c8')}) if False else None
     p=0
     while not quadro()['times']['todos'].get('leilao') and p<30: p+=1; passo(A); A.wait_for_timeout(200)
-    A.wait_for_selector('.pecas .bt'); B.click('[data-k=comeca]'); B.wait_for_selector('.abasR'); B.click('[data-k=absuspeitos]'); foto(A,'215-leilao'); foto(B,'216-leilao-cel'); larg(B,'leilao'); passo(A); A.wait_for_selector('.jornal'); foto(A,'217-jornal-peca'); assert 'recuperada' in A.inner_text('.final h2'); print('leilao ok')
-    A.click('[data-g=iniciar]'); A.wait_for_selector('.qg'); cap(8); foto(A,'218-brief-reunir'); A.click('[data-k=comeca]'); B.click('[data-k=comeca]'); A.click('[data-k=abmapa]'); B.click('[data-k=abmapa]'); foto(A,'219-reunir-mapa'); foto(B,'220-reunir-cel'); larg(B,'reunir'); r=ate_o_fim(); print(r); foto(A,'221-jornal-reunir')
-    A.click('[data-g=iniciar]'); A.wait_for_selector('.qg'); cap(11); foto(B,'222-brief-teo'); A.click('[data-k=comeca]'); B.click('[data-k=comeca]'); A.click('[data-k=l0]'); A.click('[data-k=abmapa]'); A.locator('.mandaT').first.click(); A.wait_for_timeout(300); foto(A,'223-teo'); assert 'Téo' in A.inner_text('.extrasR'); B.click('[data-k=abmapa]'); foto(B,'224-teo-cel'); larg(B,'teo'); A.click('[data-k=abcidade]'); 
+    A.wait_for_selector('.pecas .bt'); vai(B); B.wait_for_selector('.abasR'); B.click('[data-k=absuspeitos]'); foto(A,'215-leilao'); foto(B,'216-leilao-cel'); larg(B,'leilao'); passo(A); A.wait_for_selector('.jornal'); foto(A,'217-jornal-peca'); assert 'recuperada' in A.inner_text('.final h2'); print('leilao ok')
+    A.click('[data-g=iniciar]'); A.wait_for_selector('.qg'); cap(8); foto(A,'218-brief-reunir'); vai(A); vai(B); A.click('[data-k=abmapa]'); B.click('[data-k=abmapa]'); foto(A,'219-reunir-mapa'); foto(B,'220-reunir-cel'); larg(B,'reunir'); r=ate_o_fim(); print(r); foto(A,'221-jornal-reunir')
+    A.click('[data-g=iniciar]'); A.wait_for_selector('.qg'); cap(11); foto(B,'222-brief-teo'); vai(A); vai(B); A.click('[data-k=l0]'); A.click('[data-k=abmapa]'); A.locator('.mandaT').first.click(); A.wait_for_timeout(300); foto(A,'223-teo'); assert 'Téo' in A.inner_text('.extrasR'); B.click('[data-k=abmapa]'); foto(B,'224-teo-cel'); larg(B,'teo'); A.click('[data-k=abcidade]'); 
     for z in range(9):
         if quadro()['times']['todos']['par']['em']==0: break
         A.click('[data-k=espera]'); A.wait_for_timeout(120)
     assert quadro()['times']['todos']['notas'][-1].get('par'); foto(A,'225-teo-resposta'); print('parceiro ok'); print(ate_o_fim())
-    A.click('[data-g=iniciar]'); A.wait_for_selector('.qg'); cap(18); foto(A,'226-brief-juiz'); foto(B,'227-brief-juiz-cel'); A.click('[data-k=comeca]'); A.click('[data-k=absuspeitos]'); A.locator('.ganguE article button').first.click(); A.wait_for_selector('#aviso.mostra'); foto(A,'228-tribunal'); A.click('[data-k=abmapa]'); foto(A,'229-ilhas'); A.click('[data-k=abalmanaque]'); foto(A,'230-almanaque',False)
+    A.click('[data-g=iniciar]'); A.wait_for_selector('.qg'); cap(18); foto(A,'226-brief-juiz'); foto(B,'227-brief-juiz-cel'); vai(A); A.click('[data-k=absuspeitos]'); A.locator('.ganguE article button').first.click(); A.wait_for_selector('#aviso.mostra'); foto(A,'228-tribunal'); A.click('[data-k=abmapa]'); foto(A,'229-ilhas'); A.click('[data-k=abalmanaque]'); foto(A,'230-almanaque',False)
     p=0
     while not A.locator('.jornal').count() and p<40:
         p+=1; passo(A); A.wait_for_timeout(300)
         if p==6: A.wait_for_selector('.abasR',timeout=9000); foto(A,'231-pais')
     print('tribunal:',A.inner_text('.final h2'))
-    A.click('[data-g=iniciar]'); A.wait_for_selector('.qg'); cap(24); A.click('[data-k=comeca]'); B.click('[data-k=comeca]'); passo(A); A.wait_for_timeout(300); A.click('[data-k=absuspeitos]'); assert 'Cacau já separou' in A.inner_text('.corpoR'); foto(A,'232-traidor'); B.click('[data-k=absuspeitos]'); foto(B,'233-traidor-cel'); larg(B,'traidor'); print(ate_o_fim())
-    A.click('[data-g=iniciar]'); A.wait_for_selector('.qg'); cap(23); A.click('[data-k=comeca]'); foto(A,'234-telefone')
+    A.click('[data-g=iniciar]'); A.wait_for_selector('.qg'); cap(24); vai(A); vai(B); passo(A); A.wait_for_timeout(300); A.click('[data-k=absuspeitos]'); assert 'Cacau já separou' in A.inner_text('.corpoR'); foto(A,'232-traidor'); B.click('[data-k=absuspeitos]'); foto(B,'233-traidor-cel'); larg(B,'traidor'); print(ate_o_fim())
+    A.click('[data-g=iniciar]'); A.wait_for_selector('.qg'); cap(23); vai(A); foto(A,'234-telefone')
     b.close()
 finally:
     [x.terminate() for x in ps]

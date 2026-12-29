@@ -1,6 +1,7 @@
 // Países que não existem. Só aparecem a partir da quarta temporada, e suas leis nunca mudam:
 // quem lembrar delas joga melhor.
-import { CIDADE, CIDADES } from '../dados/cidades.js?v=620dd2ce';
+import { CIDADE, CIDADES } from '../dados/cidades.js?v=6ba7e862';
+import { CULTURA } from '../dados/cultura.js?v=6ba7e862';
 const c = (id, nome, pais, iso, lon, lat, fundo, moeda, lingua, bandeira, comida, marco, geo, sabia, tesouro, lei) => ({ id, nome, pais, iso, c: [lon, lat], fundo, moeda, lingua, bandeira, comida, marco, geo, sabia, tesouro, lei, imag: true });
 export const IMAGINARIAS = [
   c('portobruma', 'Porto Bruma', 'Marévia', 'x-marevia', -33, 44, 'mar', 'conchas marevianas', 'marevês', 'azul-petróleo, com um farol branco', 'bolinho de alga com mel', 'um farol que nunca se apaga', 'à ilha da neblina eterna', 'Em Porto Bruma, as ruas têm sinos para ninguém se perder na neblina.', 'a lente do farol eterno', 'O sistema do tribunal só funciona até as 14h.'),
@@ -10,5 +11,6 @@ export const IMAGINARIAS = [
   c('selene', 'Selene', 'Valdelua', 'x-valdelua', 176, 36, 'gelo', 'luas de cobre', 'lunês', 'azul-escura, com uma lua deitada', 'sopa branca de batata com cebolinha', 'um observatório com teto que abre como uma flor', 'à cidade que dorme de dia e conta estrelas à noite', 'Em Selene, as crianças aprendem as constelações antes do alfabeto.', 'o mapa da face oculta da Lua', 'Tudo é carimbado em três vias: cada conversa leva 4 horas.'),
   c('altavigia', 'Altavigia', 'Escarpa Livre', 'x-escarpa', -150, 14, 'floresta', 'selos verdes', 'escarpês', 'verde e branca, com uma balança', 'torta de banana-da-terra', 'uma balança de pedra no alto de um penhasco', 'ao penhasco onde a palavra dada vale mais que papel', 'A balança de pedra de Altavigia nunca pendeu para lado nenhum.', 'o peso de pedra da balança', 'A juíza é rápida e honesta. Mandado pedido aqui sempre vale.'),
 ];
+IMAGINARIAS.forEach((x) => Object.assign(x, CULTURA[x.id]));
 export const TODAS = [...CIDADES, ...IMAGINARIAS];
 export const LUGAR = { ...CIDADE, ...Object.fromEntries(IMAGINARIAS.map((x) => [x.id, x])) };

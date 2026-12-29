@@ -1,0 +1,33 @@
+// Desenha todas as telas de todos os capítulos, pedidos e missões, jogada a jogada, e procura texto quebrado.
+// Uso: node testes/telas.mjs [partidas por capítulo]
+import { CAPITULOS, HISTORIA, PEDIDOS } from '../js/miragem/campanha.js'; import { ESCOLA } from '../js/miragem/escola.js'; import { EQUIPE } from '../js/miragem/equipe.js'; import { HQ, NA_HQ } from '../js/miragem/quadrinhos.js'; import { ELENCO } from '../js/miragem/arte.js'; import { LUGAR } from '../js/miragem/imaginario.js'; import { ESTILOS } from '../js/trilha.js';
+import assert from 'node:assert';
+let car; globalThis.localStorage = { getItem: (k) => (/carreira/.test(k) ? JSON.stringify(car) : k === 'miragem-perfis' ? '[{"id":"aaaaaaaaaa","nome":"A","avatar":"🐼"}]' : null), setItem() {}, removeItem() {} }; globalThis.sessionStorage = { getItem: () => 'aaaaaaaaaa', setItem() {}, removeItem() {} };
+const { default: R, musica } = await import('../js/jogos/rastro.js');
+const Q = +process.argv[2] || 3, op = { tipo: 'campanha', modo: 'juntos', ordem: 'todos', memo: 'agencia', nivel: 'medio' }, vistos = {}; let telas = 0;
+const est = Object.fromEntries(CAPITULOS.slice(0, -1).map((c) => [c.id, 2]));
+car = { casos: 30, est, equipe: { cacau: 12, taina: 11, bento: 3 }, presos: [1, 13], selos: ['paris'], leis: ['selene'], escola: {} };
+const ruim = /undefined|NaN|\[object|null(?!")/;
+function olha(v, L, onde, novo = false) {
+  const ctx = { eu: 'A', local: L, novo, guarda: { ler: (k) => (k === 'miragem-carreira' ? car : null), por: (k, x) => { if (k === 'miragem-carreira') car = x; } }, depois() {}, efeito() {}, nome: (p) => p, redesenhar() {}, avisar() {} };
+  const h = R.desenhar(v, ctx), limpo = h.replace(/<svg[\s\S]*?<\/svg>/g, (x) => (/NaN|undefined/.test(x) ? 'NaN no desenho' : '')); telas++;
+  if (ruim.test(limpo)) { const m = limpo.match(ruim); throw new Error(`${onde}: ${limpo.slice(Math.max(0, m.index - 120), m.index + 60)}`); }
+  for (const [x] of limpo.matchAll(/data-m="[^"]*"/g)) JSON.parse(x.slice(8, -1).replaceAll('&quot;', '"').replaceAll('&#34;', '"'));
+  const mu = musica(v, L); assert(ESTILOS[mu.nome], 'música ' + mu.nome); return h;
+}
+for (const [id, l] of Object.entries(HQ)) { assert([...CAPITULOS, ...PEDIDOS].some((c) => c.id === id), 'quadrinho sem capítulo: ' + id); for (const x of l) { assert(LUGAR[x.c], x.c); for (const g of x.gente) assert(ELENCO[g.slice(1)] || NA_HQ[g.slice(1)] !== undefined, g); } }
+function partida(m, nome) {
+  const e = R.criar(['A'], op); let v = R.visao(e, 'A'); for (const s of ['historia', 'amigos', 'equipe', 'trofeus']) for (let t = -1; t < 10; t += s === 'historia' ? 1 : 20) olha(v, { sala: s, temp: t }, 'quartel');
+  R.jogar(e, 'A', m); const L = {}; olha(R.visao(e, 'A'), L, nome + ' quadrinhos'); L.hq = true; olha(R.visao(e, 'A'), L, nome + ' abertura'); L.viu = true; let k = 0;
+  while (!e.fim && ++k < 90) {
+    v = R.visao(e, 'A'); if (v.evento) vistos[v.evento] = 1; if (v.notas.some((n) => n.sumiu)) vistos.tinta = 1;
+    olha(v, L, `${nome} chegada`, true); L.voo = null; for (const aba of ['cidade', 'mapa', 'caderno', 'suspeitos', 'almanaque', ...(v.equipe.length ? ['equipe'] : [])]) { L.aba = aba; L.todas = k % 3 === 0; L.manual = k % 2 === 0; olha(v, L, `${nome} ${aba}`); } L.aba = 'cidade';
+    v.notas.forEach((_, i) => { L.fala = i; olha(v, L, `${nome} fala`); }); L.fala = null;
+    let j = R.bot(e, 'A', 'medio'); const livre = [0, 1, 2].find((i) => !v.visto.includes(i) && !v.fechado.includes(i)); if (v.reg.includes('caca') && livre !== undefined && !v.leilao && Math.random() < 0.7) j = { inv: livre }; if (v.olho && !v.olho.ok && Math.random() < 0.6) j = { olha: [0, 1, 2, 3].find((i) => !v.olho.nao.includes(i)) }; else if (v.chamadas && Math.random() < 0.4) { const x = EQUIPE.find((y) => !y.fixa && v.equipe.includes(y.id) && !v.ajudas.includes(y.id) && y.serve(v)); if (x) j = { ajuda: x.id }; }
+    try { const antes = R.visao(e, 'A').cid; R.jogar(e, 'A', j); if (j.ajuda) vistos[j.ajuda] = 1; const w = R.visao(e, 'A'); if (w.cid !== antes) { L.cid = antes; L.nn = v.notas.length; } } catch (x) { if (x.constructor.name !== 'Aviso') throw x; R.jogar(e, 'A', { espera: 1 }); }
+  }
+  assert(e.fim, 'não acabou ' + nome); v = R.visao(e, 'A'); R.terminou(v, { eu: 'A' }, { ler: () => car, por: (_, x) => { car = x; } }); olha(v, L, nome + ' jornal'); R.denovo(v); return v.meu;
+}
+for (let q = 0; q < Q; q++) { CAPITULOS.forEach((c, cap) => partida({ cap }, c.id)); PEDIDOS.forEach((c, pedido) => partida({ pedido }, c.id)); ESCOLA.forEach((c, aula) => partida({ aula }, 'escola ' + aula)); }
+for (const x of ['laco', 'valdo', 'tinta', 'taina', 'bento', 'amara', 'kenji', 'zofia']) if (!vistos[x]) console.log('não apareceu:', x);
+assert.equal(Object.keys(car.est).every((x) => !/^\d/.test(x)), true); console.log(`${telas} telas de ${HISTORIA + PEDIDOS.length + ESCOLA.length} casos, sem texto quebrado`);
