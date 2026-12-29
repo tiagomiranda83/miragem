@@ -1,6 +1,9 @@
 # Escola de Agentes, perfis e casos guardados, pela tela. Precisa de: pip install playwright. Uso: python3 testes/escola.py
 import subprocess, time, sys, os, json
 from playwright.sync_api import sync_playwright
+def conv(g,sel,q='onde'): # chega ao lugar e, quando há o que perguntar, escolhe a pergunta
+    g.click(sel); g.wait_for_timeout(200)
+    if g.locator(f'[data-k=q{q}]').count() and g.locator('.indaga:not(.depois)').count(): g.click(f'[data-k=q{q}]'); g.wait_for_timeout(150)
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); F=R+'/testes/fotos'; os.makedirs(F,exist_ok=True)
 srv=subprocess.Popen(['python3','-m','http.server','8124','-d',R],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); time.sleep(1.5)
 U='http://localhost:8124/'; erros=[]
@@ -21,13 +24,13 @@ try:
             ir('mapa'); ks=g.locator('[data-k^=v]').evaluate_all("e=>e.filter(x=>/^v[0-9]+$/.test(x.dataset.k)).map(x=>[x.dataset.k,x.querySelector('b').innerText])"); g.click('[data-k=%s]'%[k for k,n in ks if n==NOME[x]][0]); g.wait_for_timeout(3500)
         if c['obj']=='reunir':
             falta=[x for x in c['rota'] if x not in T['itens']]
-            if cid in falta: ir('cidade'); return g.click('[data-k=l%d]'%[i for i in range(3) if c['gente'][cid][i].get('peca')][0])
+            if cid in falta: ir('cidade'); return conv(g,'[data-k=l%d]'%[i for i in range(3) if c['gente'][cid][i].get('peca')][0])
             return voa(falta[0])
         i=c['rota'].index(cid); ult=i==len(c['rota'])-1
         if ult and T['mandado'] is None: ir('suspeitos'); return g.click(f"[data-k=s{c['culpado']}]")
-        if ult: ir('cidade'); return g.click('[data-k=l%d]'%[j for j in range(3) if c['gente'][cid][j].get('fim')][0])
+        if ult: ir('cidade'); return conv(g,'[data-k=l%d]'%[j for j in range(3) if c['gente'][cid][j].get('fim')][0])
         k=([j for j in range(3) if c['gente'][cid][j].get('p')] or [0])[0]
-        if k not in T['visto'].get(cid,[]): ir('cidade'); return g.click(f'[data-k=l{k}]')
+        if k not in T['visto'].get(cid,[]): ir('cidade'); return conv(g,f'[data-k=l{k}]')
         voa(c['rota'][i+1])
     def joga(g):
         for _ in range(40):

@@ -2,6 +2,9 @@
 # Uso: python3 testes/tela.py [caminho do comando peerjs]. As fotos ficam em testes/fotos (fora do git).
 import json, subprocess, time, sys, os
 from playwright.sync_api import sync_playwright
+def conv(g,sel,q='onde'): # chega ao lugar e, quando há o que perguntar, escolhe a pergunta
+    g.click(sel); g.wait_for_timeout(200)
+    if g.locator(f'[data-k=q{q}]').count() and g.locator('.indaga:not(.depois)').count(): g.click(f'[data-k=q{q}]'); g.wait_for_timeout(150)
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); F=R+'/testes/fotos'; os.makedirs(F,exist_ok=True); PEER=sys.argv[1] if len(sys.argv)>1 else 'peerjs'
 ps=[subprocess.Popen(['python3','-m','http.server','8123','-d',R],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL),
     subprocess.Popen([PEER,'--port','9123','--host','127.0.0.1'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)]
@@ -45,14 +48,14 @@ try:
         if T.get('leilao'): aba('suspeitos'); g.click(f"[data-k=s{c['culpado']}]"); return
         if c['obj']=='reunir':
             falta=[x for x in c['rota'] if x not in T['itens'] and not any(h[0]==x and h[1]<=T['t'] for h in c.get('hugo') or [])]
-            if cid in falta: k=[i for i in range(3) if c['gente'][cid][i].get('peca')][0]; aba('cidade'); g.click(f'[data-k=l{k}]'); return
+            if cid in falta: k=[i for i in range(3) if c['gente'][cid][i].get('peca')][0]; aba('cidade'); conv(g,f'[data-k=l{k}]'); return
             return voa(falta[0])
         i=c['rota'].index(cid); ult=i==len(c['rota'])-1
         if ult and c['obj']!='autenticar' and T['mandado'] is None:
             aba('suspeitos'); g.click(f"[data-k=s{c['culpado']}]"); return
-        if ult: k=[j for j in range(3) if c['gente'][cid][j].get('fim')][0]; aba('cidade'); g.click(f'[data-k=l{k}]'); return
+        if ult: k=[j for j in range(3) if c['gente'][cid][j].get('fim')][0]; aba('cidade'); conv(g,f'[data-k=l{k}]'); return
         k=[j for j in range(3) if c['gente'][cid][j].get('p')][0]
-        if k not in vis: aba('cidade'); g.click(f'[data-k=l{k}]'); return
+        if k not in vis: aba('cidade'); conv(g,f'[data-k=l{k}]'); return
         if c['obj']=='prender' and c.get('tribunal') and i==len(c['rota'])-2 and T['mandado'] is None and 'altavigia'==cid: aba('suspeitos'); g.click(f"[data-k=s{c['culpado']}]"); return
         voa(c['rota'][i+1])
     import subprocess as sp, json as js_
@@ -78,7 +81,7 @@ try:
         cap(4); c=quadro()['caso']; x0=c['rota'][0]; q=[j for j in range(3) if c['gente'][x0][j].get('cif',{}).get('t')=='cesar']
         if q: break
         A.click('[data-g=parar]'); A.wait_for_selector('.lobby'); A.click('[data-g=iniciar]'); A.wait_for_selector('.qg')
-    vai(B); B.click(f'[data-k=l{q[0]}]'); B.wait_for_selector('.rodaC'); 
+    vai(B); conv(B,f'[data-k=l{q[0]}]'); B.wait_for_selector('.rodaC'); 
     al=lambda t:''.join(__import__('unicodedata').normalize('NFD',t).encode('ascii','ignore').decode().upper())
     for z in range(12):
         if B.inner_text('.palco output')==al(NOME[c['rota'][1]]): break
@@ -92,7 +95,7 @@ try:
     while not quadro()['times']['todos'].get('leilao') and p<30: p+=1; passo(A); A.wait_for_timeout(200)
     A.wait_for_selector('.pecas .bt'); vai(B); B.wait_for_selector('.abasR'); B.click('[data-k=absuspeitos]'); foto(A,'215-leilao'); foto(B,'216-leilao-cel'); larg(B,'leilao'); passo(A); A.wait_for_selector('.jornal'); foto(A,'217-jornal-peca'); assert 'recuperada' in A.inner_text('.final h2'); print('leilao ok')
     A.click('[data-g=iniciar]'); A.wait_for_selector('.qg'); cap(8); foto(A,'218-brief-reunir'); vai(A); vai(B); A.click('[data-k=abmapa]'); B.click('[data-k=abmapa]'); foto(A,'219-reunir-mapa'); foto(B,'220-reunir-cel'); larg(B,'reunir'); r=ate_o_fim(); print(r); foto(A,'221-jornal-reunir')
-    A.click('[data-g=iniciar]'); A.wait_for_selector('.qg'); cap(11); foto(B,'222-brief-teo'); vai(A); vai(B); A.click('[data-k=l0]'); A.click('[data-k=abmapa]'); A.locator('.mandaT').first.click(); A.wait_for_timeout(300); foto(A,'223-teo'); assert 'Téo' in A.inner_text('.extrasR'); B.click('[data-k=abmapa]'); foto(B,'224-teo-cel'); larg(B,'teo'); A.click('[data-k=abcidade]'); 
+    A.click('[data-g=iniciar]'); A.wait_for_selector('.qg'); cap(11); foto(B,'222-brief-teo'); vai(A); vai(B); conv(A,'[data-k=l0]'); A.click('[data-k=abmapa]'); A.locator('.mandaT').first.click(); A.wait_for_timeout(300); foto(A,'223-teo'); assert 'Téo' in A.inner_text('.extrasR'); B.click('[data-k=abmapa]'); foto(B,'224-teo-cel'); larg(B,'teo'); A.click('[data-k=abcidade]'); 
     for z in range(9):
         if quadro()['times']['todos']['par']['em']==0: break
         A.click('[data-k=espera]'); A.wait_for_timeout(120)

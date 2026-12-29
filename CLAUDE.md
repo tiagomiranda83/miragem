@@ -41,12 +41,21 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 | `js/app.js`, `js/sala.js` | entrada, sala, rede; quem cria a sala manda na partida |
 | `js/aparencia.js`, `css/estilo.css` | paletas e estilos (o CSS ainda traz regras de outros jogos do Quintal que podem ser limpas) |
 
-Sem compilação: módulos ES puros. Dados do jogador ficam em `localStorage` com prefixo `miragem-`. `miragem-carreira`, `miragem-anotacoes` e `miragem-salvo` são de cada perfil (a chave termina em `@id`): use sempre `guarda` de `perfis.js`, nunca `localStorage` direto. `miragem-carreira` guarda `{casos, selos, presos, est: {capítulo: estrelas}, leis, escola: {missão: estrelas}, visitas: {cidade: vezes}}`. `miragem-salvo` guarda um caso pela metade de cada tipo (`campanha`, `escola`, `dia`, `livre`, `equipe`): Sair guarda, Desistir apaga. `est` usa o `id` do capítulo ou do pedido: a ordem pode mudar, **o `id` nunca**. Leia a carreira sempre com `arruma(...)`, que converte as estrelas antigas (guardadas por número até dez/2026).
+Sem compilação: módulos ES puros. Dados do jogador ficam em `localStorage` com prefixo `miragem-`. `miragem-carreira`, `miragem-anotacoes` e `miragem-salvo` são de cada perfil (a chave termina em `@id`): use sempre `guarda` de `perfis.js`, nunca `localStorage` direto. `miragem-carreira` guarda `{casos, selos, presos, est: {capítulo: estrelas}, leis, escola: {missão: estrelas}, visitas: {cidade: vezes}, viu: [novidades já explicadas]}`. `miragem-salvo` guarda um caso pela metade de cada tipo (`campanha`, `escola`, `dia`, `livre`, `equipe`): Sair guarda, Desistir apaga. `est` usa o `id` do capítulo ou do pedido: a ordem pode mudar, **o `id` nunca**. Leia a carreira sempre com `arruma(...)`, que converte as estrelas antigas (guardadas por número até dez/2026).
 
 ## Objetivos e complicações
 Objetivos: `prender`, `autenticar`, `reunir`, `traidor`. Complicações (`reg`): `mentira`, `cifra`, `peruca`, `rival`, `parceiro`, `conflito`, `pane`, `fora`, `mentora`, `blefe` (duas mentem), `cena` (olhar a paisagem), `comando` (a recruta viaja), `caca` (Jane Laço), `sabota` (Valdo troca o mandado), `apaga` (a descrição some), `plantada` (descrevem um inocente; precisa de `mentira`), `avesso` (quem acerta o fato mente), `anonimo` e `armadilha` (bilhete ao contrário, certo ou errado). As que não combinam estão em `BRIGA`. `prender` com `fora` liga os tribunais. `conflito` precisa de `parceiro`; `peruca` precisa de 5 cidades ou mais.
 
 Para criar uma complicação: sorteio em `caso.js`, efeito em `rastro.js` (`jogar`, `visao`, tela), explicação em `REGRAS`, e ensinar o jogador simulado em `testes/regras.mjs` a lidar com ela.
+
+## Perguntas, foto e frente a frente
+Valem para `prender`, `autenticar` e `traidor`, menos com `comando` e nas duas primeiras missões da escola. Ligam-se em `gerar()` (`c.perg`, `c.foto`, `c.frente`); casos guardados antes não têm esses campos e seguem com a conversa única.
+- **Pergunta** (sempre): `{inv, q: 'onde'|'como'}`. A primeira leva `conversa(cidade)`; a outra, à mesma pessoa, `MAIS` (1 hora). Todas as testemunhas de uma cidade sabem o mesmo traço; quem mente inventa os dois (`falsoTraco`). A nota é uma só por pessoa: `q` diz a pergunta que falta e `ult` a última resposta. Onde ninguém viu nada, ou a pessoa já está ali, não se pergunta (`direto`).
+- **Foto** (temporada 2 em diante, menos `autenticar`): `{inv, foto}`, 1 hora, uma por testemunha. Parecido = pelo menos dois dos quatro traços de verdade (`parecido`), então peruca não engana. Quem mente responde ao contrário.
+- **Frente a frente** (temporada 3 em diante, só quando pode haver mentira): `{frente: [i, j]}`, uma vez por caso. Quem mentiu se entrega sem gastar tempo e conta uma verdade que faltava: primeiro o traço daquela cidade, depois os que ficaram para trás. Se ninguém mentiu, 1 hora perdida.
+- Nos casos sem fim: recruta só pergunta, agente tem foto, lenda tem tudo. `carreira.viu` guarda o que a pessoa já conheceu; o começo do caso explica só o que é novo para ela.
+- Cacau filtra também pelas fotos (`combina`) e avisa “se ninguém mentiu” quando pode haver mentira.
+- O prazo conta uma conversa e meia por cidade, ou duas e mais 2 horas quando alguém mente. Mudou isso? Rode `regras.mjs` e compare a folga e a coluna “errando 1 em 4”.
 
 ## Mundo e viagens
 - Cada temporada tem `regiao`, `aperto` (quanto o prazo encolhe), `elenco` (quem pode ter sido) e `at` (os quatro jeitos de descrever alguém): 1 América do Sul, 2 América do Norte e Central, 3 Brasil, 4 Europa, 5 África, 6 mares e países imaginários, 7 Ásia e Oceania, 8 Brasil de novo, 9 Rota da Seda, 10 mundo todo. A escola é no Brasil. Casos sem fim e caso do dia usam o mundo todo.
@@ -106,7 +115,8 @@ Para criar uma complicação: sorteio em `caso.js`, efeito em `rastro.js` (`joga
 4. `python3 testes/escola.py`: escola, perfis, sair e continuar, levar o perfil para outro aparelho.
 5. `node testes/trilha.mjs`: padrões, variedade e afinação dos instrumentos.
 6. `node testes/falas.mjs`: todas as variações de texto e a troca de formatos.
-7. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
+7. `node testes/perguntas.mjs`: pergunta, foto, frente a frente e casos antigos.
+8. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
 
 ## Pedidos do dono, por fazer (atualizado no fim de dez/2026)
 Sem complicar, aos poucos, e sem repetir a mesma novidade toda hora.

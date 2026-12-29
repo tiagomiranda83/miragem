@@ -6,6 +6,9 @@ export const RIVAIS = { // detetives que disputam o caso com você
   ramon: { nome: 'Ramón Rapidez', curto: 'Ramón', de: 'da Agência Relâmpago, resolve casos antes do café' },
 };
 export const REGRAS = {
+  pergunta: ['💬', 'Você escolhe a pergunta', (v) => `Para onde foi, ou ${{ prender: 'como era a pessoa', autenticar: 'como é a peça verdadeira', traidor: 'quem anda vazando' }[v.obj]}? Cada conversa começa com uma pergunta só. Fazer a outra à mesma pessoa leva mais 1 hora, em vez de 2.`],
+  foto: ['📷', 'Mostrar uma foto', 'Depois de conversar, mostre a foto de alguém: leva 1 hora. “Parecido” quer dizer pelo menos dois traços iguais; “nada a ver”, um ou nenhum. Peruca não engana, mas quem mente responde ao contrário.'],
+  frente: ['🎭', 'Frente a frente', 'Uma vez por caso, ponha duas testemunhas da mesma cidade cara a cara. Se alguém mentiu, a pessoa se entrega na hora e conta uma verdade que faltava. Se ninguém mentiu, você ouve desaforo e perde 1 hora.'],
   mentira: ['🤥', 'Alguém mente', 'Em algumas cidades, uma testemunha foi comprada. Quem mente erra um fato sobre a própria cidade ou diz uma barbaridade que ninguém de lá diria. Confira no Almanaque.'],
   cifra: ['🔐', 'Bilhetes cifrados', 'Alguns bilhetes trazem o nome da próxima cidade em código. Decifre no caderno.'],
   peruca: ['💇', 'Disfarce', 'A cor do cabelo pode ser peruca. Se alguém achar a peruca, risque essa pista.'],
@@ -18,7 +21,7 @@ export const REGRAS = {
   mentora: ['☎️', (v) => (v.voz === 'miragem' ? 'Ligações da Miragem' : 'Ligações da Íris'), (v) => `${v.voz === 'miragem' ? 'A Miragem liga da prisão' : 'Íris liga'} com dicas, mas há quem imite a voz dela. A senha verdadeira é o número de letras da cidade em que você está.`],
   blefe: ['🎲', 'Casa cheia', 'Compraram quase todo mundo: em cada cidade, duas das três testemunhas mentem. Vale quem não erra nada sobre a própria cidade.'],
   cena: ['👀', 'Fora do lugar', 'Olhe a paisagem. Se houver uma coisa que não devia estar ali, toque nela: ela esconde uma pista sobre a pessoa. Tocar na coisa errada custa 1 hora.'],
-  comando: ['🎧', 'Você na central', 'Hoje quem viaja é a recruta. Ao chegar, ela conversa com duas pessoas de uma vez e manda tudo para você. A terceira, só se você pedir.'],
+  comando: ['🎧', 'Você na central', 'Hoje quem viaja é a recruta. Ao chegar, ela faz todas as perguntas a duas pessoas de uma vez e manda tudo para você. A terceira, só se você pedir.'],
   caca: ['🤠', 'Caçadora de recompensas', 'Jane Laço segue você de longe. Na terceira conversa na mesma cidade, ela alcança você e lá se vão mais 3 horas.'],
   anonimo: ['🪞', 'Bilhetes ao contrário', 'Alguém deixa o nome da próxima cidade escrito de trás para a frente. Até agora, sempre acertou.'],
   armadilha: ['🪞', 'Bilhetes que mentem', 'Os bilhetes ao contrário agora são armadilha. Pelo menos dizem para onde não ir.'],
@@ -54,7 +57,7 @@ export const CAPITULOS = [
   k('palavra', 0, 'Palavra contra palavra', 'prender', 4, ['mentira'], 1.60, 'Cuidado: compraram uma testemunha. Se um argentino disser que Pelé foi melhor que Maradona, desconfie.', 'A testemunha falsa recebeu o pagamento em mapas antigos. Mapas?', { novo: ['mentira'], sempre: true }),
   k('sinos', 0, 'A noite dos sinos', 'prender', 5, ['mentira'], 1.46, 'Os ladrões estão mais rápidos, e as mentiras, melhores.', 'No esconderijo havia uma página rasgada de atlas, com um pedaço de mar que não existe.'),
   k('letras', 0, 'Letras fora do lugar', 'prender', 5, ['cifra'], 1.68, 'A quadrilha passou a trocar bilhetes em código. Você tem uma roda de cifras no caderno.', 'Decifrado o último bilhete: "Tragam as outras páginas antes que ELE perceba." Ele, quem?', { novo: ['cifra'] }),
-  k('perucas', 0, 'Trezentas perucas', 'prender', 6, ['peruca', 'mentira'], 1.43, 'Desta vez é alguém que muda de cara como quem muda de chapéu.', 'Dolores Disfarce foi presa sorrindo: "Vocês procuram ladrões. Deviam procurar o atlas. E, acima de mim, há quatro com número."', { novo: ['peruca'], culpado: 6 }),
+  k('perucas', 0, 'Trezentas perucas', 'prender', 6, ['peruca', 'mentira'], 1.52, 'Desta vez é alguém que muda de cara como quem muda de chapéu.', 'Dolores Disfarce foi presa sorrindo: "Vocês procuram ladrões. Deviam procurar o atlas. E, acima de mim, há quatro com número."', { novo: ['peruca'], culpado: 6 }),
 
   k('tres', 1, 'Três páginas', 'reunir', 3, [], 1.63, 'O atlas foi partido em pedaços e escondido pelas Américas. Achamos três cartas. Escolha bem a ordem da viagem!', 'As três páginas se encaixam. As bordas são recortadas à mão, como um quebra-cabeça.', { novo: ['reunir'], tesouro: 'as três primeiras páginas do atlas' }),
   k('iguais', 1, 'O leilão dos iguais', 'autenticar', 4, [], 1.78, 'O medalhão que tranca o atlas vai a leilão. Há oito iguais. Descubra como é o verdadeiro.', 'O medalhão abre. Dentro, uma data e as iniciais A. B.', { novo: ['autenticar'], tesouro: 'o medalhão do atlas' }),
@@ -63,10 +66,10 @@ export const CAPITULOS = [
   k('completo', 1, 'O atlas completo', 'autenticar', 6, ['rival', 'mentira'], 1.35, 'Falta a capa. Hugo sabe disso.', 'Com a capa no lugar, o atlas mostra seis países que nenhum mapa do mundo tem.', { rival: 'hugo', tesouro: 'a capa do atlas' }),
   k('numeroquatro', 1, 'O Número 4', 'prender', 6, ['blefe'], 1.62, 'Bóris Blefe, o Número 4 do crime, apostou que ninguém juntaria o atlas. Perdeu e levou a capa. Por onde passa, ele compra quase todo mundo.', 'Bóris entregou os dados, viciados, e um aviso: "Acima de mim há três. A última da lista é a primeira."', { novo: ['blefe'], culpado: 13, tesouro: 'a capa do atlas' }),
 
-  k('festa', 2, 'Coisa fora do lugar', 'prender', 4, ['cena'], 1.75, 'Você pediu férias no Brasil. Duraram quatro horas. Alguém rouba as festas do país e deixa a paisagem esquisita: se algo não combinar com a cidade, toque.', 'No bolso, um crachá de montador de palco. Alguém está trocando os cenários.', { novo: ['cena'], tesouro: 'o estandarte da festa' }),
+  k('festa', 2, 'Coisa fora do lugar', 'prender', 4, ['cena'], 1.85, 'Você pediu férias no Brasil. Duraram quatro horas. Alguém rouba as festas do país e deixa a paisagem esquisita: se algo não combinar com a cidade, toque.', 'No bolso, um crachá de montador de palco. Alguém está trocando os cenários.', { novo: ['cena'], tesouro: 'o estandarte da festa' }),
   k('comando', 2, 'Cacau no comando', 'prender', 5, ['comando', 'mentira'], 1.75, 'Hoje quem viaja é a Cacau. Você fica na central, pensa e decide. Ela puxa conversa até com poste.', 'Cacau voltou com o caso resolvido e onze números de telefone. "Fiz amizades", explicou.', { novo: ['comando'] }),
   k('sanfona', 2, 'Sanfona partida', 'reunir', 4, [], 1.75, 'Uma sanfona centenária foi desmontada e espalhada pelo país. O São João não espera.', 'A sanfona tocou a noite inteira. Dentro do fole havia um bilhete que só se lia no espelho.', { tesouro: 'os quatro pedaços da sanfona' }),
-  k('laco', 2, 'Laço na estrada', 'prender', 5, ['caca', 'cena'], 1.6, 'Puseram um prêmio pela quadrilha. Jane Laço, caçadora de recompensas, decidiu que o caminho mais curto é seguir você.', 'Jane perdeu o prêmio e deu de ombros: "Da próxima vez, a gente divide." Não vai dividir.', { novo: ['caca'] }),
+  k('laco', 2, 'Laço na estrada', 'prender', 5, ['caca', 'cena'], 1.72, 'Puseram um prêmio pela quadrilha. Jane Laço, caçadora de recompensas, decidiu que o caminho mais curto é seguir você.', 'Jane perdeu o prêmio e deu de ombros: "Da próxima vez, a gente divide." Não vai dividir.', { novo: ['caca'] }),
   k('espelho', 2, 'Bilhete no espelho', 'prender', 6, ['anonimo', 'cena', 'mentira'], 1.42, 'Continuamos de onde o último caso parou. Chegam bilhetes escritos ao contrário, e todos acertam. Não sei quem manda. Use, mas com um pé atrás.', 'O último bilhete, lido no espelho: "De nada. Ela me deve uma. A." Ela, quem?', { novo: ['anonimo'], segue: true }),
 
   k('teo', 3, 'Téo Compasso', 'prender', 5, ['parceiro', 'conflito'], 1.80, 'Este é Téo, seu parceiro. A partir de hoje, vocês podem ir para lados diferentes.', 'Enquanto você perseguia um vulto, Téo viu outro igual do outro lado do continente.', { novo: ['parceiro', 'conflito'] }),
@@ -88,7 +91,7 @@ export const CAPITULOS = [
   k('ninho', 5, 'O juiz de Ninho Alto', 'prender', 5, ['fora'], 1.53, 'Fora do mapa, nosso mandado não vale. Tem que ser pedido lá, a um juiz de lá. Escolha com cuidado.', 'Nem todo juiz serve à justiça. Guarde bem quem é quem.', { novo: ['juiz'], juiz: true }),
   k('portoes', 5, 'Portões fechados', 'reunir', 4, ['fora', 'parceiro'], 2.05, 'Quatro selos em ilhas distantes. Portões fecham, balsas atrasam. Combine com Téo.', 'Os selos trazem a mesma assinatura: A. B.', { tesouro: 'os quatro selos' }),
   k('moeda', 5, 'Moeda falsa', 'autenticar', 6, ['fora', 'mentira'], 1.33, 'Alguém fabrica dinheiro de seis países que quase ninguém conhece. Ache o molde verdadeiro.', 'O molde foi encomendado com verba da Agência.', { tesouro: 'o molde das moedas' }),
-  k('ajuda', 5, 'Hugo pede ajuda', 'prender', 6, ['fora', 'rival', 'cifra'], 1.40, 'Hugo não fala mais com você, mas deixou um bilhete: "Não confie em quem assina."', 'Hugo chegou depois e não reclamou. "Desta vez, que bom que foi você."', { juiz: true, rival: 'hugo' }),
+  k('ajuda', 5, 'Hugo pede ajuda', 'prender', 6, ['fora', 'rival', 'cifra'], 1.46, 'Hugo não fala mais com você, mas deixou um bilhete: "Não confie em quem assina."', 'Hugo chegou depois e não reclamou. "Desta vez, que bom que foi você."', { juiz: true, rival: 'hugo' }),
   k('olhos', 5, 'Olhos nos olhos', 'prender', 7, ['fora', 'anonimo', 'parceiro', 'conflito', 'mentira'], 1.38, 'É ela. A Número 1, a Madame Miragem em pessoa. E o amigo dos bilhetes parece querer muito que você a encontre.', 'Ela estendeu os pulsos: "Demorou. Agora prenda quem vendeu esses tesouros antes de mim. E não agradeça ao dos bilhetes: ele não é seu amigo." Ela guardou todas as provas.', { culpado: 12 }),
 
   k('senha', 6, 'A senha', 'prender', 5, ['mentora'], 1.43, 'Combinado novo: se eu ligar, direi uma senha. É o número de letras da cidade em que você está. Sem a senha certa, não sou eu.', 'Três ligações com a minha voz. Eu só fiz duas.', { novo: ['mentora'] }),
@@ -140,7 +143,7 @@ export const posicao = (id) => POS[id] ?? -1;
 // até dezembro de 2026 as estrelas eram guardadas pela ordem dos 28 capítulos de então
 const ANTES = 'primeiro cartao palavra sinos letras perucas tres iguais pressagio bussola completo teo cofres foradoar empate cruzados voz seispaises ninho portoes moeda ajuda olhos senha luz devolta plantada ab'.split(' ');
 export const idDe = (x) => (/^\d+$/.test(x) ? ANTES[x] : x);
-export const arruma = (car) => { const c = { casos: 0, selos: [], presos: [], est: {}, leis: [], escola: {}, equipe: {}, visitas: {}, ...(car || {}) }; c.visitas = { ...c.visitas }; c.est = Object.fromEntries(Object.entries(c.est).map(([x, n]) => [idDe(x), n]).filter(([x]) => x)); return c; };
+export const arruma = (car) => { const c = { casos: 0, selos: [], presos: [], est: {}, leis: [], escola: {}, equipe: {}, visitas: {}, viu: [], ...(car || {}) }; c.visitas = { ...c.visitas }; c.est = Object.fromEntries(Object.entries(c.est).map(([x, n]) => [idDe(x), n]).filter(([x]) => x)); return c; };
 // até onde a história está aberta, e qual capítulo vem agora (o primeiro que ainda falta)
 export const abertoAte = (car) => { const e = arruma(car).est; return Math.min(HISTORIA - 1, Math.max(-1, ...CAPITULOS.map((c, i) => (e[c.id] ? i : -1))) + 1); };
 export const proximoCap = (car) => { const e = arruma(car).est, i = CAPITULOS.findIndex((c) => !e[c.id]); return i < 0 ? HISTORIA : i; };
@@ -153,7 +156,7 @@ export function avulso(nivel, R) {
   for (const x of R.mistura(POOL[obj])) if (reg.length < [1, 2, 4][n] && !BRIGA.some((b) => b.includes(x) && reg.some((y) => y !== x && b.includes(y)))) reg.push(x);
   if (reg.includes('rival') && obj === 'reunir') reg = reg.filter((x) => x !== 'parceiro'); if (reg.includes('parceiro') && obj !== 'reunir') reg.push('conflito'); if (reg.includes('plantada') && !reg.includes('mentira')) reg.push('mentira');
   const passos = [4, 5, 7][n] + (obj === 'traidor' || reg.includes('peruca') ? 1 : 0), at = R.um([['cabelo', 'paixao', 'veiculo', 'gosto'], ['cabelo', 'medo', 'mania', 'gosto'], ['cabelo', 'paixao', 'medo', 'veiculo'], ['cabelo', 'veiculo', 'mania', 'gosto']]);
-  return { t: '', obj, reg, passos, at, pecas: reg.includes('rival') ? [3, 5, 5][n] : [3, 4, 5][n], folga: [1.9, 1.65, 1.42][n] + (reg.includes('fora') ? 0.15 : 0) + (obj === 'reunir' ? 0.5 : 0), tesouro: COISA[obj] && R.um(COISA[obj]), ...(reg.includes('rival') && { rival: R.um(['hugo', 'ingrid', 'ramon']) }) };
+  return { t: '', nivel: n, obj, reg, passos, at, pecas: reg.includes('rival') ? [3, 5, 5][n] : [3, 4, 5][n], folga: [1.9, 1.65, 1.42][n] + (reg.includes('fora') ? 0.15 : 0) + (obj === 'reunir' ? 0.5 : 0), tesouro: COISA[obj] && R.um(COISA[obj]), ...(reg.includes('rival') && { rival: R.um(['hugo', 'ingrid', 'ramon']) }) };
 }
 // o que vem por aí, mostrado no Quartel-General
 export const EM_BREVE = [['🥷', 'Você é o ladrão', 'Fuja, plante pistas falsas e tente escapar da sala. Falta gente? Robôs completam o grupo.'], ['✉️', 'Crie um caso', 'Monte um mistério e mande por link para alguém resolver.'], ['🏫', 'Escola em mais países', 'México, Portugal, Egito, Índia e Japão, com a cultura de cada um.']];

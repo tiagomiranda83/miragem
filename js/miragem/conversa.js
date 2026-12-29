@@ -1,9 +1,9 @@
 // Como cada conversa aparece: o mesmo que a testemunha disse, em oito formatos. O formato sai do
 // lugar e do número do caso, nunca do que a pessoa disse: não serve de pista.
-import { B, D, E, T, casa, rp } from './arte.js?v=44f70e41';
-import { PALPITE, PERGUNTA, sal } from './falas.js?v=44f70e41';
-import { LUGARES } from './caso.js?v=44f70e41';
-import { cidade } from '../cenario.js?v=44f70e41';
+import { B, D, E, T, casa, rp } from './arte.js?v=0919cba6';
+import { FEITA, PALPITE, PERGUNTA, dito, sal } from './falas.js?v=0919cba6';
+import { LUGARES } from './caso.js?v=0919cba6';
+import { cidade } from '../cenario.js?v=0919cba6';
 
 const F = { a: 'cara', z: 'zap', c: 'camera', p: 'papel', q: 'painel', t: 'tira', r: 'roda', x: 'cochicho' };
 // o que combina com cada lugar, na ordem de LUGARES
@@ -61,11 +61,12 @@ const quadro = (n, cid, e) => { // o segundo quadro da tirinha e a imagem da câ
 
 // ---------- os oito formatos ----------
 // p: { abre, fato, corpo, traco, fim } já em HTML; quem: nome; rosto(tam): retrato; hora: do relógio
-export function palco(fmt, { n, i, v, p, quem, rosto, cid, hora, quando, objeto }) {
+export function palco(fmt, { n, i, v, p, quem, rosto, cid, hora, quando, objeto, marca = '', foto }) {
   const s = sal(v.n, n.cid, n.k ?? i), k = n.k ?? 11, lugar = n.k === undefined ? '' : LUGARES[n.k][1], tudo = [p.abre, p.fato, p.corpo, p.traco].filter(Boolean).join(' '), nome = `<b>${quem}</b>`, noite = hora >= 20 || hora < 6;
-  const caixa = (miolo) => `<div class="palco p-${fmt} ${TIPO[k] ? 'dentro' : 'fora'} ${noite ? 'noite' : ''} ${p.fim ? 'comFim' : ''} ${tudo.length > 165 ? 'longa' : ''}" data-novo="f${i}${fmt}" style="${cores(k, hora)}">${miolo}</div>`;
+  const caixa = (miolo) => `<div class="palco p-${fmt} ${TIPO[k] ? 'dentro' : 'fora'} ${noite ? 'noite' : ''} ${p.fim ? 'comFim' : ''} ${tudo.length > 165 ? 'longa' : ''}" data-novo="f${i}${fmt}${marca}" style="${cores(k, hora)}">${miolo}</div>`;
   const gente = `<div class="genteP">${objeto || rosto('busto')}</div>`, balcao = TIPO[k] && !objeto ? '<i class="balcaoP"></i>' : '';
-  if (fmt === 'zap') return caixa(`<header>${rosto('')}<p>${nome}<small>${n.par ? cid.nome : lugar}, ${quando}</small></p></header><div class="conversaZ">${n.par ? '' : `<p class="minha">${PERGUNTA[s % PERGUNTA.length]}</p>`}${[[p.abre, p.fato].filter(Boolean).join(' '), p.corpo, p.traco].filter(Boolean).map((x) => `<p>${x}</p>`).join('')}${p.fim || n.k === undefined && !n.par ? p.fim : `<p class="fotoZ" aria-hidden="true">${n.par ? cidade(cid, hora, 'z') : quadro(n, cid, 1)}</p>`}</div>`);
+  if (fmt === 'foto') return caixa(`${fundo(k, cid, hora)}<div class="ditoP">${nome}<p>${tudo}</p></div><div class="genteP comFoto">${rosto('busto')}<figure class="polaP">${foto.retrato}<figcaption>${foto.nome}</figcaption><b class="${foto.sim ? 'sim' : ''}">${foto.sim ? 'Parecido' : 'Nada a ver'}</b></figure></div>${balcao}`);
+  if (fmt === 'zap') return caixa(`<header>${rosto('')}<p>${nome}<small>${n.par ? cid.nome : lugar}, ${quando}</small></p></header><div class="conversaZ">${n.par ? '' : `<p class="minha">${n.ult ? ((l) => l[s % l.length])(FEITA[n.ult === 'onde' ? 'onde' : v.obj] || PERGUNTA) : PERGUNTA[s % PERGUNTA.length]}</p>`}${[[p.abre, p.fato].filter(Boolean).join(' '), p.corpo, p.traco].filter(Boolean).map((x) => `<p>${x}</p>`).join('')}${p.fim || n.k === undefined && !n.par ? p.fim : `<p class="fotoZ" aria-hidden="true">${n.par ? cidade(cid, hora, 'z') : quadro(n, cid, 1)}</p>`}</div>`);
   if (fmt === 'camera') return caixa(`<div class="telaC">${quadro(n, cid, 1)}<small><i></i>Câmera ${1 + (s % 8)}, ${quando}</small></div><div class="legendaC">${rosto('')}<div>${nome}<p>${tudo}</p>${p.fim}</div></div>`);
   if (fmt === 'papel') return caixa(`<div class="folhaP"><p>${tudo}</p>${p.fim}${n.lei ? '' : `<footer>${quem}, ${quando}</footer>`}</div>${n.lei ? '' : `<div class="xicaraP" aria-hidden="true">${casa(k)}</div>${gente}`}`);
   if (fmt === 'painel') return caixa(`<div class="placarP"><header><span>${{ 4: 'Aviso aos passageiros', 8: 'Aviso aos passageiros', 10: 'Aviso à torcida', 16: 'No ar, ao vivo', 19: 'Informações', 20: 'Aviso do guichê' }[k] || lugar}</span><span>${quando}</span></header>${nome}<p>${tudo}</p>${p.fim}</div>${gente}`);
@@ -73,6 +74,11 @@ export function palco(fmt, { n, i, v, p, quem, rosto, cid, hora, quando, objeto 
   if (fmt === 'cochicho') return caixa(`${fundo(k, cid, hora)}<div class="ditoP">${nome}<p>${tudo}</p>${p.fim}</div>${gente}<svg class="folhasP" viewBox="0 0 360 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${rp(9, (j) => D(`M${j * 45 - 10} 112Q${j * 45 - 26} ${46 + (j % 3) * 12} ${j * 45 + 4} ${20 + (j % 4) * 13}Q${j * 45 + 32} ${56 + (j % 2) * 10} ${j * 45 + 28} 112z`, j % 2 ? '#17382f' : '#1f4a3c'))}</svg>`);
   if (fmt === 'roda') { const a = s % PALPITE.length, b = (a + 1 + ((s >>> 4) % (PALPITE.length - 1))) % PALPITE.length; return caixa(`${fundo(k, cid, hora)}<div class="ditoP">${nome}<p>${tudo}</p>${p.fim}</div><div class="genteP turma"><span class="ladoP">${rosto('busto', 1)}<q>${PALPITE[a]}</q></span>${rosto('busto')}<span class="ladoP dir">${rosto('busto', 2)}<q>${PALPITE[b]}</q></span></div>${balcao}`); }
   return caixa(`${fundo(k, cid, hora)}<div class="ditoP">${nome}<p>${tudo}</p>${p.fim}</div>${gente}${balcao}`);
+}
+// duas testemunhas cara a cara. Quem mentiu sua, encolhe e confessa
+export function frenteAFrente({ n, i, v, nomes, rostos, traco, cid, hora }) {
+  const s = sal(v.n, n.cid, ...n.frente), houve = n.cala.length > 0, lado = (j) => { const mentiu = n.cala.includes(n.frente[j]); return `<div class="ladoF ${mentiu ? 'suando' : ''}"><p class="ditoF"><b>${nomes[j]}</b>${dito(mentiu ? 'confessa' : houve ? 'triunfa' : 'ofende', s + j)}</p>${rostos[j]}${mentiu ? `<svg class="suor" viewBox="0 0 100 100" aria-hidden="true">${[[24, 30], [77, 34], [18, 48]].map(([x, y]) => D(`M${x} ${y}q5 8 0 11-6-2 0-11z`, '#6fc3ea')).join('')}</svg>` : ''}</div>`; };
+  return `<div class="palco p-frente ${TIPO[n.frente[0]] ? 'dentro' : 'fora'} ${hora >= 20 || hora < 6 ? 'noite' : ''}" data-novo="f${i}frente" style="${cores(n.frente[0], hora)}">${fundo(n.frente[0], cid, hora)}<div class="duploF">${lado(0)}${lado(1)}</div><p class="legendaT">${houve ? traco : 'Ninguém mentiu. Você ouviu desaforo dos dois lados, e lá se foi 1 hora.'}</p></div>`;
 }
 // a recruta (ou quem estiver na rua) manda várias mensagens de uma vez
 export const mensagens = (quem, retrato, sub, itens, cid, hora) => `<div class="palco p-zap varias" data-novo="varias" style="${cores(11, 12)}"><header>${retrato}<p><b>${quem}</b><small>${sub}</small></p></header><div class="conversaZ"><p class="fotoZ" aria-hidden="true">${cidade(cid, hora, 'z')}</p>${itens.map(([r, t]) => `<div class="itemZ">${r}<div>${t}</div></div>`).join('')}</div></div>`;

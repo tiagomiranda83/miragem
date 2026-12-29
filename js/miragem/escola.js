@@ -1,16 +1,16 @@
 // Pré-temporada: a Escola de Agentes. Missões curtas; cada uma acrescenta uma coisa só.
 // Campos além dos de um capítulo: abas (as que já foram ensinadas), pronto (o mandado já vem
 // assinado), semPrazo (sem relógio) e facil (todas as pistas são bandeiras).
-import { LUGAR } from './imaginario.js?v=44f70e41';
-import { FATO, GANGUE } from './caso.js?v=44f70e41';
-import { todas } from './falas.js?v=44f70e41';
+import { LUGAR } from './imaginario.js?v=0919cba6';
+import { FATO, GANGUE } from './caso.js?v=0919cba6';
+import { todas } from './falas.js?v=0919cba6';
 
 const m = (curso, sinal, t, aprende, tam, abas, abre, fecha, extra = {}) => ({ curso, sinal, t, aprende, obj: 'prender', regiao: 'brasil', reg: [], elenco: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], folga: 2.2, tesouro: 'a mala de treino', abas, abre, fecha, [extra.obj === 'reunir' ? 'pecas' : 'passos']: tam, ...extra });
 const A = ['cidade', 'mapa'], B = [...A, 'almanaque'], C = [...A, 'caderno', 'suspeitos', 'almanaque'];
 export const ESCOLA = [
   m('Rastreio', '👣', 'Siga a bandeira', 'Conversar e viajar', 2, A, 'Bem-vindo à Escola de Agentes! O treino começa em casa, pelo Brasil. Um colega disfarçado fugiu com a mala de treino: pergunte por ele e vá atrás.', 'Viu só? Perguntar, viajar, encontrar. O resto é prática.', { pronto: true, semPrazo: true, facil: true }),
   m('Geografia', '📖', 'O livro que sabe tudo', 'Usar o Almanaque', 3, B, 'Nem toda pista é uma bandeira. Pode ser a comida, a festa, o apelido da cidade. Ninguém precisa decorar: está tudo no Almanaque.', 'Agente bom não é quem sabe tudo. É quem sabe onde procurar.', { pronto: true, semPrazo: true }),
-  m('Investigação', '🔎', 'Quem é quem', 'Descobrir a pessoa e pedir o mandado', 3, C, 'Agora ninguém sabe quem fugiu. As testemunhas contam como a pessoa é: junte tudo e peça o mandado antes de encontrá-la.', 'Sem mandado certo, a pessoa vai embora. Você não esqueceu, e é isso que conta.', { semPrazo: true }),
+  m('Investigação', '🔎', 'Quem é quem', 'Descobrir a pessoa e pedir o mandado', 3, C, 'Agora ninguém sabe quem fugiu. Cada conversa é uma pergunta: para onde foi, ou como era a pessoa. Junte tudo e peça o mandado antes de encontrá-la.', 'Sem mandado certo, a pessoa vai embora. Você não esqueceu, e é isso que conta.', { semPrazo: true }),
   m('Polícia', '⏱️', 'Contra o relógio', 'Cuidar do prazo', 3, C, 'Conversar gasta horas, viajar também, e à noite você dorme. Desta vez há hora para acabar.', 'Chegou a tempo! Nem sempre é preciso ouvir todo mundo.', { folga: 1.75 }),
   m('Espionagem', '🔐', 'Bilhete secreto', 'Decifrar códigos', 3, C, 'Espiões não falam: deixam bilhetes em código. Você tem tudo de que precisa para decifrar.', 'Código quebrado. Já dá para trocar bilhetes com a turma.', { reg: ['cifra'], folga: 2.4 }),
   m('Interrogatório', '🤥', 'Alguém está mentindo', 'Pegar uma mentira', 3, C, 'Uma das testemunhas não é da cidade e vai mandar você para o lado errado. Quem mente tropeça no básico.', 'Quem não conhece a festa da própria cidade não é de lá. Guarde esse truque.', { reg: ['mentira'], folga: 2.4, sempre: true }),
@@ -36,15 +36,19 @@ export function conselho(v, L, aba) {
   const pede = () => (trocado ? ['Esse mandado não combina com todas as pistas. Confira e peça outro.', vai('suspeitos')] : aba === 'suspeitos' ? ['Toque em “Usar minhas pistas”. Quem não combina fica apagado: emita o mandado para quem sobrou.', L.f && Object.keys(L.f).length ? null : 'usa'] : ['Suas pistas já combinam com uma pessoa só. Abra Suspeitos e peça o mandado.', 'absuspeitos']);
   if (aqui.some((n) => n.perto)) return v.mandado === null || trocado ? (alguem || trocado ? pede() : ['A pessoa está aqui, mas você ainda não sabe quem é. Reveja suas pistas antes de seguir.', vai('caderno')]) : ['Está bem perto! Procure nos outros lugares desta cidade.', vai('cidade') || 'l'];
   if (aqui.some((n) => n.nada)) return [v.voos.length === 1 ? `Ninguém viu nada: cidade errada. E daqui só se sai por onde se entrou: volte para ${nome(v.voos[0][0])}.` : 'Ninguém viu nada: cidade errada. Acontece! Sua pista ainda vale: releia e siga direto para outra opção.', vai('mapa')];
+  // a pergunta certa: à mesma pessoa, se ela já falou a verdade; senão, a alguém novo
+  const alvoP = (q) => { if (aba !== 'cidade') return 'abcidade'; if (!v.perg) return 'l'; if (L.porta != null) return `q${q}`; const i = v.notas.findIndex((n) => n.cid === v.cid && n.q === q && !mente(n)); return i < 0 ? 'l' : L.fala === i ? `q${q}` : `l${v.lug.indexOf(v.notas[i].k)}`; }, aberta = v.perg && aba === 'cidade' && L.porta != null;
   const ultima = v.sinal && v.idas.filter((x, i, l) => l.indexOf(x) === i).length >= v.total;
   if (ultima && alguem && (v.mandado === null || trocado)) return pede();
+  if (!aqui.length && aberta) return ['Escolha a pergunta. Uma diz para onde ir; a outra, quem procurar. Comece pelo caminho.', 'qonde'];
   if (!aqui.length) return [{ 0: v.idas.length > 1 ? 'Você está na pista certa! Continue perguntando.' : 'Toque em um lugar para conversar com quem trabalha lá.', 3: 'Cada conversa custa 2 horas. Comece por onde quiser e fique de olho na barra do prazo.' }[v.aula] || 'Comece conversando com alguém da cidade.', vai('cidade') || 'l'];
   const falsa = aqui.find(mente), n = aqui.at(-1), dest = aqui.find((x) => !mente(x) && (x.dest || x.cif)), falta = v.visto.length < 3;
-  if (v.reg.includes('mentira') && dest && aqui.length === 1) return ['Uma conversa só não basta: há alguém mentindo. Ouça mais uma pessoa e compare.', vai('cidade') || 'l'];
+  if (v.reg.includes('mentira') && dest && aqui.length === 1) return ['Uma conversa só não basta: há alguém mentindo. Ouça mais uma pessoa e compare.', vai('cidade') || (aberta ? 'qonde' : 'l')];
   if (falsa) return aba === 'almanaque' ? [`Abra ${nome(v.cid)}, a primeira da lista, e compare com o que cada testemunha disse da própria cidade.`, L.alm === v.cid ? null : `c${v.cid}`] : ['Duas pistas que não combinam? Cada testemunha falou da própria cidade. Confira no Almanaque quem errou, e não siga essa pessoa.', vai('almanaque')];
-  const semCara = tem('suspeitos') && !aqui.some((x) => x.a) && falta && !alguem;
-  if (n.cif && aba === 'cidade') return [{ cesar: 'Faça a conta do bilhete e gire a roda no + até esse número: o nome da cidade aparece ao lado.', espelho: 'Leia de trás para a frente, letra por letra.', vogais: 'Complete as vogais. O destino é uma das cidades da aba Viajar.' }[n.cif.t] + (semCara ? ' Depois, converse com mais alguém: falta saber como a pessoa é.' : ''), semCara ? 'l' : n.cif.t === 'cesar' ? 'r+' : 'abmapa'];
-  if (semCara) return ['Você já sabe para onde ir, mas ninguém disse como a pessoa é. Converse com mais alguém.', vai('cidade') || 'l'];
+  if (!dest) return ['Agora falta o caminho: pergunte para onde a pessoa foi.', alvoP('onde')];
+  const semCara = tem('suspeitos') && !aqui.some((x) => x.a) && (falta || aqui.some((x) => x.q === 'como')) && !alguem;
+  if (n.cif && aba === 'cidade') return [{ cesar: 'Faça a conta do bilhete e gire a roda no + até esse número: o nome da cidade aparece ao lado.', espelho: 'Leia de trás para a frente, letra por letra.', vogais: 'Complete as vogais. O destino é uma das cidades da aba Viajar.' }[n.cif.t] + (semCara ? ' Depois, pergunte como a pessoa era.' : ''), semCara ? alvoP('como') : n.cif.t === 'cesar' ? 'r+' : 'abmapa'];
+  if (semCara) return [`Você já sabe para onde ir. Falta saber como a pessoa era${aqui.some((x) => x.q === 'como') ? `: a mesma testemunha responde${v.semPrazo ? '' : ' por só mais 1 hora'}` : ''}.`, alvoP('como')];
   if (alguem && v.mandado === null) return pede();
   if (v.aula === 0) return aba === 'mapa' ? [`A testemunha viu ${dest.dest.replace(/^.*?(?=bandeir)/, 'uma ')}. Qual destino tem essa bandeira?`, null] : ['Você já tem a pista. Leia a bandeira e abra Viajar.', 'abmapa'];
   if (aba === 'almanaque') return ['Os destinos que saem daqui vêm logo depois da sua cidade. Abra um por um e procure o que a testemunha disse.', null];

@@ -63,7 +63,18 @@ const TEMPERO = [
 ];
 export const abre = (cid, k, n) => { const t = TEMPERO[sal(cid, k) % TEMPERO.length]; return t[n % t.length]; };
 export const PERGUNTA = ['Viu alguém estranho por aqui?', 'Procuro uma pessoa. Tem um minuto?', 'Agência. Posso fazer uma pergunta?', 'Passou alguém com pressa?', 'Boa! Você viu alguém fugindo?', 'Uma pergunta rápida, prometo.'];
+// a pergunta feita, do jeito que aparece na conversa
+export const FEITA = {
+  onde: ['Para onde foi?', 'Você viu para onde foi?', 'Foi para que lado?', 'Sabe para onde ia?'],
+  prender: ['Como era essa pessoa?', 'Dá para descrever?', 'Reparou em alguma coisa?', 'O que chamou a sua atenção?'], autenticar: ['Como é a peça verdadeira?', 'Como eu reconheço a verdadeira?'], traidor: ['O que se sabe de quem vazou?', 'Quem anda vazando?'],
+};
+export const SAUDA = ['Pois não?', 'Diga lá.', 'Em que posso ajudar?', 'Opa. É comigo?', 'Pode perguntar.', 'Hoje estou com tempo.', 'Se for rápido, eu respondo.', 'Veio pelo motivo que eu estou pensando?', 'Aviso logo: ando sem troco.', 'Ainda bem que apareceu alguém para conversar.'];
 export const DITO = {
+  parecido: ['Parecido, sim!', 'Olhe só… parecido!', 'Parecido. Até demais.', 'De longe, igual. De perto, parecido.'],
+  nadaver: ['Nada a ver.', 'Essa pessoa? Nada a ver!', 'Nada a ver, nem no escuro.', 'Nada a ver. Bonita foto, aliás.'],
+  confessa: ['Está bem, está bem! Eu inventei tudo.', 'Chega! Não aguento essa cara me olhando. Eu menti.', 'Tudo bem, eu menti. Pagaram o meu almoço.', 'Não me olhe assim! Eu inventei, pronto.'],
+  triunfa: ['Eu não disse?', 'Eu sabia.', 'Que feio!', 'Na minha cara?'],
+  ofende: ['Eu falei a verdade!', 'Que absurdo!', 'Eu tenho mais o que fazer!', 'Me chamou aqui para isto?'],
   nada: ['Não vi ninguém estranho por aqui. Acho que você está na cidade errada.', 'Por aqui? Ninguém. E olhe que eu reparo.', 'Hoje só passou o carteiro. Acho que não é nesta cidade.', 'Não vi nada. Meu primo também não. Procure em outra cidade.', 'Se passou, foi invisível. Tente outra cidade.', 'Aqui não. Aqui nunca acontece nada, aliás.'],
   nadaBusca: ['Não sei de nada disso por aqui.', 'Nunca vi essa peça nesta cidade.', 'Aqui não está. Já perdi coisa parecida, mas não essa.', 'Procurei até no sofá. Aqui não tem.'],
   perto: ['Cuidado! Vi alguém suspeito aqui perto agora mesmo. Está na cidade!', 'Fale baixo: a pessoa que você procura está nesta cidade!', 'Acabou de sair daqui! Não foi longe, está na cidade!', 'Olhe para trás devagar. Não, agora não. Mas está nesta cidade!'],
