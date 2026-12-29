@@ -1,18 +1,18 @@
-import { NIVEL, acaso, erro, esc, inteiro, jm, seq, sorteia } from '../util.js?v=0919cba6';
-import { FRONTEIRAS, TERRA, ponto } from '../dados/mapa.js?v=0919cba6';
-import { CALMAS, ESTILO_FUGA, EVENTOS, FUGAS, cena as cenaCidade, clima, retrato, trajeto, voo as globo } from '../cenario.js?v=0919cba6';
-import { IMAGINARIAS, LUGAR, TODAS } from '../miragem/imaginario.js?v=0919cba6';
-import { AGENCIA, AT4, ESCALA, FRASE, GANGUE, INICIO, LUGARES, MAIS, MANIAS, PECA, TRACOS, andar, chega, conversa, dados, destinos, direto, doRival, dorme, fechado, gerar, gira, horaDe, letras, novoTime, parecido, pego, perdido, quando, tipoDe, voo } from '../miragem/caso.js?v=0919cba6';
-import { DIFICIL, MODO, REGIOES, bandeira, cidadesDe, terraDe, transporte } from '../miragem/mundo.js?v=0919cba6';
-import { CAPITULOS, EM_BREVE, HISTORIA, OBJ, PEDIDOS, REGRAS, RIVAIS, TEMPORADAS, abertoAte, arruma, avulso, idDe, posicao, proximoCap } from '../miragem/campanha.js?v=0919cba6';
-import { ESCOLA, PAISES, aulasFeitas, conselho, proximaAula } from '../miragem/escola.js?v=0919cba6';
-import { EQUIPE, RECRUTA_EM, chamadas, cresce, liberados, membro, patenteDe, proximaPatente } from '../miragem/equipe.js?v=0919cba6';
-import { HQ, NA_HQ } from '../miragem/quadrinhos.js?v=0919cba6';
-import { DOLUGAR, ESTRANHO, OBJETOS, camada } from '../miragem/objetos.js?v=0919cba6';
-import { guarda as cofre } from '../perfis.js?v=0919cba6';
-import { ELENCO, casa, iconeAba, ilha, peca, testemunha } from '../miragem/arte.js?v=0919cba6';
-import { SAUDA, abre, cartao, dito as jeito, dizTraco, faz, sal } from '../miragem/falas.js?v=0919cba6';
-import { formatoDe, frenteAFrente, mensagens, palco, vitrine } from '../miragem/conversa.js?v=0919cba6';
+import { NIVEL, acaso, erro, esc, inteiro, jm, seq, sorteia } from '../util.js?v=f28e5c96';
+import { FRONTEIRAS, TERRA, ponto } from '../dados/mapa.js?v=f28e5c96';
+import { CALMAS, ESTILO_FUGA, EVENTOS, FUGAS, cena as cenaCidade, clima, retrato, trajeto, voo as globo } from '../cenario.js?v=f28e5c96';
+import { IMAGINARIAS, LUGAR, TODAS } from '../miragem/imaginario.js?v=f28e5c96';
+import { AGENCIA, AT4, ESCALA, FRASE, GANGUE, INICIO, LUGARES, MAIS, MANIAS, PECA, TRACOS, andar, chega, conversa, dados, destinos, direto, doRival, dorme, fechado, gerar, gira, horaDe, letras, novoTime, parecido, pego, perdido, quando, tipoDe, voo } from '../miragem/caso.js?v=f28e5c96';
+import { DIFICIL, MODO, REGIOES, bandeira, cidadesDe, terraDe, transporte } from '../miragem/mundo.js?v=f28e5c96';
+import { CAPITULOS, EM_BREVE, HISTORIA, OBJ, PEDIDOS, REGRAS, RIVAIS, TEMPORADAS, abertoAte, arruma, avulso, idDe, posicao, proximoCap } from '../miragem/campanha.js?v=f28e5c96';
+import { ESCOLA, PAISES, aulasFeitas, conselho, proximaAula } from '../miragem/escola.js?v=f28e5c96';
+import { EQUIPE, RECRUTA_EM, chamadas, cresce, liberados, membro, patenteDe, proximaPatente } from '../miragem/equipe.js?v=f28e5c96';
+import { HQ, NA_HQ } from '../miragem/quadrinhos.js?v=f28e5c96';
+import { DOLUGAR, ESTRANHO, OBJETOS, camada } from '../miragem/objetos.js?v=f28e5c96';
+import { guarda as cofre } from '../perfis.js?v=f28e5c96';
+import { ELENCO, casa, iconeAba, ilha, peca, testemunha } from '../miragem/arte.js?v=f28e5c96';
+import { SAUDA, abre, cartao, dito as jeito, dizTraco, faz, sal } from '../miragem/falas.js?v=f28e5c96';
+import { formatoDe, frenteAFrente, mensagens, palco, vitrine } from '../miragem/conversa.js?v=f28e5c96';
 
 // Rastro da Miragem: campanha de detetive em temporadas, caso do dia e casos sem fim.
 // As regras dos casos ficam em miragem/caso.js; a história, em miragem/campanha.js.
@@ -473,7 +473,7 @@ const filtroDe = (v, L) => { const f = {}, r = L.risca || {}, peruca = new Set(v
 function recruta(v, ctx) { // o que Cacau diz: só o que já está nas pistas, e só quando ajuda
   if (!temRecruta(v, ctx) || v.leilao) return null; const f = filtroDe(v, ctx.local), sobra = (v.obj === 'prender' ? v.elenco : v.cat.map((_, i) => i)).filter((i) => Object.entries(f).every(([x, q]) => combina(v, i, x, q))), mentem = ['mentira', 'blefe', 'avesso'].some((k) => v.reg.includes(k)), nome = (i) => (v.obj === 'prender' ? GANGUE : AGENCIA)[i].nome;
   if (!Object.keys(f).length || (sobra.length === 1 && v.mandado === sobra[0])) return null;
-  if (!sobra.length) return [mentem ? 'As descrições brigam entre si: alguém está inventando. Descubra quem mentiu e marque no caderno.' : 'As pistas brigam entre si. Peruca, talvez? Marque no caderno a que não merece confiança.'];
+  if (!sobra.length) return [mentem && v.reg.includes('peruca') ? 'As pistas brigam entre si. Mentira ou peruca? Marque no caderno a que não merece confiança.' : mentem ? 'As descrições brigam entre si: alguém está inventando. Descubra quem mentiu e marque no caderno.' : 'As pistas brigam entre si. Peruca, talvez? Marque no caderno a que não merece confiança.'];
   if (sobra.length > 1) return v.mandado !== null && !sobra.includes(v.mandado) ? [v.reg.includes('sabota') ? 'Esse nome no mandado não combina com nada. Foi você que pediu? Isso tem cara de Valdo.' : 'Esse nome não combina mais com as pistas. É bom rever.'] : null;
   if (v.pane) return [`Só sobra ${nome(sobra[0])}, mas o sistema está fora do ar.`]; if (v.tribunal && !LUGAR[v.cid].imag) return [`Só sobra ${nome(sobra[0])}. Falta chegar a um país fora do mapa para pedir o mandado.`];
   return [`${v.mandado !== null && v.reg.includes('sabota') ? 'Mexeram no mandado! ' : ''}Só sobra <b>${nome(sobra[0])}</b>${mentem ? ', se ninguém mentiu' : ''}.${v.tribunal ? ' Você confia no juiz daqui?' : ''}`, sobra[0]];
