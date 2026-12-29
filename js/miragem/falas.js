@@ -76,6 +76,7 @@ export const DITO = {
   triunfa: ['Eu não disse?', 'Eu sabia.', 'Que feio!', 'Na minha cara?'],
   ofende: ['Eu falei a verdade!', 'Que absurdo!', 'Eu tenho mais o que fazer!', 'Me chamou aqui para isto?'],
   nada: ['Não vi ninguém estranho por aqui. Acho que você está na cidade errada.', 'Por aqui? Ninguém. E olhe que eu reparo.', 'Hoje só passou o carteiro. Acho que não é nesta cidade.', 'Não vi nada. Meu primo também não. Procure em outra cidade.', 'Se passou, foi invisível. Tente outra cidade.', 'Aqui não. Aqui nunca acontece nada, aliás.'],
+  cala: ['Vi. Mas não quero confusão.', 'Eu? Vi, e já me arrependi de ter visto.', 'Falar eu falo. Agora, não. Aqui, não.', 'Prometi ficar de boca fechada. Prometi mais ou menos.', 'Vi tudo, e justamente por isso não digo nada.', 'Se eu contar, amanhã o meu nome está no jornal.'],
   nadaBusca: ['Não sei de nada disso por aqui.', 'Nunca vi essa peça nesta cidade.', 'Aqui não está. Já perdi coisa parecida, mas não essa.', 'Procurei até no sofá. Aqui não tem.'],
   perto: ['Cuidado! Vi alguém suspeito aqui perto agora mesmo. Está na cidade!', 'Fale baixo: a pessoa que você procura está nesta cidade!', 'Acabou de sair daqui! Não foi longe, está na cidade!', 'Olhe para trás devagar. Não, agora não. Mas está nesta cidade!'],
   peca: ['Era você que vinha buscar? Está aqui, pode levar!', 'Achei que ninguém viria. Tome, cuide bem.', 'Guardei na gaveta das meias. Pronto, é sua!'],

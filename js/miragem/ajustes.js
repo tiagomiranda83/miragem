@@ -1,0 +1,96 @@
+// O jogo do jeito de cada um. Tudo o que pode ser ligado, desligado ou dosado mora aqui.
+// `regra`: muda o caso, e por isso vale o que está no aparelho de quem começou. O resto é só de quem olha.
+// O caso do dia ignora as regras daqui: ele é igual para todo mundo.
+import { guarda } from '../perfis.js?v=8223fe98';
+
+const L = (id, nome, dica, x = {}) => ({ id, nome, dica, padrao: true, ...x }), R = { regra: true };
+const N = (id, nome, dica, op, padrao, x = {}) => ({ id, nome, dica, op, padrao, ...x });
+const QUANTO = [['nunca', 'Nunca'], ['pouco', 'Às vezes'], ['muito', 'Sempre que der']];
+// ainda por fazer: não aparecem na tela
+const FALTA = new Set('dupla dominio amara bento senha kenji fila dicas confirma voz resmungo legenda comparar telegrama glossario jornal gato postais livros zulmira bichos festas objetos chefe poupar trocada'.split(' '));
+export const GRUPOS = [
+  { id: 'mentira', sinal: '🤥', nome: 'Mentiras e testemunhas', itens: [
+    N('mentira', 'Quanto as testemunhas mentem', '“Muito” põe mentira também em casos que não tinham.', [['nada', 'Ninguém mente'], ['pouca', 'Pouco'], ['normal', 'Normal'], ['muita', 'Muito']], 'normal', R),
+    L('blefe', 'Cidades em que duas mentem', 'Desligado, no máximo uma pessoa mente por cidade.', R), L('avesso', 'Quem acerta tudo é que mente', 'A regra da temporada 9.', R), L('plantada', 'Pistas plantadas contra um inocente', '', R), L('omite', 'Gente que esconde o que viu', 'Ninguém mente, mas é preciso insistir. A partir da temporada 7.', R),
+    L('pergunta', 'Escolher a pergunta', 'Desligado, cada testemunha conta tudo de uma vez.', R), L('foto', 'Mostrar foto', 'A partir da temporada 2.', R), L('frente', 'Frente a frente', 'A partir da temporada 3.', R),
+  ] },
+  { id: 'complica', sinal: '🧩', nome: 'Complicações', itens: [
+    L('cifra', 'Bilhetes em código', '', R), L('cifras', 'Códigos novos', 'Teclado de telefone, código de luz e números, a partir da temporada 5.', R), L('peruca', 'Perucas', '', R), L('cena', 'Coisas fora do lugar na paisagem', '', R), L('rival', 'Detetives rivais', '', R), L('parceiro', 'Téo e trilhas divididas', '', R), L('pane', 'Sistema de mandados fora do ar', '', R),
+    L('mentora', 'Ligações, verdadeiras e falsas', '', R), L('tribunal', 'Tribunais dos países inventados', 'Desligado, o mandado vale em qualquer lugar.', R), L('caca', 'Jane Laço atrás de você', '', R), L('sabota', 'Valdo troca o mandado', '', R), L('apaga', 'Tinta que some', '', R), L('bilhetes', 'Bilhetes ao contrário', '', R), L('comando', 'Cacau viaja no seu lugar', '', R), L('persegue', 'Perseguição curta', 'O ladrão está logo ali, e cada conversa nova custa caro.', R),
+  ] },
+  { id: 'viagem', sinal: '🚁', nome: 'Viagens e garagem', itens: [
+    L('frota', 'Garagem da Agência', 'Carro ultrarrápido, lancha, helicóptero e jato, conforme você resolve casos.', R),
+    N('impr', 'Imprevistos de viagem', 'Avião com defeito, pneu furado, vaca no trilho. Dá para consertar pensando ou esperar.', QUANTO, 'pouco', R),
+    L('pula', 'Pular a viagem com um toque', 'Rota repetida já vem curta.'), L('confirma', 'Três segundos para desistir de uma viagem', '', { padrao: false }),
+  ] },
+  { id: 'desafio', sinal: '🎯', nome: 'Desafios no meio do caso', itens: [
+    N('desafio', 'Com que frequência aparecem', 'São sempre opcionais. Acertou, ganha tempo ou a direção certa.', QUANTO, 'pouco', R),
+    L('d_sombra', 'Sombra de monumento', '', R), L('d_som', 'Música para reconhecer', 'Sempre com a descrição por escrito.', R), L('d_papel', 'Papel achado no chão', '', R), L('d_caminho', 'Direção e horas de viagem', '', R), L('d_mala', 'O que havia na mala', '', R), L('d_intruso', 'O que não é daqui', '', R),
+    L('d_cofre', 'Cofre com senha', '', R), L('d_retrato', 'Retrato falado', '', R), L('d_ordem', 'Linha do tempo', '', R), L('d_alibi', 'Álibi impossível', '', R), L('d_choque', 'Frases que não combinam', '', R), L('d_aula', 'Cacau pergunta, você ensina', '', R), L('d_prova', 'A prova que convence o juiz', '', R),
+  ] },
+  { id: 'equipe', sinal: '🧑‍🤝‍🧑', nome: 'Ajuda da equipe', itens: [
+    L('raiz', 'Modo raiz', 'Nenhuma ajuda, nem da Cacau.', { padrao: false, regra: true }), L('cacau', 'Cacau separa os suspeitos', 'Depois de quatro casos.'), L('dupla', 'Cacau ouve mais uma pessoa', 'Enquanto você conversa, ela conversa com outra. A partir da temporada 3.', R),
+    L('dominio', 'Traduzir as pistas que você domina', 'Depois de acertar oito vezes o mesmo tipo.'), L('amara', 'Amara abre os códigos conhecidos', 'Depois de você abrir três do mesmo tipo.', R), L('bento', 'Bento marca as mentiras bobas', 'A partir da temporada 6.', R), L('senha', 'A equipe confere a senha das ligações', 'Depois de cinco acertos seus.'), L('kenji', 'Kenji sugere o embarque', 'Quando só um destino combina. A partir da temporada 9.'), L('fila', 'Ordens em fila', 'Deixe várias ordens de uma vez. A partir da temporada 8.'),
+    L('dicas', 'Pedir dica à Íris', 'Um empurrão, uma dica e, por fim, a resposta, que custa uma estrela.', R),
+  ] },
+  { id: 'ritmo', sinal: '👓', nome: 'Ritmo e leitura', itens: [
+    N('ritmo', 'Ritmo', '', [['passeio', 'Passeio, sem prazo'], ['normal', 'Normal'], ['correria', 'Correria']], 'normal', R), N('letra', 'Tamanho da letra', '', [['normal', 'Normal'], ['grande', 'Grande'], ['enorme', 'Enorme']], 'normal'),
+    L('voz', 'Ler as conversas em voz alta', 'Com a voz do próprio aparelho.', { padrao: false }), L('resmungo', 'Resmungos dos personagens', 'Cada pessoa murmura no próprio tom.'), L('calmo', 'Menos movimento', '', { padrao: false }), L('contraste', 'Contraste alto e botões maiores', '', { padrao: false }), L('legenda', 'Descrever as peças por escrito', 'Nos leilões, metal, pedra, borda e desenho aparecem em palavras.'),
+    L('comparar', 'Comparar os destinos na pista', 'Toque na pista para ver só aquele assunto em cada destino.'), L('telegrama', 'Caderno resumido', 'As pistas em poucas palavras, com a frase inteira a um toque.'), L('glossario', 'Explicar palavra difícil', 'Palavra sublinhada tem explicação.'),
+  ] },
+  { id: 'graca', sinal: '🎩', nome: 'Graça e memória', itens: [
+    L('jornal', 'Classificados, horóscopo e errata no jornal', ''), L('gato', 'O gato que furta chapéus', ''), L('postais', 'Postais da prisão', ''), L('livros', 'A obra completa de Hugo', 'Durante as viagens.'), L('zulmira', 'Dona Zulmira liga depois de 45 minutos', '“Já comeu?”'), L('bichos', 'Um bicho em cada cidade', 'Toque nele.'), L('festas', 'Festas e estações do ano de verdade', 'Pela data do aparelho.'), L('objetos', 'Objetos guardados que ajudam depois', '', R), L('chefe', 'Prender agora ou seguir até o chefe', 'No fim de alguns casos, a partir da temporada 4.', R), L('poupar', 'Pedir pena leve', 'Quem você poupou volta com uma dica.', R),
+  ] },
+  { id: 'honra', sinal: '🏅', nome: 'Desafios de honra', itens: [
+    L('semalm', 'Jogar sem Almanaque', '', { padrao: false, regra: true }), L('semequipe', 'Jogar sem chamar a equipe', '', { padrao: false, regra: true }), L('oito', 'No máximo oito conversas por caso', '', { padrao: false, regra: true }), L('trocada', 'Temporada trocada', 'Os mesmos capítulos, cada um com uma regra diferente.', { padrao: false, regra: true }),
+  ] },
+].map((g) => ({ ...g, itens: g.itens.filter((x) => !FALTA.has(x.id)) })).filter((g) => g.itens.length);
+export const ITENS = GRUPOS.flatMap((g) => g.itens), PADRAO = Object.fromEntries(ITENS.map((x) => [x.id, x.padrao]));
+const REGRA = ITENS.filter((x) => x.regra).map((x) => x.id);
+const vale = (id, v) => { const x = ITENS.find((y) => y.id === id); return !!x && (x.op ? x.op.some(([k]) => k === v) : typeof v === 'boolean'); };
+export const limpa = (o) => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([k, v]) => vale(k, v) && v !== PADRAO[k]));
+// guarda só o que foge do padrão
+export const ler = () => ({ ...PADRAO, ...limpa(guarda.ler('miragem-ajustes')) });
+export const liga = (k) => ler()[k];
+export function muda(k, v) { const a = { ...limpa(guarda.ler('miragem-ajustes')) }; if (!vale(k, v)) return; a[k] = v; guarda.por('miragem-ajustes', limpa(a)); }
+export const troca = (o) => guarda.por('miragem-ajustes', limpa(o));
+export const regras = (a = ler()) => Object.fromEntries(REGRA.map((k) => [k, a[k]]));
+
+// ---------- jeitos prontos ----------
+const APARENCIA = ['letra', 'voz', 'calmo', 'contraste', 'confirma', 'ritmo', 'raiz', 'dicas', 'desafio', 'impr', 'mentira', 'comparar', 'glossario', 'cacau', 'dominio', 'legenda'];
+export const JEITOS = [
+  { id: 'padrao', sinal: '🧳', nome: 'Como veio', frase: 'O jogo como foi pensado.', a: {} },
+  { id: 'mochila', sinal: '🎒', nome: 'Mochila', frase: 'Dez anos ou mais, ou quem está começando.', a: { mentira: 'pouca', desafio: 'pouco' } },
+  { id: 'poltrona', sinal: '🛋️', nome: 'Poltrona', frase: 'Calma, letra grande e café.', a: { ritmo: 'passeio', letra: 'grande', voz: true, calmo: true, contraste: true, confirma: true, impr: 'nunca' } },
+  { id: 'lupa', sinal: '🔎', nome: 'Lupa na mão', frase: 'Para quem reclama que está fácil.', a: { raiz: true, ritmo: 'correria', dicas: false, mentira: 'muita', desafio: 'muito', impr: 'muito', comparar: false, glossario: false, cacau: false, dominio: false, legenda: false } },
+];
+// um jeito pronto mexe só no que ele trata; o resto dos seus ajustes fica
+export const comJeito = (id, a = ler()) => ({ ...a, ...Object.fromEntries(APARENCIA.map((k) => [k, PADRAO[k]])), ...JEITOS.find((x) => x.id === id).a });
+export const jeitoDe = (a = ler()) => JEITOS.find((j) => APARENCIA.every((k) => PADRAO[k] === undefined || a[k] === (j.a[k] ?? PADRAO[k])))?.id || null;
+
+// ---------- o que os ajustes fazem com um caso, antes do sorteio ----------
+const SAI = { cifra: ['cifra'], peruca: ['peruca'], cena: ['cena'], rival: ['rival'], parceiro: ['parceiro', 'conflito'], pane: ['pane'], mentora: ['mentora'], caca: ['caca'], sabota: ['sabota'], apaga: ['apaga'], bilhetes: ['anonimo', 'armadilha'], comando: ['comando'], persegue: ['persegue'], avesso: ['avesso'], plantada: ['plantada'], omite: ['omite'] };
+export function ajusta(cfg, a, { briga = [] } = {}) {
+  let reg = [...(cfg.reg || [])]; const antes = [...reg], sem = (...k) => { reg = reg.filter((x) => !k.includes(x)); }, x = { ...cfg };
+  for (const k in SAI) if (!a[k]) sem(...SAI[k]);
+  if (!a.blefe && reg.includes('blefe')) reg = reg.map((y) => (y === 'blefe' ? 'mentira' : y));
+  if (a.mentira === 'nada') sem('mentira', 'blefe', 'avesso', 'plantada');
+  if (a.mentira === 'pouca') { reg = [...new Set(reg.map((y) => (y === 'blefe' ? 'mentira' : y)))]; x.mente = 0.4; x.sempre = x.sempreMente = false; }
+  if (a.mentira === 'muita') { x.sempre = x.sempreMente = true; if (cfg.obj !== 'reunir' && !cfg.pronto && !reg.some((y) => ['mentira', 'blefe', 'avesso'].includes(y)) && !briga.some((b) => b.includes('mentira') && reg.some((y) => b.includes(y)))) reg.push('mentira'); }
+  if (!reg.includes('mentira')) sem('plantada');
+  if (!a.rival) delete x.rival; if (a.ritmo === 'passeio') { sem('rival'); delete x.rival; x.semPrazo = true; } if (a.ritmo === 'correria') x.folga = 1 + (x.folga - 1) * 0.72;
+  if (!a.pergunta) x.semPergunta = true; if (!a.foto) x.semFoto = true; if (!a.frente) x.semFrente = true;
+  x.reg = reg; x.tirou = antes.filter((y) => !reg.includes(y)); return x;
+}
+
+// ---------- a página ----------
+const escolha = (it, v) => (it.op ? `<div class="opA" role="radiogroup" aria-label="${it.nome}">${it.op.map(([k, n]) => `<button role="radio" aria-checked="${v === k}" data-k="aj${it.id}${k}" data-livre="1" data-a="ajuste" data-x="${it.id}:${k}">${n}</button>`).join('')}</div>` : `<button class="chaveA" role="switch" aria-checked="${v}" aria-label="${it.nome}" data-k="aj${it.id}" data-livre="1" data-a="ajuste" data-x="${it.id}:${!v}"><i></i></button>`);
+export function pagina(aberto) {
+  const a = ler(), j = jeitoDe(a), fora = Object.keys(limpa(a)).length;
+  return `<section class="papel ajustesQ"><h3>Do seu jeito</h3><p>Ligue, desligue ou dose cada coisa. Vale a partir do próximo caso; leitura e aparência mudam na hora.</p>
+    <div class="jeitosA">${JEITOS.map((x) => `<button data-k="je${x.id}" data-a="jeito" data-x="${x.id}" aria-pressed="${j === x.id}"><i>${x.sinal}</i><b>${x.nome}</b><small>${x.frase}</small></button>`).join('')}</div>
+    ${GRUPOS.map((g) => { const m = g.itens.filter((x) => a[x.id] !== x.padrao).length; return `<div class="grupoA ${aberto === g.id ? 'abertoA' : ''}"><button data-k="gr${g.id}" data-a="grupo" data-x="${g.id}" aria-expanded="${aberto === g.id}"><i>${g.sinal}</i><b>${g.nome}</b><small>${m ? `${m} do seu jeito` : 'como veio'}</small></button>${aberto === g.id ? `<ul>${g.itens.map((it) => `<li class="${it.op ? 'comOp' : ''}"><p><b>${it.nome}</b>${it.dica ? `<small>${it.dica}</small>` : ''}</p>${escolha(it, a[it.id])}</li>`).join('')}</ul>` : ''}</div>`; }).join('')}
+    ${fora ? '<p class="linha"><button class="discreto" data-a="padrao" data-k="padrao">Voltar tudo como veio</button></p>' : ''}</section>`;
+}
+// aparência que vale para a página inteira
+export function veste() { const a = ler(), h = document.documentElement; h.dataset.letra = a.letra; h.classList.toggle('calmo', a.calmo); h.classList.toggle('contraste', a.contraste); }

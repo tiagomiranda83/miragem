@@ -40,7 +40,7 @@ export function muda(k, id) { if (!LISTAS[k]?.some((x) => x.id === id)) return; 
 // ---------- painel ----------
 const am = (k, x, dentro) => `<label class="am"><input type="radio" name="${k}" value="${x.id}" ${visual[k] === x.id ? 'checked' : ''}><span>${dentro}</span><small>${x.nome}</small></label>`;
 const TRILHOS = [['musica', 'Música'], ['ambiente', 'Som do lugar'], ['efeitos', 'Efeitos']];
-export const painel = (vol) => `<form method="dialog"><header><h2>Ajustes</h2><button class="bt">Pronto</button></header><p class="miudo">Mudam só neste aparelho.</p>
+export const painel = (vol) => `<form class="formV"><p class="miudo">Mudam só neste aparelho.</p>
   <fieldset class="somV"><legend>Som</legend>${TRILHOS.map(([k, n]) => `<label><span>${n}</span><input type="range" min="0" max="100" value="${Math.round(vol[k] * 100)}" data-vol="${k}"></label>`).join('')}</fieldset>
   <fieldset><legend>Cenários</legend><div>${CENAS.map((x) => `<label><input type="radio" name="cenas" value="${x.id}" ${visual.cenas === x.id ? 'checked' : ''}><span>${x.nome}</span></label>`).join('')}</div><p class="miudo">Leves gastam menos bateria em aparelhos antigos.</p></fieldset>
   <fieldset class="ams"><legend>Paleta</legend><div>${PALETAS.map((x) => am('paleta', x, `<i class="aCor" style="background:${x.piso}"><b style="background:${x.papel}"></b><b style="background:${x.sol}"></b>${[0, 2, 3, 5].map((i) => `<b style="background:${x.t[i]}"></b>`).join('')}</i>`)).join('')}</div></fieldset></form>`;

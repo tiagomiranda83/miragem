@@ -13,11 +13,11 @@
 //   caca      na terceira conversa na mesma cidade, a caçadora de recompensas alcança você
 //   comando   a recruta viaja e já chega conversando com duas pessoas
 //   anonimo   um bilhete ao contrário diz o caminho; em "armadilha", diz o caminho errado
-import { semAcento, seq } from '../util.js?v=f28e5c96';
-import { IMAGINARIAS, LUGAR } from './imaginario.js?v=f28e5c96';
-import { DIFICIL, REGIOES, cidadesDe, transporte } from './mundo.js?v=f28e5c96';
-import { DOLUGAR, ESTRANHO } from './objetos.js?v=f28e5c96';
-import { FATO, FRASE, ONDE } from './falas.js?v=f28e5c96';
+import { semAcento, seq } from '../util.js?v=8223fe98';
+import { IMAGINARIAS, LUGAR } from './imaginario.js?v=8223fe98';
+import { DIFICIL, REGIOES, cidadesDe, transporte } from './mundo.js?v=8223fe98';
+import { DOLUGAR, ESTRANHO } from './objetos.js?v=8223fe98';
+import { FATO, FRASE, ONDE } from './falas.js?v=8223fe98';
 export { FATO, FRASE, ONDE };
 
 export const TRACOS = {
@@ -88,6 +88,8 @@ export const MAIS = 1;
 export const direto = (v) => !v.perg || v.notas.some((n) => n.cid === v.cid && (n.nada || n.perto || n.sosia));
 // foto: parecido é ter pelo menos dois dos quatro traços iguais
 export const parecido = (at, a, b) => at.filter((k) => a[k] === b[k]).length >= 2;
+// na perseguição, puxar conversa com alguém novo custa caro
+export const custo = (c, cid) => conversa(cid) + (c.reg?.persegue ? 2 : 0);
 export const letras = (cid) => LUGAR[cid].nome.replace(/ /g, '').length;
 
 // ---------- sorteio com semente: o caso do dia é igual para todos ----------
@@ -101,8 +103,23 @@ export function dados(semente) {
 const regraDe = (r) => (!r || r === 'mundo' ? distinta : REGIOES[r].dentro ? (a, b) => a.uf !== b.uf : (a, b) => a.id !== b.id && a.pais !== b.pais);
 export const distinta = (a, b) => a.id !== b.id && a.pais !== b.pais && a.moeda !== b.moeda && a.lingua !== b.lingua;
 
-export function cifra(R, nome) {
-  const claro = semAcento(nome), t = R.um(['cesar', 'cesar', 'espelho', 'vogais']);
+// teclado de telefone, código de luz (Morse) e número da letra: entram na temporada 5, com a tabela na tela
+export const MORSE = Object.fromEntries('A.- B-... C-.-. D-.. E. F..-. G--. H.... I.. J.--- K-.- L.-.. M-- N-. O--- P.--. Q--.- R.-. S... T- U..- V...- W.-- X-..- Y-.-- Z--..'.split(' ').map((x) => [x[0], x.slice(1)]));
+export const TECLAS = ['', '', 'ABC', 'DEF', 'GHI', 'JKL', 'MNO', 'PQRS', 'TUV', 'WXYZ'];
+const NOVAS = {
+  telefone: (x) => { const k = TECLAS.findIndex((l) => l.includes(x)); return String(k).repeat(TECLAS[k].indexOf(x) + 1); },
+  luz: (x) => [...MORSE[x]].map((y) => (y === '.' ? '•' : '–')).join(''), numeros: (x) => String(x.charCodeAt(0) - 64),
+};
+const LE = (t) => Object.fromEntries([...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((x) => [NOVAS[t](x), x]));
+// abre um código conhecido; as vogais comidas se resolvem comparando com os destinos
+export function decifra(c, ops) {
+  if (NOVAS[c.t]) { const m = LE(c.t); return c.txt.split(' / ').map((p) => p.split(' ').map((x) => m[x]).join('')).join(' '); }
+  if (c.t === 'espelho') return [...c.txt].reverse().join(''); if (c.t === 'cesar') { const n = c.conta.match(/\d+/g).map(Number); return gira(c.txt, -(/−/.test(c.conta) ? n[0] - n[1] : /÷/.test(c.conta) ? n[0] / n[1] : /raiz/.test(c.conta) ? Math.sqrt(n[0]) : n[0] / 2)); }
+  return (ops || []).map((x) => semAcento(LUGAR[x].nome)).find((n) => n.replace(/[AEIOU]/g, '_') === c.txt) || null;
+}
+export function cifra(R, nome, cfg = {}) {
+  const claro = semAcento(nome), t = R.um(['cesar', 'cesar', 'espelho', 'vogais', ...(cfg.cifras ? ['telefone', 'luz', 'numeros', 'telefone', 'luz', 'numeros'] : [])]);
+  if (NOVAS[t]) return { t, txt: claro.split(' ').map((p) => [...p].map(NOVAS[t]).join(' ')).join(' / ') };
   if (t === 'espelho') return { t, txt: [...claro].reverse().join('') };
   if (t === 'vogais') return { t, txt: claro.replace(/[AEIOU]/g, '_') };
   const k = 2 + R.ate(8), m = 3 + R.ate(12);
@@ -125,7 +142,7 @@ function falsoTraco(cfg, reg, c, R, p) {
   if (cfg.obj === 'autenticar') return { a: p.a, v: R.um(PECA[p.a].v.filter((v) => v !== p.v)) };
   const s = GANGUE[c.culpado], a = reg.peruca && p.a === 'cabelo' ? R.um(c.at.filter((k) => k !== 'cabelo')) : p.a; return { a, v: R.um(Object.keys(TRACOS[a].v).filter((v) => v !== s[a])) };
 }
-export function gerar(cfg, R) { const c = cfg.obj === 'reunir' ? gerarBusca(cfg, R) : gerarFuga(cfg, R); c.regiao = cfg.regiao || 'mundo'; if (c.todos && !c.reg.comando) { c.perg = true; const n = cfg.nivel ?? cfg.temp ?? 0; if (n > 0 && c.obj !== 'autenticar') c.foto = true; if (n > 1 && (c.reg.mentira || c.reg.blefe || c.reg.avesso)) c.frente = true; } c.dentro = !!REGIOES[c.regiao].dentro; return c; }
+export function gerar(cfg, R) { const c = cfg.obj === 'reunir' ? gerarBusca(cfg, R) : gerarFuga(cfg, R); c.regiao = cfg.regiao || 'mundo'; if (c.todos && !c.reg.comando && !cfg.semPergunta) { c.perg = true; const n = cfg.nivel ?? cfg.temp ?? 0; if (n > 0 && c.obj !== 'autenticar' && !cfg.semFoto) c.foto = true; if (n > 1 && !cfg.semFrente && (c.reg.mentira || c.reg.blefe || c.reg.avesso)) c.frente = true; } c.dentro = !!REGIOES[c.regiao].dentro; return c; }
 
 function gerarFuga(cfg, R) {
   const reg = Object.fromEntries((cfg.reg || []).map((k) => [k, true])), n = cfg.passos, c = { obj: cfg.obj, reg, voos: {}, lug: {}, gente: {}, sosia: {} };
@@ -182,10 +199,12 @@ function gerarFuga(cfg, R) {
       const s = falsos[0]; c.sosia[s] = vai.id; const [b, q] = R.mistura(seq(3)); gente[b].para = s; gente[[0, 1, 2].find((k) => k !== b && k !== q)] .para = vai.id; gente[q].dois = true;
       c.voos[s] = R.mistura([x.id, vai.id, ...R.mistura(base.filter((y) => !c.rota.includes(y.id) && y.id !== s && !c.sosia[y.id] && outra(y, vai) && outra(y, x))).slice(0, 2).map((y) => y.id)]); c.lug[s] = tresLugares(R, s, dentro, [...new Set([...c.voos[s], ...c.rota])]);
     } else if (reg.blefe || reg.avesso) { const onde = R.mistura([...falsos, ...falsos]); outros.forEach((m, k) => { gente[m].mente = true; gente[m].para = onde[k]; }); if (!gente[dono].p) gente[dono].p = undefined; }
-    else if (reg.mentira && (cfg.sempreMente || reg.plantada || R.n() < 0.8)) { const m = R.um(outros); gente[m].mente = true; gente[m].para = R.um(falsos); if (reg.plantada && cfg.obj === 'prender') { const a = R.um(c.at.filter((k) => GANGUE[c.alvo][k] !== GANGUE[c.culpado][k])); gente[m].p = { a, v: GANGUE[c.alvo][a] }; } }
+    else if (reg.mentira && (cfg.sempreMente || reg.plantada || R.n() < (cfg.mente ?? 0.8))) { const m = R.um(outros); gente[m].mente = true; gente[m].para = R.um(falsos); if (reg.plantada && cfg.obj === 'prender') { const a = R.um(c.at.filter((k) => GANGUE[c.alvo][k] !== GANGUE[c.culpado][k])); gente[m].p = { a, v: GANGUE[c.alvo][a] }; } }
     // todos repararam na pessoa. Quem mente descreve errado; quem fala a verdade diz o mesmo que os outros
     if (p) { c.todos = true; gente.forEach((w) => { if (!w.mente) w.p = p; else if (!w.p) w.p = falsoTraco(cfg, reg, c, R, p); }); }
-    if (comCifra.has(i)) { const q = R.um(seq(3).filter((k) => !gente[k].mente)); gente[q].cif = cifra(R, vai.nome); }
+    // ninguém mente, mas alguém tem medo de falar: perguntar de novo à mesma pessoa resolve
+    if (reg.omite && !cfg.semPergunta && !garfo.has(i) && R.n() < 0.7) { const q = R.um(seq(3).filter((k) => !gente[k].mente)); gente[q].omite = true; }
+    if (comCifra.has(i)) { const q = R.um(seq(3).filter((k) => !gente[k].mente)); gente[q].cif = cifra(R, vai.nome, cfg); }
     // cada testemunha solta um fato sobre a cidade. Quem erra é o mentiroso; com o Avesso, é o contrário
     if (comFato) { const usados = new Set(); gente.forEach((w) => { let d; do d = R.um(fatosDe(dentro)); while (usados.has(d) || (d === 'brio' && !x.brio)); usados.add(d); const erra = reg.avesso ? !w.mente && !garfo.has(i) : w.mente; const q = R.ate(12); w.fato = !erra ? FATO[d](x, q) : d === 'brio' ? x.brio[1] : FATO[d](R.um(cidades.filter((y) => y[d] && y[d] !== x[d])), q); }); }
     if (reg.cena && pistas[i] && R.n() < 0.85) { const l = R.mistura(DOLUGAR).slice(0, 3), e = R.um(ESTRANHO.filter((k) => k !== 'pinguim' || (x.fundo !== 'gelo' && x.id !== 'cabo'))); (c.olho ||= {})[x.id] = { l: R.mistura([...l, e]), p: pistas[i] }; }
@@ -198,8 +217,9 @@ function gerarFuga(cfg, R) {
   }
   // prazo: um bom jogador, com folga
   let t = INICIO; const marca = [INICIO]; const muita = reg.blefe || reg.avesso, fala = reg.comando ? (comFato ? 2 : 1) : muita || comFato ? 2 : 1, mais = reg.comando ? 0 : comFato ? 2 : 1;
-  for (let i = 0; i < n; i++) { for (let k = 0; k < (i === n - 1 ? 2 : garfo.has(i) ? 3 : fala); k++) t = dorme(t + conversa(c.rota[i])); if (garfo.has(i)) t += 4; else if (i < n - 1 && !cfg.pronto) t = dorme(t + mais * MAIS); if (reg.caca && comFato && i < n - 1) t += 1; if (i < n - 1) { t = chega(t, c.rota[i], c.rota[i + 1]); marca.push(t); } }
+  for (let i = 0; i < n; i++) { for (let k = 0; k < (i === n - 1 ? 2 : garfo.has(i) ? 3 : fala); k++) t = dorme(t + custo(c, c.rota[i])); if (garfo.has(i)) t += 4; else if (i < n - 1 && !cfg.pronto) t = dorme(t + (mais + (reg.omite ? 1 : 0)) * MAIS); if (reg.caca && comFato && i < n - 1) t += 1; if (i < n - 1) { t = chega(t, c.rota[i], c.rota[i + 1]); marca.push(t); } }
   if (reg.fora && cfg.obj === 'prender') t = dorme(t + 8);
+  c.conta = c.rota.reduce((a, _, i) => a + (i === n - 1 || muita || garfo.has(i) ? 3 : comFato || reg.omite ? 2 : 1), 0) + 1; // conversas que bastam para quem escolhe bem
   c.ideal = t - INICIO; c.prazo = INICIO + Math.ceil(c.ideal * cfg.folga);
   if (reg.rival) { const f = (cfg.folga - 0.12); c.rival = marca.map((x) => INICIO + Math.round((x - INICIO) * f)); c.rival[0] = INICIO + 1; c.rivalFim = Math.min(c.prazo - 1, INICIO + Math.round(c.ideal * f)); }
   if (reg.pane) { const a = marca[n - 2] - 3; c.pane = [a, marca[n - 1] + 5]; }
@@ -216,7 +236,7 @@ function gerarBusca(cfg, R) {
   const mist = R.mistura(nos), ini = reg.fora ? mist.find((x) => !x.imag) || mist[0] : mist[0], alvos = R.mistura(mist.filter((x) => x !== ini)).slice(0, m);
   const c = { obj: 'reunir', reg, inicio: ini.id, nos: nos.map((x) => x.id), alvos: alvos.map((x) => x.id), tesouro: cfg.tesouro, voos: {}, lug: {}, gente: {}, sosia: {}, ...(cfg.rival && { quemRival: cfg.rival }) };
   for (const x of nos) { c.voos[x.id] = nos.filter((y) => y !== x).map((y) => y.id); c.lug[x.id] = tresLugares(R, x.id, dentro); const j = R.ate(3); c.gente[x.id] = seq(3).map((k) => (alvos.includes(x) ? (k === j ? { peca: true } : { em: c.lug[x.id][j] }) : {})); }
-  const tipos = R.mistura(dentro ? ['comida', 'marco', 'bandEst', 'geo', 'apelido', 'festa', 'giria', 'esporte'] : ['moeda', 'lingua', 'comida', 'marco', 'bandeira', 'geo', 'famoso', 'esporte', 'oi']).filter((d) => nos.every((x) => x[d]) && new Set(nos.map((x) => x[d])).size === nos.length); c.cartas = alvos.map((x, i) => (reg.cifra && i % 2 ? { cif: cifra(R, x.nome) } : { txt: ONDE[tipos[i % tipos.length]](x, R.ate(12)) }));
+  const tipos = R.mistura(dentro ? ['comida', 'marco', 'bandEst', 'geo', 'apelido', 'festa', 'giria', 'esporte'] : ['moeda', 'lingua', 'comida', 'marco', 'bandeira', 'geo', 'famoso', 'esporte', 'oi']).filter((d) => nos.every((x) => x[d]) && new Set(nos.map((x) => x[d])).size === nos.length); c.cartas = alvos.map((x, i) => (reg.cifra && i % 2 ? { cif: cifra(R, x.nome, cfg) } : { txt: ONDE[tipos[i % tipos.length]](x, R.ate(12)) }));
   const ps = permuta(c.alvos), h = ps.map((o) => percurso(ini.id, o)), melhor = Math.min(...h.map((x) => x.at(-1))); c.meta = m; c.rota = ps[h.findIndex((x) => x.at(-1) === melhor)];
   let alvo = melhor;
   if (reg.parceiro) for (const o of ps) for (let k = 1; k < m; k++) alvo = Math.min(alvo, Math.max(percurso(ini.id, o.slice(0, k)).at(-1), percurso(ini.id, o.slice(k), false).at(-1)));
@@ -228,7 +248,8 @@ function gerarBusca(cfg, R) {
     if (f >= 9) return gerarBusca(cfg, R);
     c.hugo = o.map(([x, q]) => [x, INICIO + Math.round(q * f)]); alvo = Math.min(...h.map((x) => x[c.meta - 1]));
   }
-  c.ideal = alvo - INICIO; c.prazo = c.hugo ? INICIO + Math.round(c.ideal * 2.4) : INICIO + Math.ceil(c.ideal * cfg.folga);
+  c.conta = m * 2;
+  c.ideal = alvo - INICIO; c.prazo = cfg.semPrazo ? 9999 : c.hugo ? INICIO + Math.round(c.ideal * 2.4) : INICIO + Math.ceil(c.ideal * cfg.folga);
   return c;
 }
 

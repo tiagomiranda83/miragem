@@ -30,7 +30,7 @@ try:
     est=lambda g=None:(g or A).evaluate("JSON.parse(sessionStorage.getItem('miragem-dono'))")
     # entrada em varios tamanhos, sozinho, direto para a historia
     for t in (320,390,920,1280): g=novo(f'casa{t}',t,800); foto(g,f'100-casa-{t}',False); larg(g,f'casa{t}')
-    g.click('[data-g=direto][data-x=campanha]'); perfil(g,'Ana'); g.click('[data-k=cont]'); vai(g); g.wait_for_selector('.lugares'); g.click('[data-g=visual]'); foto(g,'101-cores',False); g.locator('input[name=paleta][value=giz]').evaluate('e=>e.click()'); g.click('#visual header .bt'); foto(g,'102-giz')
+    g.click('[data-g=direto][data-x=campanha]'); perfil(g,'Ana'); g.click('[data-k=cont]'); vai(g); g.wait_for_selector('.lugares'); g.click('[data-g=visual]'); g.click('[data-aj=aba][data-x=visual]'); foto(g,'101-cores',False); g.locator('input[name=paleta][value=giz]').evaluate('e=>e.click()'); g.click('#visual header .bt'); foto(g,'102-giz')
     g.click('[data-g=sair]'); g.wait_for_selector('.modosM'); g.click('[data-g=direto][data-x=dia]'); g.wait_for_selector('.briefing'); assert 'Caso do dia' in g.inner_text('.briefing'); print('entrada direta ok')
     # sala com tres pessoas
     A=novo('A',1280,800); A.click('[data-g=abrir]'); perfil(A,'Pai'); A.click('[data-g=convidar]'); A.wait_for_selector('.convite strong',timeout=15000); cod=A.inner_text('.convite strong')

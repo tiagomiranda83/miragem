@@ -31,6 +31,9 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 | `js/miragem/imaginario.js` | os seis países inventados e suas leis |
 | `js/miragem/arte.js` | peças do leilão, elenco, ilhas |
 | `js/miragem/escola.js` | pré-temporada: as oito missões da Escola de Agentes e os conselhos da Íris (`conselho`) |
+| `js/miragem/ajustes.js` | o jogo do jeito de cada um: tudo o que liga, desliga ou se dosa, os jeitos prontos e a página de ajustes |
+| `js/miragem/viagem.js` | garagem da Agência e imprevistos de viagem |
+| `js/miragem/desafios.js` | os treze desafios curtos no meio do caso |
 | `js/perfis.js` | perfis deste aparelho, onde cada um guarda o progresso, link de levar para outro aparelho |
 | `js/jogos/rastro.js` | jogadas (`jogar`), o que cada um vê (`visao`), robô, todas as telas |
 | `js/monumentos.js` | monumentos das 36 cidades novas e 14 antigos completados |
@@ -47,6 +50,20 @@ Sem compilação: módulos ES puros. Dados do jogador ficam em `localStorage` co
 Objetivos: `prender`, `autenticar`, `reunir`, `traidor`. Complicações (`reg`): `mentira`, `cifra`, `peruca`, `rival`, `parceiro`, `conflito`, `pane`, `fora`, `mentora`, `blefe` (duas mentem), `cena` (olhar a paisagem), `comando` (a recruta viaja), `caca` (Jane Laço), `sabota` (Valdo troca o mandado), `apaga` (a descrição some), `plantada` (descrevem um inocente; precisa de `mentira`), `avesso` (quem acerta o fato mente), `anonimo` e `armadilha` (bilhete ao contrário, certo ou errado). As que não combinam estão em `BRIGA`. `prender` com `fora` liga os tribunais. `conflito` precisa de `parceiro`; `peruca` precisa de 5 cidades ou mais.
 
 Para criar uma complicação: sorteio em `caso.js`, efeito em `rastro.js` (`jogar`, `visao`, tela), explicação em `REGRAS`, e ensinar o jogador simulado em `testes/regras.mjs` a lidar com ela.
+
+## Ajustes: tudo se liga e se desliga
+- **Toda novidade ganha uma chave em `GRUPOS`** (`ajustes.js`), com o padrão de quem nunca abriu a tela. `miragem-ajustes` guarda só o que foge do padrão, por perfil.
+- `regra: true` muda o caso: vale o que está no aparelho de quem começou e fica gravado em `e.aj`. O resto é lido na hora com `ajustes.liga('chave')`.
+- `ajusta(cfg, aj)` mexe no caso antes do sorteio: tira ou troca complicações, dosa mentiras, ritmo. **Escola e caso do dia ignoram as regras** (iguais para todos).
+- `JEITOS` são os prontos: Como veio, Mochila, Poltrona, Lupa na mão. A janela fica em Ajustes (`#visual`), com duas abas, e abre de qualquer tela.
+- No briefing entram no máximo duas novidades por vez (`ineditas`).
+
+## Garagem, imprevistos e desafios
+- `GARAGEM`: turbo (6 casos), lancha (10), helicóptero (16), jato (26). Cada um serve a certos trechos, uma vez por caso: `{voa: i, com: 'jato'}`.
+- Imprevisto: aparece ao chegar (`T.impr`) e trava as outras jogadas até `{impr: i}` (certo: nada se perde) ou `{impr: 'espera'}` (3 horas). Só a partir da temporada 2 e de cinco casos resolvidos, uma vez por caso; "sempre" vai até três.
+- Desafio: `c.desa[cidade]`, sorteado à parte (`semeia`) para não mexer no caso; `{desa: resposta}`. Prêmio `rumo` diz a próxima cidade; `horas` dá 3 horas. Errar custa 1 hora. **Resposta única e tudo na tela**: `testes/resolve.mjs` resolve cada tipo como uma pessoa faria. `certa` nunca vai para a visão.
+- `omite` (gente com medo): a primeira resposta é um "não quero confusão"; insistir com a mesma pessoa, 1 hora, resolve. `persegue`: conversa nova custa 2 horas a mais.
+- Códigos novos a partir da temporada 5: telefone, luz (Morse) e números, com a tabela na tela.
 
 ## Perguntas, foto e frente a frente
 Valem para `prender`, `autenticar` e `traidor`, menos com `comando` e nas duas primeiras missões da escola. Ligam-se em `gerar()` (`c.perg`, `c.foto`, `c.frente`); casos guardados antes não têm esses campos e seguem com a conversa única.
@@ -116,7 +133,8 @@ Valem para `prender`, `autenticar` e `traidor`, menos com `comando` e nas duas p
 5. `node testes/trilha.mjs`: padrões, variedade e afinação dos instrumentos.
 6. `node testes/falas.mjs`: todas as variações de texto e a troca de formatos.
 7. `node testes/perguntas.mjs`: pergunta, foto, frente a frente e casos antigos.
-8. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
+8. `node testes/ajustes.mjs`: combinações de ajustes ao acaso, garagem, imprevistos, desafios e códigos.
+9. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
 
 ## Pedidos do dono, por fazer (atualizado no fim de dez/2026)
 Sem complicar, aos poucos, e sem repetir a mesma novidade toda hora.

@@ -1,7 +1,7 @@
 // Regiões de cada temporada e jeitos de viajar entre as cidades.
-import { km } from '../dados/mapa.js?v=f28e5c96';
-import { CIDADES } from '../dados/cidades.js?v=f28e5c96';
-import { LUGAR } from './imaginario.js?v=f28e5c96';
+import { km } from '../dados/mapa.js?v=8223fe98';
+import { CIDADES } from '../dados/cidades.js?v=8223fe98';
+import { LUGAR } from './imaginario.js?v=8223fe98';
 
 const BR = CIDADES.filter((x) => x.uf).map((x) => x.id), SO_REGIAO = new Set(['saopaulo', 'brasilia', 'recife', 'ouropreto', 'belem', 'foz', 'portoalegre', 'fortaleza', 'natal', 'saoluis', 'florianopolis', 'curitiba', 'corumba', 'vitoria']);
 const SUL = ['buenosaires', 'cusco', 'montevideu', 'santiago', 'lapaz', 'cartagena', 'quito', 'assuncao', 'caracas'];
@@ -39,4 +39,4 @@ export function transporte(a, b) {
   if (LUGAR[a].imag !== LUGAR[b].imag && d < 2300 && [a, b].every((x) => ['mar', 'floresta'].includes(LUGAR[x].fundo))) return { modo: 'barco', h: 3 + Math.round(d / 500) };
   return { modo: 'aviao', h: 2 + Math.round(d / 1700) };
 }
-export const MODO = { aviao: ['de avião', 'Voando'], trem: ['de trem', 'Nos trilhos'], onibus: ['de ônibus', 'Na estrada'], carro: ['de carro', 'Na estrada'], barco: ['de barco', 'Navegando'] };
+export const MODO = { aviao: ['de avião', 'Voando'], trem: ['de trem', 'Nos trilhos'], onibus: ['de ônibus', 'Na estrada'], carro: ['de carro', 'Na estrada'], barco: ['de barco', 'Navegando'], turbo: ['de carro ultrarrápido', 'Pé na tábua'], lancha: ['de lancha', 'Cortando onda'], helicoptero: ['de helicóptero', 'Voando baixo'], jato: ['no jato da Agência', 'Mais rápido que o fuso'] };

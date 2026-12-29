@@ -1,10 +1,10 @@
 // Motor das cenas: ilumina em WebGL os mesmos desenhos de cenario.js. O céu, as nuvens, a água, a chuva
 // e o globo dos voos são calculados aqui. Quem não tem WebGL 2 (ou escolhe "Leves") vê a cena em SVG.
-import { clima, ehNoite, partes } from './cenario.js?v=f28e5c96';
-import { LUGAR } from './miragem/imaginario.js?v=f28e5c96';
-import { TERRA, volta } from './dados/mapa.js?v=f28e5c96';
+import { clima, ehNoite, partes } from './cenario.js?v=8223fe98';
+import { LUGAR } from './miragem/imaginario.js?v=8223fe98';
+import { TERRA, volta } from './dados/mapa.js?v=8223fe98';
 
-const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+const menosMov = matchMedia('(prefers-reduced-motion: reduce)'), calmo = { get matches() { return menosMov.matches || document.documentElement.classList.contains('calmo'); } };
 let gl = null, tela = null, prog = {}, ruido = null, mundo = null, escala = 1, lentos = 0, ultimo = 0, quebrou = false, sofre = 0, semDesistir = false;
 export const podeGL = () => { if (quebrou) return false; if (gl) return !gl.isContextLost(); try { liga(); } catch (e) { console.warn('cenas leves:', e.message); gl = null; quebrou = true; } return !!gl; };
 

@@ -1,17 +1,18 @@
-import { JOGOS } from './jogos/lista.js?v=f28e5c96';
-import { Convidado, Dono, MAX_GENTE } from './sala.js?v=f28e5c96';
-import { desenho } from './desenhos.js?v=f28e5c96';
-import { monta } from './monta.js?v=f28e5c96';
-import { carrega, muda, painel, visual } from './aparencia.js?v=f28e5c96';
-import { LUZES, cena as cenaCidade, usaMotor } from './cenario.js?v=f28e5c96';
-import { podeGL } from './cena.js?v=f28e5c96';
-import * as trilha from './trilha.js?v=f28e5c96';
-import { musica, nomeDoCaso, ondeParou, proximoCap, resumoCarreira } from './jogos/rastro.js?v=f28e5c96';
-import { ESCOLA, aulasFeitas, proximaAula } from './miragem/escola.js?v=f28e5c96';
-import { apagar, carreiraDe, comecar, criar, desempacota, editar, empacota, guarda, perfilAtual, perfis, recebe, usar } from './perfis.js?v=f28e5c96';
-import { LUGAR } from './miragem/imaginario.js?v=f28e5c96';
-import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=f28e5c96';
-import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=f28e5c96';
+import { JOGOS } from './jogos/lista.js?v=8223fe98';
+import { Convidado, Dono, MAX_GENTE } from './sala.js?v=8223fe98';
+import { desenho } from './desenhos.js?v=8223fe98';
+import { monta } from './monta.js?v=8223fe98';
+import { carrega, muda, painel, visual } from './aparencia.js?v=8223fe98';
+import { LUZES, cena as cenaCidade, usaMotor } from './cenario.js?v=8223fe98';
+import { podeGL } from './cena.js?v=8223fe98';
+import * as trilha from './trilha.js?v=8223fe98';
+import { musica, nomeDoCaso, ondeParou, proximoCap, resumoCarreira } from './jogos/rastro.js?v=8223fe98';
+import { ESCOLA, aulasFeitas, proximaAula } from './miragem/escola.js?v=8223fe98';
+import { apagar, carreiraDe, comecar, criar, desempacota, editar, empacota, guarda, perfilAtual, perfis, recebe, usar } from './perfis.js?v=8223fe98';
+import * as ajustes from './miragem/ajustes.js?v=8223fe98';
+import { LUGAR } from './miragem/imaginario.js?v=8223fe98';
+import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=8223fe98';
+import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=8223fe98';
 
 // Quem já jogava dentro do Quintal (mesmo endereço) traz o apelido e a carreira
 try { for (const k of ['perfil', 'carreira', 'anotacoes', 'som']) if (!localStorage.getItem('miragem-' + k) && localStorage.getItem('quintal-' + k)) localStorage.setItem('miragem-' + k, localStorage.getItem('quintal-' + k)); } catch { /* navegação privada */ }
@@ -19,7 +20,7 @@ try { for (const k of ['perfil', 'carreira', 'anotacoes', 'som']) if (!localStor
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');
 carrega(); usaMotor(() => visual.cenas !== 'leves' && podeGL()); document.body.insertAdjacentHTML('beforeend', LUZES);
-let perguntaQuem = comecar(), perfil = perfilAtual();
+let perguntaQuem = comecar(), perfil = perfilAtual(); ajustes.veste();
 let som = guarda.ler('miragem-som') ?? true;
 // Uma trava por navegador: a segunda aba vira outra pessoa em vez de brigar com a primeira.
 const segura = (nome) => new Promise((ok) => {
@@ -55,7 +56,7 @@ function voa(e, pid) {
   $('#voo').append(s); setTimeout(() => s.remove(), 2400);
 }
 function confete() {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || ajustes.liga('calmo')) return;
   for (let i = 0; i < 40; i++) {
     const c = document.createElement('i');
     c.style.cssText = `left:${acaso(100)}%;background:${`var(--t${(i % 6) + 1})`};animation-delay:${acaso(500)}ms;--g:${acaso(720) - 360}deg`;
@@ -208,7 +209,7 @@ function desenhaCasa() {
       ${bt('dia', 'Caso do dia', 'Igual para todo mundo')}${bt('livre', 'Casos sem fim', 'Tudo misturado')}<button data-g="abrir" data-x="rastro"><b>Jogar em equipe</b><small>Cada um no seu aparelho</small></button></div>
     ${cartoes.length ? `<section class="voltar papel">${cartoes.join('')}</section>` : ''}
     <div class="entrada"><form data-s="codigo"><label for="cod">Já tem sala?</label><input id="cod" name="cod" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Código" required pattern="[A-Za-z]{5}" title="As cinco letras do código"><button class="bt claro">Entrar</button></form>
-      <button class="discreto" data-g="visual">Cores e som</button></div></main>`;
+      <button class="discreto" data-g="visual" data-x="jogo">Do seu jeito: ajustes, cores e som</button></div></main>`;
 }
 function desenhaPerfis() {
   const l = perfis();
@@ -325,15 +326,25 @@ function desenha(novo = false) {
 function contar() { app.querySelectorAll('[data-conta]').forEach((x) => { const s = Math.max(0, Math.ceil((x.ate - Date.now()) / 1000)); x.textContent = `${(s / 60) | 0}:${String(s % 60).padStart(2, '0')}`; }); }
 setInterval(contar, 500);
 
+// ---------- ajustes: o jogo do jeito de cada um, e a aparência ----------
+let abaAj = 'jogo', grupoAj = null;
+function desenhaAjustes() {
+  const bt = (k, n) => `<button role="tab" data-aj="aba" data-x="${k}" aria-selected="${abaAj === k}">${n}</button>`;
+  monta($('#visual'), `<form method="dialog"><header><h2>Ajustes</h2><button class="bt">Pronto</button></header></form><nav class="abasV" role="tablist">${bt('jogo', 'O jogo')}${bt('visual', 'Aparência e som')}</nav><div class="corpoV" data-novo="aj${abaAj}">${abaAj === 'jogo' ? ajustes.pagina(grupoAj) : painel(trilha.volumes())}</div>`);
+}
+const AJ = {
+  aba: (x) => { abaAj = x; $('#visual').scrollTop = 0; }, grupo: (x) => { grupoAj = grupoAj === x ? null : x; }, padrao: () => ajustes.troca({}),
+  ajuste: (x) => { const [k, v] = x.split(':'); ajustes.muda(k, v === 'true' ? true : v === 'false' ? false : v); }, jeito: (x) => ajustes.troca(ajustes.comJeito(x)),
+};
 // ---------- cliques ----------
 const GERAL = {
   abrir: (x) => abreMesa(x), casa, denovo: (x) => { location.hash = 'sala=' + x; if (!sala) entra(x); },
-  visual() { const d = $('#visual'); d.innerHTML = painel(trilha.volumes()); d.showModal(); }, voltarLance: () => sala.pede('volta', foto.eu), dica: () => sala.pede('dica', foto.eu),
+  visual(x) { abaAj = x || abaAj; desenhaAjustes(); const d = $('#visual'); if (!d.open) d.showModal(); }, voltarLance: () => sala.pede('volta', foto.eu), dica: () => sala.pede('dica', foto.eu),
   tela() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); },
   // da entrada direto para o jogo, sem passar pela sala
   async direto(x) { await abreMesa('rastro'); if (sala) { sala.opcao('tipo', x); sala.iniciar(); } },
   perfis: () => { desenhaPerfis(); scrollTo(0, 0); }, retoma: (x) => retoma(x),
-  usar(x) { usar(x); perguntaQuem = false; perfil = perfilAtual(); casa(); },
+  usar(x) { usar(x); perguntaQuem = false; perfil = perfilAtual(); ajustes.veste(); casa(); },
   async novoPerfil() { if (await pedePerfil({ titulo: 'Novo perfil', botao: 'Criar' })) casa(); },
   async editar(x) { if (await pedePerfil({ titulo: 'Editar perfil', atual: perfis().find((p) => p.id === x) })) desenhaPerfis(); },
   apagar(x) { const p = perfis().find((y) => y.id === x); if (!confirm(`Apagar o perfil ${p.nome}? A história, as estrelas e os casos guardados somem deste aparelho e não dá para desfazer.`)) return; apagar(x); perfil = perfilAtual(); if (!perfis().length) { perguntaQuem = false; casa(); } else desenhaPerfis(); },
@@ -368,7 +379,10 @@ const GERAL = {
 };
 $('#visual').addEventListener('change', (ev) => { if (ev.target.dataset.vol) return; muda(ev.target.name, ev.target.value); if (sala) desenha(false); else if (ev.target.name === 'cenas' && $('.entradaM')) desenhaCasa(); });
 $('#visual').addEventListener('input', (ev) => { const k = ev.target.dataset.vol; if (k) trilha.volume(k, ev.target.value / 100); });
-$('#visual').addEventListener('click', (ev) => { if (ev.target.id === 'visual') ev.target.close(); });
+$('#visual').addEventListener('click', (ev) => {
+  if (ev.target.id === 'visual') return ev.target.close(); const b = ev.target.closest('button[data-aj], button[data-a]'); if (!b) return;
+  AJ[b.dataset.aj || b.dataset.a]?.(b.dataset.x); ajustes.veste(); desenhaAjustes(); if (sala) desenha(false);
+});
 // deslizar o dedo sobre o quadro
 let dedo = null;
 app.addEventListener('pointerdown', (ev) => { if (ev.target.closest('[data-desliza]')) dedo = [ev.clientX, ev.clientY]; });

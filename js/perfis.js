@@ -1,8 +1,8 @@
 // Perfis: cada pessoa que usa este aparelho tem a própria carreira, as próprias anotações
 // e os próprios casos guardados. Cada aba do navegador lembra quem está jogando nela.
-import { AVATARES } from './util.js?v=f28e5c96';
+import { AVATARES } from './util.js?v=8223fe98';
 
-const DE_CADA_UM = ['miragem-carreira', 'miragem-anotacoes', 'miragem-salvo'];
+const DE_CADA_UM = ['miragem-carreira', 'miragem-anotacoes', 'miragem-salvo', 'miragem-ajustes'];
 let atual = null;
 export const chave = (k) => (atual && DE_CADA_UM.includes(k) ? `${k}@${atual}` : k);
 export const guarda = {
