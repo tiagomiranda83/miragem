@@ -50,13 +50,13 @@ try:
         if T.get('leilao'): aba('suspeitos'); g.click(f"[data-k=s{c['culpado']}]"); return
         if c['obj']=='reunir':
             falta=[x for x in c['rota'] if x not in T['itens'] and not any(h[0]==x and h[1]<=T['t'] for h in c.get('hugo') or [])]
-            if cid in falta: k=[i for i in range(3) if c['gente'][cid][i].get('peca')][0]; aba('cidade'); conv(g,f'[data-k=l{k}]'); return
+            if cid in falta: k=[i for i in range(len(c['gente'][cid])) if c['gente'][cid][i].get('peca')][0]; aba('cidade'); conv(g,f'[data-k=l{k}]'); return
             return voa(falta[0])
         i=c['rota'].index(cid); ult=i==len(c['rota'])-1
         if ult and c['obj']!='autenticar' and T['mandado'] is None:
             aba('suspeitos'); g.click(f"[data-k=s{c['culpado']}]"); return
-        if ult: k=[j for j in range(3) if c['gente'][cid][j].get('fim')][0]; aba('cidade'); conv(g,f'[data-k=l{k}]'); return
-        k=[j for j in range(3) if c['gente'][cid][j].get('p')][0]
+        if ult: k=[j for j in range(len(c['gente'][cid])) if c['gente'][cid][j].get('fim')][0]; aba('cidade'); conv(g,f'[data-k=l{k}]'); return
+        k=[j for j in range(len(c['gente'][cid])) if c['gente'][cid][j].get('p')][0]
         if k not in vis: aba('cidade'); conv(g,f'[data-k=l{k}]'); return
         if c['obj']=='prender' and c.get('tribunal') and i==len(c['rota'])-2 and T['mandado'] is None and 'altavigia'==cid: aba('suspeitos'); g.click(f"[data-k=s{c['culpado']}]"); return
         voa(c['rota'][i+1])
@@ -76,11 +76,11 @@ try:
     assert B.evaluate("JSON.parse(localStorage.getItem('miragem-carreira@'+sessionStorage.getItem('miragem-atual'))).est['primeiro']")>0; print('estrela guardada')
     A.click('[data-g=iniciar]'); A.wait_for_selector('.qg'); foto(A,'209-qg2'); assert A.inner_text('.heroiQ h2')=='O cartão do olho'
     cap(4); vai(A); vai(B)
-    c=quadro()['caso']; ci=[(x,j) for x in c['rota'][:-1] for j in range(3) if c['gente'][x][j].get('cif')]
+    c=quadro()['caso']; ci=[(x,j) for x in c['rota'][:-1] for j in range(len(c['gente'][x])) if c['gente'][x][j].get('cif')]
     print(ate_o_fim({9:(B,'210-cap5')})); A.click('[data-g=iniciar]'); A.wait_for_selector('.qg')
     # bilhete cifrado: roda no caderno
     for z in range(12):
-        cap(4); c=quadro()['caso']; x0=c['rota'][0]; q=[j for j in range(3) if c['gente'][x0][j].get('cif',{}).get('t')=='cesar']
+        cap(4); c=quadro()['caso']; x0=c['rota'][0]; q=[j for j in range(len(c['gente'][x0])) if c['gente'][x0][j].get('cif',{}).get('t')=='cesar']
         if q: break
         A.click('[data-g=parar]'); A.wait_for_selector('.lobby'); A.click('[data-g=iniciar]'); A.wait_for_selector('.qg')
     vai(B); conv(B,f'[data-k=l{q[0]}]'); B.wait_for_selector('.rodaC'); 

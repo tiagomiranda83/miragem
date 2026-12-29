@@ -1,7 +1,7 @@
 // O jogo do jeito de cada um. Tudo o que pode ser ligado, desligado ou dosado mora aqui.
 // `regra`: muda o caso, e por isso vale o que está no aparelho de quem começou. O resto é só de quem olha.
 // O caso do dia ignora as regras daqui: ele é igual para todo mundo.
-import { guarda } from '../perfis.js?v=222dd864';
+import { guarda } from '../perfis.js?v=28b2c9f0';
 
 const L = (id, nome, dica, x = {}) => ({ id, nome, dica, padrao: true, ...x }), R = { regra: true };
 const N = (id, nome, dica, op, padrao, x = {}) => ({ id, nome, dica, op, padrao, ...x });
@@ -10,6 +10,7 @@ export const GRUPOS = [
   { id: 'mentira', sinal: '🤥', nome: 'Mentiras e testemunhas', itens: [
     N('mentira', 'Quanto as testemunhas mentem', '“Muito” põe mentira também em casos que não tinham.', [['nada', 'Ninguém mente'], ['pouca', 'Pouco'], ['normal', 'Normal'], ['muita', 'Muito']], 'normal', R),
     L('blefe', 'Cidades em que duas mentem', 'Desligado, no máximo uma pessoa mente por cidade.', R), L('avesso', 'Quem acerta tudo é que mente', 'A regra da temporada 9.', R), L('plantada', 'Pistas plantadas contra um inocente', '', R), L('omite', 'Gente que esconde o que viu', 'Ninguém mente, mas é preciso insistir. A partir da temporada 7.', R),
+    L('lugares', 'De duas a quatro testemunhas', 'Desligado, são sempre três por cidade.', R), L('vestigio', 'Vestígios', 'Em algumas cidades, um lugar sem ninguém e com uma prova. Vestígio não mente.', R),
     L('pergunta', 'Escolher o assunto', 'Cada testemunha repara em algumas coisas, e você escolhe. Desligado, ela conta tudo de uma vez.', R), L('foto', 'Mostrar foto', 'A partir da temporada 2.', R), L('frente', 'Frente a frente', 'A partir da temporada 3.', R),
   ] },
   { id: 'complica', sinal: '🧩', nome: 'Complicações', itens: [
@@ -19,7 +20,11 @@ export const GRUPOS = [
   { id: 'viagem', sinal: '🚁', nome: 'Viagens e garagem', itens: [
     L('frota', 'Garagem da Agência', 'Carro ultrarrápido, lancha, helicóptero e jato, conforme você resolve casos.', R),
     N('impr', 'Imprevistos de viagem', 'Avião com defeito, pneu furado, vaca no trilho. Dá para consertar pensando ou esperar.', QUANTO, 'pouco', R),
-    L('pula', 'Pular a viagem com um toque', 'Rota repetida já vem curta.'), L('confirma', 'Três segundos para desistir de uma viagem', '', { padrao: false }),
+    N('voo', 'Como mostrar a viagem', '“Do jeito do jogo”: de cinema nos quatro primeiros casos; depois, direto no mapa.', [['auto', 'Do jeito do jogo'], ['cinema', 'De cinema'], ['mapa', 'No mapa'], ['direto', 'Já chegar']], 'auto'), L('pula', 'Pular a viagem de cinema com um toque', 'Rota repetida já vem curta.'), L('confirma', 'Três segundos para desistir de uma viagem', '', { padrao: false }),
+  ] },
+  { id: 'plantao', sinal: '📻', nome: 'Plantão da cidade', itens: [
+    N('plantao', 'Com que frequência aparece', 'Recados que chegam no meio do caso. Nunca mentem, mas também não contam tudo.', QUANTO, 'pouco', R),
+    L('p_policia', 'Polícia local', '', R), L('p_agente', 'Agente local da Agência', '', R), L('p_tv', 'Plantão na TV', 'Conta o que há na cidade e o que a câmera viu.', R), L('p_ladrao', 'Bilhetes de quem foge', 'Provocações, dicas e apostas.', R), L('p_malandro', 'Flagrantes de esquina', 'Pequenas trapaças: ajude, e alguém conta o que viu.', R),
   ] },
   { id: 'desafio', sinal: '🎯', nome: 'Desafios no meio do caso', itens: [
     N('desafio', 'Com que frequência aparecem', 'São sempre opcionais. Acertou, ganha tempo ou a direção certa.', QUANTO, 'pouco', R),
@@ -37,7 +42,7 @@ export const GRUPOS = [
     L('comparar', 'Comparar os destinos na pista', 'Toque na pista para ver só aquele assunto em cada destino.'), L('telegrama', 'Caderno resumido', 'As pistas em poucas palavras, com a frase inteira a um toque.'), L('glossario', 'Explicar palavra difícil', 'Palavra sublinhada tem explicação.'),
   ] },
   { id: 'graca', sinal: '🎩', nome: 'Graça e memória', itens: [
-    L('jornal', 'Classificados, horóscopo e errata no jornal', ''), L('gato', 'O gato que furta chapéus', ''), L('postais', 'Postais da prisão', ''), L('livros', 'A obra completa de Hugo', 'Durante as viagens.'), L('zulmira', 'Dona Zulmira liga depois de 45 minutos', '“Já comeu?”'), L('bichos', 'Um bicho em cada cidade', 'Toque nele.'), L('festas', 'Festas e estações do ano de verdade', 'Pela data do aparelho.'), L('apostas', 'Apostas da mesa', 'Com mais gente, cada um aposta em quem foi.'), L('objetos', 'Objetos guardados que ajudam depois', '', R), L('chefe', 'Prender agora ou seguir até o chefe', 'No fim de alguns casos, a partir da temporada 4.', R), L('poupar', 'Pedir pena leve', 'Quem você poupou volta com uma dica.', R),
+    L('jornal', 'Classificados, horóscopo e errata no jornal', ''), L('gato', 'O gato que furta chapéus', ''), L('postais', 'Postais da prisão', ''), L('livros', 'A obra completa de Hugo', 'Durante as viagens de cinema.'), L('zulmira', 'Dona Zulmira liga depois de 45 minutos', '“Já comeu?”'), L('bichos', 'Um bicho em cada cidade', 'Toque nele.'), L('festas', 'Festas e estações do ano de verdade', 'Pela data do aparelho.'), L('apostas', 'Apostas da mesa', 'Com mais gente, cada um aposta em quem foi.'), L('objetos', 'Objetos guardados que ajudam depois', '', R), L('chefe', 'Prender agora ou seguir até o chefe', 'No fim de alguns casos, a partir da temporada 4.', R), L('poupar', 'Pedir pena leve', 'Quem você poupou volta com uma dica.', R),
   ] },
   { id: 'honra', sinal: '🏅', nome: 'Desafios de honra', itens: [
     L('semalm', 'Jogar sem Almanaque', '', { padrao: false, regra: true }), L('semequipe', 'Jogar sem chamar a equipe', '', { padrao: false, regra: true }), L('oito', 'No máximo oito conversas por caso', '', { padrao: false, regra: true }), L('trocada', 'Temporada trocada', 'Os mesmos capítulos, cada um com uma regra diferente.', { padrao: false, regra: true }),

@@ -7,6 +7,8 @@ export const RIVAIS = { // detetives que disputam o caso com você
 };
 export const REGRAS = {
   desafio: ['🎯', 'Desafios no caminho', 'Às vezes a cidade traz um quebra-cabeça curto: uma sombra, um cofre, um retrato falado. É opcional. Acertou, ganha tempo ou descobre para onde ir; errou, perde 1 hora.'],
+  plantao: ['📻', 'Plantão da cidade', 'Polícia, agente local, TV e até quem foge mandam recados, na chegada ou depois da primeira conversa. Nenhum mente, mas nenhum conta tudo. E há flagrantes de esquina: ajude, e alguém conta o que viu.'],
+  vestigio: ['🔍', 'Vestígios', 'Às vezes não há ninguém, e sim uma prova: pegadas, um bilhete, um lenço. Examinar leva 1 hora. Vestígio não mente.'],
   frota: ['🏎️', 'A garagem da Agência', 'Quem resolve casos ganha as chaves: carro ultrarrápido, lancha, helicóptero e jato. Cada um pode ser usado uma vez por caso, na aba Viajar.'],
   impr: ['🔧', 'Imprevistos de viagem', 'Avião também espirra. Se algo quebrar no caminho, dá para consertar pensando um pouco e não perder nada, ou esperar 3 horas pelo mecânico.'],
   omite: ['🤐', 'Gente com medo', 'Alguém viu tudo e não quer confusão. Não é mentira: insista com a mesma pessoa, por 1 hora, ou pergunte a outra.'],
@@ -24,9 +26,9 @@ export const REGRAS = {
   fora: ['🗺️', 'Países fora do mapa', 'Cada país imaginário tem uma lei só dele, que nunca muda. Aprenda e guarde: você vai voltar.'],
   juiz: ['⚖️', 'Tribunais', 'Nestes casos, o mandado só vale se for pedido num país fora do mapa. E nem todo juiz é honesto.'],
   mentora: ['☎️', (v) => (v.voz === 'miragem' ? 'Ligações da Miragem' : 'Ligações da Íris'), (v) => `${v.voz === 'miragem' ? 'A Miragem liga da prisão' : 'Íris liga'} com dicas, mas há quem imite a voz dela. A senha verdadeira é o número de letras da cidade em que você está.`],
-  blefe: ['🎲', 'Casa cheia', 'Compraram quase todo mundo: em cada cidade, duas das três testemunhas mentem. Vale quem não erra nada sobre a própria cidade.'],
+  blefe: ['🎲', 'Casa cheia', 'Compraram quase todo mundo: em cada cidade, duas testemunhas mentem. Vale quem não erra nada sobre a própria cidade.'],
   cena: ['👀', 'Fora do lugar', 'Olhe a paisagem. Se houver uma coisa que não devia estar ali, toque nela: ela esconde uma pista sobre a pessoa. Tocar na coisa errada custa 1 hora.'],
-  comando: ['🎧', 'Você na central', 'Hoje quem viaja é a recruta. Ao chegar, ela faz todas as perguntas a duas pessoas de uma vez e manda tudo para você. A terceira, só se você pedir.'],
+  comando: ['🎧', 'Você na central', 'Hoje quem viaja é a recruta. Ao chegar, ela faz todas as perguntas a duas pessoas de uma vez e manda tudo para você. Se houver mais gente, só se você pedir.'],
   caca: ['🤠', 'Caçadora de recompensas', 'Jane Laço segue você de longe. Na terceira conversa na mesma cidade, ela alcança você e lá se vão mais 3 horas.'],
   anonimo: ['🪞', 'Bilhetes ao contrário', 'Alguém deixa o nome da próxima cidade escrito de trás para a frente. Até agora, sempre acertou.'],
   armadilha: ['🪞', 'Bilhetes que mentem', 'Os bilhetes ao contrário agora são armadilha. Pelo menos dizem para onde não ir.'],
@@ -101,7 +103,7 @@ export const CAPITULOS = [
 
   k('senha', 6, 'A senha', 'prender', 5, ['mentora'], 1.43, 'Combinado novo: se eu ligar, direi uma senha. É o número de letras da cidade em que você está. Sem a senha certa, não sou eu.', 'Três ligações com a minha voz. Eu só fiz duas.', { novo: ['mentora'] }),
   k('luz', 6, 'Quem apagou a luz', 'traidor', 5, [], 1.61, 'Alguém daqui entrega nossos passos. Oito nomes. As testemunhas sabem mais quem NÃO foi.', 'Um cúmplice a menos. Ele também recebia ordens.', { novo: ['traidor'], tesouro: 'o livro de plantões', evita: 0 }),
-  k('devolta', 6, 'De volta para casa', 'reunir', 5, ['parceiro', 'cifra'], 1.95, 'A Miragem disse onde escondeu cinco tesouros. Vamos devolver cada um ao seu lugar.', 'Cinco cidades em festa. Ela nunca vendeu nada: só tirou do alcance dele.', { tesouro: 'os cinco tesouros devolvidos' }),
+  k('devolta', 6, 'De volta para casa', 'reunir', 5, ['parceiro', 'cifra'], 2.05, 'A Miragem disse onde escondeu cinco tesouros. Vamos devolver cada um ao seu lugar.', 'Cinco cidades em festa. Ela nunca vendeu nada: só tirou do alcance dele.', { tesouro: 'os cinco tesouros devolvidos' }),
   k('plantada', 6, 'Informação plantada', 'autenticar', 6, ['mentora', 'mentira', 'rival'], 1.13, 'Vão tentar desviar você: por telefone, por testemunhas e por Hugo, que não sabe de nada.', 'O gravador é o verdadeiro. A voz nele é do Comissário.', { rival: 'hugo', tesouro: 'o gravador' }),
   k('ab', 6, 'A. B.', 'traidor', 8, ['mentora', 'conflito', 'parceiro', 'mentira', 'fora'], 1.22, 'Hugo, Téo, você e, quem diria, a Miragem. Todos do mesmo lado. Falta o nome.', 'Augusto Brandão, o Comissário. Ele vendia os tesouros; ela os escondia dele. O atlas voltou para a biblioteca, aberto na página dos seis países. Mas quem mandava os bilhetes?', { culpado: 0, tesouro: 'a verdade' }),
 

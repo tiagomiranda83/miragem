@@ -1,9 +1,9 @@
 // Ajudas que a pessoa conquista: o jogo só faz por ela o que ela já provou que sabe fazer.
 // Também moram aqui a dica da Íris em três degraus, o glossário e a leitura em voz alta.
-import { semAcento } from '../util.js?v=222dd864';
-import { LUGAR } from './imaginario.js?v=222dd864';
-import { FRASE, todas } from './falas.js?v=222dd864';
-import { decifra } from './caso.js?v=222dd864';
+import { semAcento } from '../util.js?v=28b2c9f0';
+import { LUGAR } from './imaginario.js?v=28b2c9f0';
+import { FRASE, todas } from './falas.js?v=28b2c9f0';
+import { decifra } from './caso.js?v=28b2c9f0';
 
 export const SABE = { dominio: 8, cifra: 3, senha: 5 };
 // assunto de cada pista, com o que ela conta
@@ -30,11 +30,11 @@ export function dica(c, T, ops, grau, quem) {
     return [['Leia as cartas com o Almanaque aberto e escreva o nome de cada cidade antes de viajar.'], [w ? `Em ${nome(w)} não há nada para você.` : 'Todas as que faltam estão no mapa.', w], [`Vá agora a ${nome(falta[0])}.`]][grau];
   }
   const ultimo = i === c.rota.length - 1, nomeC = quem(c.culpado);
-  if (ultimo) return T.leilao ? [['Compare as peças com o que está no caderno, item por item.'], ['Descarte primeiro as que erram o metal ou a pedra.'], [`É o lote ${c.culpado + 1}.`]][grau] : [['A pessoa está nesta cidade. Confira o nome no mandado antes de bater na última porta.'], [c.obj === 'autenticar' ? 'Continue perguntando: um dos três lugares leva ao leilão.' : T.mandado === null ? 'Falta um nome no papel. Vá aos Suspeitos e use as suas pistas.' : 'Releia as pistas de como a pessoa é: o nome no mandado combina com todas?'], [c.obj === 'autenticar' ? `É o ${1 + G.findIndex((w) => w.fim)}º lugar da lista.` : `${nomeC}.`]][grau];
+  if (ultimo) return T.leilao ? [['Compare as peças com o que está no caderno, item por item.'], ['Descarte primeiro as que erram o metal ou a pedra.'], [`É o lote ${c.culpado + 1}.`]][grau] : [['A pessoa está nesta cidade. Confira o nome no mandado antes de bater na última porta.'], [c.obj === 'autenticar' ? 'Continue perguntando: um dos lugares leva ao leilão.' : T.mandado === null ? 'Falta um nome no papel. Vá aos Suspeitos e use as suas pistas.' : 'Releia as pistas de como a pessoa é: o nome no mandado combina com todas?'], [c.obj === 'autenticar' ? `É o ${1 + G.findIndex((w) => w.fim)}º lugar da lista.` : `${nomeC}.`]][grau];
   if (i < 0) { const x = c.rota[T.achou + 1]; return [['Ninguém daqui viu nada: a cidade está errada. As pistas da cidade anterior continuam valendo.'], [`Volte ao caderno e releia o que disseram em ${nome(c.rota[T.achou])}.`], [ops.includes(x) ? `Vá a ${nome(x)}.` : `Volte a ${nome(ops[0])}.`]][grau]; }
   const vai = c.rota[i + 1], fora = ops.find((x) => x !== vai && !T.idas.includes(x) && !T.riscos?.includes(x)) || ops.find((x) => x !== vai), n = aqui.find((y) => (y.d || y.cif) && y.selo !== false), mentiu = G?.some((w) => w.mente) && aqui.some((y) => y.fato && G.some((w) => w.mente && w.fato === y.fato));
   return [
-    [!aqui.length ? 'Comece perguntando para onde a pessoa foi. Uma testemunha costuma bastar.' : mentiu ? 'Alguém aqui tropeçou num fato sobre a própria cidade. Confira no Almanaque.' : n?.cif ? 'O bilhete em código traz o nome da próxima cidade. A regra está escrita embaixo dele.' : n ? `Compare ${OLHE[n.d]}. O Almanaque tem tudo.` : aqui.some((y) => y.dois) ? 'Alguém viu duas pessoas. Pergunte aos outros dois lugares e mande Téo a um dos lados.' : 'Falta saber para onde a pessoa foi. Pergunte isso a alguém.'],
+    [!aqui.length ? 'Comece perguntando para onde a pessoa foi. Uma testemunha costuma bastar.' : mentiu ? 'Alguém aqui tropeçou num fato sobre a própria cidade. Confira no Almanaque.' : n?.cif ? 'O bilhete em código traz o nome da próxima cidade. A regra está escrita embaixo dele.' : n ? `Compare ${OLHE[n.d]}. O Almanaque tem tudo.` : aqui.some((y) => y.dois) ? 'Alguém viu duas pessoas. Pergunte nos outros lugares e mande Téo a um dos lados.' : 'Falta saber para onde a pessoa foi. Pergunte isso a alguém.'],
     [fora ? `Pode riscar ${nome(fora)}: não é por ali.` : 'Só sobrou um caminho.', fora], [`É ${nome(vai)}.`],
   ][grau];
 }

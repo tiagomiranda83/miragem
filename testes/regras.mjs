@@ -1,18 +1,18 @@
 // joga a campanha inteira usando só o que aparece na tela
-import R, { GANGUE } from '../js/jogos/rastro.js'; import assert from 'node:assert';
+import R, { GANGUE, chegaResto } from '../js/jogos/rastro.js'; import assert from 'node:assert';
 import { LUGAR } from '../js/miragem/imaginario.js'; import { ESCALA, FRASE, FATO, ONDE, AGENCIA, parecido, gira, letras, quando, dados, voo } from '../js/miragem/caso.js'; import { CAPITULOS, PEDIDOS, arruma, avulso, proximoCap, abertoAte } from '../js/miragem/campanha.js'; import { ESTRANHO } from '../js/miragem/objetos.js'; import { todas } from '../js/miragem/falas.js'; import { semAcento } from '../js/util.js'; import { EQUIPE } from '../js/miragem/equipe.js'; import { ESCOLA, conselho } from '../js/miragem/escola.js';
 import { resolveChefe, resolveImpr } from './resolve.mjs'; import { decifra } from '../js/miragem/caso.js';
 // uma pessoa com muitos casos nas costas: garagem aberta, equipe completa e imprevistos no caminho
 const CHEIA = JSON.stringify({ casos: 40, est: Object.fromEntries(CAPITULOS.slice(0, -1).map((c) => [c.id, 2])) });
 globalThis.localStorage = { getItem: (k) => (/carreira/.test(k) ? CHEIA : null), setItem() {}, removeItem() {} };
-const Q = +process.argv[2] || 300; let maior = 0;
+await chegaResto(); const Q = +process.argv[2] || 300; let maior = 0;
 const conta = (t) => { let m; if ((m = t.match(/^(\d+) − (\d+)$/))) return m[1] - m[2]; if ((m = t.match(/^(\d+) ÷ 3$/))) return m[1] / 3; if ((m = t.match(/raiz quadrada de (\d+)/))) return Math.sqrt(+m[1]); if ((m = t.match(/metade de (\d+)/))) return m[1] / 2; throw t; };
 const abre = (c, ops) => { const r = c.t === 'cesar' ? gira(c.txt, -conta(c.conta)) : c.t === 'espelho' ? [...c.txt].reverse().join('') : c.t === 'vogais' ? null : decifra(c); const l = ops.filter((x) => { const n = semAcento(LUGAR[x].nome); return r ? n === r : n.replace(/[AEIOU]/g, '_') === c.txt; }); assert.equal(l.length, 1, JSON.stringify([c, ops])); return l[0]; };
 const perm = (l) => (l.length < 2 ? [l] : l.flatMap((x, i) => perm([...l.slice(0, i), ...l.slice(i + 1)]).map((r) => [x, ...r])));
 export function joga(e, novato, erra = 0) {
   const mem = { leis: novato ? {} : { ninhoalto: 1, portobruma: 1, santelmo: 1 }, plano: null, erra, tr: {} }; let k = 0;
   while (!e.fim && ++k < 160) {
-    const v = R.visao(e, 'A', 0); maior = Math.max(maior, JSON.stringify(v).length); if (v.aula !== null) for (const aba of ESCOLA[v.aula].abas) { const [txt] = conselho(v, {}, aba); assert(txt && !/undefined|null/.test(txt), 'conselho vazio'); } assert(v.culpado === null && v.rota === null); assert(!/"(mente|falsa|culpado|senhaCerta)":[^n]/.test(JSON.stringify(v)), 'vazou'); if (v.reg.includes('sabota') && v.mandado !== null && !erra) assert(v.elenco.includes(v.mandado) || v.obj !== 'prender'); if (!v.reg.includes('apaga')) assert(!v.notas.some((n) => n.sumiu)); else assert(!v.notas.some((n) => n.a && n.cid !== v.cid), 'a tinta não sumiu');
+    const v = R.visao(e, 'A', 0); maior = Math.max(maior, JSON.stringify(v).length); if (v.aula !== null) for (const aba of ESCOLA[v.aula].abas) { const [txt] = conselho(v, {}, aba); assert(txt && !/undefined|null/.test(txt), 'conselho vazio'); } assert(v.culpado === null && v.rota === null); assert(!/"(mente|falsa|culpado|senhaCerta|premio|zomba)":[^n]/.test(JSON.stringify(v)), 'vazou'); if (v.reg.includes('sabota') && v.mandado !== null && !erra) assert(v.elenco.includes(v.mandado) || v.obj !== 'prender'); if (!v.reg.includes('apaga')) assert(!v.notas.some((n) => n.sumiu)); else assert(!v.notas.some((n) => n.a && n.cid !== v.cid), 'a tinta não sumiu');
     if (v.chefe) { R.jogar(e, 'A', { chefe: erra ? 'nao' : resolveChefe(v.chefe) }); continue; }
     if (v.impr) { R.jogar(e, 'A', { impr: Math.random() < erra * 2 ? 'espera' : resolveImpr(v.impr) }); continue; }
     let m = decide(v, mem); if (m.voa < 0 || m.inv === undefined && m.voa === undefined && m.mand === undefined && m.manda === undefined && m.olha === undefined && m.frente === undefined && !m.espera) { assert(erra, 'sem saída'); m = { voa: Math.floor(Math.random() * v.voos.length) }; } if (m.voa !== undefined && Math.random() < erra) m = { voa: Math.floor(Math.random() * v.voos.length) }; if (m.mand !== undefined && Math.random() < erra / 4) m = { mand: v.obj === 'prender' ? v.elenco[Math.floor(Math.random() * v.elenco.length)] : Math.floor(Math.random() * 8) }; if (erra && v.chamadas && Math.random() < 0.15) { const E = EQUIPE.filter((x) => !x.fixa && v.equipe.includes(x.id) && !v.ajudas.includes(x.id) && x.serve(v)); if (E.length) { const antes = JSON.stringify(e.times.todos); try { R.jogar(e, 'A', { ajuda: E[Math.floor(Math.random() * E.length)].id }); } catch (x) { assert(/riscar|sirva|palpite/.test(x.message), x.message); assert.equal(JSON.stringify(e.times.todos).length, antes.length + (/ajudas/.test(antes) ? 0 : 12)); } continue; } } if (m.olha !== undefined && Math.random() < erra) { m = { olha: v.olho.l.findIndex((x, i) => !ESTRANHO.includes(x) && !v.olho.nao.includes(i)) }; if (m.olha < 0) m = decide(v, { ...mem, erra: 0 }); } R.jogar(e, 'A', m); if (m.mand !== undefined && v.obj === 'prender') { const w = R.visao(e, 'A'); if (!e.fim && w.mandado === null) mem.leis[v.cid] = 1; }
@@ -20,7 +20,7 @@ export function joga(e, novato, erra = 0) {
   assert(e.fim, 'não acabou'); return e.times.todos;
 }
 function decide(v, mem) {
-  const ops = v.voos.map(([x]) => x), h = v.t % 24, livres = [0, 1, 2].filter((i) => !v.visto.includes(i) && !v.fechado.includes(i));
+  const ops = v.voos.map(([x]) => x), h = v.t % 24, livres = v.lug.map((_, i) => i).filter((i) => !v.visto.includes(i) && !v.fechado.includes(i));
   if (v.obj === 'reunir') {
     const nos = [...ops, v.cid]; mem.alvos ||= v.cartas.map((c) => (c.cif ? abre(c.cif, nos) : (() => { const l = nos.filter((x) => Object.values(ONDE).some((f) => todas(f, LUGAR[x]).includes(c.txt))); assert.equal(l.length, 1); return l[0]; })()));
     const levou = new Set(v.hugo?.levou || []), falta = mem.alvos.filter((x) => !v.itens.includes(x) && !levou.has(x) && x !== v.par?.cid), aqui = v.notas.filter((n) => n.cid === v.cid && !n.par);

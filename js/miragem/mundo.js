@@ -1,7 +1,7 @@
 // Regiões de cada temporada e jeitos de viajar entre as cidades.
-import { km } from '../dados/mapa.js?v=222dd864';
-import { CIDADES } from '../dados/cidades.js?v=222dd864';
-import { LUGAR } from './imaginario.js?v=222dd864';
+import { km } from '../dados/mapa.js?v=28b2c9f0';
+import { CIDADES } from '../dados/cidades.js?v=28b2c9f0';
+import { LUGAR } from './imaginario.js?v=28b2c9f0';
 
 const BR = CIDADES.filter((x) => x.uf).map((x) => x.id), SO_REGIAO = new Set(['saopaulo', 'brasilia', 'recife', 'ouropreto', 'belem', 'foz', 'portoalegre', 'fortaleza', 'natal', 'saoluis', 'florianopolis', 'curitiba', 'corumba', 'vitoria']);
 const SUL = ['buenosaires', 'cusco', 'montevideu', 'santiago', 'lapaz', 'cartagena', 'quito', 'assuncao', 'caracas'];

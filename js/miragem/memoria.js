@@ -1,7 +1,7 @@
 // Gente que lembra e graça que se espalha: desculpas, postais, epílogos, o diário da Íris, medalhas,
 // classificados e companhia. Nada daqui muda um caso, a não ser os objetos guardados e o recado de
 // quem você poupou, que têm chave nos ajustes.
-import { sal } from './falas.js?v=222dd864';
+import { sal } from './falas.js?v=28b2c9f0';
 const um = (l, ...s) => l[sal(...s) % l.length];
 
 // ---------- quem é preso sempre tem uma desculpa (na ordem de GANGUE) ----------
@@ -107,6 +107,7 @@ export const MEDALHAS = [
   ['numero', '🎲', 'Quatro, três, dois, um', 'Prenda os quatro com número', (c) => [12, 13, 14, 15].every((i) => c.presos.includes(i))], ['avesso', '🙃', 'Do lado certo', 'Prenda Silvano Avesso', (c) => c.presos.includes(16)], ['album', '📸', 'Álbum da quadrilha', 'Prenda quinze pessoas diferentes', (c) => c.presos.length >= 15], ['velho', '🤝', 'Velhos conhecidos', 'Prenda a mesma pessoa três vezes', (c) => Object.values(c.vezes).some((n) => n >= 3)],
   ['moedas', '💱', 'Casa de câmbio', 'Domine as moedas', (c) => (c.dom.moeda || 0) >= 8], ['linguas', '🗣️', 'Poliglota de ouvido', 'Domine as línguas', (c) => (c.dom.lingua || 0) >= 8], ['mesa', '🍲', 'Boa mesa', 'Prove trinta pratos', (c) => c.selos.length >= 30], ['codigo', '🔐', 'Quebra-códigos', 'Abra quinze códigos', (c) => soma(c.cifras) >= 15],
   ['desafio', '🎯', 'Na mosca', 'Acerte dez desafios', (c) => (c.conta.desa || 0) >= 10], ['mecanico', '🔧', 'Mecânico de bordo', 'Conserte três imprevistos', (c) => (c.conta.impr || 0) >= 3], ['frente', '🎭', 'Olho no olho', 'Faça cinco pessoas confessarem', (c) => (c.conta.frente || 0) >= 5], ['hugo', '🏁', 'Melhor de cinco', 'Vença Hugo três vezes', (c) => (c.placar.hugov || 0) >= 3],
+  ['palavra', '🎩', 'Palavra de ladrão', 'Ganhe três apostas de quem foge', (c) => (c.conta.duelo || 0) >= 3], ['esquina', '🕶️', 'Xerife da esquina', 'Resolva cinco flagrantes', (c) => (c.conta.flagra || 0) >= 5], ['lupa', '🔍', 'Olho de lupa', 'Examine dez vestígios', (c) => (c.conta.vest || 0) >= 10],
   ['dia', '📅', 'Sete dias', 'Resolva sete casos do dia', (c) => Object.keys(c.dias).length >= 7], ['raiz', '🌱', 'Raiz', 'Resolva um caso no modo raiz', (c) => c.conta.raiz > 0], ['memoria', '🧠', 'De cabeça', 'Resolva um caso sem Almanaque', (c) => c.conta.semalm > 0], ['gato', '🐈', 'Amigo do gato', 'Recupere três chapéus', (c) => (c.conta.gato || 0) >= 3],
   ['bicho', '🐾', 'Conversa de bicho', 'Cumprimente dez bichos', (c) => (c.conta.bicho || 0) >= 10], ['vulto', '👀', 'Eu vi!', 'Encontre a Miragem ao fundo de uma cidade', (c) => c.conta.vulto > 0], ['perdao', '🕊️', 'Segunda chance', 'Peça pena leve para alguém', (c) => c.poupou.length > 0], ['chefe', '🐟', 'Peixe grande', 'Siga até o chefe e volte com os dois', (c) => c.conta.chefe > 0],
 ];

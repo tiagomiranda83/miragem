@@ -41,7 +41,7 @@ try:
                     if g.locator('.indaga:not(.depois) [data-k=qonde]').count(): g.click('[data-k=qonde]')
                     g.wait_for_timeout(350); continue
                 i=c['voos'][cid].index(c['rota'][c['rota'].index(cid)+1])
-            g.click('[data-k=abmapa]'); g.wait_for_timeout(150); g.click(f'[data-k=v{i}]'); g.wait_for_timeout(350)
+            g.click('[data-k=abmapa]'); g.wait_for_timeout(150); g.click(f'[data-k=v{i}]'); g.wait_for_timeout(950)
             if g.locator('[data-k=pula]').count(): g.click('[data-k=pula]'); g.wait_for_timeout(200)
         raise Exception('não acabou')
     # criar um caso, provar e mandar por link
@@ -62,7 +62,7 @@ try:
     A.goto(U); A.wait_for_timeout(600); A.click('[data-g=passa]'); A.fill('[data-roda="0"]','Ana'); A.fill('[data-roda="1"]','Beto'); A.check('[data-pequeno="1"]'); foto(A,'306-passa'); A.click('[data-k=crcampanha]'); A.wait_for_selector('.qg'); A.click('[data-k=cont]'); A.wait_for_timeout(500)
     if A.locator('.hq').count(): A.click('[data-a=hq]')
     A.click('[data-k=comeca]'); A.wait_for_selector('.rodaR'); t1=A.inner_text('.rodaR'); A.click('[data-k=abmapa]'); t2=A.inner_text('.rodaR'); assert t1!=t2; foto(A,'307-roda',False)
-    T=est(A); c=T['caso']; i=c['voos'][c['rota'][0]].index(c['rota'][1]); A.click(f'[data-k=v{i}]'); A.wait_for_timeout(300)
+    T=est(A); c=T['caso']; i=c['voos'][c['rota'][0]].index(c['rota'][1]); A.click(f'[data-k=v{i}]'); A.wait_for_timeout(950)
     if A.locator('[data-k=pula]').count(): A.click('[data-k=pula]')
     A.click('[data-k=absuspeitos]'); A.wait_for_timeout(200); A.locator('.apostaB').first.click(); A.wait_for_timeout(200); assert 'Beto' in A.locator('.apostaB').first.inner_text(); foto(A,'308-apostas'); ate_o_fim(A); assert 'Apostas da mesa' in A.inner_text('.jornal'); print('passa e joga ok:',t1,'/',t2)
     # duelo do dia
