@@ -1,7 +1,7 @@
 // O jogo do jeito de cada um. Tudo o que pode ser ligado, desligado ou dosado mora aqui.
 // `regra`: muda o caso, e por isso vale o que está no aparelho de quem começou. O resto é só de quem olha.
 // O caso do dia ignora as regras daqui: ele é igual para todo mundo.
-import { guarda } from '../perfis.js?v=a63a2e64';
+import { guarda } from '../perfis.js?v=e21f6c10';
 
 const L = (id, nome, dica, x = {}) => ({ id, nome, dica, padrao: true, ...x }), R = { regra: true };
 const N = (id, nome, dica, op, padrao, x = {}) => ({ id, nome, dica, op, padrao, ...x });
@@ -39,7 +39,7 @@ export const GRUPOS = [
     L('comparar', 'Comparar os destinos na pista', 'Toque na pista para ver só aquele assunto em cada destino.'), L('telegrama', 'Caderno resumido', 'As pistas em poucas palavras, com a frase inteira a um toque.'), L('glossario', 'Explicar palavra difícil', 'Palavra sublinhada tem explicação.'),
   ] },
   { id: 'graca', sinal: '🎩', nome: 'Graça e memória', itens: [
-    L('jornal', 'Classificados, horóscopo e errata no jornal', ''), L('gato', 'O gato que furta chapéus', ''), L('postais', 'Postais da prisão', ''), L('livros', 'A obra completa de Hugo', 'Durante as viagens.'), L('zulmira', 'Dona Zulmira liga depois de 45 minutos', '“Já comeu?”'), L('bichos', 'Um bicho em cada cidade', 'Toque nele.'), L('festas', 'Festas e estações do ano de verdade', 'Pela data do aparelho.'), L('objetos', 'Objetos guardados que ajudam depois', '', R), L('chefe', 'Prender agora ou seguir até o chefe', 'No fim de alguns casos, a partir da temporada 4.', R), L('poupar', 'Pedir pena leve', 'Quem você poupou volta com uma dica.', R),
+    L('jornal', 'Classificados, horóscopo e errata no jornal', ''), L('gato', 'O gato que furta chapéus', ''), L('postais', 'Postais da prisão', ''), L('livros', 'A obra completa de Hugo', 'Durante as viagens.'), L('zulmira', 'Dona Zulmira liga depois de 45 minutos', '“Já comeu?”'), L('bichos', 'Um bicho em cada cidade', 'Toque nele.'), L('festas', 'Festas e estações do ano de verdade', 'Pela data do aparelho.'), L('apostas', 'Apostas da mesa', 'Com mais gente, cada um aposta em quem foi.'), L('objetos', 'Objetos guardados que ajudam depois', '', R), L('chefe', 'Prender agora ou seguir até o chefe', 'No fim de alguns casos, a partir da temporada 4.', R), L('poupar', 'Pedir pena leve', 'Quem você poupou volta com uma dica.', R),
   ] },
   { id: 'honra', sinal: '🏅', nome: 'Desafios de honra', itens: [
     L('semalm', 'Jogar sem Almanaque', '', { padrao: false, regra: true }), L('semequipe', 'Jogar sem chamar a equipe', '', { padrao: false, regra: true }), L('oito', 'No máximo oito conversas por caso', '', { padrao: false, regra: true }), L('trocada', 'Temporada trocada', 'Os mesmos capítulos, cada um com uma regra diferente.', { padrao: false, regra: true }),
@@ -56,6 +56,10 @@ export function muda(k, v) { const a = { ...limpa(guarda.ler('miragem-ajustes'))
 export const troca = (o) => guarda.por('miragem-ajustes', limpa(o));
 export const regras = (a = ler()) => Object.fromEntries(REGRA.map((k) => [k, a[k]]));
 
+// gente de casa que vira testemunha
+const nomes = (l) => l.map((x) => String(x).replace(/[<>&"`]/g, '').trim().slice(0, 16)).filter(Boolean).slice(0, 8);
+export const familia = () => { const l = guarda.ler('miragem-familia'); return Array.isArray(l) ? nomes(l) : []; };
+export const poeFamilia = (t) => guarda.por('miragem-familia', nomes(String(t).split(',')));
 // ---------- jeitos prontos ----------
 const APARENCIA = ['letra', 'voz', 'calmo', 'contraste', 'confirma', 'ritmo', 'raiz', 'dicas', 'desafio', 'impr', 'mentira', 'comparar', 'glossario', 'cacau', 'dominio', 'legenda'];
 export const JEITOS = [
@@ -89,7 +93,7 @@ export function pagina(aberto) {
   const a = ler(), j = jeitoDe(a), fora = Object.keys(limpa(a)).length;
   return `<section class="papel ajustesQ"><h3>Do seu jeito</h3><p>Ligue, desligue ou dose cada coisa. Vale a partir do próximo caso; leitura e aparência mudam na hora.</p>
     <div class="jeitosA">${JEITOS.map((x) => `<button data-k="je${x.id}" data-a="jeito" data-x="${x.id}" aria-pressed="${j === x.id}"><i>${x.sinal}</i><b>${x.nome}</b><small>${x.frase}</small></button>`).join('')}</div>
-    ${GRUPOS.map((g) => { const m = g.itens.filter((x) => a[x.id] !== x.padrao).length; return `<div class="grupoA ${aberto === g.id ? 'abertoA' : ''}"><button data-k="gr${g.id}" data-a="grupo" data-x="${g.id}" aria-expanded="${aberto === g.id}"><i>${g.sinal}</i><b>${g.nome}</b><small>${m ? `${m} do seu jeito` : 'como veio'}</small></button>${aberto === g.id ? `<ul>${g.itens.map((it) => `<li class="${it.op ? 'comOp' : ''}"><p><b>${it.nome}</b>${it.dica ? `<small>${it.dica}</small>` : ''}</p>${escolha(it, a[it.id])}</li>`).join('')}</ul>` : ''}</div>`; }).join('')}
+    ${GRUPOS.map((g) => { const m = g.itens.filter((x) => a[x.id] !== x.padrao).length; return `<div class="grupoA ${aberto === g.id ? 'abertoA' : ''}"><button data-k="gr${g.id}" data-a="grupo" data-x="${g.id}" aria-expanded="${aberto === g.id}"><i>${g.sinal}</i><b>${g.nome}</b><small>${m ? `${m} do seu jeito` : 'como veio'}</small></button>${aberto === g.id ? `<ul>${g.itens.map((it) => `<li class="${it.op ? 'comOp' : ''}"><p><b>${it.nome}</b>${it.dica ? `<small>${it.dica}</small>` : ''}</p>${escolha(it, a[it.id])}</li>`).join('')}</ul>${g.id === 'graca' ? `<label class="famA"><b>Nomes da família</b><small>Separe por vírgula. Eles aparecem como testemunhas.</small><input data-fam="1" maxlength="120" placeholder="Vó Lina, Tio Beto" value="${familia().join(', ')}"></label>` : ''}` : ''}</div>`; }).join('')}
     ${fora ? '<p class="linha"><button class="discreto" data-a="padrao" data-k="padrao">Voltar tudo como veio</button></p>' : ''}</section>`;
 }
 // aparência que vale para a página inteira

@@ -13,11 +13,11 @@
 //   caca      na terceira conversa na mesma cidade, a caçadora de recompensas alcança você
 //   comando   a recruta viaja e já chega conversando com duas pessoas
 //   anonimo   um bilhete ao contrário diz o caminho; em "armadilha", diz o caminho errado
-import { semAcento, seq } from '../util.js?v=a63a2e64';
-import { IMAGINARIAS, LUGAR } from './imaginario.js?v=a63a2e64';
-import { DIFICIL, REGIOES, cidadesDe, transporte } from './mundo.js?v=a63a2e64';
-import { DOLUGAR, ESTRANHO } from './objetos.js?v=a63a2e64';
-import { FATO, FRASE, ONDE } from './falas.js?v=a63a2e64';
+import { semAcento, seq } from '../util.js?v=e21f6c10';
+import { IMAGINARIAS, LUGAR } from './imaginario.js?v=e21f6c10';
+import { DIFICIL, REGIOES, cidadesDe, transporte } from './mundo.js?v=e21f6c10';
+import { DOLUGAR, ESTRANHO } from './objetos.js?v=e21f6c10';
+import { FATO, FRASE, ONDE } from './falas.js?v=e21f6c10';
 export { FATO, FRASE, ONDE };
 
 export const TRACOS = {
@@ -148,11 +148,12 @@ export function gerar(cfg, R) { const c = cfg.obj === 'reunir' ? gerarBusca(cfg,
 function gerarFuga(cfg, R) {
   const reg = Object.fromEntries((cfg.reg || []).map((k) => [k, true])), n = cfg.passos, c = { obj: cfg.obj, reg, voos: {}, lug: {}, gente: {}, sosia: {} };
   const cidades = cidadesDe(cfg.regiao), outra = regraDe(cfg.regiao), dentro = !!REGIOES[cfg.regiao || 'mundo'].dentro, comFato = reg.mentira || reg.blefe || reg.avesso, inicio = cfg.de && cidades.find((x) => x.id === cfg.de);
-  c.at = cfg.at || AT4; c.elenco = cfg.elenco || R.mistura(seq(GANGUE.length)).slice(0, 13).sort((a, b) => a - b); if (cfg.rival) c.quemRival = cfg.rival; if (cfg.voz) c.voz = cfg.voz;
+  c.at = cfg.at || AT4; c.elenco = cfg.elenco || (cfg.culpado === undefined || cfg.obj !== 'prender' ? R.mistura(seq(GANGUE.length)).slice(0, 13) : [cfg.culpado, ...R.mistura(seq(GANGUE.length).filter((i) => i !== cfg.culpado && GANGUE[i].num === undefined)).slice(0, 12)]).sort((a, b) => a - b); if (cfg.rival) c.quemRival = cfg.rival; if (cfg.voz) c.voz = cfg.voz;
   const menos = cfg.domina?.length ? new Set(cfg.domina) : null, vezes = (x) => cfg.visitas?.[x.id] || 0, menosVista = (op) => { const a = R.um(op), b = R.um(op); return vezes(a) <= vezes(b) ? a : b; }; // cidades menos visitadas saem mais
   // caminho
   let rota;
   for (;;) {
+    if (cfg.rota) { rota = cfg.rota.map((x) => LUGAR[x]); break; } // caso criado por alguém: o caminho já vem pronto
     rota = [inicio || menosVista(cidades)]; const imag = R.mistura(IMAGINARIAS), quer = reg.fora ? Math.min(n - 1, 4) : 0, onde = new Set(R.mistura(seq(n - 1).map((i) => i + 1)).slice(0, quer));
     for (let i = 1; i < n; i++) { const op = (onde.has(i) ? imag : cidades).filter((x) => rota.every((y) => outra(x, y))); if (!op.length) break; rota.push(menosVista(op)); }
     if (rota.length < n) continue;

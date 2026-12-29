@@ -37,6 +37,8 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 | `js/miragem/ajudas.js` | ajudas conquistadas, dicas da Íris, glossário e voz alta |
 | `js/miragem/memoria.js` | desculpas, postais, jornal, epílogos, diário, medalhas, objetos guardados, lembranças da equipe |
 | `js/miragem/bichos.js` | bichos por cidade, o gato que furta chapéus e o vulto ao fundo |
+| `js/caseiro.js` | criar um caso, torneio por link, passa e joga. Só é baixado quando alguém abre |
+| `js/jogos/ladrao.js` | o modo Você é o ladrão, com robôs. Só é baixado quando alguém abre |
 | `js/perfis.js` | perfis deste aparelho, onde cada um guarda o progresso, link de levar para outro aparelho |
 | `js/jogos/rastro.js` | jogadas (`jogar`), o que cada um vê (`visao`), robô, todas as telas |
 | `js/monumentos.js` | monumentos das 36 cidades novas e 14 antigos completados |
@@ -67,6 +69,16 @@ Para criar uma complicação: sorteio em `caso.js`, efeito em `rastro.js` (`joga
 - Dica da Íris: `{dica: 1}`, três degraus por cidade; o terceiro entrega a resposta e custa uma estrela.
 - `carreira.regs` conta as regras já vistas: depois de duas vezes, viram só um rótulo no briefing. Quadrinho de capítulo já resolvido não abre sozinho.
 - Teclado: 1 a 9 escolhem, setas trocam de aba, Esc volta.
+
+## Com mais gente e por link
+- **Criar um caso**: `#caso=` leva o caso inteiro no link. Tudo o que chega passa por `confere` (textos sem `<>&"`, cidades que combinam, complicações que não brigam). O sorteio usa a semente do link: o caso é o mesmo para todos. `e.cria` traz os textos; `cfg.rota` fixa o caminho.
+- **Torneio**: cinco casos com semente (`op.semente`), sem ajustes. O placar viaja em `#torneio=`; `juntaTorneio` une os placares do mesmo torneio.
+- **Duelo do dia**: `#dia=data.estrelas.horas.nome` guarda o resultado de quem mandou e mostra no jornal.
+- **Passa e joga** (`e.roda`): só muda quem a tela chama; a cada cidade os papéis andam. Quem tem "mais ajuda" recebe a pista traduzida na própria vez.
+- **Apostas da mesa**: `{aposta: i}`, uma por pessoa, reveladas no jornal.
+- **O ladrão** (`ladrao.js`): seis viagens, duas pistas por viagem, quatro plantadas no jogo, duas conferências da equipe; vence quem foge se despistar duas vezes. Equilíbrio entre robôs: perto de 50% (`testes/ladrao.mjs`). A equipe nunca recebe `vai`, `falsa` nem a ficha dos robôs.
+- **Caso do dia por dia da semana**: `SEMANA` em `campanha.js`.
+- Reações são falas dos personagens (`REACOES` em `util.js`, `REAGE` em `app.js`).
 
 ## Graça e memória
 - A sala Troféus virou uma estante (`estante`): troféus e números, passaporte com data, pratos, medalhas, diário da Íris e casos do dia dos últimos trinta dias (`op.diaDe`).
@@ -154,16 +166,15 @@ Valem para `prender`, `autenticar` e `traidor`, menos com `comando` e nas duas p
 7. `node testes/perguntas.mjs`: pergunta, foto, frente a frente e casos antigos.
 8. `node testes/ajustes.mjs`: combinações de ajustes ao acaso, garagem, imprevistos, desafios e códigos.
 9. `node testes/medida.mjs`: toques por caso e frases repetidas, para comparar antes e depois.
-10. `node testes/tamanho.mjs`: peso da primeira visita. `publicar.sh` para se passar do teto. Modo que só alguns usam entra com `import()`.
-11. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
+10. `python3 testes/casa.py`, `node testes/criados.mjs` e `node testes/ladrao.mjs`: casos criados, links, torneio, passa e joga e o ladrão.
+11. `node testes/tamanho.mjs`: peso da primeira visita. `publicar.sh` para se passar do teto. Modo que só alguns usam entra com `import()`.
+12. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
 
 ## Pedidos do dono, por fazer (atualizado no fim de dez/2026)
 Sem complicar, aos poucos, e sem repetir a mesma novidade toda hora.
-1. **Você é o ladrão**: alguém da sala foge e planta pistas; robôs completam grupos pequenos.
-2. **Criar o próprio caso** e mandar por link, na mesma linha do jogo em grupo.
-3. **Mais países na escola**: México, Portugal, Egito, Índia, Japão.
-4. **Monumentos**: ainda no desenho antigo, sem companhia: Salvador, Cusco, Cidade do México, Nova York, São Francisco, Toronto, Havana, Londres, Amsterdã, Reykjavik, Marrakech, Cabo, Dubai, Pequim, Tóquio, Bangkok, Singapura, Sydney e os seis imaginários.
-5. **Chegar ao 10**: ouvir o que ele achar das dez temporadas antes de acrescentar mais regras.
+1. **Mais países na escola**: México, Portugal, Egito, Índia, Japão.
+2. **Monumentos**: ainda no desenho antigo, sem companhia: Salvador, Cusco, Cidade do México, Nova York, São Francisco, Toronto, Havana, Londres, Amsterdã, Reykjavik, Marrakech, Cabo, Dubai, Pequim, Tóquio, Bangkok, Singapura, Sydney e os seis imaginários.
+3. **Chegar ao 10**: ouvir o que ele achar das dez temporadas antes de acrescentar mais regras.
 
 ## Outras ideias
 - Vozes.

@@ -1,8 +1,8 @@
 // Motor das cenas: ilumina em WebGL os mesmos desenhos de cenario.js. O céu, as nuvens, a água, a chuva
 // e o globo dos voos são calculados aqui. Quem não tem WebGL 2 (ou escolhe "Leves") vê a cena em SVG.
-import { clima, ehNoite, partes } from './cenario.js?v=a63a2e64';
-import { LUGAR } from './miragem/imaginario.js?v=a63a2e64';
-import { TERRA, volta } from './dados/mapa.js?v=a63a2e64';
+import { clima, ehNoite, partes } from './cenario.js?v=e21f6c10';
+import { LUGAR } from './miragem/imaginario.js?v=e21f6c10';
+import { TERRA, absoluto, volta } from './dados/mapa.js?v=e21f6c10';
 
 const menosMov = matchMedia('(prefers-reduced-motion: reduce)'), calmo = { get matches() { return menosMov.matches || document.documentElement.classList.contains('calmo'); } };
 let gl = null, tela = null, prog = {}, ruido = null, mundo = null, escala = 1, lentos = 0, ultimo = 0, quebrou = false, sofre = 0, semDesistir = false;
@@ -179,7 +179,7 @@ const entre = (A, B, t) => { const w = Math.acos(Math.max(-1, Math.min(1, pv(A, 
 function desenhaVoo(el, m, agora, dt) {
   const [de, para, hora, dur] = el.dataset.voo.split('|');
   texturas(para, LUGAR[para].fundo); // o destino já vai carregando durante o voo
-  if (!mundo) { mundo = { t: null }; imagem(`<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1024" viewBox="0 0 360 180"><rect width="360" height="180" fill="#000"/><path d="${TERRA.replace(/(-?[\d.]+),(-?[\d.]+)/g, (_, x, y) => { const [lo, la] = volta(+x, +y); return `${Math.max(0, Math.min(360, lo + 180)).toFixed(2)},${(90 - la).toFixed(2)}`; })}" fill="#fff"/><rect y="172" width="360" height="8" fill="#fff"/></svg>`).then((i) => { mundo.t = textura(i, false); }); } if (!mundo.t) return false;
+  if (!mundo) { mundo = { t: null }; imagem(`<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1024" viewBox="0 0 360 180"><rect width="360" height="180" fill="#000"/><path d="${absoluto(TERRA).replace(/(-?[\d.]+),(-?[\d.]+)/g, (_, x, y) => { const [lo, la] = volta(+x, +y); return `${Math.max(0, Math.min(360, lo + 180)).toFixed(2)},${(90 - la).toFixed(2)}`; })}" fill="#fff"/><rect y="172" width="360" height="8" fill="#fff"/></svg>`).then((i) => { mundo.t = textura(i, false); }); } if (!mundo.t) return false;
   const r = el.getBoundingClientRect(); if (!r.width) return false; const nova = de + para; if (m.id !== nova) { m.id = nova; m.ini = agora; }
   const dpr = Math.min(devicePixelRatio || 1, 2), teto = Math.sqrt(1.4e6 / (r.width * r.height * dpr * dpr)), q = dpr * Math.min(1, teto) * Math.max(0.55, escala), w = Math.round(r.width * q), h = Math.round(r.height * q);
   const A = vet(...LUGAR[de].c), B = vet(...LUGAR[para].c), u = calmo.matches ? 0.5 : Math.min(1, (agora - m.ini) / +dur), t = u < 0.5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2, ang = Math.acos(Math.max(-1, Math.min(1, pv(A, B))));

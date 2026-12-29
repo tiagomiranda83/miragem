@@ -1,8 +1,8 @@
 // A sala. Um aparelho é o "dono": guarda o jogo de verdade, confere as jogadas
 // e manda para cada pessoa só o que ela pode ver. Os outros são "convidados".
 // A conversa entre aparelhos é direta (WebRTC); o PeerJS só apresenta um ao outro.
-import { JOGOS } from './jogos/lista.js?v=a63a2e64';
-import { Aviso, CORES, REACOES, sorteia, seq } from './util.js?v=a63a2e64';
+import { JOGOS } from './jogos/lista.js?v=e21f6c10';
+import { Aviso, CORES, REACOES, sorteia, seq } from './util.js?v=e21f6c10';
 
 const PREFIXO = 'miragem-jogo-';
 const LETRAS = 'BCDFGHJKLMNPQRSTVWXZ';
@@ -261,7 +261,7 @@ export class Dono {
     this.st.jogs.forEach((j) => { j.assumido = false; });
     this.pararRelogios();
     this.st.partida++;
-    this.st.e = G.criar([...this.st.quem], this.st.op, Date.now());
+    this.st.e = G.criar([...this.st.quem], this.st.op, Date.now(), this.st.quem.filter((p) => this.jog(p).tipo === 'pc'));
     this.st.fase = 'jogo'; this.st.contado = false; this.st.oferta = null; this.st.ofertas = {}; this.st.hist = []; this.st.ajuda = null; this.st.sug = {}; this.st.querem = [];
     this.mudou(); this.ligarRitmo();
   }

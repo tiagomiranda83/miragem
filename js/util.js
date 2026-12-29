@@ -4,7 +4,7 @@ export const erro = (msg) => { throw new Aviso(msg); };
 
 export const CORES = ['#FF5A4E', '#2F7BFF', '#FFC21A', '#8A4DFF', '#FF6FB5', '#12B5C9', '#FF8A1F', '#3A4A5C', '#7CB518', '#B5651D', '#5B2A86', '#0E7C66'];
 export const AVATARES = ['🦊', '🐼', '🦁', '🐸', '🐙', '🦄', '🐯', '🐧', '🦖', '🐝', '🐳', '🦉', '🚀', '⚽', '🎸', '🍉'];
-export const REACOES = ['👏', '😂', '😮', '😭', '🔥', '❤️'];
+export const REACOES = ['cacau', 'iris', 'hugo', 'zulmira', 'vitinho', 'miragem']; // quem fala por você na sala
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const jm = (m) => esc(JSON.stringify(m)); // jogada dentro de um atributo HTML

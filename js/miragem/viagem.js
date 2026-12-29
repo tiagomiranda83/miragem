@@ -1,9 +1,9 @@
 // A garagem da Agência e o que pode dar errado no caminho. Imprevisto nunca é castigo da sorte:
 // quem pensa conserta na hora; quem não quer pensar espera, e sabe antes quanto vai esperar.
-import { km } from '../dados/mapa.js?v=a63a2e64';
-import { LUGAR } from './imaginario.js?v=a63a2e64';
-import { transporte } from './mundo.js?v=a63a2e64';
-import { esc, jm } from '../util.js?v=a63a2e64';
+import { km } from '../dados/mapa.js?v=e21f6c10';
+import { LUGAR } from './imaginario.js?v=e21f6c10';
+import { transporte } from './mundo.js?v=e21f6c10';
+import { esc, jm } from '../util.js?v=e21f6c10';
 
 export const GARAGEM = [
   { id: 'turbo', sinal: '🏎️', nome: 'Carro ultrarrápido', casos: 6, frase: 'Por terra, em menos da metade do tempo.', serve: (t) => ['carro', 'onibus', 'trem'].includes(t.modo), h: (t) => Math.max(1, Math.round(t.h * 0.4)) },

@@ -165,5 +165,14 @@ export function avulso(nivel, R, tam) {
   const passos = ({ 3: 3, 10: 5, 30: 7 }[tam] || [4, 5, 7][n]) + (obj === 'traidor' || reg.includes('peruca') ? 1 : 0), at = R.um([['cabelo', 'paixao', 'veiculo', 'gosto'], ['cabelo', 'medo', 'mania', 'gosto'], ['cabelo', 'paixao', 'medo', 'veiculo'], ['cabelo', 'veiculo', 'mania', 'gosto']]);
   return { t: '', nivel: n, obj, reg, passos, at, pecas: tam === '3' ? 3 : reg.includes('rival') ? [3, 5, 5][n] : tam === '30' ? 5 : [3, 4, 5][n], folga: [1.9, 1.65, 1.42][n] + (reg.includes('fora') ? 0.15 : 0) + (obj === 'reunir' ? 0.5 : 0), tesouro: COISA[obj] && R.um(COISA[obj]), ...(reg.includes('rival') && { rival: R.um(['hugo', 'ingrid', 'ramon']) }) };
 }
+// o caso do dia tem cara de dia da semana (0 é domingo)
+export const SEMANA = [
+  { nome: 'Domingo em família', nivel: 'recruta', obj: 'prender', regiao: 'brasil', passos: 4, reg: ['cena'] }, { nome: 'Segunda sem pressa', nivel: 'recruta', obj: 'prender', passos: 3, reg: [] }, { nome: 'Terça em código', nivel: 'agente', obj: 'prender', passos: 5, reg: ['cifra', 'omite'] },
+  { nome: 'Quarta de peruca', nivel: 'agente', obj: 'prender', passos: 6, reg: ['peruca', 'mentira'] }, { nome: 'Quinta de leilão', nivel: 'agente', obj: 'autenticar', passos: 5, reg: ['mentira'] }, { nome: 'Sexta sem hora para acabar', nivel: 'lenda' }, { nome: 'Sábado de coleção', nivel: 'agente', obj: 'reunir', reg: ['parceiro'] },
+];
+export function doDia(dia, R) { // dia: aaaa-m-d
+  const [a, m, d] = dia.split('-').map(Number), S = SEMANA[new Date(Date.UTC(a, m - 1, d)).getUTCDay()], c = avulso(S.nivel, R); if (!S.obj) return { ...c, t: S.nome };
+  const x = { ...c, t: S.nome, obj: S.obj, reg: S.reg, regiao: S.regiao, passos: S.passos, pecas: 4, folga: { recruta: 1.9, agente: 1.6 }[S.nivel] + (S.obj === 'reunir' ? 0.8 : 0) }; delete x.rival; x.tesouro = COISA[S.obj] && R.um(COISA[S.obj]); if (S.obj !== 'prender') return x; x.at = c.at; return x;
+}
 // o que vem por aí, mostrado no Quartel-General
-export const EM_BREVE = [['🥷', 'Você é o ladrão', 'Fuja, plante pistas falsas e tente escapar da sala. Falta gente? Robôs completam o grupo.'], ['✉️', 'Crie um caso', 'Monte um mistério e mande por link para alguém resolver.'], ['🏫', 'Escola em mais países', 'México, Portugal, Egito, Índia e Japão, com a cultura de cada um.']];
+export const EM_BREVE = [['🏫', 'Escola em mais países', 'México, Portugal, Egito, Índia e Japão, com a cultura de cada um.']];

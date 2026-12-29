@@ -1,6 +1,6 @@
 # Joga pela tela com três navegadores. Precisa de: pip install playwright (e "playwright install chromium") e npm install peer.
 # Uso: python3 testes/tela.py [caminho do comando peerjs]. As fotos ficam em testes/fotos (fora do git).
-import json, subprocess, time, sys, os
+import json, re, subprocess, time, sys, os
 from playwright.sync_api import sync_playwright
 def conv(g,sel,q='onde'): # chega ao lugar e, quando há o que perguntar, escolhe a pergunta
     g.click(sel); g.wait_for_timeout(200)
@@ -31,7 +31,7 @@ try:
     # entrada em varios tamanhos, sozinho, direto para a historia
     for t in (320,390,920,1280): g=novo(f'casa{t}',t,800); foto(g,f'100-casa-{t}',False); larg(g,f'casa{t}')
     g.click('[data-g=direto][data-x=campanha]'); perfil(g,'Ana'); g.click('[data-k=cont]'); vai(g); g.wait_for_selector('.lugares'); g.click('[data-g=visual]'); g.click('[data-aj=aba][data-x=visual]'); foto(g,'101-cores',False); g.locator('input[name=paleta][value=giz]').evaluate('e=>e.click()'); g.click('#visual header .bt'); foto(g,'102-giz')
-    g.click('[data-g=sair]'); g.wait_for_selector('.modosM'); g.click('[data-g=direto][data-x=dia]'); g.wait_for_selector('.briefing'); assert 'Caso do dia' in g.inner_text('.briefing'); print('entrada direta ok')
+    g.click('[data-g=sair]'); g.wait_for_selector('.modosM'); g.click('[data-g=direto][data-x=dia]'); g.wait_for_selector('.briefing'); assert re.search(r'\d\d?/\d\d?/20\d\d',g.inner_text('.briefing h2')); print('entrada direta ok')
     # sala com tres pessoas
     A=novo('A',1280,800); A.click('[data-g=abrir]'); perfil(A,'Pai'); A.click('[data-g=convidar]'); A.wait_for_selector('.convite strong',timeout=15000); cod=A.inner_text('.convite strong')
     B=novo('B'); B.fill('#cod',cod); B.click('.entrada .bt'); perfil(B,'Bia'); C=novo('C',url=U+'#sala='+cod); perfil(C,'<b>Léo'); A.wait_for_selector('.turma li:nth-child(3)',timeout=20000); print('sala',cod)
