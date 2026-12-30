@@ -2,12 +2,12 @@
 // flagrantes de esquina. E os vestígios: um lugar sem ninguém, com uma prova.
 // Duas regras valem para tudo daqui: **nunca mente** e **nunca resolve sozinho** (sempre sobram pelo menos duas saídas).
 // Chega depois da abertura, junto com as frases (`chegaResto`).
-import { semAcento } from '../util.js?v=d1ea0812';
-import { ponto } from '../dados/mapa.js?v=d1ea0812';
-import { LUGAR } from './imaginario.js?v=d1ea0812';
-import { MODO, transporte } from './mundo.js?v=d1ea0812';
-import { ESCALA, GANGUE, INICIO, LUGARES, PECA, TRACOS, assuntos, letras, quando } from './caso.js?v=d1ea0812';
-import { sal } from './falas.js?v=d1ea0812';
+import { semAcento } from '../util.js?v=8cf6cb71';
+import { ponto } from '../dados/mapa.js?v=8cf6cb71';
+import { LUGAR } from './imaginario.js?v=8cf6cb71';
+import { MODO, transporte } from './mundo.js?v=8cf6cb71';
+import { ESCALA, GANGUE, INICIO, LUGARES, PECA, TRACOS, assuntos, letras, quando } from './caso.js?v=8cf6cb71';
+import { sal } from './falas.js?v=8cf6cb71';
 
 export const FONTES = ['policia', 'agente', 'tv', 'ladrao', 'malandro'];
 const maiu = (s) => s[0].toUpperCase() + s.slice(1), FICHA = (obj) => ({ prender: TRACOS, autenticar: PECA, traidor: ESCALA })[obj], valores = (F, a) => (Array.isArray(F[a].v) ? F[a].v : Object.keys(F[a].v));
@@ -71,7 +71,7 @@ export function semeia(c, R, aj) {
   }
   const S = { ja: [], conf: false, ate: false, alvo: horaDaAposta(c), cenas: [] }, certo = R.ate(n - 1); let fila = [];
   c.rota.slice(0, -1).forEach((cid, i) => {
-    if (i !== certo && R.n() > chance) return; S.podeChegar = i > 0 && !c.ligou?.[cid] && !c.olho?.[cid];
+    if (c.cena?.[cid] || (i !== certo && R.n() > chance)) return; S.podeChegar = i > 0 && !c.ligou?.[cid] && !c.olho?.[cid];
     for (let k = 0; k < fontes.length * 2; k++) { // as fontes não se repetem até todas aparecerem
       if (!fila.length) fila = R.mistura(fontes); const q = fila.shift(), x = FAZ[q](R, c, cid, S); if (!x) continue;
       P[cid] = { q, i: R.ate(60), ...x, ...((x.curta || (S.podeChegar && R.n() < (q === 'malandro' ? 0.5 : 0.7))) && { chega: true }) }; break;
@@ -82,7 +82,7 @@ export function semeia(c, R, aj) {
 function semeiaVestigios(c, R) { // sobretudo onde há pouca gente para ouvir; no máximo quatro cartões por cidade
   const F = FICHA(c.obj), S = c.obj === 'prender' ? GANGUE[c.culpado] : c.cat[c.culpado]; let fila = [];
   c.rota.slice(0, -1).forEach((cid) => {
-    if (R.n() > ({ 2: 0.85, 3: 0.28 }[c.lug[cid].length] || 0)) return; if (!fila.length) fila = R.mistura(assuntos(c).filter((a) => !(c.reg.peruca && a === 'cabelo'))); const a = fila.shift(); let v = S[a], nega = false;
+    if (c.cena?.[cid] || R.n() > ({ 2: 0.85, 3: 0.28 }[c.lug[cid].length] || 0)) return; if (!fila.length) fila = R.mistura(assuntos(c).filter((a) => !(c.reg.peruca && a === 'cabelo'))); const a = fila.shift(); let v = S[a], nega = false;
     if (c.obj === 'traidor' && R.n() < 0.6) { v = R.um(valores(F, a).filter((x) => x !== v)); nega = true; }
     (c.vest ||= {})[cid] = { a, v, ...(nega && { nega }), i: R.ate(60) };
   });

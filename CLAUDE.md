@@ -9,6 +9,7 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 - Leis e juízes problemáticos só em países **imaginários**, para não ofender ninguém. O jogador precisa lembrar delas depois.
 - Visual bonito e atual, sem exagero. Botão "limpar tudo" onde fizer sentido.
 - Publicar direto (commit e push) quando ele pedir mudanças.
+- **O que pesa é a repetição e a dificuldade, não o tamanho** (dez/2026). Não há teto de KB. Antes de acrescentar regra, veja se a novidade tira toques ou frases repetidas (`testes/medida.mjs`).
 
 ## Princípios
 - **Todo caso se resolve pensando, só com o que está na tela.** Nenhuma complicação pode depender de sorte. Cada uma tem um jeito de ser desmascarada: quem mente erra um fato sobre a própria cidade; a ligação verdadeira traz como senha o número de letras da cidade; o sósia se revela mandando o parceiro.
@@ -28,6 +29,9 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 | `js/miragem/tracos.js` | os onze assuntos da ficha dos suspeitos, a pergunta de cada um, as opções e no que se repara mais em cada lugar (`OLHO`) |
 | `js/miragem/ditos.js` | as frases das testemunhas sobre cada opção, de cinco a sete jeitos. Chega depois da abertura (`chegaResto`), como os bichos |
 | `js/miragem/plantao.js` | recados que chegam no meio do caso (polícia, agente local, TV, quem foge, flagrantes de esquina) e vestígios: sorteio, textos e desenhos. Chega depois da abertura |
+| `js/miragem/cenas.js` | cenas: sete jeitos de investigar no lugar da conversa. Sorteio, desenho, resposta e textos. Chega depois da abertura |
+| `js/miragem/moradores.js` | nome de quem trabalha em cada lugar de cada cidade (por cultura), falas de cada ofício e de quem já conhece a pessoa |
+| `js/miragem/agora.js` | fatos calculados na hora: relógio de verdade, sol, lua, distância |
 | `js/miragem/conversa.js` | cenários dos lugares e os oito formatos de conversa |
 | `js/miragem/caso.js` | sorteia e julga os casos: caminho, testemunhas, mentiras, cifras, sósia, rival, parceiro, pane, ligações, prazo |
 | `js/miragem/mundo.js` | regiões de cada temporada, transporte entre cidades, lugares de difícil acesso |
@@ -129,6 +133,25 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
   - Na primeira cidade errada do caso, quem foge manda um postal (`c.zomba`).
 - Fonte nova: `FONTES`, `FAZ`, `TXT`, `ICONE`, uma chave `p_...` em Ajustes e um caso no teste.
 
+## Cenas no lugar da conversa
+- Em algumas cidades (`c.cena[cidade]`, sorteio à parte: semente + `q`) a investigação é outra coisa: achar alguém na multidão, procurar no quarto, seguir um caminho no mapa, escolher a mala, a ligação ou a partida certa, comparar duas fotos. `{cena: resposta}`.
+- Só em cidades certas do meio do caminho, sem sósia, cifra, mentora nem objeto na paisagem. Onde há cena não há desafio, vestígio nem plantão. Não há em `reunir`, em `comando` nem na escola.
+- Acertar custa o mesmo que uma conversa e rende destino e um assunto da ficha, sempre verdadeiros. Errar, 1 hora. Três erros: alguém da equipe resolve. “Prefiro ouvir as pessoas” abre as testemunhas de sempre.
+- **Resposta única, só com o que está na tela**: `testes/cenas.mjs` resolve cada tipo como uma pessoa faria. `certa` nunca vai para a visão.
+- Cena nova: um item em `CENAS`, uma chave `c_...` em Ajustes, um jeito de resolver no teste. No CSS a classe é `.atoC` (`.cenaC` é da paisagem).
+
+## Contra a repetição
+- `carreira.rec` lembra o que já passou: `cena` (últimas 14), `cul` (últimos 9 culpados), `lug` (últimos 11 lugares), `giro` (em que jeito parou cada tipo de pista) e `gente` (quem já conversou com a pessoa, `cidade.lugar`). Não vai no link de levar o perfil.
+- `gerar` usa `cfg.rec` para fugir dos culpados e lugares recentes. `vez(e, tipo, n, s)` gira os jeitos de dizer uma pista; `n.z` (número geral da conversa) gira tudo o que é enfeite: saudação, pergunta, palpite, `VI`.
+- **Só vale em casos livres.** Caso do dia, criado, torneio e escola continuam iguais para todos.
+- Moradores: `nome(cidade, k)` é sempre o mesmo, para dar gosto de reencontrar. Cada lista tem 14 homens e 17 mulheres, para não repetir nome na mesma cidade. País novo precisa de uma lista (ou de uma linha em `USA`).
+- `agora` aparece numa visita em cada três, fora da escola, e não cita nenhum destino do mapa.
+- Medida em 60 capítulos seguidos: 52% de frases já vistas antes, 32% depois.
+
+## Dificuldade que acompanha
+- Ritmo “Acompanha você” é o padrão. `carreira.forma` vai de −3 a 3: perder tira 1, três estrelas somam meio ponto. Muda o prazo e a chance de mentira em `comeca`, e o briefing avisa.
+- Tudo continua resolvível: `FORMA=3 node testes/regras.mjs 150` e `FORMA=-3`. Errando 1 em 4, a média vai de 98% (−3) a 93% (3).
+
 ## Suspeitos
 - São 35 em `GANGUE`. A ficha é um número por assunto, na ordem de `TRACOS`; opção nova só no fim de cada lista. Cada caso sorteia cinco assuntos (`c.at`): a cor do cabelo e mais quatro. A escola usa sempre os quatro primeiros.
 - Frases de `ditos.js`: com humor, sem dizer se é homem ou mulher, sem zombar de corpo ou sotaque, e todas as de uma opção querem dizer a mesma coisa. O retrato mostra o cabelo e a marca do rosto que estão na ficha.
@@ -143,6 +166,7 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 ## Mundo e viagens
 - Cada temporada tem `regiao`, `aperto` (quanto o prazo encolhe) e `elenco` (quem pode ter sido, 14 ou mais): 1 América do Sul, 2 América do Norte e Central, 3 Brasil, 4 Europa, 5 África, 6 mares e países imaginários, 7 Ásia e Oceania, 8 Brasil de novo, 9 Rota da Seda, 10 mundo todo. A escola é no Brasil. Casos sem fim e caso do dia usam o mundo todo.
 - `brio` em `cultura.js` tem duas frases: a que todo morador diz e a barbaridade que entrega quem mente (argentino elogiando Pelé). Pode ter graça, nunca ofender.
+- “no Rio de Janeiro”, “da Cidade do Panamá”: use `noLugar.em`, `.de`, `.para` e `.o` (`imaginario.js`), nunca `em ${nome}`.
 - Pista só vale se separar todos os destinos do mapa (`tresLugares` filtra os tipos). Dentro do Brasil valem `bandEst`, `apelido`, `festa`, `comida`, `marco` e `geo`.
 - Errou a cidade: `destinos()` oferece as outras opções da última cidade boa. Só em `DIFICIL` é preciso voltar.
 - **A viagem na tela** (`jeitoVoo`): de cinema nos quatro primeiros casos; depois, o avião atravessa o próprio mapa em 0,6 segundo e a cidade abre (`voa`, `L.indo`). O dono pediu: "clicou e seguiu". Quem quiser muda em Ajustes.
@@ -152,7 +176,7 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 - País novo na escola: dados em `cidades.js`, região `dentro: true` em `mundo.js`, bandeiras, monumentos em `M`, músicas em `ESTILOS`, e liberar em `PAISES`.
 
 ## Conversas e textos que mudam
-- São 31 lugares em `LUGARES` (`caso.js`), de dois a quatro sorteados por cidade. Lugar novo também precisa de uma linha em `OLHO` (`tracos.js`). **Lugar novo só no fim da lista** (há casos guardados com o número). Cada um precisa de: desenho em `CASAS` e, se for homem, `HOMEM` (`arte.js`); tipo de pista dentro do Brasil em `TIPO_BR`; paisagem em `SO_EM`, se só existir em algumas; três gestos em `FAZ` (`falas.js`); formatos em `PODE` e cenário em `TIPO` ou `PAISAGEM` (`conversa.js`).
+- São 31 lugares em `LUGARES` (`caso.js`), de dois a quatro sorteados por cidade. Lugar novo também precisa de uma linha em `OLHO` (`tracos.js`). **Lugar novo só no fim da lista** (há casos guardados com o número). Cada um precisa de: desenho em `CASAS` e, se for homem, `HOMEM` (`arte.js`); tipo de pista dentro do Brasil em `TIPO_BR`; paisagem em `SO_EM`, se só existir em algumas; seis gestos em `FAZ` (`falas.js`), falas em `OFICIO` e, se for homem, `HOMEM` também em `moradores.js`; formatos em `PODE` e cenário em `TIPO` ou `PAISAGEM` (`conversa.js`).
 - `FRASE`, `ONDE` e `FATO` são funções `(cidade, qual)` com `.n` jeitos. O jeito 0 é o texto original. Para reconhecer uma pista, compare com `todas(f, cidade)`, nunca com um texto só. Cada jeito tem de dizer o mesmo que os outros.
 - Formatos: cara a cara, mensagem, câmera, papel, painel, tirinha, roda e cochicho. Saem do lugar e do número do caso, nunca do que a pessoa disse: **o formato e o temperamento não podem servir de pista**. `formatoDe` não repete o anterior. Nas duas primeiras missões da escola é sempre cara a cara. Téo e Cacau mandam mensagem.
 - Cartão da cidade (`cartao`): a primeira visita mostra o fato; as seguintes, um rodízio (gente famosa, hora, marco, tempo, esporte, vitrine do museu, o fato com outras palavras). `carreira.visitas` conta as idas e não vai no link de levar o perfil. Moeda, língua, comida e bandeira ficam de fora, porque servem para pegar mentiroso.
@@ -204,10 +228,10 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 6. `node testes/falas.mjs`: todas as variações de texto e a troca de formatos.
 7. `node testes/perguntas.mjs`: pergunta, foto, frente a frente e casos antigos.
 8. `node testes/plantao.mjs`: verdade e medida de cada recado, vestígios, custos e número de testemunhas.
-9. `node testes/ajustes.mjs`: combinações de ajustes ao acaso, garagem, imprevistos, desafios e códigos.
+9. `node testes/cenas.mjs`: resolve as sete cenas só com a tela, custos e vazamentos. `node testes/ajustes.mjs`: combinações de ajustes ao acaso, garagem, imprevistos, desafios e códigos.
 10. `node testes/medida.mjs`: toques por caso e frases repetidas, para comparar antes e depois.
 11. `python3 testes/casa.py`, `node testes/criados.mjs` e `node testes/ladrao.mjs`: casos criados, links, torneio, passa e joga e o ladrão.
-12. `node testes/tamanho.mjs`: peso da primeira visita. `publicar.sh` para se passar do teto. Modo que só alguns usam entra com `import()`.
+12. `node testes/tamanho.mjs`: peso da primeira visita, só para saber. Modo que só alguns usam entra com `import()`.
 13. `python3 testes/semrede.py`: abre, joga e cria um caso com o servidor desligado.
 14. `python3 testes/nuvem.py`: dois aparelhos e um banco de mentira que segue as regras.
 15. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.

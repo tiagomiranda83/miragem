@@ -24,7 +24,7 @@ export function resolveDesafio(d, cid) {
     case 'retrato': return so(quais(d.op, (p) => d.dicas.every((x) => FALA(p).includes(x))), d);
     case 'ordem': { let a, b, c, z; for (const x of d.dicas) { let m; if ((m = x.match(/^Quando (.+), ninguém ainda sabia que (.+)\.$/))) [, a, b] = m; else if ((m = x.match(/^Logo depois que (.+), (.+)\.$/))) [, , c] = m; else z = x.match(/^Só no fim (.+)\.$/)[1]; } return [a, b, c, z].map((x) => so(quais(d.op, (y) => y === x), d)); }
     case 'alibi': return so(quais(d.op, (y) => y.c - y.s < transporte(y.a, y.b).h), d);
-    case 'aula': { const c = Object.values(LUGAR).find((x) => d.pede.includes(`de ${x.nome}.`)); return so(quais(d.op, (x) => !Object.entries(FATO).some(([k, f]) => c[k] !== undefined && todas(f, c).includes(x))), d); }
+    case 'aula': { const c = Object.values(LUGAR).find((x) => new RegExp(`d[eoa] ${x.nome}\\.`).test(d.pede)); return so(quais(d.op, (x) => !Object.entries(FATO).some(([k, f]) => c[k] !== undefined && todas(f, c).includes(x))), d); }
     case 'prova': { const A = { 'por escrito': /bilhete|recibo|declaração|carta/, 'com a hora': /hora|relógio/, assinada: /bilhete assinado|declaração assinada/ }, q = Object.keys(A).filter((x) => d.pede.includes(x)); return so(quais(d.op, (x) => q.every((k) => A[k].test(x))), d); }
     case 'choque': return null; // depende de ler as frases: conferido por gente
     default: throw new Error('desafio sem jeito de resolver: ' + d.k);

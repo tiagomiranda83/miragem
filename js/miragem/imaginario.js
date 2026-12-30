@@ -1,7 +1,7 @@
 // Países que não existem. Só aparecem a partir da quarta temporada, e suas leis nunca mudam:
 // quem lembrar delas joga melhor.
-import { CIDADE, CIDADES } from '../dados/cidades.js?v=d1ea0812';
-import { CULTURA } from '../dados/cultura.js?v=d1ea0812';
+import { CIDADE, CIDADES } from '../dados/cidades.js?v=8cf6cb71';
+import { CULTURA } from '../dados/cultura.js?v=8cf6cb71';
 const c = (id, nome, pais, iso, lon, lat, fundo, moeda, lingua, bandeira, comida, marco, geo, sabia, tesouro, lei) => ({ id, nome, pais, iso, c: [lon, lat], fundo, moeda, lingua, bandeira, comida, marco, geo, sabia, tesouro, lei, imag: true });
 export const IMAGINARIAS = [
   c('portobruma', 'Porto Bruma', 'Marévia', 'x-marevia', -33, 44, 'mar', 'conchas marevianas', 'marevês', 'azul-petróleo, com um farol branco', 'bolinho de alga com mel', 'um farol que nunca se apaga', 'à ilha da neblina eterna', 'Em Porto Bruma, as ruas têm sinos para ninguém se perder na neblina.', 'a lente do farol eterno', 'O sistema do tribunal só funciona até as 14h.'),
@@ -14,3 +14,7 @@ export const IMAGINARIAS = [
 IMAGINARIAS.forEach((x) => Object.assign(x, CULTURA[x.id]));
 export const TODAS = [...CIDADES, ...IMAGINARIAS];
 export const LUGAR = { ...CIDADE, ...Object.fromEntries(IMAGINARIAS.map((x) => [x.id, x])) };
+// "no Rio de Janeiro", "da Cidade do México", "para o Cairo": quase nenhuma cidade pede artigo
+const ARTIGO = { rio: 'o', cairo: 'o', mexico: 'a', panama: 'a', cabo: 'a' };
+const junta = (sem, o, a) => (c, m) => { const x = ARTIGO[c.id], t = `${x === 'o' ? o : x === 'a' ? a : sem} `, n = m === 'b' ? `<b>${c.nome}</b>` : c.nome; return (m === 1 ? t[0].toUpperCase() + t.slice(1) : t) + n; };
+export const noLugar = { o: (c) => (ARTIGO[c.id] ? `${ARTIGO[c.id]} ` : '') + c.nome, em: junta('em', 'no', 'na'), de: junta('de', 'do', 'da'), para: junta('para', 'para o', 'para a') };

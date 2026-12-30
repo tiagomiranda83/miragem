@@ -1,6 +1,6 @@
 // Perfis: cada pessoa que usa este aparelho tem a própria carreira, as próprias anotações
 // e os próprios casos guardados. Cada aba do navegador lembra quem está jogando nela.
-import { AVATARES } from './util.js?v=d1ea0812';
+import { AVATARES } from './util.js?v=8cf6cb71';
 
 const DE_CADA_UM = ['miragem-carreira', 'miragem-anotacoes', 'miragem-salvo', 'miragem-ajustes', 'miragem-familia', 'miragem-torneio'];
 let atual = null, avisa = null;
@@ -40,7 +40,7 @@ export function comecar() {
 
 // ---------- levar para outro aparelho: tudo vai dentro do próprio link ----------
 export function empacota(id) {
-  const p = perfis().find((x) => x.id === id), txt = JSON.stringify({ v: 1, id, nome: p.nome, avatar: p.avatar, car: { ...carreiraDe(id), visitas: undefined }, an: de(id, 'miragem-anotacoes') || '' });
+  const p = perfis().find((x) => x.id === id), txt = JSON.stringify({ v: 1, id, nome: p.nome, avatar: p.avatar, car: { ...carreiraDe(id), visitas: undefined, rec: undefined }, an: de(id, 'miragem-anotacoes') || '' });
   return btoa(String.fromCharCode(...new TextEncoder().encode(txt))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 const numeros = (l, max) => (Array.isArray(l) ? [...new Set(l.filter((x) => Number.isInteger(x) && x >= 0 && x < max))] : []);

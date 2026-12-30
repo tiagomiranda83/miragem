@@ -10,7 +10,7 @@ ps=[subprocess.Popen(['python3','-m','http.server','8123','-d',R],stdout=subproc
     subprocess.Popen([PEER,'--port','9123','--host','127.0.0.1'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)]
 time.sleep(2)
 U='http://localhost:8123/?servidor=localhost:9123'
-erros=[]
+erros=[]; cenas=set()
 # os números abaixo são os dos 28 capítulos de antes; aqui viram a posição de hoje
 CAPS=json.loads(subprocess.check_output(['node','-e',"import('%s/js/miragem/campanha.js').then(m=>console.log(JSON.stringify(Array.from({length:28},(_,i)=>{const n=m.posicao(m.idDe(String(i)));return [n,m.CAPITULOS[n].temp]}))))"%R]))
 def vai(g): # passa pelos quadrinhos, se houver, e aceita o caso
@@ -56,8 +56,13 @@ try:
         if ult and c['obj']!='autenticar' and T['mandado'] is None:
             aba('suspeitos'); g.click(f"[data-k=s{c['culpado']}]"); return
         if ult: k=[j for j in range(len(c['gente'][cid])) if c['gente'][cid][j].get('fim')][0]; aba('cidade'); conv(g,f'[data-k=l{k}]'); return
+        cena=(c.get('cena') or {}).get(cid); feita=(T.get('cenas') or {}).get(cid,{}).get('ok')
+        if cena and not feita: # resolve a cena tocando nela, como a pessoa faria
+            aba('cidade'); g.wait_for_selector('.atoC',timeout=9000); foto(g,f"cena-{cena['k']}"); larg(g,'cena')
+            for y in (cena['certa'] if isinstance(cena['certa'],list) else [cena['certa']]): g.click(f'[data-k=cn{y}]'); g.wait_for_timeout(400)
+            g.wait_for_selector('.fimC',timeout=9000); cenas.add(cena['k']); return
         k=[j for j in range(len(c['gente'][cid])) if c['gente'][cid][j].get('p')][0]
-        if k not in vis: aba('cidade'); conv(g,f'[data-k=l{k}]'); return
+        if k not in vis and not feita: aba('cidade'); conv(g,f'[data-k=l{k}]'); return
         if c['obj']=='prender' and c.get('tribunal') and i==len(c['rota'])-2 and T['mandado'] is None and 'altavigia'==cid: aba('suspeitos'); g.click(f"[data-k=s{c['culpado']}]"); return
         voa(c['rota'][i+1])
     import subprocess as sp, json as js_
@@ -114,4 +119,4 @@ try:
 finally:
     [x.terminate() for x in ps]
 if erros: print('ERROS',*erros,sep='\n'); sys.exit(1)
-print('tudo certo')
+print('cenas tocadas:',*sorted(cenas)); print('tudo certo')

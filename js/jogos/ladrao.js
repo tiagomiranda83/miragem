@@ -1,13 +1,13 @@
 // Você é o ladrão: uma pessoa foge, as outras caçam. Quem foge escolhe o destino e quais pistas deixa,
 // e pode plantar algumas. A equipe lê, desconfia, confere e vota. Robôs completam os grupos pequenos.
 // O ladrão vence se despistar a equipe duas vezes em seis viagens.
-import { NIVEL, acaso, erro, esc, inteiro, jm, seq, sorteia } from '../util.js?v=d1ea0812';
-import { LUGAR } from '../miragem/imaginario.js?v=d1ea0812';
-import { FRASE } from '../miragem/falas.js?v=d1ea0812';
-import { TEMA } from '../miragem/ajudas.js?v=d1ea0812';
-import { REGIOES, bandeira, cidadesDe, terraDe } from '../miragem/mundo.js?v=d1ea0812';
-import { cena } from '../cenario.js?v=d1ea0812';
-import { mapa } from './rastro.js?v=d1ea0812';
+import { NIVEL, acaso, erro, esc, inteiro, jm, seq, sorteia } from '../util.js?v=8cf6cb71';
+import { LUGAR, noLugar } from '../miragem/imaginario.js?v=8cf6cb71';
+import { FRASE } from '../miragem/falas.js?v=8cf6cb71';
+import { TEMA } from '../miragem/ajudas.js?v=8cf6cb71';
+import { REGIOES, bandeira, cidadesDe, terraDe } from '../miragem/mundo.js?v=8cf6cb71';
+import { cena } from '../cenario.js?v=8cf6cb71';
+import { mapa } from './rastro.js?v=8cf6cb71';
 
 const TOTAL = 6, ESCAPA = 2, CONFERE = 2;
 const NOMES = ['a capa', 'o chapéu', 'a luva', 'o bigode', 'a bengala', 'o monóculo'];
@@ -80,7 +80,7 @@ export default {
       const vai = L.vai, pi = L.pi || [], falsas = pi.filter((x) => x.de !== vai).length, pronto = vai !== null && pi.length === 2;
       return `<div class="rastro ladraoJ">${topo}<section class="papel passoL"><h3>1. Para onde você vai?</h3><div class="opD op4">${v.op.map((x, i) => `<button data-k="v${i}" data-a="vai" data-x="${i}" aria-pressed="${vai === i}">${LUGAR[x].nome}<small>${terraDe(LUGAR[x], v.regiao)}</small></button>`).join('')}</div></section>
         ${vai === null ? '' : `<section class="papel passoL"><h3>2. Que duas pistas você deixa?</h3><p class="miudo">Toque num assunto. Tocar de novo troca a cidade de que a pista fala: se não for o seu destino, ela é plantada.</p><ul class="pistasL">${v.tipos.map((t, i) => { const k = pi.findIndex((x) => x.t === i), x = pi[k], falsa = x && x.de !== vai; return `<li class="${x ? 'usada' : ''} ${falsa ? 'falsaL' : ''}"><button data-k="t${i}" data-a="pista" data-x="${i}" aria-pressed="${!!x}"><b>${TEMA[t]}</b><span>${LUGAR[v.op[x ? x.de : vai]][t]}</span><small>${x ? (falsa ? `plantada: ${LUGAR[v.op[x.de]].nome}` : 'verdadeira') : 'não usar'}</small></button>${x ? `<button class="discreto" data-k="r${i}" data-a="tira" data-x="${i}">Tirar</button>` : ''}</li>`; }).join('')}</ul>${Object.keys(v.fraco).length ? `<p class="miudo">Na ficha da equipe: ${Object.entries(v.fraco).map(([p, l]) => `${nome(p)} se atrapalha com ${l.map((t) => TEMA[t].toLowerCase()).join(', ')}`).join('; ')}.</p>` : ''}
-        <button class="bt grande" data-k="foge" ${pronto && falsas <= v.planta ? `data-m="${jm({ vai, pistas: pi })}"` : 'disabled'}>${!pronto ? 'Escolha duas pistas' : falsas > v.planta ? 'Faltam pistas plantadas' : `Fugir para ${LUGAR[v.op[vai]].nome}`}</button></section>`}</div>`;
+        <button class="bt grande" data-k="foge" ${pronto && falsas <= v.planta ? `data-m="${jm({ vai, pistas: pi })}"` : 'disabled'}>${!pronto ? 'Escolha duas pistas' : falsas > v.planta ? 'Faltam pistas plantadas' : `Fugir ${noLugar.para(LUGAR[v.op[vai]])}`}</button></section>`}</div>`;
     }
     const joga = !v.foge && v.det.includes(ctx.eu) && v.meu === null, dentro = !!REGIOES[v.regiao].dentro;
     return `<div class="rastro ladraoJ">${topo}${!v.pistas ? '<section class="papel"><p>Enquanto a mala fecha, a equipe toma café e desconfia de todo mundo.</p></section>' : `<section class="papel passoL"><h3>As pistas</h3><ul class="pistasL">${v.pistas.map((x, i) => `<li class="usada ${v.ditas[i] === false || (v.foge && x.falsa) ? 'falsaL' : ''}"><p><b>${TEMA[x.t]}</b><span>A pessoa ${x.txt}.</span><small>${v.ditas[i] === undefined ? (v.foge ? (x.falsa ? 'plantada' : 'verdadeira') : '') : v.ditas[i] ? 'Conferida: verdadeira' : 'Conferida: plantada!'}</small></p>${joga && v.confere && v.ditas[i] === undefined ? `<button class="bt claro" data-k="c${i}" data-m="${jm({ confere: i })}">Conferir</button>` : ''}</li>`).join('')}</ul></section>
