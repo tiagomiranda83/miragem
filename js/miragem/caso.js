@@ -9,37 +9,56 @@
 //   plantada  quem mente também descreve um inocente
 //   apaga     a pista de quem é some do caderno na viagem seguinte
 //   cena      há uma coisa fora do lugar na paisagem; achá-la dá a pista de graça
-//   sabota    o colega troca o nome do mandado uma vez
+//   sabota    o infiltrado de crachá falso troca o nome do mandado uma vez
+//   protocolo pedido de mandado depois das 17h só vale às 9h do dia seguinte
 //   caca      na terceira conversa na mesma cidade, a caçadora de recompensas alcança você
 //   comando   a recruta viaja e já chega conversando com duas pessoas
 //   anonimo   um bilhete ao contrário diz o caminho; em "armadilha", diz o caminho errado
-import { semAcento, seq } from '../util.js?v=8cf6cb71';
-import { IMAGINARIAS, LUGAR } from './imaginario.js?v=8cf6cb71';
-import { DIFICIL, REGIOES, cidadesDe, transporte } from './mundo.js?v=8cf6cb71';
-import { DOLUGAR, ESTRANHO } from './objetos.js?v=8cf6cb71';
-import { FATO, FRASE, ONDE } from './falas.js?v=8cf6cb71';
-import { OLHO, TRACOS } from './tracos.js?v=8cf6cb71';
+import { semAcento, seq } from '../util.js?v=f1f16f51';
+import { IMAGINARIAS, LUGAR } from './imaginario.js?v=f1f16f51';
+import { DIFICIL, REGIOES, cidadesDe, transporte } from './mundo.js?v=f1f16f51';
+import { DOLUGAR, ESTRANHO } from './objetos.js?v=f1f16f51';
+import { FATO, FRASE, ONDE } from './falas.js?v=f1f16f51';
+import { OLHO, TRACOS } from './tracos.js?v=f1f16f51';
 export { FATO, FRASE, ONDE, TRACOS };
 
-export const AT = Object.keys(TRACOS), AT4 = AT.slice(0, 4); const VA = AT.map((k) => Object.keys(TRACOS[k].v));
+export const AT = Object.keys(TRACOS), AT4 = AT.slice(0, 4), VELHOS = 35, AT11 = AT.slice(0, 11); const VA = AT.map((k) => Object.keys(TRACOS[k].v));
 const g = (nome, apelido, t, pele, jeito, roupa, estilo, x = {}) => ({ nome, apelido, pele, jeito, roupa, estilo, ...x, ...Object.fromEntries(AT.map((k, i) => [k, VA[i][t[i]]])) });
 const ele = { ele: true };
 // num: a posição no crime. Quem tem número só aparece quando a história chama.
 export const GANGUE = [
-  g('Vera Vulto', 'some no meio da multidão', '00002343044', 0, 0, '#4f8a6d', 'noite'), g('Armando Cilada', 'nunca entra pela porta', '11022201223', 2, 1, '#8a4f5e', 'alto', ele), g('Isadora Cofre', 'abre qualquer fechadura', '22303022114', 4, 3, '#4b6f9c', 'alto'),
-  g('Tito Meia-Noite', 'só trabalha no escuro', '33120044103', 3, 1, '#3f4663', 'noite', ele), g('Marina Maresia', 'foge pelo mar', '02131030431', 5, 0, '#2f8c9c', 'agua'), g('Caio Fumaça', 'desaparece em segundos', '10213021302', 1, 1, '#a0567a', 'recado', ele),
-  g('Dolores Disfarce', 'já usou trezentas perucas', '31311012140', 1, 3, '#7a5aa0', 'recado'), g('Zeca Atalho', 'conhece todos os becos', '23232030222', 2, 1, '#c07a3c', 'agua', ele), g('Lola Labirinto', 'deixa pistas falsas', '12030313331', 4, 2, '#b0484f', 'agua'),
-  g('Barão do Bigode', 'rouba com muita educação', '03322104010', 0, 1, '#38506b', 'recado', { ...ele, chapeu: 'bigode' }), g('Nina Neblina', 'age em dias nublados', '21110141444', 5, 2, '#5b7f8c', 'noite'), g('Otto Eco', 'imita qualquer voz', '30200233220', 3, 1, '#6b8a4a', 'alto', ele),
-  g('Madame Miragem', 'a chefe: quase ninguém a viu de verdade', '32013122044', 2, 3, '#4b3b78', 'recado', { capa: true, num: 1 }),
-  g('Bóris Blefe', 'aposta até a própria sombra', '01101004212', 0, 1, '#7a2f3c', 'recado', { ...ele, num: 4, chapeu: 'cartola' }), g('Florindo Falsário', 'troca o original e deixa um erro', '11022214031', 4, 1, '#4f7f9c', 'alto', { ...ele, num: 3, chapeu: 'monoculo' }),
-  g('Dona Ninguém', 'apaga o próprio rastro', '20001140123', 5, 2, '#5d5f6e', 'noite', { num: 2, chapeu: 'veu' }), g('Silvano Avesso', 'faz tudo ao contrário', '23111323400', 3, 1, '#2c4f4a', 'agua', { ...ele, num: 0, chapeu: 'avesso' }),
-  g('Pipa Ventania', 'foge no primeiro vento', '31231131330', 4, 0, '#d98a3c', 'alto'), g('Juca Jacaré', 'sorri demais para ser honesto', '03010230413', 1, 1, '#3f7f4f', 'agua', { ...ele, chapeu: 'palha' }), g('Sílvia Silêncio', 'nunca disse uma palavra', '02111242021', 3, 3, '#6f7f9c', 'noite'),
-  g('Heitor Holofote', 'rouba, mas posa para a foto', '20221304312', 2, 1, '#c9a02c', 'recado', ele), g('Dora Dobradiça', 'cabe em qualquer mala', '01233310203', 0, 2, '#b0567a', 'alto'), g('Ravi Relâmpago', 'quando você viu, já foi', '22303223322', 5, 1, '#c8503f', 'agua', { ...ele, chapeu: 'gorro' }),
-  g('Olga Ostra', 'só coleciona pérolas dos outros', '12330332441', 2, 3, '#4f8c8a', 'agua', { chapeu: 'flor' }), g('Fausto Fiado', 'promete pagar depois', '30102301104', 4, 1, '#7f5f3c', 'recado', { ...ele, chapeu: 'boina' }), g('Kiki Quimera', 'conta uma vida diferente por dia', '03030011033', 0, 0, '#8f4fa0', 'noite'),
-  g('Nestor Nó', 'não há corda que o prenda', '13103121402', 1, 1, '#5f6f3c', 'alto', ele),
-  g('Tereza Tramoia', 'tem plano B, C e D', '41545421234', 1, 0, '#5a7a4c', 'recado'), g('Gaspar Gatuno', 'pisa leve e come pesado', '55444540244', 5, 1, '#4a5a86', 'noite', ele), g('Pérola Falsete', 'canta para distrair o guarda', '64355012340', 4, 2, '#b8467a', 'alto'),
-  g('Edgar Engodo', 'já vendeu a mesma ponte três vezes', '54051104113', 0, 1, '#8a6a2c', 'recado', ele), g('Zuleica Ziguezague', 'nunca foge em linha reta', '42404333001', 2, 2, '#3f8a7a', 'alto'), g('Bira Bagunça', 'esquece metade do que rouba', '60533523332', 3, 1, '#c8643c', 'agua', ele),
-  g('Úrsula Último-Trem', 'embarca sempre no último segundo', '45222442122', 5, 3, '#6a4f8f', 'noite'), g('Tonho Trambique', 'dá o troco errado de propósito', '50315230420', 2, 1, '#4f7a8a', 'agua', ele),
+  g('Vera Vulto', 'some no meio da multidão', '0000234304401441', 0, 0, '#4f8a6d', 'noite'), g('Armando Cilada', 'nunca entra pela porta', '1102220122301341', 2, 1, '#8a4f5e', 'alto', ele), g('Isadora Cofre', 'abre qualquer fechadura', '2230302211400124', 4, 3, '#4b6f9c', 'alto'),
+  g('Tito Meia-Noite', 'só trabalha no escuro', '3312004410303224', 3, 1, '#3f4663', 'noite', ele), g('Marina Maresia', 'foge pelo mar', '0213103043103332', 5, 0, '#2f8c9c', 'agua'), g('Caio Fumaça', 'desaparece em segundos', '1021302130222200', 1, 1, '#a0567a', 'recado', ele),
+  g('Dolores Disfarce', 'já usou trezentas perucas', '3131101214000012', 1, 3, '#7a5aa0', 'recado'), g('Zeca Atalho', 'conhece todos os becos', '2323203022224230', 2, 1, '#c07a3c', 'agua', ele), g('Lola Labirinto', 'deixa pistas falsas', '1203031333104303', 4, 2, '#b0484f', 'agua'),
+  g('Barão do Bigode', 'rouba com muita educação', '0332210401004000', 0, 1, '#38506b', 'recado', { ...ele, chapeu: 'bigode' }), g('Nina Neblina', 'age em dias nublados', '2111014144401012', 5, 2, '#5b7f8c', 'noite'), g('Otto Eco', 'imita qualquer voz', '3020023322003413', 3, 1, '#6b8a4a', 'alto', ele),
+  g('Madame Miragem', 'a chefe: quase ninguém a viu de verdade', '3201312204400440', 2, 3, '#4b3b78', 'recado', { capa: true, num: 1 }),
+  g('Bóris Blefe', 'aposta até a própria sombra', '0110100421202122', 0, 1, '#7a2f3c', 'recado', { ...ele, num: 4, chapeu: 'cartola' }), g('Florindo Falsário', 'troca o original e deixa um erro', '1102221403103410', 4, 1, '#4f7f9c', 'alto', { ...ele, num: 3, chapeu: 'monoculo' }),
+  g('Dona Ninguém', 'apaga o próprio rastro', '2000114012300143', 5, 2, '#5d5f6e', 'noite', { num: 2, chapeu: 'veu' }), g('Silvano Avesso', 'faz tudo ao contrário', '2311132340014223', 3, 1, '#2c4f4a', 'agua', { ...ele, num: 0, chapeu: 'avesso' }),
+  g('Pipa Ventania', 'foge no primeiro vento', '3123113133001104', 4, 0, '#d98a3c', 'alto'), g('Juca Jacaré', 'sorri demais para ser honesto', '0301023041302234', 1, 1, '#3f7f4f', 'agua', { ...ele, chapeu: 'palha' }), g('Sílvia Silêncio', 'nunca disse uma palavra', '0211124202100131', 3, 3, '#6f7f9c', 'noite'),
+  g('Heitor Holofote', 'rouba, mas posa para a foto', '2022130431224423', 2, 1, '#c9a02c', 'recado', ele), g('Dora Dobradiça', 'cabe em qualquer mala', '0123331020303334', 0, 2, '#b0567a', 'alto'), g('Ravi Relâmpago', 'quando você viu, já foi', '2230322332222341', 5, 1, '#c8503f', 'agua', { ...ele, chapeu: 'gorro' }),
+  g('Olga Ostra', 'só coleciona pérolas dos outros', '1233033244103014', 2, 3, '#4f8c8a', 'agua', { chapeu: 'flor' }), g('Fausto Fiado', 'promete pagar depois', '3010230110414101', 4, 1, '#7f5f3c', 'recado', { ...ele, chapeu: 'boina' }), g('Kiki Quimera', 'conta uma vida diferente por dia', '0303001103300010', 0, 0, '#8f4fa0', 'noite'),
+  g('Nestor Nó', 'não há corda que o prenda', '1310312140201432', 1, 1, '#5f6f3c', 'alto', ele),
+  g('Tereza Tramoia', 'tem plano B, C e D', '4154542123401203', 1, 0, '#5a7a4c', 'recado'), g('Gaspar Gatuno', 'pisa leve e come pesado', '5544454024400404', 5, 1, '#4a5a86', 'noite', ele), g('Pérola Falsete', 'canta para distrair o guarda', '6435501234022031', 4, 2, '#b8467a', 'alto'),
+  g('Edgar Engodo', 'já vendeu a mesma ponte três vezes', '5405110411312011', 0, 1, '#8a6a2c', 'recado', ele), g('Zuleica Ziguezague', 'nunca foge em linha reta', '4240433300114223', 2, 2, '#3f8a7a', 'alto'), g('Bira Bagunça', 'esquece metade do que rouba', '6053352333210340', 3, 1, '#c8643c', 'agua', ele),
+  g('Úrsula Último-Trem', 'embarca sempre no último segundo', '4522244212212302', 5, 3, '#6a4f8f', 'noite'), g('Tonho Trambique', 'dá o troco errado de propósito', '5031523042014432', 2, 1, '#4f7a8a', 'agua', ele),
+  // daqui para baixo, quem entrou no fim de dez/2026: primeiro a turma da Miragem, depois a do Avesso
+  g('Celeste Cartola', 'tira qualquer coisa do chapéu', '5677665565603012', 3, 0, '#7a3f8f', 'recado', { chapeu: 'cartola' }),
+  g('Plínio Pincel', 'pinta uma saída na parede e sai por ela', '4776775665601340', 0, 1, '#4f7f5a', 'alto', { ...ele, chapeu: 'boina' }),
+  g('Marquesa de Fumo', 'some no meio da própria frase', '6666744555500214', 2, 3, '#6a3f5c', 'noite', { chapeu: 'pluma' }),
+  g('Lino Legenda', 'explica o roubo em três línguas', '5475455555502121', 5, 1, '#3f6f8a', 'recado', ele),
+  g('Rosa dos Ventos', 'sempre sabe para que lado fugir', '4574665655504233', 1, 2, '#c06a3c', 'agua', { chapeu: 'lenco' }),
+  g('Ulisses Vitrine', 'só leva o que está em exposição', '6647575651603120', 4, 1, '#2f5f7f', 'noite', { ...ele, chapeu: 'monoculo' }),
+  g('Iolanda Inventário', 'anota tudo o que leva e deixa recibo', '4755641565602223', 0, 3, '#8a6a3c', 'recado'),
+  g('Crispim Cortina', 'aparece e desaparece em três atos', '5767765551501303', 3, 1, '#a03048', 'alto', { ...ele, chapeu: 'fedora' }),
+  g('Rita Revés', 'desfaz tudo o que os outros fazem', '6744750665510444', 2, 2, '#3f7f8a', 'agua'),
+  g('Ulpiano Contramão', 'só anda no sentido contrário', '6456671652614011', 5, 1, '#5a5f3c', 'alto', ele),
+  g('Dina Desmancha', 'desmonta relógio, cofre e festa', '2766560565111142', 4, 0, '#b0683c', 'noite', { chapeu: 'lenco' }),
+  g('Omar Ramo', 'o nome se lê igual de trás para a frente', '3445665464511023', 1, 1, '#3c5f4a', 'recado', { ...ele, chapeu: 'fedora' }),
+  g('Luzia Apaga-Luz', 'apaga a luz e ainda leva a lâmpada', '4557472625513134', 3, 2, '#4a4066', 'noite'),
+  g('Barnabé Borracha', 'apaga até a própria assinatura', '6674770444611231', 0, 1, '#7f4f5f', 'agua', ele),
+  g('Cida Contrária', 'diz não até para o sim', '5665645650612314', 5, 3, '#8f7a2c', 'recado', { chapeu: 'laco' }),
+  g('Otávio Oitavo', 'era o sétimo, mas inverteu a fila', '1676575313514000', 2, 1, '#4f5a8a', 'alto', { ...ele, chapeu: 'palha' }),
+  g('Pascoal Pacato', 'o fugitivo mais calmo do mundo', '2554775552523440', 4, 1, '#6f8a5f', 'agua', { ...ele }),
 ];
 // jeito de fugir: aparece uma vez por caso, na segunda cidade, e vale como pista
 export const MANIAS = { noite: 'age no escuro', agua: 'foge pela água', alto: 'foge pelo alto', recado: 'deixa recados' };
@@ -68,7 +87,7 @@ const SO_EM = { 5: ['mar', 'floresta'], 26: ['mar'], 27: ['mar'], 28: ['serra', 
 // dentro do Brasil, moeda, língua e bandeira do país não separam uma cidade da outra
 const TIPO_BR = ['apelido', 'apelido', 'comida', 'marco', 'bandEst', 'geo', 'marco', 'comida', 'geo', 'festa', 'esporte', 'giria', 'famoso', 'comida', 'comida', 'apelido', 'famoso', 'giria', 'bandEst', 'marco', null, null, 'famoso', 'esporte', 'giria', 'festa', 'geo', 'esporte', 'marco', null, 'geo'];
 export const tipoDe = (k, dentro) => (dentro ? TIPO_BR[k] : LUGARES[k][3]);
-const fatosDe = (dentro) => (dentro ? ['comida', 'bandEst', 'apelido', 'festa', 'brio', 'brio', 'brio'] : ['moeda', 'lingua', 'comida', 'bandeira', 'brio', 'brio', 'brio', 'brio']);
+const fatosDe = (dentro, hist) => (hist ? [...fatosDe(dentro), 'hist', 'hist', 'hist'] : dentro ? ['comida', 'bandEst', 'apelido', 'festa', 'brio', 'brio', 'brio'] : ['moeda', 'lingua', 'comida', 'bandeira', 'brio', 'brio', 'brio', 'brio']);
 
 // Cada testemunha repara em duas ou três coisas, conforme o lugar em que trabalha. Vale para qualquer cidade,
 // certa ou errada, e não depende de quem mente. Juntas, reparam em tudo o que há na ficha
@@ -156,8 +175,8 @@ export function gerar(cfg, R) { cansados = cfg.rec?.lug.length ? new Set(cfg.rec
 function gerarFuga(cfg, R) {
   const reg = Object.fromEntries((cfg.reg || []).map((k) => [k, true])), n = cfg.passos, c = { obj: cfg.obj, reg, voos: {}, lug: {}, gente: {}, sosia: {}, ...(cfg.vario && { vario: true }) };
   const cidades = cidadesDe(cfg.regiao), outra = regraDe(cfg.regiao), dentro = !!REGIOES[cfg.regiao || 'mundo'].dentro, comFato = reg.mentira || reg.blefe || reg.avesso, inicio = cfg.de && cidades.find((x) => x.id === cfg.de);
-  c.at = cfg.at || AT.filter(((l) => (k) => k === 'cabelo' || l.includes(k))(R.mistura(AT.slice(1)).slice(0, 4))); // a cor do cabelo e mais quatro, sorteados a cada caso
-  c.elenco = cfg.elenco || (cfg.culpado === undefined || cfg.obj !== 'prender' ? R.mistura(seq(GANGUE.length)).slice(0, 14) : [cfg.culpado, ...R.mistura(seq(GANGUE.length).filter((i) => i !== cfg.culpado && GANGUE[i].num === undefined)).slice(0, 13)]).sort((a, b) => a - b); if (cfg.rival) c.quemRival = cfg.rival; if (cfg.voz) c.voz = cfg.voz;
+  c.at = cfg.at || AT.filter(((l) => (k) => k === 'cabelo' || l.includes(k))(R.mistura((cfg.semTracos ? AT11 : AT).slice(1).filter((k) => k !== 'bando' || (cfg.temp ?? (cfg.nivel ?? 0) * 3) > 2)).slice(0, 4))); // a cor do cabelo e mais quatro, sorteados a cada caso
+  const quemHa = seq(cfg.semNovatos ? VELHOS : GANGUE.length); c.elenco = cfg.elenco?.filter((i) => quemHa.includes(i)) || (cfg.culpado === undefined || cfg.obj !== 'prender' ? R.mistura(quemHa).slice(0, 14) : [cfg.culpado, ...R.mistura(quemHa.filter((i) => i !== cfg.culpado && GANGUE[i].num === undefined)).slice(0, 13)]).sort((a, b) => a - b); if (cfg.rival) c.quemRival = cfg.rival; if (cfg.voz) c.voz = cfg.voz;
   const menos = cfg.domina?.length ? new Set(cfg.domina) : null, vezes = (x) => cfg.visitas?.[x.id] || 0, menosVista = (op) => { const a = R.um(op), b = R.um(op); return vezes(a) <= vezes(b) ? a : b; }; // cidades menos visitadas saem mais
   // caminho
   let rota;
@@ -227,7 +246,7 @@ function gerarFuga(cfg, R) {
     if (reg.omite && !cfg.semPergunta && !garfo.has(i) && R.n() < 0.7) { const q = R.um(seq(Q).filter((k) => !gente[k].mente)); gente[q].omite = true; }
     if (comCifra.has(i)) { const q = R.um(seq(Q).filter((k) => !gente[k].mente)); gente[q].cif = cifra(R, vai.nome, cfg); }
     // cada testemunha solta um fato sobre a cidade. Quem erra é o mentiroso; com o Avesso, é o contrário
-    if (comFato) { const usados = new Set(); gente.forEach((w) => { let d; do d = R.um(fatosDe(dentro)); while (usados.has(d) || (d === 'brio' && !x.brio)); usados.add(d); const erra = reg.avesso ? !w.mente && !garfo.has(i) : w.mente; let q = R.ate(12); if (cfg.rec) { const k = `a.${d}`; c.nf = { ...c.nf, [k]: (c.nf?.[k] || 0) + 1 }; q = (cfg.rec.giro[k] || 0) + c.nf[k]; } w.fato = !erra ? FATO[d](x, q) : d === 'brio' ? x.brio[1] : FATO[d](R.um(cidades.filter((y) => y[d] && y[d] !== x[d])), q); }); }
+    if (comFato) { const usados = new Set(); gente.forEach((w) => { let d; do d = R.um(fatosDe(dentro, cfg.historia)); while (usados.has(d) || ((d === 'brio' || d === 'hist') && !x[d])); usados.add(d); const erra = reg.avesso ? !w.mente && !garfo.has(i) : w.mente; let q = R.ate(12); if (cfg.rec) { const k = `a.${d}`; c.nf = { ...c.nf, [k]: (c.nf?.[k] || 0) + 1 }; q = (cfg.rec.giro[k] || 0) + c.nf[k]; } w.fato = !erra ? FATO[d](x, q) : d === 'brio' ? x.brio[1] : FATO[d](R.um(cidades.filter((y) => y[d] && y[d] !== x[d])), q); }); }
     if (reg.cena && pistas[i] && R.n() < 0.85) { const l = R.mistura(DOLUGAR).slice(0, 3), e = R.um(ESTRANHO.filter((k) => k !== 'pinguim' || (x.fundo !== 'gelo' && x.id !== 'cabo'))); (c.olho ||= {})[x.id] = { l: R.mistura([...l, e]), p: pistas[i] }; }
     if ((reg.anonimo || reg.armadilha) && (garfo.has(i) || R.n() < 0.75)) (c.anon ||= {})[x.id] = [...semAcento(reg.armadilha ? R.um(falsos.map((y) => LUGAR[y].nome)) : vai.nome)].reverse().join('');
     c.gente[x.id] = gente;

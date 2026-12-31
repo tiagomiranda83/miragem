@@ -2,13 +2,14 @@
 // multidão, revistar um quarto, seguir passos pelo mapa, reconhecer uma mala, escolher a ligação certa, ler o painel de
 // partidas, comparar duas fotos. Cada cena tem **uma resposta só, com tudo na tela**, e quem erra três vezes recebe ajuda:
 // ninguém fica preso. Quem preferir pode ouvir as pessoas da cidade, como sempre. Chega depois da abertura.
-import { retrato } from '../cenario.js?v=8cf6cb71';
-import { MODO, transporte } from './mundo.js?v=8cf6cb71';
-import { LUGAR, TODAS, noLugar } from './imaginario.js?v=8cf6cb71';
-import { ESCALA, GANGUE, LUGARES, MAIS, PECA, assuntos, tipoDe } from './caso.js?v=8cf6cb71';
-import { DOLUGAR, OBJETOS } from './objetos.js?v=8cf6cb71';
-import { casa } from './arte.js?v=8cf6cb71';
-import { sal } from './falas.js?v=8cf6cb71';
+import { retrato } from '../cenario.js?v=f1f16f51';
+import { MODO, transporte } from './mundo.js?v=f1f16f51';
+import { LUGAR, TODAS, noLugar } from './imaginario.js?v=f1f16f51';
+import { ESCALA, GANGUE, LUGARES, MAIS, PECA, assuntos, tipoDe } from './caso.js?v=f1f16f51';
+import { DOLUGAR, OBJETOS } from './objetos.js?v=f1f16f51';
+import { casa } from './arte.js?v=f1f16f51';
+import { sal } from './falas.js?v=f1f16f51';
+import { DIZ as VE, FAZENDO, VINHETAS, cenaPraca, codigo, distraido, dizAlguem, dizVin, lupa, monta as montaPraca } from './praca.js?v=f1f16f51';
 
 const jm = (m) => JSON.stringify(m).replace(/"/g, '&quot;'), um = (l, n) => l[n % l.length], seq = (n) => [...Array(n).keys()], maiu = (s) => s[0].toUpperCase() + s.slice(1);
 const B = (x, y, w, h, c, q = 0, e = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${c}" ${e}/>`, D = (d, c, e = '') => `<path d="${d}" fill="${c}" ${e}/>`, T = (d, c, w = 2) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, O = (x, y, q, c, e = '') => `<circle cx="${x}" cy="${y}" r="${q}" fill="${c}" ${e}/>`, E = '#2b2338';
@@ -126,7 +127,29 @@ export const CENAS = {
     const ord = (l) => [...l].sort((x, y) => VAGA[x[1]][1] - VAGA[y[1]][1]); return { a: ord(a), b: ord(b), certa: ks[some], muda: X.nivel >= 3 }; },
     dicas: (d) => (d.muda ? ['Cuidado: uma coisa só mudou de lugar.'] : []), corpo: (d, S, { joga }) => `<div class="fotosC"><figure>${FOTO(d.a, d, S, joga, 0)}<figcaption>Antes</figcaption></figure><figure>${FOTO(d.b, d, S, joga, 1)}<figcaption>Depois</figcaption></figure></div>`,
     erro: ['Essa continua lá. Olhe de novo a segunda foto.', 'Não sumiu, só está discreta.', 'Você piscou. Ela não saiu do lugar.', 'Essa não. Compare um canto de cada vez.'], fim: (d) => [`Quem fugiu levou ${OBJETOS[d.certa][0]}. Discreto não foi: três pessoas viram.`, `Sumiu ${OBJETOS[d.certa][0]}. O dono correu atrás e ouviu a conversa toda.`, `Era ${OBJETOS[d.certa][0]}. O rastro foi fácil de seguir depois disso.`] },
+  // ---------- praça cheia: três coisas para achar, e cada uma devolve um pedaço do bilhete ----------
+  praca: { sinal: '🔎', nome: 'Praça cheia', pede: () => 'Ache quem está com os três pedaços do bilhete e leia o próximo destino.', faz: (R, X) => {
+    const certa = R.mistura(VINHETAS).slice(0, 3), vagas = montaPraca(R, { cid: LUGAR[X.cid], alvos: certa, n: X.nivel < 2 ? 7 : X.nivel < 6 ? 10 : 13, cheia: X.nivel < 2 ? 0.42 : X.nivel < 5 ? 0.6 : 0.8 }), nome = LUGAR[X.vai].nome; if (!vagas) return null;
+    const ls = R.mistura([...nome].map((c, i) => (/[\s-]/.test(c) ? -1 : i)).filter((i) => i >= 0)), grupo = {}; ls.forEach((i, j) => { grupo[i] = j % 3; }); return { vagas, certa, nome, grupo, enigma: X.nivel >= 2, qr: [R.ate(2), R.ate(2), R.ate(2)] }; },
+    mostra: (d, S) => ({ nome: undefined, grupo: undefined, qr: undefined, rs: d.certa.map((k, i) => (d.enigma ? dizVin(k).r[d.qr[i]] : `${maiu(dizVin(k).n)}.`)), letras: [...d.nome].map((c, i) => (d.grupo[i] === undefined ? c : S?.quais?.includes(d.grupo[i]) ? c : null)), luz: S?.luz == null ? null : d.vagas.findIndex((v) => v[3] === d.certa[S.luz]) }), passo: true, livre: true, leva: true, dicas: () => [],
+    corpo: (d, S, o) => `<ol class="faltaP">${d.rs.map((r, i) => `<li class="${S.quais.includes(i) ? 'jaP' : ''}">${S.quais.includes(i) ? '✅' : `<b>${i + 1}</b>`}<span>${r}</span></li>`).join('')}</ol>${PALCO_P(d, S, o, (v, i) => (v[0] === 'v' ? { m: v[3], nome: dizVin(v[3]).n } : { a: i, nome: 'Uma pessoa' }))}`,
+    erro: [], fim: ['Três pedaços, um bilhete inteiro.', 'Você juntou os pedaços em cima de um banco. O vento quase levou tudo.', 'O último pedaço estava grudado num chiclete. Valeu a pena.', 'Metade da praça ajudou a procurar. A outra metade aplaudiu.'] },
+  flagra: { sinal: '📷', nome: 'Distraiu, dançou', pede: () => 'Quem foge parou para aproveitar a praça. Ache e fotografe!', faz: (R, X) => {
+    const q = X.nivel < 3 ? 3 : 4, D = distraido(R, q, X.nivel < 2 ? 44 : X.nivel < 5 ? 62 : 80); if (!D) return null; const vagas = montaPraca(R, { cid: LUGAR[X.cid], n: 5, gente: D.gente.map(codigo) }); if (!vagas) return null; const foto = codigo(D.alvo);
+    return { vagas, certa: vagas.findIndex((v) => v[3] === foto), foto, ds: D.ks.map((k) => (k === 'leva' && X.nivel >= 4 ? VE.enigma(D.alvo, R.ate(2)) : um(VE[k], R.ate(3))(D.alvo))) }; }, mostra: () => ({ foto: undefined }),
+    dicas: (d) => d.ds, corpo: (d, S, o) => PALCO_P(d, S, o, (v, i) => (v[0] === 'v' ? null : S.nao.includes(i) ? null : { a: i, nome: 'Uma pessoa' }), true),
+    erro: (r) => dizAlguem(+r || 0), fim: (d) => { const f = FAZENDO[+(d.clic || '0000001')[6]]; return [`Clique! A pessoa estava ${f} e nem viu você. Quando chegou perto, só restava um bilhete no chão.`, `Clique! Lá estava, ${f}. Correu tanto que deixou cair a passagem.`, `Clique! Quem é que foge ${f}? Pelo jeito, essa pessoa. A pressa espalhou papéis.`]; } },
 };
+// são quase três mil traços: se a praça já está na tela e nada nela mudou, vai só o lugar dela (veja monta.js)
+const jaTem = (k) => { const s = globalThis.document?.querySelector?.('.pracaS'); return !!s?.firstChild && s.dataset.fixo === k; };
+// a multidão com rolagem e lupa. `em` diz o que acontece ao tocar em cada um
+function PALCO_P(d, S, { joga, h, cid, L = {} }, em, fotografa) {
+  if (L.falaP !== S.fala) { L.falaP = S.fala; delete L.quemP; delete L.calaP; }
+  const eu = L.quemP !== undefined && L.quemC === cid && !S.nao.includes(L.quemP) ? L.quemP : null, falou = !fotografa && eu == null && S.fala && L.calaP !== S.fala ? d.vagas.find((v) => v[3] === S.fala) : null, v = falou || (eu == null ? null : d.vagas[eu]);
+  const marca = (x, i) => `${S.achou.includes(x[3]) ? 'achouP' : ''} ${S.nao.includes(i) ? 'naoP' : ''} ${d.luz === i ? 'luzP' : ''}`.trim(), toque = (x, i) => { const t = joga && !S.achou.includes(x[3]) ? em(x, i) : null; return !t ? '' : `role="button" tabindex="0" aria-label="${t.nome}" data-k="pp${i}" ${t.m ? `data-m="${jm({ cena: t.m })}"` : `data-a="quemP" data-x="${i}"`}`; };
+  const chave = [cid, d.k, h, joga ? 1 : 0, S.achou.join('.'), S.nao.join('.'), d.luz ?? ''].join('|');
+  return `<div class="palcoP ${L.pertoP ? 'pertoP' : ''}"><div class="rolaP" data-rola="${cid}" tabindex="-1">${jaTem(chave) ? `<svg class="pracaS" data-fixo="${chave}"></svg>` : cenaPraca(d.vagas, LUGAR[cid], h, { toque, marca, chave })}</div>${eu == null ? '' : `<style>.pracaS [data-k="pp${eu}"] .alvoP { fill: rgba(255, 246, 200, .55); stroke: #d9402f; stroke-width: 3; }</style>`}${d.letras ? `<p class="letrasP" aria-label="O bilhete, por enquanto">${d.letras.map((c) => (c === ' ' ? '<i></i>' : `<u class="${c ? 'temL' : ''}">${c || '?'}</u>`)).join('')}</p>` : ''}<button class="zoomP" data-a="zoomP" data-k="zoomP" aria-label="${L.pertoP ? 'Afastar' : 'Aproximar'}" aria-pressed="${!!L.pertoP}">${L.pertoP ? '−' : '+'}</button>${v ? `<div class="bolhaP" data-novo="bo${falou ? S.fala : eu}">${lupa(v)}<p>${falou ? dizVin(v[3]).z : fotografa ? 'É quem você procura?' : dizAlguem(eu)}</p>${fotografa && joga ? `<button class="bt" data-k="cliqueP" data-m="${jm({ cena: eu })}">📷 Fotografar</button>` : ''}<button class="fechaP" data-a="quemP" data-x="-1" aria-label="Fechar">×</button></div>` : ''}</div>`;
+}
 export const TIPOS_C = Object.keys(CENAS);
 
 // ---------- sorteio ----------
@@ -146,18 +169,27 @@ export function semeia(c, R, aj, nivel, { cidades, recentes = [], tesouro }) {
   if (Object.keys(out).length) { c.cena = out; for (const x in out) if (c.desa?.[x]) delete c.desa[x]; }
 }
 // o que a tela recebe: nunca a resposta, nem o que ela rende
-export function mostra(d, S) { const { certa, d: _d, p: _p, q: _q, qs, ...v } = d; return { ...v, ...(CENAS[d.k].mostra ? (({ rs }) => ({ rs }))(CENAS[d.k].mostra({ ...d, q: qs })) : {}), S: { nao: S?.nao || [], achou: S?.achou || [], quais: S?.quais || [], fala: S?.fala ?? null }, ok: !!S?.ok }; }
+export function mostra(d, S) { const { certa, d: _d, p: _p, q: _q, qs, ...v } = d, x = CENAS[d.k].mostra ? { ...CENAS[d.k].mostra({ ...d, q: qs }, S) } : {}; delete x.certa; delete x.q; return { ...v, ...x, S: { nao: S?.nao || [], achou: S?.achou || [], quais: S?.quais || [], fala: S?.fala ?? null }, ok: !!S?.ok }; }
 // uma tentativa: 'certo', 'meio' (achou uma de duas) ou 'erro'
 export function tenta(d, S, r) {
   if (d.k === 'quarto') { if (!COISAS[r] || S.nao.includes(r) || S.achou.includes(r)) return null; const i = d.certa.indexOf(r); if (i < 0) return 'erro'; S.achou.push(r); (S.quais ||= []).push(i); return S.achou.length > 1 ? 'certo' : 'meio'; }
-  if (S.nao.includes(r) || (d.k === 'fotos' ? !d.a.some(([k]) => k === r) : !Number.isInteger(r) || r < 0 || r >= (d.k === 'ruas' ? d.pontos : d.op).length || (d.k === 'ruas' && r === 0))) return null;
+  if (d.k === 'praca') {
+    if (r === 'dica') { if (S.luz != null) return null; S.luz = [0, 1, 2].find((i) => !(S.quais || []).includes(i)); return 'dica'; }
+    if (S.achou.includes(r) || !d.vagas.some((v) => v[0] === 'v' && v[3] === r)) return null; const i = d.certa.indexOf(r); if (i < 0) { S.fala = r; return 'nada'; } S.fala = null; S.achou.push(r); (S.quais ||= []).push(i); if (S.luz === i) S.luz = null; return S.achou.length > 2 ? 'certo' : 'meio';
+  }
+  if (d.k === 'flagra' && d.vagas[r]?.[0] !== 'p') return null;
+  if (S.nao.includes(r) || (d.k === 'fotos' ? !d.a.some(([k]) => k === r) : !Number.isInteger(r) || r < 0 || r >= (d.k === 'ruas' ? d.pontos : d.vagas || d.op).length || (d.k === 'ruas' && r === 0))) return null;
   return r === d.certa ? 'certo' : 'erro';
 }
+// quantas horas custa: no que é só olhar em volta, nada; o preço da conversa vem no fim
+export const horasC = (k, x, conversa) => (x === 'nada' || (x === 'meio' && CENAS[k].livre) ? 0 : x === 'certo' && (!CENAS[k].passo || CENAS[k].livre) ? conversa : MAIS);
 export const porPasso = (k) => !!CENAS[k].passo, leva = (k) => !!CENAS[k].leva, LIMITE = 3;
 const textoErro = (d, S) => { const r = S.nao.at(-1), e = CENAS[d.k].erro; return r === undefined ? '' : typeof e === 'function' ? e(r) : um(e, S.nao.length + sal(d.k, String(d.op?.length || 0))); };
-export const desfecho = (n) => { const f = CENAS[n.cena].fim; return um(typeof f === 'function' ? f({ certa: n.que }) : f, n.i || 0); };
+export const desfecho = (n) => { const f = CENAS[n.cena].fim; return um(typeof f === 'function' ? f({ certa: n.que, clic: n.clic }) : f, n.i || 0); };
 export const sinalC = (k) => CENAS[k].sinal, nomeC = (k) => CENAS[k].nome;
-export function pagina(d, { joga, h, semPrazo, custa }) {
+export function pagina(d, { joga, h, semPrazo, custa, cid, L }) {
   const C = CENAS[d.k], S = d.S, dicas = C.dicas(d, S), resta = LIMITE - S.nao.length;
-  return `<div class="atoC c-${d.k}" data-novo="cena${d.k}"><header><i>${C.sinal}</i><p><b>${C.nome}</b>${C.pede(d)}</p></header>${dicas.length ? `<ul class="dicasC">${dicas.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}${C.corpo(d, S, { joga, h })}${S.nao.length ? `<p class="erroC" data-novo="er${S.nao.length}">${textoErro(d, S)}${resta === 1 ? ' <b>Se errar de novo, alguém da equipe ajuda.</b>' : ''}</p>` : ''}<p class="saiC"><small>${semPrazo ? 'Sem pressa: não há relógio.' : C.passo ? `Cada olhada leva ${MAIS} hora.` : `${custa} horas. Errou, mais ${MAIS}.`}</small><button class="discreto" data-a="semcena" data-k="semcena">Prefiro ouvir as pessoas</button></p></div>`;
+  return `<div class="atoC c-${d.k}" data-novo="cena${d.k}"><header><i>${C.sinal}</i><p><b>${C.nome}</b>${C.pede(d)}</p></header>${dicas.length ? `<ul class="dicasC">${dicas.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}${C.corpo(d, S, { joga, h, cid, L })}${S.nao.length ? `<p class="erroC" data-novo="er${S.nao.length}">${textoErro(d, S)}${resta === 1 ? ' <b>Se errar de novo, alguém da equipe ajuda.</b>' : ''}</p>` : ''}<p class="saiC"><small>${semPrazo ? 'Sem pressa: não há relógio.' : C.livre ? `Procurar é de graça. No fim, ${custa} horas.` : C.passo ? `Cada olhada leva ${MAIS} hora.` : `${custa} horas. Errou, mais ${MAIS}.`}</small>${C.livre && joga && d.luz == null ? `<button class="discreto" data-k="dicaP" data-m="${jm({ cena: 'dica' })}">Uma luz${semPrazo ? '' : ` (${MAIS} hora)`}</button>` : ''}<button class="discreto" data-a="semcena" data-k="semcena">Prefiro ouvir as pessoas</button></p></div>`;
 }
+export { polaroide } from './praca.js?v=f1f16f51';
+export const fazendo = (cod) => FAZENDO[+cod[6]] || 'de passagem';

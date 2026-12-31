@@ -1,12 +1,12 @@
 // Desafios curtos no meio do caso: sempre opcionais, com uma resposta só, e tudo o que é preciso
 // para acertar está na tela ou no Almanaque. Dois tipos de prêmio: `rumo` mostra a próxima cidade,
 // `horas` dá mais prazo. Errar custa 1 hora, e não dá para tentar de novo.
-import { LUGAR, noLugar } from './imaginario.js?v=8cf6cb71';
-import { transporte } from './mundo.js?v=8cf6cb71';
-import { FATO } from './falas.js?v=8cf6cb71';
-import { ESTILOS } from '../trilha.js?v=8cf6cb71';
-import { retrato, sombra } from '../cenario.js?v=8cf6cb71';
-import { esc, jm } from '../util.js?v=8cf6cb71';
+import { LUGAR, noLugar } from './imaginario.js?v=f1f16f51';
+import { transporte } from './mundo.js?v=f1f16f51';
+import { FATO } from './falas.js?v=f1f16f51';
+import { ESTILOS } from '../trilha.js?v=f1f16f51';
+import { retrato, sombra } from '../cenario.js?v=f1f16f51';
+import { esc, jm } from '../util.js?v=f1f16f51';
 
 export const HORAS = 3;
 const TOCA = { flauta: 'flauta', marimba: 'marimba', violao: 'violão', nylon: 'violão de nylon', vibra: 'vibrafone', quena: 'quena, a flauta dos Andes', sanfona: 'sanfona', violino: 'violino', piano: 'piano', trompete: 'trompete', surdina: 'trompete com surdina', clarinete: 'clarinete', sax: 'saxofone', harpa: 'harpa', koto: 'koto, a harpa deitada do Japão', oud: 'alaúde', sitar: 'sitar', kalimba: 'kalimba', bambu: 'flauta de bambu', arcos: 'orquestra de cordas', aco: 'violão de cordas de aço', rhodes: 'piano elétrico', coro: 'coro de vozes', gaita: 'gaita de fole', didge: 'didgeridoo', guzheng: 'guzheng, a cítara chinesa', ranat: 'ranat, o xilofone tailandês', kora: 'kora, a harpa africana', ney: 'flauta de junco', caixinha: 'caixinha de música', sino: 'sinos', gamelao: 'gamelão', bandolim: 'bandolim', charango: 'charango', cravo: 'cravo', assobio: 'assobio', duduk: 'duduk, o oboé da Armênia' };
@@ -17,7 +17,7 @@ const MUDA = [['O museu fecha às 18h em ponto.', 'Saí do museu às 20h, como t
 const SOLTAS = ['O padeiro abriu às seis.', 'Havia um guarda-chuva esquecido no banco.', 'O sino tocou doze vezes.', 'Um gato dormia na janela.', 'A rua estava enfeitada.', 'Alguém deixou a torneira pingando.', 'O jornal chegou atrasado.', 'O relógio da praça anda dois minutos adiantado.'];
 const CENAS = [['o alarme tocou', 'o cachorro latiu', 'alguém gritou', 'o cofre se abriu'], ['a luz apagou', 'um copo caiu', 'a porta bateu', 'um carro partiu'], ['o sino tocou', 'a chuva começou', 'o guarda cochilou', 'a vitrine se quebrou'], ['o trem apitou', 'a mala sumiu', 'o fiscal chegou', 'o café acabou']];
 const PROVAS = [['um bilhete assinado, sem data', { escrita: 1, assinada: 1 }], ['um recibo com hora e carimbo, sem assinatura', { escrita: 1, hora: 1 }], ['uma declaração assinada, com dia e hora', { escrita: 1, hora: 1, assinada: 1 }], ['uma foto do relógio da praça', { hora: 1 }], ['o depoimento de um papagaio', {}], ['uma carta anônima', { escrita: 1 }], ['uma gravação com a hora falada', { hora: 1 }]];
-const EXIGE = { escrita: 'por escrito', hora: 'com a hora', assinada: 'assinada' };
+const EXIGE = { escrita: 'escrita', hora: 'com a hora', assinada: 'assinada' };
 const ROUPA = [['#4f8a6d', 'verde'], ['#8a4f5e', 'vinho'], ['#4b6f9c', 'azul'], ['#c07a3c', 'laranja'], ['#7a5aa0', 'roxa']], PENTE = ['cabelo comprido', 'cabelo curto', 'franja', 'coque'];
 const oculos = (p) => (p.jeito === 1 ? (p.pele + 1) % 3 === 1 : (p.pele + p.jeito) % 2 === 1);
 const diz = (p) => [`cabelo ${p.cabelo}`, PENTE[p.jeito], `roupa ${ROUPA.find(([c]) => c === p.roupa)[1]}`, oculos(p) ? 'usa óculos' : 'sem óculos'];
@@ -42,7 +42,7 @@ export const TIPOS = {
   alibi: { sinal: '🚆', nome: 'Álibi impossível', desde: 3, premio: 'horas', pede: 'Três álibis. Um não cabe no relógio. Qual é falso?', faz: (R, X) => { const l = []; for (const a of R.mistura(X.cidades).slice(0, 12)) for (const b of X.cidades) if (l.length < 3 && a !== b && !l.some((y) => y.a === a.id || y.b === b.id)) { const t = transporte(a.id, b.id); if (t.h >= 4 && t.h <= 14 && R.n() < 0.3) l.push({ a: a.id, b: b.id, h: t.h, modo: t.modo }); } if (l.length < 3) return null; const certa = R.ate(3); l.forEach((y, i) => { y.s = 6 + R.ate(4); y.c = y.s + (i === certa ? Math.max(1, y.h - 2 - R.ate(2)) : y.h + 1 + R.ate(3)); }); return { op: l, certa }; } },
   choque: { sinal: '💥', nome: 'Frases que não combinam', desde: 3, premio: 'horas', pede: 'A mesma pessoa disse quatro coisas. Marque as duas que não podem ser verdade juntas.', faz: (R) => { const par = R.um(MUDA), op = R.mistura([...par, ...R.mistura(SOLTAS).slice(0, 2)]); return { op, certa: par.map((x) => op.indexOf(x)).sort() }; } },
   aula: { sinal: '🎧', nome: 'Cacau pergunta', desde: 4, premio: 'horas', faz: (R, X) => { const c = R.um(X.cidades), ks = R.mistura(X.dentro ? ['comida', 'bandEst', 'apelido', 'festa'] : ['moeda', 'lingua', 'comida', 'bandeira']).slice(0, 3), y = R.um(X.cidades.filter((z) => z.id !== c.id && ks.every((k) => z[k] && z[k] !== c[k]))); if (!y || ks.some((k) => !c[k])) return null; const certa = R.ate(3); return { op: ks.map((k, i) => FATO[k](i === certa ? y : c, R.ate(6))), certa, aluna: true, pede: `“Chefe, estas três pessoas dizem que são ${noLugar.de(c)}. Uma não é. Como eu descubro?” Mostre a ela quem errou.` }; } },
-  prova: { sinal: '⚖️', nome: 'A prova que convence', desde: 5, so: (X) => LUGAR[X.cid].imag || X.temp >= 5, premio: 'horas', faz: (R) => { const quer = R.mistura(Object.keys(EXIGE)).slice(0, 2), ok = PROVAS.filter(([, a]) => quer.every((k) => a[k])), nao = PROVAS.filter(([, a]) => !quer.every((k) => a[k])); if (!ok.length) return null; const certa = R.um(ok), op = R.mistura([certa, ...R.mistura(nao).slice(0, 3)]); return { op: op.map(([t]) => t), certa: op.indexOf(certa), pede: `O juiz de plantão só aceita prova ${quer.map((k) => EXIGE[k]).join(' e ')}. Qual destas serve?` }; } },
+  prova: { sinal: '⚖️', nome: 'A prova que vale', desde: 5, so: (X) => LUGAR[X.cid].imag || X.temp >= 5, premio: 'horas', faz: (R) => { const quer = R.mistura(Object.keys(EXIGE)).slice(0, 2), ok = PROVAS.filter(([, a]) => quer.every((k) => a[k])), nao = PROVAS.filter(([, a]) => !quer.every((k) => a[k])); if (!ok.length) return null; const certa = R.um(ok), op = R.mistura([certa, ...R.mistura(nao).slice(0, 3)]); return { op: op.map(([t]) => t), certa: op.indexOf(certa), pede: `Para entrar no processo, a prova precisa ser ${quer.map((k) => EXIGE[k]).join(' e ')}. Qual destas serve?` }; } },
 };
 const VEZ = { nunca: 0, pouco: 0.3, muito: 1 };
 // um desafio por cidade certa, menos a última. Usa um sorteio à parte, para não mexer no caso

@@ -1,9 +1,9 @@
 // Ajudas que a pessoa conquista: o jogo só faz por ela o que ela já provou que sabe fazer.
 // Também moram aqui a dica da Íris em três degraus, o glossário e a leitura em voz alta.
-import { semAcento } from '../util.js?v=8cf6cb71';
-import { LUGAR } from './imaginario.js?v=8cf6cb71';
-import { FRASE, todas } from './falas.js?v=8cf6cb71';
-import { decifra } from './caso.js?v=8cf6cb71';
+import { semAcento } from '../util.js?v=f1f16f51';
+import { LUGAR } from './imaginario.js?v=f1f16f51';
+import { FRASE, todas } from './falas.js?v=f1f16f51';
+import { decifra } from './caso.js?v=f1f16f51';
 
 export const SABE = { dominio: 8, cifra: 3, senha: 5 };
 // assunto de cada pista, com o que ela conta
@@ -50,5 +50,5 @@ export const significado = (x) => PALAVRAS[x];
 
 // ---------- voz alta, com a voz do próprio aparelho ----------
 const limpo = (html) => html.replace(/<(svg|small|button|i)\b[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&quot;|&#34;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
-export function leia(html, tom = 1) { const S = globalThis.speechSynthesis; if (!S || !html) return; S.cancel(); const u = new SpeechSynthesisUtterance(limpo(html)); u.lang = 'pt-BR'; u.voice = S.getVoices().find((x) => /^pt[-_]BR/i.test(x.lang)) || null; u.rate = 0.96; u.pitch = tom; S.speak(u); }
+export function leia(html, tom = 1, ling = 'pt-BR') { const S = globalThis.speechSynthesis; if (!S || !html) return; S.cancel(); const u = new SpeechSynthesisUtterance(limpo(html)); const vozes = S.getVoices(), l2 = ling.slice(0, 2).toLowerCase(); u.lang = ling; u.voice = vozes.find((x) => x.lang.replace('_', '-').toLowerCase() === ling.toLowerCase()) || vozes.find((x) => x.lang.slice(0, 2).toLowerCase() === l2) || null; u.rate = ling === 'pt-BR' ? 0.96 : 0.85; u.pitch = tom; S.speak(u); }
 export const cala = () => globalThis.speechSynthesis?.cancel();

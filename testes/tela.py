@@ -37,33 +37,43 @@ try:
     B=novo('B'); B.fill('#cod',cod); B.click('.entrada .bt'); perfil(B,'Bia'); C=novo('C',url=U+'#sala='+cod); perfil(C,'<b>Léo'); A.wait_for_selector('.turma li:nth-child(3)',timeout=20000); print('sala',cod)
     LET=lambda n: len(n.replace(' ',''))
     def quadro(): return est()['e']
+    def acusa(g,i): # quem não combina com as pistas fica recolhido
+        g.wait_for_timeout(200)
+        if not g.locator(f'[data-k=s{i}]').count() and g.locator('[data-k=verFora]').count(): g.click('[data-k=verFora]')
+        g.click(f'[data-k=s{i}]')
     def passo(g):
         e=quadro(); T=e['times']['todos']; c=e['caso']; cid=T['cid']; vis=T['visto'].get(cid,[])
         if g.locator('[data-k=comeca], [data-a=hq]').count(): vai(g)
         g.wait_for_selector('.abasR',timeout=9000)
         if T.get('chefe'): g.wait_for_selector('.chefeF',timeout=9000); g.click('[data-k=chnao]'); return
+        if T.get('sala'): # a conversa depois da prisão: ouve e escolhe
+            S=T['sala']; g.wait_for_selector('.salaI',timeout=9000); foto(g,'conversa',False); g.click('[data-k=siF]' if S['r']>2 else f"[data-k=si{S['q'][S['r']]['k']}]"); g.wait_for_timeout(250); return
         if T.get('impr'): g.wait_for_selector('.imprF',timeout=9000); g.click(f"[data-k=im{T['impr']['certa']}]"); return
         def aba(k): g.click(f'[data-k=ab{k}]')
         def voa(x):
             aba('mapa'); nomes=g.locator('[data-k^=v]').evaluate_all("e=>e.filter(x=>/^v[0-9]+$/.test(x.dataset.k)).map(x=>[x.dataset.k,x.querySelector('b').innerText])")
             alvo=[k for k,n in nomes if n==NOME[x]][0]; g.click(f'[data-k={alvo}]'); g.wait_for_function("c=>JSON.parse(sessionStorage.getItem('miragem-dono')).e.times.todos.cid===c",arg=x) if g is A else g.wait_for_timeout(300); g.wait_for_timeout(3500)
-        if T.get('leilao'): aba('suspeitos'); g.click(f"[data-k=s{c['culpado']}]"); return
+        if T.get('leilao'): aba('suspeitos'); acusa(g,c['culpado']); return
         if c['obj']=='reunir':
             falta=[x for x in c['rota'] if x not in T['itens'] and not any(h[0]==x and h[1]<=T['t'] for h in c.get('hugo') or [])]
             if cid in falta: k=[i for i in range(len(c['gente'][cid])) if c['gente'][cid][i].get('peca')][0]; aba('cidade'); conv(g,f'[data-k=l{k}]'); return
             return voa(falta[0])
         i=c['rota'].index(cid); ult=i==len(c['rota'])-1
         if ult and c['obj']!='autenticar' and T['mandado'] is None:
-            aba('suspeitos'); g.click(f"[data-k=s{c['culpado']}]"); return
+            aba('suspeitos'); acusa(g,c['culpado']); return
         if ult: k=[j for j in range(len(c['gente'][cid])) if c['gente'][cid][j].get('fim')][0]; aba('cidade'); conv(g,f'[data-k=l{k}]'); return
         cena=(c.get('cena') or {}).get(cid); feita=(T.get('cenas') or {}).get(cid,{}).get('ok')
         if cena and not feita: # resolve a cena tocando nela, como a pessoa faria
             aba('cidade'); g.wait_for_selector('.atoC',timeout=9000); foto(g,f"cena-{cena['k']}"); larg(g,'cena')
-            for y in (cena['certa'] if isinstance(cena['certa'],list) else [cena['certa']]): g.click(f'[data-k=cn{y}]'); g.wait_for_timeout(400)
+            for y in (cena['certa'] if isinstance(cena['certa'],list) else [cena['certa']]):
+                if cena['k']=='praca': g.evaluate("y=>[...document.querySelectorAll('.alguemP')].find(x=>x.dataset.m===JSON.stringify({cena:y})).dispatchEvent(new MouseEvent('click',{bubbles:true}))",y)
+                elif cena['k']=='flagra': g.evaluate("y=>document.querySelector(`[data-k=pp${y}]`).dispatchEvent(new MouseEvent('click',{bubbles:true}))",y); g.click('[data-k=cliqueP]')
+                else: g.click(f'[data-k=cn{y}]')
+                g.wait_for_timeout(400)
             g.wait_for_selector('.fimC',timeout=9000); cenas.add(cena['k']); return
-        k=[j for j in range(len(c['gente'][cid])) if c['gente'][cid][j].get('p')][0]
+        k=([j for j in range(len(c['gente'][cid])) if c['gente'][cid][j].get('p') and not c['gente'][cid][j].get('mente')] or [j for j in range(len(c['gente'][cid])) if c['gente'][cid][j].get('p')])[0]
         if k not in vis and not feita: aba('cidade'); conv(g,f'[data-k=l{k}]'); return
-        if c['obj']=='prender' and c.get('tribunal') and i==len(c['rota'])-2 and T['mandado'] is None and 'altavigia'==cid: aba('suspeitos'); g.click(f"[data-k=s{c['culpado']}]"); return
+        if c['obj']=='prender' and c.get('tribunal') and i==len(c['rota'])-2 and T['mandado'] is None and 'altavigia'==cid: aba('suspeitos'); acusa(g,c['culpado']); return
         voa(c['rota'][i+1])
     import subprocess as sp, json as js_
     NOME=js_.loads(sp.check_output(['node','--input-type=module','-e',"import {TODAS} from '"+R+"/js/miragem/imaginario.js';console.log(JSON.stringify(Object.fromEntries(TODAS.map(x=>[x.id,x.nome]))))"]))

@@ -1,7 +1,7 @@
 // O jogo do jeito de cada um. Tudo o que pode ser ligado, desligado ou dosado mora aqui.
 // `regra`: muda o caso, e por isso vale o que está no aparelho de quem começou. O resto é só de quem olha.
 // O caso do dia ignora as regras daqui: ele é igual para todo mundo.
-import { guarda } from '../perfis.js?v=8cf6cb71';
+import { guarda } from '../perfis.js?v=f1f16f51';
 
 const L = (id, nome, dica, x = {}) => ({ id, nome, dica, padrao: true, ...x }), R = { regra: true };
 const N = (id, nome, dica, op, padrao, x = {}) => ({ id, nome, dica, op, padrao, ...x });
@@ -11,11 +11,12 @@ export const GRUPOS = [
     N('mentira', 'Quanto as testemunhas mentem', '“Muito” põe mentira também em casos que não tinham.', [['nada', 'Ninguém mente'], ['pouca', 'Pouco'], ['normal', 'Normal'], ['muita', 'Muito']], 'normal', R),
     L('blefe', 'Cidades em que duas mentem', 'Desligado, no máximo uma pessoa mente por cidade.', R), L('avesso', 'Quem acerta tudo é que mente', 'A regra da temporada 9.', R), L('plantada', 'Pistas plantadas contra um inocente', '', R), L('omite', 'Gente que esconde o que viu', 'Ninguém mente, mas é preciso insistir. A partir da temporada 7.', R),
     L('lugares', 'De duas a quatro testemunhas', 'Desligado, são sempre três por cidade.', R), L('vestigio', 'Vestígios', 'Em algumas cidades, um lugar sem ninguém e com uma prova. Vestígio não mente.', R),
-    L('pergunta', 'Escolher o assunto', 'Cada testemunha repara em algumas coisas, e você escolhe. Desligado, ela conta tudo de uma vez.', R), L('foto', 'Mostrar foto', 'A partir da temporada 2.', R), L('frente', 'Frente a frente', 'A partir da temporada 3.', R),
+    L('pergunta', 'Escolher o assunto', 'Cada testemunha repara em algumas coisas, e você escolhe. Desligado, ela conta tudo de uma vez.', R), L('foto', 'Mostrar foto', 'A partir da temporada 2.', R), L('frente', 'Frente a frente', 'A partir da temporada 3.', R), L('reconta', 'Conte de novo', 'A pessoa repete a história, e quem inventa se contradiz. A partir da temporada 4.', R), L('historia', 'História de cada cidade', 'No cartão da cidade, no Almanaque e, a partir da temporada 4, na boca das testemunhas: quem mente troca de cidade.', R),
+    L('interroga', 'A conversa depois da prisão', 'Às vezes, quem foi preso topa conversar. Opcional, e errar não custa nada. A partir da temporada 4 ou de doze casos.', R), L('tracos', 'Características novas dos suspeitos', 'Jeito de andar, risada, acessório, letra e, a partir da temporada 4, para quem a pessoa trabalha.', R), L('novatos', 'Gente nova nas quadrilhas', 'Dezessete pessoas a mais, da Miragem, do Avesso e por conta própria.', R),
   ] },
   { id: 'complica', sinal: '🧩', nome: 'Complicações', itens: [
     L('cifra', 'Bilhetes em código', '', R), L('cifras', 'Códigos novos', 'Teclado de telefone, código de luz e números, a partir da temporada 5.', R), L('peruca', 'Perucas', '', R), L('cena', 'Coisas fora do lugar na paisagem', '', R), L('rival', 'Detetives rivais', '', R), L('parceiro', 'Téo e trilhas divididas', '', R), L('pane', 'Sistema de mandados fora do ar', '', R),
-    L('mentora', 'Ligações, verdadeiras e falsas', '', R), L('tribunal', 'Tribunais dos países inventados', 'Desligado, o mandado vale em qualquer lugar.', R), L('caca', 'Jane Laço atrás de você', '', R), L('sabota', 'Valdo troca o mandado', '', R), L('apaga', 'Tinta que some', '', R), L('bilhetes', 'Bilhetes ao contrário', '', R), L('comando', 'Cacau viaja no seu lugar', '', R), L('persegue', 'Perseguição curta', 'O ladrão está logo ali, e cada conversa nova custa caro.', R),
+    L('mentora', 'Ligações, verdadeiras e falsas', '', R), L('tribunal', 'Fóruns dos países inventados', 'Cada um com seu horário e sua regra. Desligado, o mandado vale em qualquer lugar.', R), L('protocolo', 'Prazo legal do mandado', 'Pedido depois das 17h só começa a valer às 9h do dia seguinte.', R), L('caca', 'Jane Laço atrás de você', '', R), L('sabota', 'Valdo, o infiltrado, troca o mandado', '', R), L('apaga', 'Tinta que some', '', R), L('bilhetes', 'Bilhetes ao contrário', '', R), L('comando', 'Cacau viaja no seu lugar', '', R), L('persegue', 'Perseguição curta', 'O ladrão está logo ali, e cada conversa nova custa caro.', R),
   ] },
   { id: 'viagem', sinal: '🚁', nome: 'Viagens e garagem', itens: [
     L('frota', 'Garagem da Agência', 'Carro ultrarrápido, lancha, helicóptero e jato, conforme você resolve casos.', R),
@@ -24,16 +25,16 @@ export const GRUPOS = [
   ] },
   { id: 'cenas', sinal: '🎬', nome: 'Cenas no lugar da conversa', itens: [
     N('cenas', 'Com que frequência aparecem', 'Nessas cidades, a investigação acontece de outro jeito. Quem prefere conversar pode, sempre.', QUANTO, 'pouco', R),
-    L('c_multidao', '👥 Na multidão', '', R), L('c_quarto', '🛏️ O quarto do hotel', '', R), L('c_ruas', '👣 A pé pelas ruas', '', R), L('c_malas', '🧳 Esteira de bagagens', '', R), L('c_escuta', '📞 Linha cruzada', '', R), L('c_painel', '🛫 Painel de partidas', '', R), L('c_fotos', '📸 Duas fotos', '', R),
+    L('c_multidao', '👥 Na multidão', '', R), L('c_quarto', '🛏️ O quarto do hotel', '', R), L('c_ruas', '👣 A pé pelas ruas', '', R), L('c_malas', '🧳 Esteira de bagagens', '', R), L('c_escuta', '📞 Linha cruzada', '', R), L('c_painel', '🛫 Painel de partidas', '', R), L('c_fotos', '📸 Duas fotos', '', R), L('c_praca', '🔎 Praça cheia', 'Ache três coisas na multidão e complete o bilhete.', R), L('c_flagra', '📷 Distraiu, dançou', 'Quem foge se distraiu no meio do povo. Ache e fotografe.', R),
   ] },
   { id: 'plantao', sinal: '📻', nome: 'Plantão da cidade', itens: [
     N('plantao', 'Com que frequência aparece', 'Recados que chegam no meio do caso. Nunca mentem, mas também não contam tudo.', QUANTO, 'pouco', R),
-    L('p_policia', 'Polícia local', '', R), L('p_agente', 'Agente local da Agência', '', R), L('p_tv', 'Plantão na TV', 'Conta o que há na cidade e o que a câmera viu.', R), L('p_ladrao', 'Bilhetes de quem foge', 'Provocações, dicas e apostas.', R), L('p_malandro', 'Flagrantes de esquina', 'Pequenas trapaças: ajude, e alguém conta o que viu.', R),
+    L('p_policia', 'Polícia local', '', R), L('p_agente', 'Agente local da Agência', '', R), L('p_tv', 'Plantão na TV', 'Conta o que há na cidade e o que a câmera viu.', R), L('p_ladrao', 'Bilhetes de quem foge', 'Provocações, dicas e apostas.', R), L('p_estudo', 'Quem foge estuda roubos famosos', 'Perdeu a hora lendo, e você ganha 2 horas. São histórias de verdade.', R), L('p_malandro', 'Flagrantes de esquina', 'Pequenas trapaças: ajude, e alguém conta o que viu.', R),
   ] },
   { id: 'desafio', sinal: '🎯', nome: 'Desafios no meio do caso', itens: [
     N('desafio', 'Com que frequência aparecem', 'São sempre opcionais. Acertou, ganha tempo ou a direção certa.', QUANTO, 'pouco', R),
     L('d_sombra', 'Sombra de monumento', '', R), L('d_som', 'Música para reconhecer', 'Sempre com a descrição por escrito.', R), L('d_papel', 'Papel achado no chão', '', R), L('d_caminho', 'Direção e horas de viagem', '', R), L('d_mala', 'O que havia na mala', '', R), L('d_clima', 'Inverno aqui, verão lá', '', R), L('d_metade', 'Bilhete rasgado', '', R), L('d_intruso', 'O que não é daqui', '', R),
-    L('d_cofre', 'Cofre com senha', '', R), L('d_retrato', 'Retrato falado', '', R), L('d_ordem', 'Linha do tempo', '', R), L('d_alibi', 'Álibi impossível', '', R), L('d_choque', 'Frases que não combinam', '', R), L('d_aula', 'Cacau pergunta, você ensina', '', R), L('d_prova', 'A prova que convence o juiz', '', R),
+    L('d_cofre', 'Cofre com senha', '', R), L('d_retrato', 'Retrato falado', '', R), L('d_ordem', 'Linha do tempo', '', R), L('d_alibi', 'Álibi impossível', '', R), L('d_choque', 'Frases que não combinam', '', R), L('d_aula', 'Cacau pergunta, você ensina', '', R), L('d_prova', 'A prova que vale', '', R),
   ] },
   { id: 'equipe', sinal: '🧑‍🤝‍🧑', nome: 'Ajuda da equipe', itens: [
     L('raiz', 'Modo raiz', 'Nenhuma ajuda, nem da Cacau.', { padrao: false, regra: true }), L('cacau', 'Cacau separa os suspeitos', 'Depois de quatro casos.'), L('dupla', 'Cacau ouve mais uma pessoa', 'Enquanto você conversa, ela conversa com outra. A partir da temporada 3.', R),
@@ -46,7 +47,7 @@ export const GRUPOS = [
     L('comparar', 'Comparar os destinos na pista', 'Toque na pista para ver só aquele assunto em cada destino.'), L('telegrama', 'Caderno resumido', 'As pistas em poucas palavras, com a frase inteira a um toque.'), L('glossario', 'Explicar palavra difícil', 'Palavra sublinhada tem explicação.'),
   ] },
   { id: 'graca', sinal: '🎩', nome: 'Graça e memória', itens: [
-    L('jornal', 'Classificados, horóscopo e errata no jornal', ''), L('gato', 'O gato que furta chapéus', ''), L('postais', 'Postais da prisão', ''), L('livros', 'A obra completa de Hugo', 'Durante as viagens de cinema.'), L('zulmira', 'Dona Zulmira liga depois de 45 minutos', '“Já comeu?”'), L('bichos', 'Um bicho em cada cidade', 'Toque nele.'), L('festas', 'Festas e estações do ano de verdade', 'Pela data do aparelho.'), L('agora', 'O que é verdade agora mesmo', 'Hora, sol, lua e distância, calculados neste minuto.'), L('apostas', 'Apostas da mesa', 'Com mais gente, cada um aposta em quem foi.'), L('objetos', 'Objetos guardados que ajudam depois', '', R), L('chefe', 'Prender agora ou seguir até o chefe', 'No fim de alguns casos, a partir da temporada 4.', R), L('poupar', 'Pedir pena leve', 'Quem você poupou volta com uma dica.', R),
+    L('jornal', 'Classificados, horóscopo e errata no jornal', ''), L('gato', 'O gato que furta chapéus', ''), L('girias', 'Gírias de cada lugar', 'Toque na expressão para saber o que ela quer dizer.'), L('ouvegiria', 'Ouvir a gíria ao tocar', 'Com a voz do aparelho, na língua de lá.'), L('soltas', 'Peças à solta', 'Perdeu um caso? A peça fica com quem levou, e dá para buscar na sala Resgate.', R), L('postais', 'Postais da prisão', ''), L('livros', 'A obra completa de Hugo', 'Durante as viagens de cinema.'), L('zulmira', 'Dona Zulmira liga depois de 45 minutos', '“Já comeu?”'), L('bichos', 'Um bicho em cada cidade', 'Toque nele.'), L('festas', 'Festas e estações do ano de verdade', 'Pela data do aparelho.'), L('agora', 'O que é verdade agora mesmo', 'Hora, sol, lua e distância, calculados neste minuto.'), L('apostas', 'Apostas da mesa', 'Com mais gente, cada um aposta em quem foi.'), L('objetos', 'Objetos guardados que ajudam depois', '', R), L('chefe', 'Prender agora ou seguir até o chefe', 'No fim de alguns casos, a partir da temporada 4.', R), L('poupar', 'Pedir pena leve', 'Quem você poupou volta com uma dica.', R),
   ] },
   { id: 'honra', sinal: '🏅', nome: 'Desafios de honra', itens: [
     L('semalm', 'Jogar sem Almanaque', '', { padrao: false, regra: true }), L('semequipe', 'Jogar sem chamar a equipe', '', { padrao: false, regra: true }), L('oito', 'No máximo oito conversas por caso', '', { padrao: false, regra: true }), L('trocada', 'Temporada trocada', 'Os mesmos capítulos, cada um com uma regra diferente.', { padrao: false, regra: true }),
@@ -80,7 +81,7 @@ export const comJeito = (id, a = ler()) => ({ ...a, ...Object.fromEntries(APAREN
 export const jeitoDe = (a = ler()) => JEITOS.find((j) => APARENCIA.every((k) => PADRAO[k] === undefined || a[k] === (j.a[k] ?? PADRAO[k])))?.id || null;
 
 // ---------- o que os ajustes fazem com um caso, antes do sorteio ----------
-const SAI = { cifra: ['cifra'], peruca: ['peruca'], cena: ['cena'], rival: ['rival'], parceiro: ['parceiro', 'conflito'], pane: ['pane'], mentora: ['mentora'], caca: ['caca'], sabota: ['sabota'], apaga: ['apaga'], bilhetes: ['anonimo', 'armadilha'], comando: ['comando'], persegue: ['persegue'], avesso: ['avesso'], plantada: ['plantada'], omite: ['omite'] };
+const SAI = { cifra: ['cifra'], peruca: ['peruca'], cena: ['cena'], rival: ['rival'], parceiro: ['parceiro', 'conflito'], pane: ['pane'], mentora: ['mentora'], caca: ['caca'], sabota: ['sabota'], apaga: ['apaga'], bilhetes: ['anonimo', 'armadilha'], comando: ['comando'], persegue: ['persegue'], avesso: ['avesso'], plantada: ['plantada'], omite: ['omite'], protocolo: ['protocolo'] };
 export function ajusta(cfg, a, { briga = [] } = {}) {
   let reg = [...(cfg.reg || [])]; const antes = [...reg], sem = (...k) => { reg = reg.filter((x) => !k.includes(x)); }, x = { ...cfg };
   for (const k in SAI) if (!a[k]) sem(...SAI[k]);

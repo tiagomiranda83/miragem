@@ -4,6 +4,7 @@ const igual = (a, b) => a.nodeType === b.nodeType && a.nodeName === b.nodeName
   && (a.nodeType !== 1 || (a.dataset.novo === b.dataset.novo && a.dataset.vivo === b.dataset.vivo && a.id === b.id && (a.nodeName !== 'INPUT' || (a.type === b.type && a.name === b.name))));
 function ajusta(a, b) {
   if (a.nodeType !== 1) { if (a.data !== b.data) a.data = b.data; return; }
+  if (a.dataset.fixo && a.dataset.fixo === b.dataset.fixo) return; // desenho enorme que não mudou
   if (a.dataset.vivo) { for (const k in b.dataset) if (a.dataset[k] !== b.dataset[k]) a.dataset[k] = b.dataset[k]; return; } // cenas em WebGL cuidam de si mesmas
   for (const { name } of [...a.attributes]) if (!b.hasAttribute(name) && !(name === 'open' && a.nodeName === 'DETAILS')) a.removeAttribute(name);
   for (const { name, value } of b.attributes) if (a.getAttribute(name) !== value) a.setAttribute(name, value);

@@ -1,6 +1,6 @@
 // Quem mora em cada cidade: nome próprio, sempre o mesmo naquele lugar, e o que se diz em cada ofício.
 // Nada daqui é pista: vale igual em cidade certa ou errada, e para quem mente e quem não mente.
-import { sal } from './falas.js?v=8cf6cb71';
+import { sal } from './falas.js?v=f1f16f51';
 
 const HOMEM = [1, 4, 5, 7, 8, 11, 14, 16, 17, 20, 23, 24, 27, 29]; // a mesma ordem de LUGARES em caso.js
 const n = (m, f) => [m.split(','), f.split(',')];
@@ -8,7 +8,7 @@ const NOMES = {
   br: n('Seu Nonato,Valdir,Juarez,Edmilson,Seu Raimundo,Genival,Cícero,Rubens,Wellington,Damião,Seu Osvaldo,Adalberto,Josué,Severino,Claudemir,Seu Agenor,Gilson,Reginaldo,Toninho,Seu Alcides,Ubiratan,Erasmo,Jair do Pão,Seu Benedito', 'Dona Zuleide,Marlene,Jussara,Ivone,Dona Neide,Rosângela,Cleide,Lindalva,Dona Cida,Edilene,Vanusa,Dona Odete,Jurema,Sueli,Dona Creusa,Marinalva,Ivete da Esquina,Dalva,Dona Guiomar,Janaína,Raimunda,Dona Iracema,Elza,Quitéria').map((l) => l.map((x) => x.replace('Jair do Pão', 'Tião'))),
   cone: n('Facundo,Horacio,Nicanor,Ramiro,Ernesto,Evaristo,Ignacio,Braulio,Leandro,Anselmo,Aurelio,Feliciano,Hipólito,Joaquín', 'Graciela,Mirta,Pilar,Soledad,Norma,Catalina,Delfina,Susana,Ramona,Azucena,Clotilde,Estela,Hortensia,Magdalena,Noemí,Perla,Rosalía'),
   andes: n('Wilfredo,Florencio,Amaru,Edwin,Teófilo,Hilario,Mayta,Saturnino,Eusebio,Rumi,Casimiro,Isidro,Nazario,Tupaq', 'Nayra,Sabina,Basilia,Killa,Rosaura,Domitila,Gladys,Justina,Illari,Fortunata,Asunta,Celestina,Eulalia,Filomena,Maruja,Paulina,Saturnina'),
-  caribe: n('Reinaldo,Osvaldo,Wilmer,Gumersindo,Efraín,Jairo,Abelardo,Rigoberto,Yoandri,Eleuterio,Cristóbal,Liborio,Nicomedes,Ulises', 'Yolanda,Milagros,Xiomara,Caridad,Dulce,Marisol,Consuelo,Teresita,Nereida,Altagracia,Belkis,Candelaria,Digna,Idania,Mirtha,Rosario,Zoraida'),
+  caribe: n('Reinaldo,Osvaldo,Wilmer,Gumersindo,Efraín,Jairo,Abelardo,Rigoberto,Yoandri,Eleuterio,Cristóbal,Liborio,Nicomedes,Ulpio', 'Yolanda,Milagros,Xiomara,Caridad,Dulce,Marisol,Consuelo,Teresita,Nereida,Altagracia,Belkis,Candelaria,Digna,Idania,Mirtha,Rosario,Zoraida'),
   mx: n('Eulalio,Gilberto,Cuauhtémoc,Arnulfo,Memo,Melquíades,Chucho,Fidencio,Porfirio,Nicasio,Anselmo,Hilario,Librado,Toribio', 'Lupita,Socorro,Xóchitl,Chayo,Citlali,Elvira,Refugio,Eufemia,Ixchel,Trinidad,Aurora,Candelaria,Dominga,Eréndira,Itzel,Macaria,Zenaida'),
   pt: n('Joaquim,Baltazar,Amílcar,Custódio,Ambrósio,Jacinto,Bernardino,Adérito,Armindo,Zeferino,Elísio,Germano,Laurindo,Vitorino', 'Conceição,Filomena,Graça,Deolinda,Leonor,Piedade,Lurdes,Benedita,Etelvina,Hermínia,Adelaide,Cremilde,Felismina,Gertrudes,Idalina,Natércia,Rosalina'),
   es: n('Jordi,Pau,Oriol,Gonzalo,Andreu,Ferran,Íñigo,Jaume,Marc,Quim,Eusebi,Fermín,Lluís,Ximo', 'Montserrat,Núria,Mercè,Carme,Laia,Begoña,Rocío,Amparo,Meritxell,Roser,Consol,Encarna,Assumpta,Marisa,Neus,Remei,Trini'),
@@ -25,12 +25,12 @@ const NOMES = {
   ru: n('Dmitri,Oleg,Nikolai,Pavel,Grigori,Anatoli,Fiodor,Semion,Arkadi,Ilia,Leonid,Piotr,Stepan,Iuri', 'Svetlana,Galina,Liudmila,Tamara,Irina,Nadejda,Raissa,Zinaida,Alevtina,Daria,Ekaterina,Ielena,Klavdia,Larissa,Marfa,Polina,Valentina'),
   eg: n('Mahmoud,Hassan,Youssef,Karim,Tarek,Sameh,Ashraf,Nabil,Adel,Fathi,Gamal,Magdy,Ramadan,Shaker', 'Samira,Hoda,Nadia,Mona,Fatma,Salma,Dalia,Amal,Azza,Ebtisam,Fifi,Inas,Karima,Magda,Nagwa,Safiya,Warda'),
   ma: n('Rachid,Abdellah,Driss,Hamid,Brahim,Saïd,Mustapha,Idir,Aziz,Jilali,Lahcen,Mehdi,Noureddine,Taoufik', 'Khadija,Zineb,Malika,Naima,Latifa,Aicha,Houda,Itto,Amina,Bouchra,Fadma,Ghita,Hafida,Laila,Rkia,Saadia,Touria'),
-  ae: n('Khalid,Rashid,Faisal,Omar,Sultan,Zaid,Hamdan,Majid,Ahmad,Bilal,Ibrahim,Jaber,Nasser,Saeed', 'Maryam,Noura,Shaikha,Hessa,Rania,Layan,Reem,Dana,Afra,Amna,Fatima,Hind,Latifa,Moza,Salama,Sheikha,Widad'),
+  ae: n('Khalid,Rashid,Faisal,Tariq,Sultan,Zaid,Hamdan,Majid,Ahmad,Bilal,Ibrahim,Jaber,Nasser,Saeed', 'Maryam,Noura,Shaikha,Hessa,Rania,Layan,Reem,Dana,Afra,Amna,Fatima,Hind,Latifa,Moza,Salama,Sheikha,Widad'),
   ke: n('Juma,Kamau,Otieno,Mwangi,Baraka,Hamisi,Omondi,Salum,Barasa,Githinji,Kipchoge,Musa,Njoroge,Suleiman', 'Wanjiku,Achieng,Zuhura,Mwanaisha,Neema,Asha,Wambui,Rehema,Akinyi,Atieno,Fatuma,Halima,Mumbi,Njeri,Nyambura,Saida,Wangari'),
   za: n('Sipho,Thabo,Themba,Hennie,Mandla,Bongani,Johan,Lunga,Andile,Dumisani,Kobus,Sizwe,Tshepo,Vusi', 'Nomsa,Thandi,Zanele,Lindiwe,Nandi,Annelie,Sibongile,Ayanda,Anele,Busisiwe,Elsabe,Khanyi,Lerato,Nokuthula,Palesa,Refilwe,Tannie Sarie'),
-  ao: n('Domingos,Mateus,Kiluanji,Adão,Celestino,Abílio,Nelson,Faustino,Bento Manuel,Feliciano,Hermenegildo,Januário,Salomão,Tomás', 'Esperança,Teresinha,Domingas,Marcelina,Joaquina,Celeste,Quinita,Felizarda,Albertina,Bernarda,Conceição,Eunice,Graciosa,Isaura,Luzia,Palmira,Rosalina'),
+  ao: n('Domingos,Mateus,Kiluanji,Adão,Celestino,Abílio,Nelson,Faustino,Bento Manuel,Feliciano,Hermenegildo,Januário,Salomão,Tomás', 'Esperança,Teresinha,Domingas,Marcelina,Joaquina,Amélia,Quinita,Felizarda,Albertina,Bernarda,Conceição,Eunice,Graciosa,Isaura,Luzia,Palmira,Rosalina'),
   in: n('Rajesh,Arjun,Vikram,Suresh,Anil,Ramesh,Deepak,Mohan,Balram,Dinesh,Harish,Mahesh,Naveen,Satish', 'Lakshmi,Sunita,Anjali,Kavita,Meena,Pooja,Radha,Savitri,Asha,Bhavna,Geeta,Indira,Jyoti,Nirmala,Rekha,Sushma,Usha'),
-  np: n('Pasang,Bishnu,Prakash,Dorje,Suman,Gopal,Bikram,Mingma,Dipendra,Hari,Lhakpa,Nabin,Rajendra,Tashi', 'Maya,Pema,Laxmi,Sarita,Dolma,Gita,Kamala,Sushila,Ambika,Chhiring,Devaki,Indra,Manju,Nima,Parvati,Rita,Yangzom'),
+  np: n('Pasang,Bishnu,Prakash,Dorje,Suman,Gopal,Bikram,Mingma,Dipendra,Hari,Lhakpa,Nabin,Rajendra,Tashi', 'Maya,Pema,Laxmi,Sarita,Dolma,Gita,Kamala,Sushila,Ambika,Chhiring,Devaki,Indra,Manju,Nima,Parvati,Sunila,Yangzom'),
   cn: n('Wei,Jun,Ming,Haoran,Guang,Tao,Feng,Zhong,Bin,Dewei,Gang,Lei,Peng,Yong', 'Mei,Xiuying,Lan,Jing,Yan,Hua,Fang,Ling,Chunhua,Hong,Juan,Lihua,Min,Ping,Qiong,Xia,Zhen'),
   jp: n('Haruto,Takeshi,Hiroshi,Daiki,Satoru,Masao,Noboru,Shinji,Goro,Isamu,Kazuo,Ryota,Tetsuo,Yoshio', 'Yumiko,Sakura,Haruka,Naomi,Keiko,Michiko,Tomoko,Aiko,Ayumi,Chiyo,Emiko,Fumiko,Hanako,Kiyoko,Mariko,Reiko,Sachiko'),
   th: n('Somchai,Anan,Niran,Prasert,Kittisak,Wichai,Thanom,Preecha,Boonmee,Decha,Manop,Pichit,Sombat,Udom', 'Malee,Ploy,Siriporn,Kanya,Dao,Nok,Suda,Pim,Arunee,Boonsri,Chanida,Jintana,Lamai,Naree,Orawan,Ratana,Wanida'),
@@ -75,7 +75,7 @@ const OFICIO = [
   ['Leve três laranjas e uma informação.', 'Aqui, a gente pechincha até fofoca.', 'Fresquinha, colhida agora. A notícia, quero dizer.', 'Se apertar o tomate, tem de levar.', 'O papagaio ouviu primeiro. Eu só traduzo.'],
   ['O trem atrasa. A minha memória, não.', 'Vai na janela ou no corredor? Então escute em pé mesmo.', 'Daqui da plataforma se vê o mundo passar.', 'Atenção para o vão entre a pressa e a plataforma.', 'Apitei, mas ninguém parou.'],
   ['Primeiro ato: eu, atrás da cortina.', 'Aplausos só no final, por favor.', 'Já vi muito fingimento. Este era dos fracos.', 'No teatro, a gente repara em quem entra pela saída.', 'Silêncio na plateia, que vou contar.'],
-  ['Foi lance duvidoso, e não havia juiz.', 'Aquecendo a memória. Um, dois. Pronto.', 'Correu mais do que o meu time inteiro.', 'Do banco de reservas se vê tudo.', 'Falta! Quer dizer, faltou eu contar.'],
+  ['Foi lance duvidoso, e ninguém apitou.', 'Aquecendo a memória. Um, dois. Pronto.', 'Correu mais do que o meu time inteiro.', 'Do banco de reservas se vê tudo.', 'Falta! Quer dizer, faltou eu contar.'],
   ['Qual sabor? Primeiro o sabor, depois a conversa.', 'Fale logo, que derrete.', 'Com calor, todo mundo conta tudo.', 'Vi de cima do carrinho. Camarote.', 'Duas bolas e um segredo, saindo.'],
   ['Corta! Agora, sim: ação.', 'Se fosse filme, ninguém acreditaria.', 'Eu filmei. A tampa da lente estava fechada.', 'Cena um, tomada nove: eu vendo tudo.', 'Isso daria um curta. Talvez uma novela.'],
   ['A alface ouviu, e a alface não mente.', 'Barraca cheia, orelha em pé.', 'Vem cá para trás, que o queijo é curioso.', 'Um dia ainda vendo as histórias em vez dos limões.', 'Prove o queijo. Agora, acredite em mim.'],

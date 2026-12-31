@@ -6,7 +6,7 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 - Um jogo para uso próprio, com família e amigos: envolvente, que não se repete, cada vez mais complexo a cada temporada.
 - Temporadas com objetivos diferentes, não só prender a Madame Miragem. Profundo, mas sem ir além do necessário.
 - Novidades entrando em níveis irregulares: rivais, parceiros em lados opostos, pistas conflitantes, mentora, informação plantada, sistema fora do ar.
-- Leis e juízes problemáticos só em países **imaginários**, para não ofender ninguém. O jogador precisa lembrar delas depois.
+- **Ninguém da Justiça erra, engana ou aceita agrado neste jogo** (pedido de 30/12/2026): nem juiz, nem fórum, nem defensoria. O que atrapalha é a quadrilha fantasiada (balcão falso, crachá falso, impostor), a vida (faltou luz, esquilo no cabo) ou o prazo legal (pedido depois das 17h só vale no dia seguinte). Regras curiosas de fórum só em países **imaginários**, e o jogador precisa lembrar delas depois.
 - Visual bonito e atual, sem exagero. Botão "limpar tudo" onde fizer sentido.
 - Publicar direto (commit e push) quando ele pedir mudanças.
 - **O que pesa é a repetição e a dificuldade, não o tamanho** (dez/2026). Não há teto de KB. Antes de acrescentar regra, veja se a novidade tira toques ou frases repetidas (`testes/medida.mjs`).
@@ -26,10 +26,15 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 | `js/miragem/quadrinhos.js` | páginas de quadrinhos por `id` de capítulo |
 | `js/miragem/objetos.js` | objetos da paisagem: `ESTRANHO` (fora do lugar) e `DOLUGAR` |
 | `js/miragem/falas.js` | tudo o que se diz de mais de um jeito: pistas, fatos, temperamento das testemunhas, cartão da cidade a cada visita |
-| `js/miragem/tracos.js` | os onze assuntos da ficha dos suspeitos, a pergunta de cada um, as opções e no que se repara mais em cada lugar (`OLHO`) |
+| `js/miragem/tracos.js` | os dezesseis assuntos da ficha dos suspeitos, a pergunta de cada um, as opções e no que se repara mais em cada lugar (`OLHO`) |
 | `js/miragem/ditos.js` | as frases das testemunhas sobre cada opção, de cinco a sete jeitos. Chega depois da abertura (`chegaResto`), como os bichos |
 | `js/miragem/plantao.js` | recados que chegam no meio do caso (polícia, agente local, TV, quem foge, flagrantes de esquina) e vestígios: sorteio, textos e desenhos. Chega depois da abertura |
-| `js/miragem/cenas.js` | cenas: sete jeitos de investigar no lugar da conversa. Sorteio, desenho, resposta e textos. Chega depois da abertura |
+| `js/miragem/cenas.js` | cenas: nove jeitos de investigar no lugar da conversa. Sorteio, desenho, resposta e textos. Chega depois da abertura |
+| `js/miragem/praca.js` | a praça cheia: multidão desenhada na hora (oito fileiras, dezesseis vagas), 26 cenas miúdas (`VIN`), quem foge distraído, a foto (`polaroide`). Usada por `cenas.js` |
+| `js/miragem/saber.js` | o caderno do mundo: `HIST` (três ou quatro fatos por cidade), `FALAS` (gírias, com o que querem dizer), `ROUBOS` (roubos famosos, de verdade) e a prova da Íris. Chega depois da abertura e põe `hist` em cada `LUGAR` |
+| `js/miragem/interroga.js` | a conversa depois da prisão (`JEITOS`, `VIDA`) e o “conte de novo” (`CONTOS`). Chega depois da abertura |
+| `js/miragem/forum.js` | os três balcões de Ninho Alto, por que o sistema caiu e onde estava a pessoa que o impostor imitava |
+| `js/miragem/soltas.js` | peças à solta, Operação Resgate e o que volta para casa |
 | `js/miragem/moradores.js` | nome de quem trabalha em cada lugar de cada cidade (por cultura), falas de cada ofício e de quem já conhece a pessoa |
 | `js/miragem/agora.js` | fatos calculados na hora: relógio de verdade, sol, lua, distância |
 | `js/miragem/conversa.js` | cenários dos lugares e os oito formatos de conversa |
@@ -62,7 +67,7 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 Sem compilação: módulos ES puros. Dados do jogador ficam em `localStorage` com prefixo `miragem-`. `miragem-carreira`, `miragem-anotacoes` e `miragem-salvo` são de cada perfil (a chave termina em `@id`): use sempre `guarda` de `perfis.js`, nunca `localStorage` direto. `miragem-carreira` guarda `{casos, selos, presos, est: {capítulo: estrelas}, leis, escola: {missão: estrelas}, visitas: {cidade: vezes}, viu: [novidades já explicadas]}`. `miragem-salvo` guarda um caso pela metade de cada tipo (`campanha`, `escola`, `dia`, `livre`, `equipe`): Sair guarda, Desistir apaga. `est` usa o `id` do capítulo ou do pedido: a ordem pode mudar, **o `id` nunca**. Leia a carreira sempre com `arruma(...)`, que converte as estrelas antigas (guardadas por número até dez/2026).
 
 ## Objetivos e complicações
-Objetivos: `prender`, `autenticar`, `reunir`, `traidor`. Complicações (`reg`): `mentira`, `cifra`, `peruca`, `rival`, `parceiro`, `conflito`, `pane`, `fora`, `mentora`, `blefe` (duas mentem), `cena` (olhar a paisagem), `comando` (a recruta viaja), `caca` (Jane Laço), `sabota` (Valdo troca o mandado), `apaga` (a descrição some), `plantada` (descrevem um inocente; precisa de `mentira`), `avesso` (quem acerta o fato mente), `anonimo` e `armadilha` (bilhete ao contrário, certo ou errado). As que não combinam estão em `BRIGA`. `prender` com `fora` liga os tribunais. `conflito` precisa de `parceiro`; `peruca` precisa de 5 cidades ou mais.
+Objetivos: `prender`, `autenticar`, `reunir`, `traidor`. Complicações (`reg`): `mentira`, `cifra`, `peruca`, `rival`, `parceiro`, `conflito`, `pane`, `fora`, `mentora`, `blefe` (duas mentem), `cena` (olhar a paisagem), `comando` (a recruta viaja), `caca` (Jane Laço), `sabota` (Valdo troca o mandado), `apaga` (a descrição some), `plantada` (descrevem um inocente; precisa de `mentira`), `avesso` (quem acerta o fato mente), `protocolo` (mandado pedido depois das 17h só vale às 9h do dia seguinte), `anonimo` e `armadilha` (bilhete ao contrário, certo ou errado). As que não combinam estão em `BRIGA`. `prender` com `fora` liga os fóruns (`c.tribunal`); em Ninho Alto o pedido abre três balcões (`{balcao: i}`), e só um é do fórum. `conflito` precisa de `parceiro`; `peruca` precisa de 5 cidades ou mais.
 
 Para criar uma complicação: sorteio em `caso.js`, efeito em `rastro.js` (`jogar`, `visao`, tela), explicação em `REGRAS`, e ensinar o jogador simulado em `testes/regras.mjs` a lidar com ela.
 
@@ -140,6 +145,33 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 - **Resposta única, só com o que está na tela**: `testes/cenas.mjs` resolve cada tipo como uma pessoa faria. `certa` nunca vai para a visão.
 - Cena nova: um item em `CENAS`, uma chave `c_...` em Ajustes, um jeito de resolver no teste. No CSS a classe é `.atoC` (`.cenaC` é da paisagem).
 
+## Praça cheia (cenas `praca` e `flagra`)
+- É a nossa versão de achar alguém na multidão. Nunca use o personagem famoso das listras, nem o nome dele.
+- `praca`: três figuras miúdas estão com pedaços do bilhete; cada uma revela um terço das letras do destino. Procurar é de graça, tocar em outra figura só rende uma piada, e a luz (`{cena: 'dica'}`) custa 1 hora. Da terceira temporada em diante, as três vêm por charada.
+- `flagra`: três ou quatro coisas que se veem de longe, e uma pessoa só com todas. Tocar escolhe; “Fotografar” é que vale. A foto vai para o álbum (`carreira.fotos`) se a pessoa for presa.
+- Figura nova: um item em `VIN` com nome, duas charadas que só servem para ela, a piada e o desenho com os pés em (0, 0). As vagas atrás de coisas grandes ficam vazias, para não esconder ninguém.
+- São uns três mil traços: `data-fixo` faz o `monta()` pular o desenho quando nada nele mudou.
+
+## Caderno do mundo
+- **Tudo em `HIST`, `FALAS` e `ROUBOS` é verdade**, menos os seis países inventados: quem joga aprende com isto. Fato novo só com fonte. A história nunca cita o nome da cidade, porque também serve para pegar mentira.
+- Gíria: `expressão|o que quer dizer|jeito`, em que o jeito escolhe a moldura da frase (`MOLDE`). Aparece numa conversa em cada duas, sublinhada; tocar explica e fala na língua de lá. Nada de palavrão nem de duplo sentido.
+- Fonte `estudo` do plantão: quem foge perde a hora lendo sobre um roubo famoso do país, e a pessoa ganha 2 horas. Uma vez por caso, sem repetir os já lidos.
+- `carreira` guarda `girias`, `roubos`, `fotos`; a prova da Íris soma em `conta.prova`.
+
+## Pegar mentira, da quarta temporada em diante
+- **Conte de novo** (`c.reconta`, duas vezes por caso, 1 hora): `{reconta: i}` e depois `{conto: 0 a 3 | 'nada'}`. Quem mente tem exatamente uma contradição entre quatro frases; quem fala a verdade, nenhuma. Acertou, a pessoa ganha selo.
+- **Conhece a história daqui?** (`c.provaH`): `{inv: i, q: 'hist'}`. Quem mente conta a história de outra cidade da região; o Almanaque confere.
+- Os dois e o frente a frente moram num botão só, “Será verdade?”. Ficam fora de `avesso`, da escola e de quem desligou.
+
+## A conversa depois da prisão
+- `e.sala` sorteia (45%, quarta temporada ou doze casos). `T.sala` trava as outras jogadas até `{sala: 'fim'}`. São três falas, e cada uma mostra o que a pessoa quer: elogio, café, prova, silêncio, piada ou casa. `testes/resolve.mjs` acerta todas só pela fala.
+- Defensora ao lado, direito ao silêncio, e errar não custa nada. Duas certas: a pessoa conta a história de vida (`VIDA`, na ordem de `GANGUE`) e devolve a peça mais antiga que estiver à solta, ou dá 4 horas no caso seguinte (`carreira.bonus`).
+
+## Peças à solta
+- Perder por prazo ou por nome errado põe a peça em `carreira.soltas` (`{t, q, cid, d, id}`), até doze. Para o rival, não: ela está em boas mãos.
+- Volta de quatro jeitos: resolver o capítulo; esbarrar em quem a levou (40% nos casos sem culpado fixo, `e.traz`); confissão de alguém; ou a sala Resgate. `{resgate: i}` vai atrás de uma, com o mandado assinado, e a pessoa levou mais uma coisa no caminho; `{resgate: 'todas'}` busca de duas a quatro, e o que se achou fica achado mesmo se o prazo acabar.
+- Sem data e sem punição. O que volta fica em `carreira.acervo`.
+
 ## Contra a repetição
 - `carreira.rec` lembra o que já passou: `cena` (últimas 14), `cul` (últimos 9 culpados), `lug` (últimos 11 lugares), `giro` (em que jeito parou cada tipo de pista) e `gente` (quem já conversou com a pessoa, `cidade.lugar`). Não vai no link de levar o perfil.
 - `gerar` usa `cfg.rec` para fugir dos culpados e lugares recentes. `vez(e, tipo, n, s)` gira os jeitos de dizer uma pista; `n.z` (número geral da conversa) gira tudo o que é enfeite: saudação, pergunta, palpite, `VI`.
@@ -153,7 +185,7 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 - Tudo continua resolvível: `FORMA=3 node testes/regras.mjs 150` e `FORMA=-3`. Errando 1 em 4, a média vai de 98% (−3) a 93% (3).
 
 ## Suspeitos
-- São 35 em `GANGUE`. A ficha é um número por assunto, na ordem de `TRACOS`; opção nova só no fim de cada lista. Cada caso sorteia cinco assuntos (`c.at`): a cor do cabelo e mais quatro. A escola usa sempre os quatro primeiros.
+- São 52 em `GANGUE`: a turma da Miragem, a do Avesso e quem age por conta própria. A ficha é um número por assunto, na ordem de `TRACOS` (dezesseis); opção e pessoa nova, só no fim. Pessoa nova precisa de uma linha em `DESCULPA` e em `VIDA`, e de entrar no `elenco` de alguma temporada. Cada caso sorteia cinco assuntos (`c.at`): a cor do cabelo e mais quatro. `bando` (para quem a pessoa trabalha) só da quarta temporada em diante. A escola usa sempre os quatro primeiros.
 - Frases de `ditos.js`: com humor, sem dizer se é homem ou mulher, sem zombar de corpo ou sotaque, e todas as de uma opção querem dizer a mesma coisa. O retrato mostra o cabelo e a marca do rosto que estão na ficha.
 - Aba Suspeitos: um botão por assunto, que abre as opções; quem combina primeiro, com o que bateu em verde; quem não combina vira uma fila de rostos.
 - **Mandado emitido aparece em quatro lugares**: botão verde, faixa no alto da aba, selo na aba e na paisagem da cidade.
@@ -184,7 +216,7 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 
 ## Personagens e história
 - Números do crime: 4 Bóris Blefe (temporada 2), 3 Florindo Falsário (4), 2 Dona Ninguém (5), 1 Madame Miragem (6). Silvano Avesso é o inimigo dela: ajuda você por bilhetes nas temporadas 3 a 6, é o alvo na 9 e solta todo mundo na 10. Quem tem `num` em `GANGUE` só é culpado quando a história manda.
-- Disputam o caso: Hugo, Ingrid e Ramón (outras agências, `rival: 'ingrid'`), Jane Laço (caçadora de recompensas) e Valdo Vantagem (colega sabotador). O Comissário Brandão é o traidor da temporada 7.
+- Disputam o caso: Hugo, Ingrid e Ramón (outras agências, `rival: 'ingrid'`), Jane Laço (caçadora de recompensas) e Valdo Vantagem (colega sabotador). O impostor da temporada 7 é gente da quadrilha com o rosto de um colega: a pessoa de verdade estava longe, de folga.
 - Equipe: Cacau (4 casos), Tainá (temporada 3), Bento (4), Amara (5), Kenji (7), Zofia (9). Zeca, informante (9), e Vitinho, estagiário que sempre erra (10). Uma ajuda por caso; duas quando alguém chega a Detetive. Fora da escola e do caso do dia.
 - `segue: true` faz o capítulo começar na cidade em que o anterior acabou. `preso` começa com o mandado contra um inocente. `voz: 'miragem'` troca quem telefona.
 
@@ -228,8 +260,8 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 6. `node testes/falas.mjs`: todas as variações de texto e a troca de formatos.
 7. `node testes/perguntas.mjs`: pergunta, foto, frente a frente e casos antigos.
 8. `node testes/plantao.mjs`: verdade e medida de cada recado, vestígios, custos e número de testemunhas.
-9. `node testes/cenas.mjs`: resolve as sete cenas só com a tela, custos e vazamentos. `node testes/ajustes.mjs`: combinações de ajustes ao acaso, garagem, imprevistos, desafios e códigos.
-10. `node testes/medida.mjs`: toques por caso e frases repetidas, para comparar antes e depois.
+9. `node testes/cenas.mjs`: resolve as nove cenas só com a tela, custos e vazamentos. `node testes/ajustes.mjs`: combinações de ajustes ao acaso, garagem, imprevistos, desafios e códigos.
+10. `node testes/novidades.mjs`: conversa depois da prisão, conte de novo, história, gírias, roubos, peças à solta e o perfil que leva tudo. `node testes/medida.mjs`: toques por caso e frases repetidas, para comparar antes e depois.
 11. `python3 testes/casa.py`, `node testes/criados.mjs` e `node testes/ladrao.mjs`: casos criados, links, torneio, passa e joga e o ladrão.
 12. `node testes/tamanho.mjs`: peso da primeira visita, só para saber. Modo que só alguns usam entra com `import()`.
 13. `python3 testes/semrede.py`: abre, joga e cria um caso com o servidor desligado.
@@ -239,8 +271,8 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 ## Pedidos do dono, por fazer (atualizado no fim de dez/2026)
 Sem complicar, aos poucos, e sem repetir a mesma novidade toda hora.
 1. **Mais países na escola**: México, Portugal, Egito, Índia, Japão.
-2. **Chegar ao 10**: ouvir o que ele achar das dez temporadas e dos ajustes antes de acrescentar mais regras.
-3. **Do plano de 114 melhorias, ainda por fazer**: 30 (caso contado de trás para a frente), 33 (duas equipes na mesma sala), 49 (três fatos por cidade, conferidos em fonte), 53, 59, 61 e 71 (os maiores, deixados na reserva). Pela metade: 16 (falta a criança que descreve com gestos), 39 (a conversa entre duas pessoas é curta), 108 (arte por região ainda vem toda na primeira visita). Dependem dele: 60 (cidades que a família pedir) e 76 (dois aparelhos em redes diferentes).
+2. **Chegar ao 10**: ele deu 9,7 em 30/12/2026. Ouvir o que achou da praça cheia, da conversa depois da prisão e das peças à solta antes de acrescentar mais regras.
+3. **Do plano de 114 melhorias, ainda por fazer**: 30 (caso contado de trás para a frente), 33 (duas equipes na mesma sala), 53, 59, 61 e 71 (os maiores, deixados na reserva). Pela metade: 16 (falta a criança que descreve com gestos), 39 (a conversa entre duas pessoas é curta), 108 (arte por região ainda vem toda na primeira visita). Dependem dele: 60 (cidades que a família pedir) e 76 (dois aparelhos em redes diferentes).
 
 ## Outras ideias
 - Vozes.

@@ -1,7 +1,7 @@
 // Gente que lembra e graça que se espalha: desculpas, postais, epílogos, o diário da Íris, medalhas,
 // classificados e companhia. Nada daqui muda um caso, a não ser os objetos guardados e o recado de
 // quem você poupou, que têm chave nos ajustes.
-import { sal } from './falas.js?v=8cf6cb71';
+import { sal } from './falas.js?v=f1f16f51';
 const um = (l, ...s) => l[sal(...s) % l.length];
 
 // ---------- quem é preso sempre tem uma desculpa (na ordem de GANGUE) ----------
@@ -11,6 +11,7 @@ export const DESCULPA = [
   'Demorou. Já ia mandar um cartão.', 'Aposto que não me prendem. Melhor de três?', 'O original está em casa. Este aqui sou eu ou a cópia?', 'Ninguém roubou nada. Eu estava só. Ninguém.', '.ue iuf euq rezid oreuq oãN', 'Foi o vento. Ele me empurrou com a sacola na mão.', 'Eu estava sorrindo para a câmera. Já que ela filmou, assumo.', '…', 'Saí bem na foto? Então valeu.',
   'Eu cabia na mala. Achei que era um convite.', 'Fui tão rápido que cheguei antes da ideia.', 'Eram só pérolas. O colar é que veio junto.', 'Vou pagar. Anote aí. Não, com lápis.', 'Hoje eu sou a vítima. Amanhã, a testemunha.', 'Eu desato qualquer nó, menos este processo.',
   'O plano A era este. O B também. No C você não aparecia.', 'Entrei só para pegar um queijo. O cofre estava no caminho da geladeira.', 'Se eu cantar tudo, tem desconto?', 'Vendo a minha confissão. Preço de ocasião.', 'Eu ia fugir, mas a rua era reta.', 'Roubei o quadro e esqueci a parede. Ou foi o contrário?', 'Perdi o trem por um segundo. Justo o último.', 'Pode ficar com o troco.',
+  'Tirei tudo do chapéu. Até a culpa.', 'A porta era pintada. O tombo foi de verdade.', 'Eu ia explicar, mas aí eu…', 'Traduzindo: fui eu. Em três línguas.', 'O vento mudou. Eu não reparei.', 'Estava em exposição. Eu só expus em outro lugar.', 'Tenho recibo de tudo. Quer uma via?', 'Fim do terceiro ato. Aceito flores.', 'Eu só desfiz o que o museu fez.', 'Eu estava certo. A rua é que ia para o lado errado.', 'Desmontei o alarme para limpar. Sobrou uma peça.', 'Omar roubou? Oãn, uobuor oãn ramO.', 'Estava escuro. Eu que o diga: fui eu que apaguei.', 'Apaguei as pistas. Todas. Até as que me ajudavam.', 'Não nego que não neguei.', 'Eu era o último da fila. Virei a fila.', 'Podia ter corrido. Mas para quê?',
 ];
 export const REENCONTRO = ['De novo você? Eu nem desfiz a mala da outra vez.', 'Você outra vez! Já podemos nos tratar por você.', 'A gente precisa parar de se encontrar assim.', 'Se eu soubesse que era você, tinha feito café.', 'Da outra vez você demorou mais. Está melhorando.', 'Mudei tudo: cidade, rota, sapato. Só não mudei você.'];
 // ---------- postais da prisão ----------
@@ -52,9 +53,9 @@ export const EPILOGO = [
   ['Cacau recebeu onze telefonemas dos novos amigos. Um era engano. Virou amigo.', 'A sanfona tocou até as cinco. A vizinhança reclamou às seis, dançando.', 'O padeiro ainda procura quem pôs um pinguim no canavial.'],
   ['Florindo Falsário vende autógrafos na cela. São de outras pessoas.', 'Téo mandou ampliar a foto de formatura. O bigode ocupa a parede.', 'Alguém trocou a fechadura da sala do Comissário. Por dentro.'],
   ['O bibliotecário de Tombuctu contou os manuscritos sete vezes. Estão todos lá, e ele também.', 'Dona Ninguém recebeu uma visita. Não se sabe de quem. Nem ela.', 'Ingrid regou as flores que mandou para você. Ficaram congeladas, mas lindas.'],
-  ['Os seis países abriram um consulado conjunto. Fecha às 14h, por causa de Porto Bruma.', 'O juiz de Ninho Alto foi transferido para um lugar mais baixo.', 'A Miragem pediu um lápis e papel. Está desenhando um mapa. Ninguém perguntou do quê.'],
-  ['A cadeira do Comissário ficou vazia. Valdo sentou nela para ver como era.', 'O atlas voltou para a biblioteca e já foi reservado por seis leitores, um de cada país.', 'Íris trocou a senha do telefone. Agora ela também precisa contar as letras.'],
-  ['Zeca Atalho ganhou um pedido de desculpas por escrito. Usou o verso para desenhar um atalho.', 'O circo rápido convidou você para a estreia. Já passou.', 'Valdo pediu a recomendação da Agência. Recebeu: não recomendamos.'],
+  ['Os seis países abriram um consulado conjunto. Fecha às 14h, por causa de Porto Bruma.', 'O fórum de Ninho Alto pendurou uma placa: “o verdadeiro é este”. No dia seguinte, havia três placas. A quadrilha não desiste.', 'A Miragem pediu um lápis e papel. Está desenhando um mapa. Ninguém perguntou do quê.'],
+  ['O Comissário de verdade voltou da pescaria, achou a cadeira quente e trouxe peixe para todo mundo.', 'O atlas voltou para a biblioteca e já foi reservado por seis leitores, um de cada país.', 'Íris trocou a senha do telefone. Agora ela também precisa contar as letras.'],
+  ['Zeca Atalho ganhou um pedido de desculpas por escrito. Usou o verso para desenhar um atalho.', 'O circo rápido convidou você para a estreia. Já passou.', 'Valdo pediu uma carta de recomendação. A Agência respondeu, com educação, que ele nunca trabalhou lá.'],
   ['Hugo, Ingrid e Ramón brigaram pela conta do jantar. Você já tinha saído.', 'Avesso escolheu a cela pelo sol da manhã e pela distância exata até o portão.', 'O relógio do Téo acertou a hora ontem, uma vez. Fizeram bolo.'],
   ['Zeca abriu uma agência de turismo. Só vende atalhos.', 'A Miragem dá aulas de geografia às terças. A lista de espera dá a volta no mundo.', 'Íris deixou a lupa na sua mesa e saiu para tomar um café. Disse que volta. Disse que, se não voltar, você já sabe o caminho.'],
 ];
@@ -66,7 +67,7 @@ export const DIARIO = [
   'Alguém daqui paga passagens que ninguém pediu. Passei a guardar o café na gaveta e as dúvidas no bolso. O Comissário me elogiou hoje. Ele nunca elogia.',
   'Dona Ninguém me conhecia. Disse que fomos colegas. Procurei na foto da turma: há um espaço vazio entre mim e o Silvano. Eu não me lembrava do Silvano.',
   'Ela estendeu os pulsos e olhou para mim, não para você. “Você ficou com a lupa”, ela disse. Fiquei. Era dela.',
-  'O homem que assinou o meu primeiro contrato vendia o que eu protegia. Fechei a porta da sala dele e deixei a luz acesa. Não sei por quê.',
+  'O homem da sala do fundo não era o Comissário. Tomei café com um bigode postiço por um ano inteiro. O de verdade voltou com cheiro de peixe e um abraço. Esvaziei a gaveta das dúvidas e deixei a luz acesa. Não sei por quê.',
   'Prendemos um inocente, e a assinatura era sua. A minha primeira também era de um inocente. Você correu atrás de quatro ingressos de circo. Eu, na minha vez, fui para casa.',
   'Falei com ela ao telefone, uma hora. Combinamos a senha, reclamamos do Avesso, rimos do guarda-chuva. Trinta anos, e a voz não mudou. A minha, sim.',
   'A última página do atlas está em branco. Ela deixou para quem vier depois. Eu pensei em escrever alguma coisa, e então olhei para a sua mesa.',
@@ -110,6 +111,8 @@ export const MEDALHAS = [
   ['palavra', '🎩', 'Palavra de ladrão', 'Ganhe três apostas de quem foge', (c) => (c.conta.duelo || 0) >= 3], ['esquina', '🕶️', 'Xerife da esquina', 'Resolva cinco flagrantes', (c) => (c.conta.flagra || 0) >= 5], ['lupa', '🔍', 'Olho de lupa', 'Examine dez vestígios', (c) => (c.conta.vest || 0) >= 10],
   ['dia', '📅', 'Sete dias', 'Resolva sete casos do dia', (c) => Object.keys(c.dias).length >= 7], ['raiz', '🌱', 'Raiz', 'Resolva um caso no modo raiz', (c) => c.conta.raiz > 0], ['memoria', '🧠', 'De cabeça', 'Resolva um caso sem Almanaque', (c) => c.conta.semalm > 0], ['gato', '🐈', 'Amigo do gato', 'Recupere três chapéus', (c) => (c.conta.gato || 0) >= 3],
   ['bicho', '🐾', 'Conversa de bicho', 'Cumprimente dez bichos', (c) => (c.conta.bicho || 0) >= 10], ['vulto', '👀', 'Eu vi!', 'Encontre a Miragem ao fundo de uma cidade', (c) => c.conta.vulto > 0], ['perdao', '🕊️', 'Segunda chance', 'Peça pena leve para alguém', (c) => c.poupou.length > 0], ['chefe', '🐟', 'Peixe grande', 'Siga até o chefe e volte com os dois', (c) => c.conta.chefe > 0],
+  ['resgate', '🏺', 'Nada se perde', 'Recupere cinco peças que tinham escapado', (c) => c.acervo.length >= 5], ['conversa', '🎙️', 'Bom ouvido', 'Faça três pessoas presas contarem tudo', (c) => (c.conta.confissao || 0) >= 3], ['girias', '💬', 'Já é de casa', 'Ouça quarenta expressões de lugares diferentes', (c) => c.girias.length >= 40],
+  ['roubos', '📚', 'Rato de arquivo', 'Leia vinte histórias de roubos famosos', (c) => c.roubos.length >= 20], ['album', '📷', 'Bem na foto', 'Guarde cinco flagrantes no álbum', (c) => c.fotos.length >= 5], ['caderno', '📓', 'Caderno em dia', 'Acerte vinte respostas na prova da Íris', (c) => (c.conta.prova || 0) >= 20],
 ];
 // medalha escondida só mostra a dica: ninguém precisa correr atrás
 export const novas = (car) => MEDALHAS.filter(([id, , , , f]) => !car.medalhas.includes(id) && f(car)).map(([id]) => id);

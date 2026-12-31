@@ -7,6 +7,7 @@ export const sal = (...l) => { let h = 2166136261; for (const x of l.join('|')) 
 const um = (l, n) => l[n % l.length];
 const da = (x) => (/^(o|a|os|as) /.test(x) ? `d${x}`.replace(/ e (o|a|os|as) /, ' e d$1 ') : `de ${x}`), para = (x) => x.geo.replace(/^perto/, 'para perto'), maiu = (t) => t[0].toUpperCase() + t.slice(1);
 
+const semPonto = (t) => (t ? `Aqui, ${t[0].toLowerCase()}${t.slice(1).replace(/\.$/, '')}` : undefined);
 // ---------- para onde a pessoa foi ----------
 export const FRASE = {
   moeda: varia((x) => `trocou todo o dinheiro por ${x.moeda}`, (x) => `abriu a carteira e só tinha ${x.moeda}`, (x) => `quis saber quanto custa um almoço em ${x.moeda}`, (x) => `contava ${x.moeda} em voz alta, sem o menor pudor`, (x) => `tentou pagar o café com ${x.moeda}`, (x) => `escondeu na meia um maço de ${x.moeda}`, (x) => `deu gorjeta em ${x.moeda} e saiu correndo`, (x) => `quebrou o cofrinho e só caíram ${x.moeda}`),
@@ -41,6 +42,7 @@ export const FATO = {
   bandeira: varia((x) => `A nossa bandeira? ${maiu(x.bandeira)}`, (x) => `Olhe a bandeira do país ali no mastro: ${x.bandeira}`, (x) => `Na escola daqui, toda criança pinta a nossa bandeira: ${x.bandeira}`, (x) => `Tenho a bandeira do país na janela: ${x.bandeira}`, (x) => `Em dia de jogo, a rua vira a nossa bandeira: ${x.bandeira}`, (x) => `Até o bolo do prefeito tem a nossa bandeira: ${x.bandeira}`), bandEst: varia((x) => `A bandeira do nosso estado é ${x.bandEst}`, (x) => `Olhe a bandeira do estado ali no mastro: ${x.bandEst}`, (x) => `Na escola daqui, toda criança pinta a bandeira do estado: ${x.bandEst}`, (x) => `Tenho na janela a bandeira do nosso estado: ${x.bandEst}`, (x) => `Até o bolo do prefeito tem a bandeira do estado: ${x.bandEst}`),
   apelido: varia((x) => `Muita gente chama a nossa cidade de ${x.apelido}`, (x) => `Nos cartões-postais daqui escrevem: ${x.apelido}`, (x) => `Meu avô só chamava esta cidade de ${x.apelido}`, (x) => `Quem é daqui fala com orgulho: ${x.apelido}`, (x) => `Está escrito na caneca da minha tia: ${x.apelido}. É aqui`), festa: varia((x) => `Aqui ninguém perde ${x.festa}`, (x) => `O assunto do ano todo, aqui, é ${x.festa}`, (x) => `Eu guardo dinheiro o ano todo para ${x.festa}`, (x) => `Na época ${da(x.festa)}, aqui ninguém dorme`, (x) => `Casamento, aqui, não se marca em dia ${da(x.festa)}`),
   brio: varia((x) => x.brio[0]),
+  hist: varia((x) => semPonto(x.hist?.[0]), (x) => semPonto(x.hist?.[1]), (x) => semPonto(x.hist?.[2])),
 };
 // ---------- o jeito de cada testemunha. É só o temperamento: não diz se ela mente ----------
 const TEMPERO = [
@@ -140,15 +142,15 @@ const OLHAR = {
   giria: [(c) => `Na esquina, alguém solta um ‘${c.giria}’. Você está mesmo aqui.`, (c) => `‘${c.giria}’, diz o motorista. Você finge que entendeu.`],
   tesouro: [(c) => `No museu, um segurança não tira o olho ${da(c.tesouro)}.`, (c) => `Vitrine nova no museu: ${c.tesouro}. Por enquanto, ninguém levou.`],
 };
-const FIGURA = { sabia: 1, denovo: 22, famoso: 12, marco: 19, esporte: 10, oi: 11, giria: 25, hora: 14, tempo: 24, tesouro: 3 }; // desenho de arte.js que acompanha
+const FIGURA = { sabia: 1, denovo: 22, famoso: 12, marco: 19, esporte: 10, oi: 11, giria: 25, hora: 14, tempo: 24, tesouro: 3, hist: 13 }; // desenho de arte.js que acompanha
 // vez: quantas vezes a pessoa já esteve ali antes. A primeira é sempre o fato da cidade; depois,
 // um rodízio. Nada daqui serve de prova contra testemunha: moeda, língua e comida ficam de fora.
 const SERIO = ['dacar', 'fortaleza', 'amsterda']; // assuntos que não combinam com piada
-export function cartao(c, vez, { hora, tempo, dentro, roubado = '' }) {
+export function cartao(c, vez, { hora, tempo, dentro, roubado = '', hist = false }) {
   const n = sal(c.id), serio = SERIO.includes(c.id), ordem = ['famoso', 'hora', 'marco', dentro || c.uf ? 'giria' : 'oi', 'tempo', 'esporte', 'tesouro'].filter((k) => (k === 'hora' || k === 'tempo' || c[k]));
-  const giro = n % ordem.length, volta = ['sabia', ...ordem.slice(giro), ...ordem.slice(0, giro)]; volta.splice(5, 0, 'denovo'); const k = volta[vez % volta.length], q = Math.floor(vez / volta.length) + n, fato = k === 'sabia' || k === 'denovo';
-  const txt = k === 'sabia' ? c.sabia : k === 'tesouro' && c.tesouro === roubado ? 'No museu, uma vitrine vazia e um segurança muito sem graça.' : k === 'denovo' ? DE_NOVO[c.id] || c.sabia : k === 'hora' ? um(HORA.find(([h]) => hora < h)[1], q) : k === 'tempo' ? um(TEMPO[tempo] || TEMPO.limpo, q) : serio && k === 'famoso' ? OLHAR.famoso[0](c) : um(OLHAR[k], q)(c);
-  return { k, fig: FIGURA[k], titulo: fato ? (vez && !serio ? um(SABIA, q) : SABIA[0]) : vez % 2 ? um(VOLTA, vez + n) : '', txt };
+  const giro = n % ordem.length, volta = ['sabia', ...ordem.slice(giro), ...ordem.slice(0, giro)]; volta.splice(5, 0, 'denovo'); if (hist && c.hist) { volta.splice(1, 0, 'hist'); volta.splice(6, 0, 'hist'); } const k = volta[vez % volta.length], q = Math.floor(vez / volta.length) + n, fato = k === 'sabia' || k === 'denovo';
+  const txt = k === 'hist' ? um(c.hist, Math.floor(vez / 3) + n) : k === 'sabia' ? c.sabia : k === 'tesouro' && c.tesouro === roubado ? 'No museu, uma vitrine vazia e um segurança muito sem graça.' : k === 'denovo' ? DE_NOVO[c.id] || c.sabia : k === 'hora' ? um(HORA.find(([h]) => hora < h)[1], q) : k === 'tempo' ? um(TEMPO[tempo] || TEMPO.limpo, q) : serio && k === 'famoso' ? OLHAR.famoso[0](c) : um(OLHAR[k], q)(c);
+  return { k, fig: FIGURA[k], titulo: k === 'hist' ? um(['Aconteceu aqui.', 'Página de história.', 'Uma placa na parede conta:', 'Quem diria?'], vez + n) : fato ? (vez && !serio ? um(SABIA, q) : SABIA[0]) : vez % 2 ? um(VOLTA, vez + n) : '', txt };
 }
 // ---------- o que a pessoa está fazendo quando você chega; mesma ordem de LUGARES ----------
 const FAZ = [

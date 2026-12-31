@@ -25,10 +25,15 @@ export function resolveDesafio(d, cid) {
     case 'ordem': { let a, b, c, z; for (const x of d.dicas) { let m; if ((m = x.match(/^Quando (.+), ninguém ainda sabia que (.+)\.$/))) [, a, b] = m; else if ((m = x.match(/^Logo depois que (.+), (.+)\.$/))) [, , c] = m; else z = x.match(/^Só no fim (.+)\.$/)[1]; } return [a, b, c, z].map((x) => so(quais(d.op, (y) => y === x), d)); }
     case 'alibi': return so(quais(d.op, (y) => y.c - y.s < transporte(y.a, y.b).h), d);
     case 'aula': { const c = Object.values(LUGAR).find((x) => new RegExp(`d[eoa] ${x.nome}\\.`).test(d.pede)); return so(quais(d.op, (x) => !Object.entries(FATO).some(([k, f]) => c[k] !== undefined && todas(f, c).includes(x))), d); }
-    case 'prova': { const A = { 'por escrito': /bilhete|recibo|declaração|carta/, 'com a hora': /hora|relógio/, assinada: /bilhete assinado|declaração assinada/ }, q = Object.keys(A).filter((x) => d.pede.includes(x)); return so(quais(d.op, (x) => q.every((k) => A[k].test(x))), d); }
+    case 'prova': { const A = { escrita: /bilhete|recibo|declaração|carta/, 'com a hora': /hora|relógio/, assinada: /bilhete assinado|declaração assinada/ }, q = Object.keys(A).filter((x) => d.pede.includes(x)); assert.equal(q.length, 2, d.pede); return so(quais(d.op, (x) => q.every((k) => A[k].test(x))), d); }
     case 'choque': return null; // depende de ler as frases: conferido por gente
     default: throw new Error('desafio sem jeito de resolver: ' + d.k);
   }
 }
 export const resolveChefe = (x) => so(quais(x.op, (y) => x.dicas.every((d) => Object.values(FRASE).some((f) => todas(f, LUGAR[y]).includes(d)))), x);
 export { TIPOS };
+// no fórum de verdade nada se cobra e todo pedido recebe protocolo
+export const resolveBalcao = (b) => { const l = b.op.map((x, i) => [x.f, i]).filter(([f]) => /gratuito|taxa nenhuma|não custa nada|guardar a carteira/i.test(f) && /protocolo/i.test(f) && !/protocolo eu mando|nada de protocolo|protocolo\? /i.test(f)); assert.equal(l.length, 1, 'balcões ambíguos: ' + b.op.map((x) => x.f).join(' | ')); return l[0][1]; };
+// quem foi preso mostra, no que diz, o que faz falta: uma pessoa atenta escolhe por estas palavras
+const QUER = { elogio: /reparou no laço|crime comum|Sorte!|telhado…|rima|música da fuga/, cafe: /bolacha|estômago|servia nada|vapor de xícara|mãos geladas|chaleira/, prova: /Provem|nunca pisei|capa parecida|papagaio|com gripe|Mostre uma coisa/, silencio: /segunda escada|essencial é|túmulo|vaso\. Ops|dá nervoso|completar as frases/, piada: /Alguém morreu|Bocejo|quadro torto|testa assim|pinguim|velório/, casa: /Minha mãe|Quinta tem sopa|postal que não|O meu avô|A minha filha|Natal/ };
+export const resolveSala = (a) => { const l = a.op.filter((k) => QUER[k].test(a.f)); assert.equal(l.length, 1, 'fala ambígua: ' + a.f); return l[0]; };

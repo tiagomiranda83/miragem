@@ -98,5 +98,5 @@ export const CULTURA = {
   santelmo: k('o relojoeiro que nunca usou relógio', 'a maratona de uma hora exata', 'em tempo', ['Atraso aqui se mede com a sombra', 'Relógio de sol funciona melhor à noite']),
   mirapasso: k('a porteira mais paciente do mundo', 'o salto por cima do portão', 'abre-te', ['Só se entra pelo portão', 'Portão? Dê a volta, todo mundo dá']),
   selene: k('a astrônoma que batizou mil estrelas', 'o xadrez à luz da lua', 'boa lua', ['Aqui se almoça à meia-noite', 'Aqui todo mundo dorme às oito']),
-  altavigia: k('a juíza que nunca errou', 'o equilíbrio na beira do penhasco', 'palavra dada', ['Promessa aqui vale mais que papel', 'Promessa? Aqui só com três recibos']),
+  altavigia: k('a equilibrista que nunca caiu', 'o equilíbrio na beira do penhasco', 'palavra dada', ['Promessa aqui vale mais que papel', 'Promessa? Aqui só com três recibos']),
 };
