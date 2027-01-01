@@ -2,8 +2,8 @@
 // Andante, Intermezzo e Avanti. No fim da temporada vem a formatura, com UM objetivo entre três, à escolha de quem joga.
 // Tudo é conta feita a partir da carreira: nada aqui tranca a história, vence ou se perde. `car.dipl` só guarda os
 // diplomas já entregues, para o jornal e o filme saberem o que é novo.
-import { CAPITULOS, PEDIDOS, TEMPORADAS } from './campanha.js?v=d7ba46c3';
-import { REGIOES } from './mundo.js?v=d7ba46c3';
+import { CAPITULOS, jogado, PEDIDOS, TEMPORADAS } from './campanha.js?v=61c5be71';
+import { REGIOES } from './mundo.js?v=61c5be71';
 
 export const GRAUS = ['Andante', 'Intermezzo', 'Avanti'];
 const p = (d, c, x = '') => `<path d="${d}" fill="${c}"${x}/>`, t = (d, c, w = 4) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, o = (x, y, r, c, e = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"${e}/>`;
@@ -45,18 +45,21 @@ const TERCEIRO = [
 ];
 // os três objetivos da formatura: bastam o que a pessoa preferir
 export function objetivos(car, k, { ops = true } = {}) {
-  const N = caps[k].length, est = caps[k].reduce((a, c) => a + (car.est[c.id] || 0), 0), [s, t3, q, f] = TERCEIRO[k], l = [['⭐', 'Junte estrelas nos capítulos desta temporada', Math.ceil(N * 2.2), est]];
+  const N = caps[k].length, [s, t3, q, f] = TERCEIRO[k], l = [['🏁', 'Resolva todos os capítulos desta temporada', N, naTemp(car, k)]];
   if (ops) l.push(['🗺️', k ? `Entre em ${k + 1} bases da quadrilha, em Operações` : 'Entre na primeira base da quadrilha, em Operações', k + 1, car.ops?.bases?.length || 0]); l.push([s, t3, q, f(car)]);
   return l.map(([sinal, txt, meta, tem]) => ({ sinal, txt, meta, tem: Math.min(meta, tem), ok: tem >= meta }));
 }
-export const formado = (car, k, x) => naTemp(car, k) === caps[k].length && objetivos(car, k, x).some((y) => y.ok);
+// forma-se quem jogou a temporada até o fim, resolveu pelo menos dois terços e cumpriu um objetivo
+export const jogados = (car, k) => caps[k].filter((c) => jogado(car, c.id)).length, minimo = (k) => Math.ceil((caps[k].length * 2) / 3);
+const pronta = (car, k) => jogados(car, k) === caps[k].length && naTemp(car, k) >= minimo(k);
+export const formado = (car, k, x) => pronta(car, k) && objetivos(car, k, x).some((y) => y.ok);
 // diploma entregue não se perde, nem quando a temporada ganha um capítulo novo
 export const diplomas = (car, x) => caps.map((_, k) => k).filter((k) => car.dipl?.includes(k) || formado(car, k, x));
 // capítulos que chegaram junto com as patentes: quem já tinha fechado a temporada sem eles se forma do mesmo jeito
 const RECENTES = ['doisrumos', 'motim', 'nuvem', 'caravanas', 'casamento', 'quatroventos'], fechouAntes = (car, k, x) => caps[k].every((c) => car.est[c.id] || RECENTES.includes(c.id)) && objetivos(car, k, x).some((y) => y.ok);
 // onde a pessoa está: a temporada mais adiantada em que já resolveu um capítulo; depois da última formatura, a Estrela Polar
 export function posto(car, x) {
-  const dip = diplomas(car, x), k = caps.findLastIndex((l) => l.some((c) => car.est[c.id])); if (dip.length === caps.length) return { f: FAMILIAS.length - 1, k: null, g: 2, dip };
+  const dip = diplomas(car, x), k = caps.findLastIndex((l) => l.some((c) => jogado(car, c.id))); if (dip.length === caps.length) return { f: FAMILIAS.length - 1, k: null, g: 2, dip };
   if (k < 0) return { f: 0, k: null, g: 0, dip }; const fim = dip.includes(k) && k + 1 < caps.length ? k + 1 : k; return { f: fim + 1, k: fim, g: grau(car, fim), dip };
 }
 export const nome = (q) => (q.k === null ? FAMILIAS[q.f][0] : `${FAMILIAS[q.f][0]} ${GRAUS[q.g]}`);
@@ -65,7 +68,7 @@ export const titulo = (car) => (car?.est ? nome(posto(car)) : FAMILIAS[0][0]);
 export function falta(car, q = posto(car)) {
   if (q.k === null) return q.f ? 'Não há patente acima desta. Só a paisagem.' : 'Resolva o primeiro capítulo para ganhar a primeira patente.';
   const n = casosDe(car, q.k), d = degraus(q.k), N = caps[q.k].length, prox = d.find((x) => x > n); if (prox !== undefined) return `${prox - n > 1 ? `Faltam ${prox - n} casos` : 'Falta um caso'} para ${FAMILIAS[q.f][0]} ${GRAUS[d.indexOf(prox)]}.`;
-  const f = N - naTemp(car, q.k); return f > 0 ? `${f > 1 ? `Faltam ${f} capítulos` : 'Falta um capítulo'} e um objetivo para a formatura.` : 'Falta um objetivo, só um, para a formatura.';
+  const f = N - jogados(car, q.k), r = minimo(q.k) - naTemp(car, q.k); return f > 0 ? `${f > 1 ? `Faltam ${f} capítulos` : 'Falta um capítulo'} e um objetivo para a formatura.` : r > 0 ? `${r > 1 ? `Faltam ${r} revanches` : 'Falta uma revanche'} e um objetivo para a formatura.` : 'Falta um objetivo, só um, para a formatura.';
 }
 // cada punhado de diplomas dá à equipe mais uma ajuda por caso
 export const BONUS = [3, 8]; export const bonus = (car) => BONUS.filter((n) => (car.dipl || []).length >= n).length;
@@ -79,11 +82,11 @@ export function novos(car, antes, x) { // { subiu, l }: patente nova e diplomas 
 const barra = (n, m) => `<i class="barraE" style="--p:${Math.min(1, n / m).toFixed(3)}" aria-hidden="true"></i>`;
 export const faixa = (car, x) => { const q = posto(car, x); return `<button class="avisoS avisoPt" data-a="patentes" data-k="avisoPt">${emblema(q.f, q.g, { ouro: q.k === null && q.f > 0 })}<span><b>${nome(q)}</b><small>${falta(car, q)}</small></span></button>`; };
 export function sala(car, L, x, quem) {
-  const q = posto(car, x), v = L.ptV !== undefined && L.ptV < caps.length ? L.ptV : q.k ?? (q.f ? caps.length - 1 : 0), [n, art, diz, cor] = FAMILIAS[v + 1], N = caps[v].length, feitos = casosDe(car, v), d = degraus(v), g = grau(car, v), dip = q.dip.includes(v), comecou = caps[v].some((c) => car.est[c.id]), alcancou = v <= (q.k ?? caps.length), ob = objetivos(car, v, x), todos = naTemp(car, v) === N;
+  const q = posto(car, x), v = L.ptV !== undefined && L.ptV < caps.length ? L.ptV : q.k ?? (q.f ? caps.length - 1 : 0), [n, art, diz, cor] = FAMILIAS[v + 1], N = caps[v].length, feitos = casosDe(car, v), d = degraus(v), g = grau(car, v), dip = q.dip.includes(v), comecou = caps[v].some((c) => jogado(car, c.id)), alcancou = v <= (q.k ?? caps.length), ob = objetivos(car, v, x), todos = pronta(car, v);
   return `<div class="patH"><span>${emblema(q.f, q.g, { px: 92, ouro: q.k === null && q.f > 0 })}</span><p><b>${nome(q)}</b><small>${FAMILIAS[q.f][2]}</small><em>${falta(car, q)}</em></p></div>
     <div class="fileiraPt" role="tablist" aria-label="Uma família por temporada">${caps.map((_, k) => `<button role="tab" aria-selected="${k === v}" data-a="ptV" data-x="${k}" data-k="pt${k}" class="${q.dip.includes(k) ? 'temP' : k <= (q.k ?? 99) ? '' : 'longeP'}">${emblema(k + 1, grau(car, k), { px: 48, ouro: q.dip.includes(k) })}<small>${k + 1}</small></button>`).join('')}</div>
     <div class="familiaP" style="--cor:${cor}"><h4>Temporada ${v + 1}: patente ${art} ${n}</h4><p class="miudo">${diz} ${TEMPORADAS[v].nome}, ${REGIOES[TEMPORADAS[v].regiao].nome}.</p>
-      <ol class="grausP">${GRAUS.map((y, i) => `<li class="${alcancou && comecou && g >= i ? 'temG' : ''}"><b>${y}</b><small>${i ? `${d[i]} casos` : 'ao resolver o primeiro caso'}</small></li>`).join('')}<li class="${dip ? 'temG' : ''}"><b>Formatura</b><small>${N} capítulos e 1 objetivo</small></li></ol>${barra(feitos, N)}<p class="miudo">${feitos} de ${N} casos. Pedidos de amigos desta temporada também contam para o grau.</p>
+      <ol class="grausP">${GRAUS.map((y, i) => `<li class="${alcancou && comecou && g >= i ? 'temG' : ''}"><b>${y}</b><small>${i ? `${d[i]} casos` : 'ao resolver o primeiro caso'}</small></li>`).join('')}<li class="${dip ? 'temG' : ''}"><b>Formatura</b><small>jogar os ${N}, resolver ${minimo(v)} e 1 objetivo</small></li></ol>${barra(feitos, N)}<p class="miudo">${feitos} de ${N} casos. Pedidos de amigos desta temporada também contam para o grau.</p>
       ${dip ? `<div class="diplomaP"><small>Escola Livre de Achar Caminho</small><b>Diploma ${art} ${n}</b><p>A Agência reconhece que ${quem || 'a pessoa da lupa'} completou a temporada “${TEMPORADAS[v].nome}” e chegou aonde queria, às vezes pelo caminho errado.</p><span>Íris Valença, diretora de caminhos</span>${emblema(v + 1, 2, { px: 74, ouro: true })}</div>` : `<h4>Para se formar, cumpra um destes três</h4>`}
       <ul class="objP">${ob.map((y) => `<li class="${y.ok ? 'temG' : ''}"><i>${y.ok ? '✓' : y.sinal}</i><p><b>${y.txt}</b><small>${y.tem} de ${y.meta}</small>${barra(y.tem, y.meta)}</p></li>`).join('')}</ul>${dip || !todos ? '' : '<p class="miudo">Os capítulos já estão prontos. Falta o objetivo, sem prazo. A história continua enquanto isso.</p>'}</div>
     <p class="miudo">${q.dip.length} de ${caps.length} diplomas. Com ${BONUS[0]}, a equipe ajuda uma vez a mais em cada caso. Com ${BONUS[1]}, outra.</p>`;

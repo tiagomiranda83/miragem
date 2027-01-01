@@ -2,18 +2,18 @@
 //   uma temporada     a base da quadrilha naquela região. Cada capítulo resolvido dá um fio; quatro fios apontam uma cidade só
 //   duas temporadas   a cada duas bases, um cofre. Dentro, uma página do plano e uma hora a mais em todo caso da história
 //   o jogo inteiro    com os seis cofres abertos, o Quartel-General da Miragem
-// Só aparece um objetivo por vez. Não há data nem perda: errar custa uma estrela daquela etapa, e nunca a última.
+// Só aparece um objetivo por vez. Não há data nem perda: errar não custa nada, é só tentar de novo.
 // Mora só na carreira de quem joga (`carreira.ops`), fora das partidas. Ajuste: `ops`.
-import { CAPITULOS, TEMPORADAS, arruma } from './campanha.js?v=d7ba46c3';
-import { REGIOES, cidadesDe } from './mundo.js?v=d7ba46c3';
-import { LUGAR, noLugar } from './imaginario.js?v=d7ba46c3';
-import { dados } from './caso.js?v=d7ba46c3';
-import { FRONTEIRAS, TERRA, ponto } from '../dados/mapa.js?v=d7ba46c3';
-import { MEDALHAS, novas } from './memoria.js?v=d7ba46c3';
-import { ELENCO } from './arte.js?v=d7ba46c3';
-import { retrato } from '../cenario.js?v=d7ba46c3';
-import { seq } from '../util.js?v=d7ba46c3';
-import * as C from './charadas.js?v=d7ba46c3';
+import { CAPITULOS, jogado, TEMPORADAS, arruma } from './campanha.js?v=61c5be71';
+import { REGIOES, cidadesDe } from './mundo.js?v=61c5be71';
+import { LUGAR, noLugar } from './imaginario.js?v=61c5be71';
+import { dados } from './caso.js?v=61c5be71';
+import { FRONTEIRAS, TERRA, ponto } from '../dados/mapa.js?v=61c5be71';
+import { MEDALHAS, novas } from './memoria.js?v=61c5be71';
+import { ELENCO } from './arte.js?v=61c5be71';
+import { retrato } from '../cenario.js?v=61c5be71';
+import { seq } from '../util.js?v=61c5be71';
+import * as C from './charadas.js?v=61c5be71';
 
 export const FIOS = 4, BASES = [ // [esconderijo, o que havia dentro, o que isso conta, desenho, cor, charada da porta]
   ['numa fábrica de empanadas que nunca vendeu uma', 'trezentas perucas penteadas e um secador', 'Cada peruca tem etiqueta: “lavar em casa”. Casa, pelo jeito, é outro lugar.', '💇', '#8a5fa8', 'br'],
@@ -39,7 +39,7 @@ export const FINAL = ['O elevador da Agência tem nove botões. O décimo, sem n
 const NOVA = `${Date.now()}${Math.random()}`.slice(0, 22); // até o primeiro toque, o mesmo mistério em todas as telas
 const S0 = () => ({ s: NOVA, bases: [], cofres: [], fim: false, err: 0, passo: 0, risca: [] });
 export const de = (car) => ({ ...S0(), ...(car.ops || {}) });
-const resolvidos = (car, t) => CAPITULOS.filter((c) => c.temp === t && car.est[c.id]).length;
+const resolvidos = (car, t) => CAPITULOS.filter((c) => c.temp === t && jogado(car, c.id)).length;
 // o objetivo de agora: um só
 export function agora(car) {
   const o = de(car), nb = o.bases.length, nc = o.cofres.length; if (o.fim) return { tipo: 'fim' };
@@ -89,12 +89,11 @@ function mapinha(l, fora) {
   return `<svg class="mapaR mapaO" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" role="img" aria-label="Mapa com as seis cidades"><path class="terra" d="${TERRA}"/><path class="front" d="${FRONTEIRAS}" stroke-width="${1.1 * e}"/>${y0 < 262 && y0 + h > 262 ? `<path d="M0 262H1000" stroke="rgba(60,40,90,.35)" stroke-width="${2 * e}" stroke-dasharray="${8 * e} ${8 * e}"/>` : ''}${P.map((q, i) => `<g class="${fora.includes(l[i]) ? 'foraO' : ''}"><circle class="destM" cx="${q[0]}" cy="${q[1]}" r="${12 * e}" stroke-width="${4 * e}"/><text ${nome(q, LUGAR[l[i]].nome)} font-size="${30 * e}" stroke-width="${7 * e}">${LUGAR[l[i]].nome}</text></g>`).join('')}</svg>`;
 }
 const quarto = ([, , , ic, cor], cid) => `<svg class="quartoO" viewBox="0 0 360 180" role="img" aria-label="Dentro da base"><rect width="360" height="180" fill="${cor}"/><path d="M0 128H360V180H0z" fill="rgba(30,15,30,.35)"/><path d="M0 128l60-20H300l60 20z" fill="rgba(30,15,30,.2)"/><path d="M180 0v26" stroke="#2b2338" stroke-width="3"/><path d="M158 44q0-20 22-20t22 20z" fill="#f2c94c"/><path d="M158 44L96 180H264L202 44z" fill="#fff3c4" opacity=".28"/><g transform="translate(28 46)"><rect width="74" height="62" rx="3" fill="#fffaf0"/><path d="M8 14h40M8 24h52M8 34h30M8 44h46" stroke="#a99fb8" stroke-width="3"/><circle cx="62" cy="10" r="4" fill="#d9402f"/></g><g transform="translate(262 40)"><rect width="66" height="70" rx="3" fill="#6b4636"/><path d="M4 22h58M4 46h58" stroke="#3f2a22" stroke-width="3"/>${seq(9).map((i) => `<rect x="${6 + (i % 5) * 11}" y="${i < 5 ? 5 : 28}" width="8" height="${15 - (i % 3) * 2}" fill="${['#e4576b', '#4b86b8', '#f2c94c', '#4f9a7a'][i % 4]}"/>`).join('')}</g><path d="M110 150h140l-12-30H122z" fill="#8a5a3c"/><path d="M118 150h8v24h-8zM234 150h8v24h-8z" fill="#5f3f2c"/><text x="180" y="138" font-size="40" text-anchor="middle">${ic}</text><text x="180" y="172" font-size="12" font-weight="700" text-anchor="middle" fill="#fffaf0">${LUGAR[cid].nome}</text></svg>`;
-const est = (n) => `<span class="estrelas" aria-label="${n} de 3 estrelas">${[0, 1, 2].map((i) => `<i class="${i < n ? 'tem' : ''}">★</i>`).join('')}</span>`, nota = (err) => Math.max(1, 3 - Math.ceil(err / 2));
 const regiaoDe = (k) => { const n = REGIOES[TEMPORADAS[k].regiao].nome; return `${n}${TEMPORADAS.slice(0, k).some((t) => t.regiao === TEMPORADAS[k].regiao) ? ', outra vez' : ''}`; };
 
 // ---------- a sala ----------
 export function sala(car, joga, L) {
-  const o = de(car), a = agora(car), feitas = o.bases.length + o.cofres.length, pe = '<small>Sem relógio. Errar só tira estrela, e nunca a última.</small>';
+  const o = de(car), a = agora(car), feitas = o.bases.length + o.cofres.length, pe = '<small>Sem relógio. Errar não custa nada.</small>';
   const corpo = {
     base: () => { const B = BASES[a.k]; if (a.cedo) return `<p>Nenhum fio por enquanto. Resolva um capítulo da temporada ${a.k + 1}, <b>${TEMPORADAS[a.k].nome}</b>, e volte aqui.</p>`;
       if (o.passo === 2) { const cid = mapaDaBase(o.s, a.k).cid; return `${quarto(B, cid)}<p>A base ficava ${noLugar.em(LUGAR[cid], 'b')}, ${B[0]}. Lá dentro havia <b>${B[1]}</b>.</p><p>${B[2]}</p>${joga ? '<p class="linha"><button class="bt grande" data-a="opFecha" data-k="opfecha">Guardar a prova</button></p>' : ''}`; }
@@ -106,7 +105,7 @@ export function sala(car, joga, L) {
   }[a.tipo]();
   const titulo = { base: a.tipo === 'base' && `Achar a base: ${regiaoDe(a.k)}`, cofre: `Abrir o cofre ${a.k + 1} de 6`, qg: 'O Quartel-General da Miragem', fim: 'Operação encerrada' }[a.tipo];
   return `<section class="papel opsQ" style="--cor:var(--t4)"><h3>${titulo}</h3><div class="cicloO" role="group" aria-label="Andamento"><p><b>${o.bases.length} de ${BASES.length}</b>bases, uma por temporada</p><p><b>${o.cofres.length} de 6</b>cofres, um a cada duas</p><p><b>${o.fim ? '✓' : '?'}</b>o Quartel-General</p></div>${corpo}</section>
-    ${feitas ? `<section class="papel opsQ"><h3>O que já se sabe</h3>${o.cofres.length ? `<div class="planoO">${PLANO.slice(0, o.cofres.length).map((x) => `<p>${x}</p>`).join('')}</div><p class="miudo">O que estava nos cofres deixou a Agência mais rápida: ${o.cofres.length} hora${o.cofres.length > 1 ? 's' : ''} a mais em todo caso da história.</p>` : ''}<ul class="provasO">${o.bases.map((b, k) => `<li><i>${BASES[k][3]}</i><p><b>${BASES[k][1][0].toUpperCase()}${BASES[k][1].slice(1)}</b><small>${LUGAR[b.cid]?.nome || ''}, ${BASES[k][0]}</small></p>${est(b.e)}</li>`).join('')}</ul></section>` : ''}`;
+    ${feitas ? `<section class="papel opsQ"><h3>O que já se sabe</h3>${o.cofres.length ? `<div class="planoO">${PLANO.slice(0, o.cofres.length).map((x) => `<p>${x}</p>`).join('')}</div><p class="miudo">O que estava nos cofres deixou a Agência mais rápida: ${o.cofres.length} hora${o.cofres.length > 1 ? 's' : ''} a mais em todo caso da história.</p>` : ''}<ul class="provasO">${o.bases.map((b, k) => `<li><i>${BASES[k][3]}</i><p><b>${BASES[k][1][0].toUpperCase()}${BASES[k][1].slice(1)}</b><small>${LUGAR[b.cid]?.nome || ''}, ${BASES[k][0]}</small></p><em class="okF" aria-label="Resolvida">✓</em></li>`).join('')}</ul></section>` : ''}`;
 }
 // uma linha no Quartel, quando há o que fazer
 export const aviso = (car) => { const a = agora(car); return a.tipo === 'fim' || a.cedo ? '' : `<button class="avisoS avisoO" data-a="sala" data-x="operacoes" data-k="avisoO"><i>${{ base: '🧵', cofre: '🔐', qg: '🛗' }[a.tipo]}</i><span><b>${a.tipo === 'base' ? (a.passo ? 'A base foi achada' : a.fios >= FIOS ? 'Já dá para achar a base' : `Base da quadrilha: ${a.fios} de ${FIOS} fios`) : a.tipo === 'cofre' ? 'Um cofre para abrir' : 'O Quartel-General da Miragem'}</b><small>${a.tipo === 'base' ? regiaoDe(a.k) : a.tipo === 'cofre' ? 'As duas metades da chave já estão aqui.' : 'Falta descer.'}</small></span></button>`; };
@@ -123,7 +122,7 @@ export const acoes = {
   opLimpa(ctx) { const L = ctx.local; L.opN = []; L.opErro = null; grava(ctx, (o) => { o.risca = []; }); },
   opVai(ctx) { const L = ctx.local, x = L.opCid; grava(ctx, (o, car) => { const a = agora(car), M = mapaDaBase(o.s, a.k); if (a.tipo !== 'base' || o.passo || !M.op.includes(x)) return; if (x === M.cid) { limpo(L); o.passo = 1; o.risca = []; ctx.efeito('pista'); } else { o.err++; o.risca = [...new Set([...o.risca, x])]; L.opErro = `${LUGAR[x].nome}? Era uma padaria. O pão estava ótimo, e a base não era lá.`; L.opCid = null; ctx.efeito('erro'); } }); },
   opPorta(ctx, x) { const L = ctx.local; let r; try { r = JSON.parse(decodeURIComponent(x)); } catch { return; } grava(ctx, (o, car) => { const a = agora(car), d = a.tipo === 'qg' ? portaQG(o.s, a.k) : a.tipo === 'base' && o.passo === 1 ? porta(o.s, a.k) : null; if (!d) return; if (!C.certo(d, r)) { o.err++; L.opErro = true; ctx.efeito('erro'); return; } car.char[d.k] = (car.char[d.k] || 0) + 1; limpo(L); ctx.efeito('pista'); if (a.tipo === 'base') o.passo = 2; else { o.passo = (o.passo || 0) + 1; if (o.passo >= PORTAS) { o.fim = true; o.passo = 0; } } }); },
-  opFecha(ctx) { limpo(ctx.local); grava(ctx, (o, car) => { const a = agora(car); if (a.tipo !== 'base' || o.passo !== 2) return; o.bases = [...o.bases, { cid: mapaDaBase(o.s, a.k).cid, e: nota(o.err) }]; o.passo = 0; o.err = 0; o.risca = []; o.fioU = car.conta.fio || 0; }); },
+  opFecha(ctx) { limpo(ctx.local); grava(ctx, (o, car) => { const a = agora(car); if (a.tipo !== 'base' || o.passo !== 2) return; o.bases = [...o.bases, { cid: mapaDaBase(o.s, a.k).cid, e: 1 }]; o.passo = 0; o.err = 0; o.risca = []; o.fioU = car.conta.fio || 0; }); },
   opNum(ctx, x) { const L = ctx.local; L.opErro = null; L.opN = [...(L.opN || []), +x].slice(0, 4); ctx.redesenhar(); },
-  opAbre(ctx) { const L = ctx.local, d = L.opN || []; grava(ctx, (o, car) => { const a = agora(car); if (a.tipo !== 'cofre') return; const c = cofre(o.s, a.k); if (d.join() === c.certa.join()) { o.cofres = [...o.cofres, { e: nota(o.err) }]; o.err = 0; limpo(L); ctx.efeito('pista'); } else { o.err++; L.opN = []; L.opErro = 'O cofre nem piscou. Confira a senha com cada uma das tentativas.'; ctx.efeito('erro'); } }); },
+  opAbre(ctx) { const L = ctx.local, d = L.opN || []; grava(ctx, (o, car) => { const a = agora(car); if (a.tipo !== 'cofre') return; const c = cofre(o.s, a.k); if (d.join() === c.certa.join()) { o.cofres = [...o.cofres, { e: 1 }]; o.err = 0; limpo(L); ctx.efeito('pista'); } else { o.err++; L.opN = []; L.opErro = 'O cofre nem piscou. Confira a senha com cada uma das tentativas.'; ctx.efeito('erro'); } }); },
 };

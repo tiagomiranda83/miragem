@@ -44,7 +44,7 @@ try:
             elif e['fase']=='volta': C.click(f"[data-k=v{e['i']}{e['passos'][str(e['i'])]['certa']}]")
             else: t=[x for x in ('onde','quem','porque') if x not in e['fez']][0]; C.click(f"[data-k=r{t}{e['como'][t]['certa']}]")
             C.wait_for_timeout(120)
-        C.wait_for_selector('.estrelas'); larg(C,q+' fim'); C.click('[data-k=ffim]'); C.wait_for_selector('.filmeF'); C.click('[data-k=ffecha]'); C.click('[data-g=sair]'); print(q,'ok')
+        C.wait_for_selector('[data-k=ffim]'); larg(C,q+' fim'); C.click('[data-k=ffim]'); C.wait_for_selector('.filmeF'); C.click('[data-k=ffecha]'); C.click('[data-g=sair]'); print(q,'ok')
     car=C.evaluate("JSON.parse(localStorage.getItem('miragem-carreira@aaaaaaaaaa'))"); assert car['conta']['lapso']==1 and car['conta']['inverso']==1 and len(car['museu'])>0
     b.close()
   assert not erros, erros

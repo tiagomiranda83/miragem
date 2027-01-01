@@ -3,12 +3,12 @@
 // coisa nova. A coisa nova não depende do país, e sim de quantos intercâmbios já foram feitos: cada viagem acrescenta uma só.
 // Os dois feitos, a escola vira parceira: quando um caso passar por aquele país, a turma ajuda.
 // O tutor é Mestre Anacleto, que ensinou a Íris. Cada país abre quando a história chega perto dele.
-import { REGRAS } from './campanha.js?v=d7ba46c3';
-import { DO_PAIS, ESCOLA, PAIS, TURMA, aulasFeitas, naTurma } from './escola.js?v=d7ba46c3';
-import { CHARADAS, nomeCh, sinalCh, verdade } from './charadas.js?v=d7ba46c3';
-import { ELENCO } from './arte.js?v=d7ba46c3';
-import { retrato } from '../cenario.js?v=d7ba46c3';
-import { jm } from '../util.js?v=d7ba46c3';
+import { REGRAS } from './campanha.js?v=61c5be71';
+import { DO_PAIS, ESCOLA, PAIS, TURMA, aulasFeitas, naTurma } from './escola.js?v=61c5be71';
+import { CHARADAS, nomeCh, sinalCh, verdade } from './charadas.js?v=61c5be71';
+import { ELENCO } from './arte.js?v=61c5be71';
+import { retrato } from '../cenario.js?v=61c5be71';
+import { jm } from '../util.js?v=61c5be71';
 
 // em que temporada (a primeira é 0) o país se abre
 export const ABRE = { mx: 0, us: 1, pt: 2, gb: 3, gr: 3, eg: 4, za: 4, au: 5, in: 6, cn: 6, jp: 6, ru: 8 };
@@ -45,14 +45,13 @@ export const degrau = (car, iso) => Math.min(ESCADA.length - 1, ORDEM.filter((x)
 export function caso(car, iso, i) {
   const C = capitulo(iso, i), reg = i ? ESCADA[degrau(car, iso)] : []; return { obj: 'prender', regiao: iso, passos: i ? 4 : 3, reg, folga: 2.15, nivel: i ? 1 : 0, tesouro: C.tesouro, semTudo: !i, ...(reg.includes('bando') && { bando: 2, jeito: 'junto' }), ...(i === 0 && { semPrazo: true }), ...(reg.includes('mentira') && { sempre: true }) };
 }
-const estr = (n) => `<span class="estrelas" aria-label="${n} de 3 estrelas">${[0, 1, 2].map((i) => `<i class="${i < n ? 'tem' : ''}">★</i>`).join('')}</span>`;
 // ---------- a sala do intercâmbio, ao lado da escola ----------
 export function sala(car, joga, L, ate, tudo) {
   const q = feitos(car), pronto = formado(car), sel = TXT[L.interP] && aberto(car, L.interP, ate, tudo) ? L.interP : ORDEM.find((x) => aberto(car, x, ate, tudo) && !completo(car, x)) || ORDEM.find((x) => aberto(car, x, ate, tudo)), nova = sel && ESCADA[degrau(car, sel)];
   const cartao = (iso) => { const ab = aberto(car, iso, ate, tudo), p = par(car, iso), ok = completo(car, iso); return `<button data-k="i-${iso}" ${ab ? `data-a="interP" data-x="${iso}"` : 'aria-disabled="true"'} aria-pressed="${sel === iso}" class="${ok ? 'feitoI' : ''} ${ab ? '' : 'fechado'}"><img src="img/bandeiras/${iso}.svg" alt=""><b>${PAIS[iso]}</b><small>${ok ? 'parceria fechada' : ab ? (p[0] ? '1 de 2' : 'aberto') : !pronto ? 'depois da formatura' : `temporada ${ABRE[iso] + 1}`}</small></button>`; };
   return `<section class="papel interQ" style="--cor:var(--t3)"><div class="balao">${retrato(ELENCO.anacleto)}<p><b>Mestre Anacleto</b>“${!pronto ? `Eu ensinei a Íris, e a Íris ensina você. Forme-se primeiro. Faltam ${ESCOLA.length - aulasFeitas(car)} lições. Eu espero: tenho 81 anos e nenhuma pressa.` : q >= ORDEM.length ? 'Doze países, e nenhuma mala perdida. Quem diria. Volte quando quiser: toda turma pergunta por você.' : q ? `${q} ${q > 1 ? 'países' : 'país'} no crachá. Cada viagem acrescenta uma coisa só. É assim que se aprende: uma por vez, e bem.` : 'Diploma é o começo. Agora você viaja, trabalha com a turma de cada país e aprende uma coisa por vez. Em troca, eles ajudam você para sempre.'}”</p></div>
     <div class="paisesI">${ORDEM.map(cartao).join('')}</div>
-    ${sel ? `<article class="interF"><h3>Escola ${DO_PAIS[sel]}</h3><p><b>${TURMA[sel][0]}</b> recebe você. A charada de lá: ${sinalCh(sel)} <b>${nomeCh(sel).toLowerCase()}</b>.</p><div class="doisI">${[0, 1].map((i) => { const p = par(car, sel), pode = joga && (i === 0 || p[0]); return `<button data-k="ic${i}" ${pode ? `data-m="${jm({ inter: sel, n: i })}"` : 'disabled'}><i>${i + 1}</i><span><b>${capitulo(sel, i).t}</b><small>${i ? `com prazo${nova.length ? `, e uma coisa nova: ${nova.map((r) => (r === 'bando' ? 'roubo em dupla' : typeof REGRAS[r][1] === 'function' ? '' : REGRAS[r][1].toLowerCase())).filter(Boolean).join(' e ')}` : ''}` : 'sem relógio, para aprender a charada'}</small></span>${estr(p[i])}</button>`; }).join('')}</div>${completo(car, sel) ? `<p class="miudo">${verdade(sel)}</p>` : ''}</article>` : ''}
+    ${sel ? `<article class="interF"><h3>Escola ${DO_PAIS[sel]}</h3><p><b>${TURMA[sel][0]}</b> recebe você. A charada de lá: ${sinalCh(sel)} <b>${nomeCh(sel).toLowerCase()}</b>.</p><div class="doisI">${[0, 1].map((i) => { const p = par(car, sel), pode = joga && (i === 0 || p[0]); return `<button data-k="ic${i}" ${pode ? `data-m="${jm({ inter: sel, n: i })}"` : 'disabled'}><i>${i + 1}</i><span><b>${capitulo(sel, i).t}</b><small>${i ? `com prazo${nova.length ? `, e uma coisa nova: ${nova.map((r) => (r === 'bando' ? 'roubo em dupla' : typeof REGRAS[r][1] === 'function' ? '' : REGRAS[r][1].toLowerCase())).filter(Boolean).join(' e ')}` : ''}` : 'sem relógio, para aprender a charada'}</small></span>${p[i] ? '<em class="okF" aria-label="Resolvido">✓</em>' : ''}</button>`; }).join('')}</div>${completo(car, sel) ? `<p class="miudo">${verdade(sel)}</p>` : ''}</article>` : ''}
     <p class="miudo">Os dois casos feitos, a escola vira parceira: quando uma investigação passar por aquele país, a turma de lá ajuda.</p></section>`;
 }
 // o que o jornal conta quando um caso de intercâmbio termina bem

@@ -3,23 +3,23 @@
 // pedidos, o intercâmbio, o resgate e os casos sem fim. Caso do dia, torneio, caso criado e escola são casos de arquivo:
 // contam uma história antiga, iguais para todos, e não prendem ninguém de novo.
 // `car.cad`: { l: quem está preso, na ordem; f: quantas vezes cada um escapou; s: quem já cumpriu a pena; n: portões abertos }
-import { GANGUE } from './caso.js?v=d7ba46c3';
-import { CAPITULOS } from './campanha.js?v=d7ba46c3';
-import { BANDOS, bandoDe } from './bandos.js?v=d7ba46c3';
-import { retrato } from '../cenario.js?v=d7ba46c3';
+import { GANGUE } from './caso.js?v=61c5be71';
+import { CAPITULOS, jogado } from './campanha.js?v=61c5be71';
+import { BANDOS, bandoDe } from './bandos.js?v=61c5be71';
+import { retrato } from '../cenario.js?v=61c5be71';
 
 export const LISTA = 14, PORTOES = 'oavesso'; // depois deste capítulo, todo mundo volta
 const ZECA = 7, BORIS = 13, seq = (n) => Array.from({ length: n }, (_, i) => i), num = (i) => GANGUE[i]?.num !== undefined;
 // quem jogava antes de a cadeia existir: estão presos os que ele já prendeu, menos quem a história precisa na rua
 function antiga(car) {
-  const passou = !!car.est[PORTOES], l = passou ? [...new Set(car.rec.cul)].filter((i) => car.presos.includes(i) && !num(i)) : car.presos.filter((i) => i !== ZECA && i !== BORIS);
+  const passou = jogado(car, PORTOES), l = passou ? [...new Set(car.rec.cul)].filter((i) => car.presos.includes(i) && !num(i)) : car.presos.filter((i) => i !== ZECA && i !== BORIS);
   if (passou) for (const c of CAPITULOS) if (c.temp === 9 && c.culpado !== undefined && car.est[c.id] && !l.includes(c.culpado)) l.push(c.culpado);
   const fora = guardados(car), soltas = new Set((car.soltas || []).map((x) => x.q)); return { l: l.filter((i) => !fora.has(i) && !soltas.has(i)), f: {}, s: [], n: passou };
 }
 export const de = (car) => { if (!car.cad) car.cad = antiga(car); return car.cad; };
 export const preso = (car, i) => de(car).l.includes(i);
 // quem a história vai prender num capítulo que ainda não foi jogado não pode cair antes, em outro caso
-export const guardados = (car) => new Set([ZECA, ...CAPITULOS.filter((c) => c.obj === 'prender' && !car.est[c.id]).flatMap((c) => [...(c.culpado !== undefined ? [c.culpado] : []), ...(c.gang || [])])]);
+export const guardados = (car) => new Set([ZECA, ...CAPITULOS.filter((c) => c.obj === 'prender' && !jogado(car, c.id)).flatMap((c) => [...(c.culpado !== undefined ? [c.culpado] : []), ...(c.gang || [])])]);
 
 // ---------- a lista de suspeitos de um caso novo ----------
 // primeiro, quem combina com a temporada; depois, gente livre de outros bandos. Se um dia faltar gente, quem está preso há

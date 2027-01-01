@@ -110,15 +110,15 @@ br('florianopolis', 'sc', 'Santa Catarina', 'vermelha e branca, com um losango v
 br('curitiba', 'pr', 'Paraná', 'verde, com uma faixa branca inclinada e um globo azul', 'Cidade Sorriso', 'o coral de crianças nas janelas, no Natal');
 br('corumba', 'ms', 'Mato Grosso do Sul', 'verde, branca e azul, com uma estrela amarela', 'Cidade Branca', 'o Banho de São João no rio');
 br('vitoria', 'es', 'Espírito Santo', 'azul, branca e cor-de-rosa, com um lema no meio', 'Cidade Presépio', 'a Festa da Penha');
-import { CULTURA } from './cultura.js?v=d7ba46c3';
+import { CULTURA } from './cultura.js?v=61c5be71';
 CIDADES.forEach((x) => Object.assign(x, CULTURA[x.id]));
-import { NOVAS } from './novas.js?v=d7ba46c3';
-import { ESTANDARTE, ESTADO } from './paises.js?v=d7ba46c3';
+import { NOVAS } from './novas.js?v=61c5be71';
+import { ESTANDARTE, ESTADO } from './paises.js?v=61c5be71';
 // as que chegaram depois herdam da irmã do mesmo país o que é igual no país inteiro
 NOVAS.forEach((n) => { const { id, irma, brio, hist, falas, bicho, artigo, fuso, musica, serio, ...x0 } = n, x = { id, ...x0 }, i = CIDADES.find((y) => y.id === irma) || n; CIDADES.push({ pais: i.pais, iso: i.iso, moeda: i.moeda, lingua: i.lingua, bandeira: i.bandeira, oi: i.oi, ...Object.fromEntries(Object.entries(x).filter(([, v]) => v !== undefined)), ...(brio && { brio }), irma: irma || id }); });
 // dentro de um país da escola: estado ou região, apelido, festa e o estandarte que a Escola pendurou em cada cidade
 for (const [id, l] of Object.entries(ESTADO)) Object.assign(CIDADES.find((x) => x.id === id), { estado: l[0], ...(l[1] && { apelido: l[1], festa: l[2] }) });
 for (const [id, l] of Object.entries(ESTANDARTE)) Object.assign(CIDADES.find((x) => x.id === id), { est: `e-${id}`, bandEst: l });
-import { PLANOS } from './planos.js?v=d7ba46c3';
+import { PLANOS } from './planos.js?v=61c5be71';
 CIDADES.forEach((x) => { if (PLANOS[x.id]) x.plano = PLANOS[x.id]; });
 export const CIDADE = Object.fromEntries(CIDADES.map((x) => [x.id, x]));

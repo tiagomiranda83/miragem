@@ -1,13 +1,13 @@
 // Você é o ladrão: uma pessoa foge, as outras caçam. Quem foge escolhe o destino e quais pistas deixa,
 // e pode plantar algumas. A equipe lê, desconfia, confere e vota. Robôs completam os grupos pequenos.
 // O ladrão vence se despistar a equipe duas vezes em seis viagens.
-import { NIVEL, acaso, erro, esc, inteiro, jm, seq, sorteia } from '../util.js?v=d7ba46c3';
-import { LUGAR, noLugar } from '../miragem/imaginario.js?v=d7ba46c3';
-import { FRASE } from '../miragem/falas.js?v=d7ba46c3';
-import { TEMA } from '../miragem/ajudas.js?v=d7ba46c3';
-import { REGIOES, bandeira, cidadesDe, terraDe } from '../miragem/mundo.js?v=d7ba46c3';
-import { cena } from '../cenario.js?v=d7ba46c3';
-import { mapa } from './rastro.js?v=d7ba46c3';
+import { NIVEL, acaso, erro, esc, inteiro, jm, seq, sorteia } from '../util.js?v=61c5be71';
+import { LUGAR, noLugar } from '../miragem/imaginario.js?v=61c5be71';
+import { FRASE } from '../miragem/falas.js?v=61c5be71';
+import { TEMA } from '../miragem/ajudas.js?v=61c5be71';
+import { REGIOES, bandeira, cidadesDe, terraDe } from '../miragem/mundo.js?v=61c5be71';
+import { cena } from '../cenario.js?v=61c5be71';
+import { mapa } from './rastro.js?v=61c5be71';
 
 const TOTAL = 6, ESCAPA = 2, CONFERE = 2;
 const NOMES = ['a capa', 'o chapéu', 'a luva', 'o bigode', 'a bengala', 'o monóculo'];
@@ -15,7 +15,7 @@ const mistura = (l) => { const x = [...l]; for (let i = x.length - 1; i > 0; i--
 const TIPOS = (dentro) => (dentro ? ['comida', 'marco', 'bandEst', 'apelido', 'festa', 'geo', 'esporte', 'giria', 'famoso'] : ['moeda', 'lingua', 'comida', 'marco', 'bandeira', 'geo', 'famoso', 'esporte', 'oi']);
 // quatro destinos e quatro assuntos que separam todos eles
 function prepara(e) {
-  const dentro = !!REGIOES[e.regiao].dentro, novas = cidadesDe(e.regiao).filter((x) => !e.rota.includes(x.id)), todas = cidadesDe(e.regiao).filter((x) => x.id !== e.cid);
+  const dentro = !!REGIOES[e.regiao].dentro, novas = cidadesDe(e.regiao).filter((x) => !e.rota.includes(x.id) && (dentro || x.bandeira)), todas = cidadesDe(e.regiao).filter((x) => x.id !== e.cid && (dentro || x.bandeira)); // sem bandeira resolvida, não serve aqui
   for (let q = 0; q < 400; q++) {
     const base = q < 200 ? novas : todas;
     const l = []; for (const x of mistura(base)) if (l.length < 4 && l.every((y) => (dentro ? (y.uf || y.id) !== (x.uf || x.id) : y.pais !== x.pais && (e.regiao !== 'mundo' || y.moeda !== x.moeda)))) l.push(x); if (l.length < 4) continue;

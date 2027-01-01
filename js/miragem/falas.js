@@ -1,8 +1,9 @@
 // Tudo o que se diz no jogo de mais de um jeito. O conteúdo é o mesmo; a forma muda a cada conversa
-import { DE_OUTRO_JEITO } from '../dados/novas.js?v=d7ba46c3';
+import { DE_OUTRO_JEITO } from '../dados/novas.js?v=61c5be71';
 // e a cada visita. Nada aqui decide coisa alguma: quem quiser conferir uma pista usa `todas`.
 const varia = (...fs) => { const f = (x, q = 0) => fs[q % fs.length](x); f.n = fs.length; return f; };
-export const todas = (f, x) => Array.from({ length: f.n }, (_, q) => f(x, q));
+// há lugares sem bandeira, moeda ou língua resolvidas: ali a frase não existe, e nada bate com ela
+export const todas = (f, x) => Array.from({ length: f.n }, (_, q) => { try { return f(x, q); } catch { return ''; } });
 // número estável a partir de qualquer coisa: a mesma conversa diz sempre a mesma frase
 export const sal = (...l) => { let h = 2166136261; for (const x of l.join('|')) h = Math.imul(h ^ x.charCodeAt(0), 16777619) >>> 0; return (h ^ (h >>> 13)) >>> 0; };
 const um = (l, n) => l[n % l.length];

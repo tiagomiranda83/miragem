@@ -1,12 +1,13 @@
 // O Museu da Agência: cada peça recuperada ganha um pedestal, uma luz e uma etiqueta. Quanto mais peças, mais visitantes.
 // `carreira.museu` guarda o id da cidade (ou `_id` do capítulo, quando a peça tem nome próprio); `carreira.caixas` são as
 // caixas fechadas dos casos resolvidos antes de o museu existir.
-import { guarda } from '../perfis.js?v=d7ba46c3';
-import { CAPITULOS, PEDIDOS } from './campanha.js?v=d7ba46c3';
-import { LUGAR, TODAS, noLugar } from './imaginario.js?v=d7ba46c3';
-import { REGIOES } from './mundo.js?v=d7ba46c3';
-import { sal } from './falas.js?v=d7ba46c3';
-import { boneco } from './praca.js?v=d7ba46c3';
+import { pecas } from './variantes.js?v=61c5be71';
+import { guarda } from '../perfis.js?v=61c5be71';
+import { CAPITULOS, PEDIDOS } from './campanha.js?v=61c5be71';
+import { LUGAR, TODAS, noLugar } from './imaginario.js?v=61c5be71';
+import { REGIOES } from './mundo.js?v=61c5be71';
+import { sal } from './falas.js?v=61c5be71';
+import { boneco } from './praca.js?v=61c5be71';
 
 const D = (d, c, x = '') => `<path d="${d}" fill="${c}" ${x}/>`, T = (d, c, w = 3) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, O = (x, y, r, c, e = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${e}/>`, Q = (x, y, a, b, c, e = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" ${e}/>`, B = (x, y, w, h, c, r = 0, e = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" ${e}/>`;
 const maiu = (s) => s[0].toUpperCase() + s.slice(1), rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
@@ -55,12 +56,12 @@ const caixa = () => B(-26, -8, 52, 40, AZ, 4) + B(-30, -16, 60, 11, '#6aa0cc', 3
 export const desenho = (t) => (ARTE.find(([re]) => new RegExp(re.source, 'i').test(t)) || [0, caixa])[1]();
 
 // ---------- o que está em casa ----------
-const CAPS = Object.fromEntries([...CAPITULOS, ...PEDIDOS].filter((c) => c.tesouro && c.obj !== 'traidor').map((c) => [`_${c.id}`, c])), DONA = Object.fromEntries(TODAS.map((c) => [c.tesouro, c.id])), POR_NOME = Object.fromEntries(Object.entries(CAPS).map(([k, c]) => [c.tesouro, k]));
+const CAPS = Object.fromEntries([...CAPITULOS, ...PEDIDOS].filter((c) => c.tesouro && c.obj !== 'traidor').map((c) => [`_${c.id}`, c])), VAR = Object.fromEntries(pecas().map(([k, id, t]) => [k, { ...CAPITULOS.find((c) => c.id === id), tesouro: t, k: id }])); Object.assign(CAPS, VAR); const DONA = Object.fromEntries(TODAS.map((c) => [c.tesouro, c.id])), POR_NOME = Object.fromEntries(Object.entries(CAPS).map(([k, c]) => [c.tesouro, k]));
 export const idDaPeca = (t) => DONA[t] || POR_NOME[t] || null;
 export const existe = (id) => !!(LUGAR[id]?.tesouro || CAPS[id]);
 export const nomeDe = (id) => LUGAR[id]?.tesouro || CAPS[id]?.tesouro || '';
 // quando um caso acaba bem, a peça vem para cá
-export function entra(c, v) { if (v.obj === 'traidor' || v.aula != null || !v.tesouro) return null; const novas = [idDaPeca(v.tesouro), ...(c.acervo || []).map((x) => idDaPeca(x.t))].filter((id) => id && !c.museu.includes(id)); c.museu = [...new Set([...c.museu, ...novas])]; return novas[0] || null; }
+export function entra(c, v) { if (v.obj === 'traidor' || v.aula != null || !v.tesouro) return null; const novas = [idDaPeca(v.tesouro), ...(v.tambem ? [idDaPeca(v.tambem)] : []), ...(c.acervo || []).map((x) => idDaPeca(x.t))].filter((id) => id && !c.museu.includes(id)); c.museu = [...new Set([...c.museu, ...novas])]; return novas[0] || null; }
 const falta = (car) => { const fora = new Set([...car.museu, ...(car.soltas || []).map((x) => idDaPeca(x.t))]); return [...Object.keys(CAPS).filter((k) => car.est[k.slice(1)]), ...car.selos].filter((id) => existe(id) && !fora.has(id)); };
 export const caixas = (car) => Math.min(car.caixas || 0, falta(car).length);
 const ALAS = [['br', 'Brasil', (c) => !!c.uf], ['sul', 'América do Sul', (c) => REGIOES.sul.l.includes(c.id)], ['norte', 'América do Norte e Central', (c) => ['Estados Unidos', 'Canadá', 'México'].includes(c.pais) || REGIOES.americas.l.includes(c.id)], ['europa', 'Europa', (c) => REGIOES.europa.l.includes(c.id) || ['Portugal', 'Grécia'].includes(c.pais)], ['africa', 'África', (c) => REGIOES.africa.l.includes(c.id) || c.pais === 'Egito'], ['imag', 'Países inventados', (c) => !!c.imag], ['asia', 'Ásia e Oceania', () => true]];
@@ -75,7 +76,7 @@ export function sala(car, L, joga, { historia, etiqueta }) {
   const l = car.museu.filter(existe), n = l.length, cx = caixas(car), alas = Object.entries(NOMES).map(([k, nome]) => [k, nome, l.filter((id) => alaDe(id) === k)]).filter(([, , x]) => x.length), ala = alas.find(([k]) => k === L.ala) || alas[0], marco = MARCO.filter(([q]) => n >= q).at(-1), prox = MARCO.find(([q]) => n < q), total = TODAS.length + Object.keys(CAPS).length, POR = 12, pag = Math.min(L.pagM || 0, Math.max(0, Math.ceil((ala?.[2].length || 0) / POR) - 1)), mostra = ala ? [...ala[2]].reverse().slice(pag * POR, pag * POR + POR) : [], fora = new Set((car.soltas || []).map((x) => idDaPeca(x.t))), P = L.peca && l.includes(L.peca) && !fora.has(L.peca) ? L.peca : null;
   const caixote = cx && joga ? `<div class="caixasM"><svg viewBox="-40 -30 80 64" aria-hidden="true">${B(-30, -18, 60, 50, '#c98f58', 2)}${T('M-30-4H30M-30 14H30', '#a5683c', 3)}${T('M-26-14L26 28M26-14L-26 28', '#a5683c', 5)}${T('M-30-18h60v50h-60z', '#8a5230', 4)}</svg><p><b>${cx} ${cx > 1 ? 'caixas chegaram' : 'caixa chegou'} do depósito.</b> São peças que você já tinha recuperado antes de o museu abrir.</p><button class="bt" data-a="abreCaixa" data-k="abreCaixa">Abrir uma</button></div>` : '';
   if (!n) return `<section class="papel museuQ"><h3>Museu da Agência</h3><p>As paredes estão pintadas, a luz está acesa e o guarda passou o paletó. Só faltam as peças: cada caso resolvido traz uma para cá.</p>${caixote}<div class="salaoM vazioM">${rep(3, () => `<div class="pedM"><svg viewBox="-50 -62 100 142" aria-hidden="true">${D('M-14-62h28L44 40H-44z', 'rgba(255,240,190,.32)')}${B(-34, 36, 68, 8, '#fffaf0', 2)}${D('M-28 44h56l4 34h-64z', '#e9e2d6')}${B(-19, 52, 38, 11, '#cfc6b8', 2)}</svg></div>`)}</div></section>`;
-  const cartao = P ? ((c) => `<article class="fichaM" data-novo="fm${P}"><svg viewBox="-46 -46 92 92" aria-hidden="true">${desenho(nomeDe(P))}</svg><div><b>${maiu(nomeDe(P))}</b><p>${c ? `Veio ${noLugar.de(c)}, ${c.imag ? 'país imaginário' : c.pais}. ${historia(P)}` : `Do caso “${CAPS[P].t}”.`}</p><p class="miudo">Na etiqueta: ${etiqueta(nomeDe(P), car.est[P.slice(1)] || 3)}</p></div><button data-a="peca" data-x="" data-k="pcx" aria-label="Fechar a etiqueta">✕</button></article>`)(LUGAR[P]) : '';
+  const cartao = P ? ((c) => `<article class="fichaM" data-novo="fm${P}"><svg viewBox="-46 -46 92 92" aria-hidden="true">${desenho(nomeDe(P))}</svg><div><b>${maiu(nomeDe(P))}</b><p>${c ? `Veio ${noLugar.de(c)}, ${c.imag ? 'país imaginário' : c.pais}. ${historia(P)}` : `Do caso “${CAPS[P].t}”.`}</p><p class="miudo">Na etiqueta: ${etiqueta(nomeDe(P))}</p></div><button data-a="peca" data-x="" data-k="pcx" aria-label="Fechar a etiqueta">✕</button></article>`)(LUGAR[P]) : '';
   return `<section class="papel museuQ"><h3>Museu da Agência</h3><p><b>${n}</b> de ${total} peças em exposição. Visitantes hoje: <b>${(n * 37 + (n > 25 ? 400 : 0)).toLocaleString('pt-BR')}</b>.</p><p class="marcoM"><b>${marco[1]}</b> ${marco[2]}${prox ? ` <small>Com ${prox[0]} peças, mais uma novidade.</small>` : ''}</p>${caixote}
     <nav class="alasM" role="tablist" aria-label="Alas do museu">${alas.map(([k, nome, x]) => `<button role="tab" data-a="ala" data-x="${k}" data-k="ala${k}" aria-selected="${k === ala[0]}">${nome} <small>${x.length}</small></button>`).join('')}</nav>${cartao}
     <div class="salaoM">${mostra.map((id, i) => pedestal(id, id === P, fora.has(id)) + (n > 2 && i % 4 === 2 ? `<button class="visitaM" data-a="opina" data-x="${(sal(id) + n) % OPINA.length}" data-k="vi${id}" aria-label="Visitante"><svg viewBox="-34 -92 68 98" aria-hidden="true">${visita(sal(id, 'visita') >>> 3)}</svg></button>` : '')).join('')}</div>

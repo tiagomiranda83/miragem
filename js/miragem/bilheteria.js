@@ -1,22 +1,22 @@
 // Bilheteria: que filme passa em cada momento, com que elenco e em que estilo. Um filme é um bilhete pequeno, que cabe
 // na carreira: { g: a prateleira, k: o roteiro, e: o estilo, q: quem, cid, t: a peça, s: semente, h: hora, todos }.
 // `roteiro(b)` vira filme; `sorteia` escolhe sem repetir o que passou há pouco. Quem perdeu um acha na Cinemateca.
-import { LUGAR, noLugar } from './imaginario.js?v=d7ba46c3';
-import { GANGUE, dados, horaDe, primeiro, quando } from './caso.js?v=d7ba46c3';
-import { BANDOS, bandoDe } from './bandos.js?v=d7ba46c3';
-import { ELENCO } from './arte.js?v=d7ba46c3';
-import { CAPITULOS, TEMPORADAS } from './campanha.js?v=d7ba46c3';
-import { REGIOES } from './mundo.js?v=d7ba46c3';
-import { DO_PAIS } from './escola.js?v=d7ba46c3';
-import { desenho } from './museu.js?v=d7ba46c3';
-import { ESTILOS, GIRO, ator } from './estudio.js?v=d7ba46c3';
-import { LENDAS } from '../dados/lendas.js?v=d7ba46c3';
-import { figura } from './mitos.js?v=d7ba46c3';
-import { BANDO, FOGE, MARCO, PEGO, RESGATE, VOLTA } from './cinema.js?v=d7ba46c3';
-import { DISFARCE, GRAU, MARCA, RACHA, TRAICAO, UNIAO } from './cinema3.js?v=d7ba46c3';
-import { FAMILIAS } from './patentes.js?v=d7ba46c3';
-import { TEMA, TITULO_T } from './temas.js?v=d7ba46c3';
-import { ABRE, ADEUS, FECHO, INTER, cartaz, despede, formatura, objetivos } from './cinema2.js?v=d7ba46c3';
+import { LUGAR, noLugar } from './imaginario.js?v=61c5be71';
+import { GANGUE, dados, horaDe, primeiro, quando } from './caso.js?v=61c5be71';
+import { BANDOS, bandoDe } from './bandos.js?v=61c5be71';
+import { ELENCO } from './arte.js?v=61c5be71';
+import { CAPITULOS, TEMPORADAS, jogado } from './campanha.js?v=61c5be71';
+import { REGIOES } from './mundo.js?v=61c5be71';
+import { DO_PAIS } from './escola.js?v=61c5be71';
+import { desenho } from './museu.js?v=61c5be71';
+import { ESTILOS, GIRO, ator } from './estudio.js?v=61c5be71';
+import { LENDAS } from '../dados/lendas.js?v=61c5be71';
+import { figura } from './mitos.js?v=61c5be71';
+import { BANDO, FOGE, MARCO, PEGO, RESGATE, VOLTA } from './cinema.js?v=61c5be71';
+import { DISFARCE, GRAU, MARCA, RACHA, TRAICAO, UNIAO } from './cinema3.js?v=61c5be71';
+import { FAMILIAS } from './patentes.js?v=61c5be71';
+import { TEMA, TITULO_T } from './temas.js?v=61c5be71';
+import { ABRE, ADEUS, FECHO, INTER, cartaz, despede, formatura, objetivos } from './cinema2.js?v=61c5be71';
 
 export const PRATELEIRAS = { PEGO, FOGE, RESGATE, VOLTA, BANDO, RACHA, UNIAO, TRAICAO, MARCO, FECHO };
 const TITULO = {
@@ -79,7 +79,7 @@ export const abertura = (k) => ({ g: 'ABRE', k, cid: TEMPORADAS[k].heroi, h: 18,
 // filmes que a pessoa já merece e ainda não viu: quem jogava antes de haver cinema não perde nada
 export function estreias(car) {
   const t = car.telas || {}, l = [], poe = (b) => { if (!t[`${b.g}.${b.k}`]) l.push(b); };
-  TEMPORADAS.forEach((S, k) => { const caps = CAPITULOS.filter((c) => c.temp === k); if (caps.some((c) => car.est[c.id])) poe(abertura(k)); for (const c of caps) { const D = car.est[c.id] && DO_CAPITULO[c.id]; if (D && D[0] !== 'RESGATE') { poe({ g: D[0], k: D[1], cid: S.heroi, t: c.tesouro, q: c.culpado, h: 16, s: k }); if (c.id === 'oavesso') poe({ g: 'MARCO', k: 'fuga', cid: S.heroi, h: 20, s: k }); } } });
+  TEMPORADAS.forEach((S, k) => { const caps = CAPITULOS.filter((c) => c.temp === k); if (caps.some((c) => jogado(car, c.id))) poe(abertura(k)); for (const c of caps) { const D = car.est[c.id] && DO_CAPITULO[c.id]; if (D && D[0] !== 'RESGATE') { poe({ g: D[0], k: D[1], cid: S.heroi, t: c.tesouro, q: c.culpado, h: 16, s: k }); if (c.id === 'oavesso') poe({ g: 'MARCO', k: 'fuga', cid: S.heroi, h: 20, s: k }); } } });
   for (const k of car.dipl || []) poe({ g: 'GRAU', k: String(k), cid: TEMPORADAS[k].heroi, h: 18, s: k });
   for (const iso in car.inter || {}) if (car.inter[iso].every((x) => x) && INTER[iso]) poe({ g: 'INTER', k: iso, cid: CAPITULOS.length && TEMPORADAS[0].heroi, h: 17, s: 1 }); return l;
 }

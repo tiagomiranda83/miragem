@@ -1,6 +1,6 @@
 # Rastro da Miragem
 
-Jogo de detetive em doze temporadas e 83 capítulos, em 250 lugares, para jogar sozinho ou em equipe, cada um no seu aparelho. É um site parado (só arquivos), feito para o GitHub Pages.
+Jogo de detetive em doze temporadas e 83 capítulos, em 325 lugares, para jogar sozinho ou em equipe, cada um no seu aparelho. É um site parado (só arquivos), feito para o GitHub Pages.
 
 **Jogar:** https://tiagomiranda83.github.io/miragem/
 

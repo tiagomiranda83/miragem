@@ -1,6 +1,6 @@
 // O jogo sabe que dia é: festas de verdade no dia certo e a estação do ano de cada hemisfério.
 // Só entram festas de data conhecida. Nada daqui é pista: fala sempre da cidade em que a pessoa já está.
-import { sal } from './falas.js?v=d7ba46c3';
+import { sal } from './falas.js?v=61c5be71';
 const F = (m, d, ate, onde, txt) => ({ m, d, ate: ate || d, onde: onde.split(' '), txt });
 const FIXAS = [
   F(12, 31, 0, 'sydney', 'Hoje a baía inteira espera os fogos da virada.'), F(12, 31, 0, 'rio', 'Todo mundo de branco: é noite de virada em Copacabana.'), F(12, 31, 0, 'londres', 'A cidade espera as badaladas da meia-noite.'), F(12, 25, 0, 'natal', 'Hoje é Natal em Natal. Todo ano alguém faz a mesma piada.'),

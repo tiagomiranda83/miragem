@@ -1,14 +1,14 @@
 // O dia que sumiu: um tombo bobo, um galo na testa e algumas horas de branco. Com o que ficou nos bolsos, a pessoa põe o
 // próprio dia em ordem e descobre onde deixou a mala. Tudo se resolve lendo: a ordem é uma só, e nada custa nada.
-import { erro, esc, inteiro, jm, seq } from '../util.js?v=d7ba46c3';
-import { dados } from '../miragem/caso.js?v=d7ba46c3';
-import { LUGAR, TODAS, noLugar } from '../miragem/imaginario.js?v=d7ba46c3';
-import { NIVEIS, estrelas, notaDe, novaPeca, premia, topo } from '../miragem/especial.js?v=d7ba46c3';
-import { G, T, gente } from '../miragem/luxo.js?v=d7ba46c3';
-import * as F from '../miragem/filmes.js?v=d7ba46c3';
-import { liga } from '../miragem/ajustes.js?v=d7ba46c3';
-import { ELENCO } from '../miragem/arte.js?v=d7ba46c3';
-import { retrato } from '../cenario.js?v=d7ba46c3';
+import { erro, esc, inteiro, jm, seq } from '../util.js?v=61c5be71';
+import { dados } from '../miragem/caso.js?v=61c5be71';
+import { LUGAR, TODAS, noLugar } from '../miragem/imaginario.js?v=61c5be71';
+import { NIVEIS, novaPeca, premia, topo } from '../miragem/especial.js?v=61c5be71';
+import { G, T, gente } from '../miragem/luxo.js?v=61c5be71';
+import * as F from '../miragem/filmes.js?v=61c5be71';
+import { liga } from '../miragem/ajustes.js?v=61c5be71';
+import { ELENCO } from '../miragem/arte.js?v=61c5be71';
+import { retrato } from '../cenario.js?v=61c5be71';
 
 // [sinal, lugar, artigo do lugar, o que estava no bolso, a marca que o lugar deixa nas outras coisas, a lembrança, quem estava lá]
 const PARADA = [
@@ -61,7 +61,7 @@ const final = (v) => ({ titulo: 'O dia inteiro de volta', l: [...v.ordem.map((i,
 export default {
   id: 'lapso', nome: 'O dia que sumiu', cor: '#e8a23c', min: 1, max: 7, semPc: true, aparelho: true,
   resumo: 'Um tombo bobo, um galo na testa, e o dia de hoje virou um branco. Remonte tudo com o que ficou nos seus bolsos.',
-  regras: ['Toque nas coisas na ordem em que elas foram parar no bolso. Cada uma conta alguma coisa sobre a hora.', 'Tocar numa coisa que já está na linha do tempo devolve ela para a mesa.', 'Conferir mostra o que está no lugar certo. Não há relógio nem castigo: errar só custa estrela.', 'Com o dia em ordem, descubra em que parada ficou a mala.', 'Aqui é brincadeira. Na vida de verdade, quem bate a cabeça procura um médico.'],
+  regras: ['Toque nas coisas na ordem em que elas foram parar no bolso. Cada uma conta alguma coisa sobre a hora.', 'Tocar numa coisa que já está na linha do tempo devolve ela para a mesa.', 'Conferir mostra o que está no lugar certo. Não há relógio nem castigo.', 'Com o dia em ordem, descubra em que parada ficou a mala.', 'Aqui é brincadeira. Na vida de verdade, quem bate a cabeça procura um médico.'],
   opcoes: [NIVEIS],
   criar(js, op) { const s = `${Math.random()}`, R = dados(s), nivel = [0, 1, 2].includes(op.nivel) ? op.nivel : 1, m = monta(R, nivel); return { js, n: m.n, nivel, cid: R.um(TODAS.filter((c) => c.tesouro)).id, P: m.P, pos: m.pos, ps: m.ps, mala: m.mala, tombo: R.ate(TOMBO.length), q: R.ate(40), ordem: seq(m.n).map(() => null), presa: [], erros: 0, fase: 'bolsos', foi: [] }; },
   vez: (e) => e.js,
@@ -79,13 +79,13 @@ export default {
   visao(e) { const fim = !!e.fim, dia = e.fase !== 'bolsos'; return { js: e.js, n: e.n, nivel: e.nivel, cid: e.cid, P: e.P, ps: e.ps, tombo: e.tombo, q: e.q, ordem: e.ordem, presa: e.presa, nota: e.nota ?? null, erros: e.erros, fase: e.fase, foi: e.foi, com: dia ? seq(e.n).map((s) => s <= e.mala) : null, mala: fim ? e.mala : null, fim: e.fim || null }; },
   pontos: () => null, denovo: () => 'Outro tombo', status: (v) => (v.fim ? '' : v.fase === 'mala' ? 'Onde ficou a mala?' : 'Ponha o seu dia em ordem'),
   musica: (v) => (v.fim ? { nome: 'triunfo', sem: v.q } : { nome: v.cid, sem: v.q, hora: 17, tempo: 'sol', fundo: LUGAR[v.cid].fundo }),
-  terminou(v) { premia('lapso', notaDe(v.erros), v.cid); },
+  terminou(v) { premia('lapso', v.cid); },
   tecla(ctx, v, k) { if (!ctx.local.filme) return false; if (k === 'Escape') F.acoes.ffecha(ctx); else if (k === 'ArrowRight') F.acoes.fvai(ctx, 1); else if (k === 'ArrowLeft') F.acoes.fvai(ctx, -1); else return false; return true; },
   desenhar(v, ctx) {
     const L = ctx.local, comF = liga('filmes'), h = HORAS[v.n], falta = v.ordem.indexOf(null);
     const alto = topo(v.cid, 17, 'O dia que sumiu', `${LUGAR[v.cid].nome}, ${LUGAR[v.cid].pais}`), filme = F.tela(L, v), fala = (t) => `<blockquote class="falaE">${retrato(ELENCO.cacau)}<p>${t}</p></blockquote>`;
     const linha = `<ol class="linhaE" style="--n:${v.n}" aria-label="Linha do tempo">${v.ordem.map((i, s) => `<li class="${v.presa.includes(s) || v.fase !== 'bolsos' ? 'certaE' : i === null ? (s === falta ? 'agoraE' : '') : 'cheiaE'}">${i === null ? `<span aria-label="Vaga das ${h[s]} horas">?</span>` : `<button data-k="s${s}" ${v.fase === 'bolsos' && !v.presa.includes(s) ? `data-m="${jm({ tira: s })}"` : 'disabled'} aria-label="${esc(v.P[i][3])}, às ${h[s]} horas">${v.P[i][0]}</button>`}<small>${h[s]}h</small></li>`).join('')}</ol>`;
-    if (v.fim) { const p = v.P[v.ordem[v.mala]]; return `<div class="rastro especialE">${alto}<section class="papel">${estrelas(notaDe(v.erros))}<h3>A mala estava ${no(p)}, com ${p[6]}.</h3><p>Dentro dela, ${LUGAR[v.cid].tesouro}, sem um arranhão. O seu galo também está ótimo.</p>${linha}<ul class="diaE">${v.ordem.map((i, s) => `<li><b>${h[s]}h</b> ${v.P[i][0]} ${v.P[i][5][0].toUpperCase()}${v.P[i][5].slice(1)}.</li>`).join('')}</ul>${novaPeca()}${comF ? '<button class="bt claro" data-a="filme" data-x="feito:fim" data-livre="1" data-k="ffim">▶ Ver o dia inteiro<small>sem som, com legenda</small></button>' : ''}</section></div>${filme}`; }
+    if (v.fim) { const p = v.P[v.ordem[v.mala]]; return `<div class="rastro especialE">${alto}<section class="papel"><h3>A mala estava ${no(p)}, com ${p[6]}.</h3><p>Dentro dela, ${LUGAR[v.cid].tesouro}, sem um arranhão. O seu galo também está ótimo.</p>${linha}<ul class="diaE">${v.ordem.map((i, s) => `<li><b>${h[s]}h</b> ${v.P[i][0]} ${v.P[i][5][0].toUpperCase()}${v.P[i][5].slice(1)}.</li>`).join('')}</ul>${novaPeca()}${comF ? '<button class="bt claro" data-a="filme" data-x="feito:fim" data-livre="1" data-k="ffim">▶ Ver o dia inteiro<small>sem som, com legenda</small></button>' : ''}</section></div>${filme}`; }
     if (v.fase === 'mala') return `<div class="rastro especialE">${alto}<section class="papel">${fala(`Agora lembrei de tudo por ${quem(v)}! Quer dizer, quase: a mala saiu com você de manhã. Em que parada ela ficou?`)}${linha}<ul class="paradasE">${v.ordem.map((i, s) => `<li><button data-k="o${s}" class="${v.foi.includes(s) ? 'viuQ' : ''}" ${v.foi.includes(s) ? 'disabled' : `data-m="${jm({ onde: s })}"`}><i>${v.P[i][0]}</i><span><b>${h[s]}h, ${no(v.P[i])}</b><small>${v.com[s] ? COM[(v.q + s) % COM.length] : SEM[(v.q + s) % SEM.length]}</small></span></button></li>`).join('')}</ul></section></div>${filme}`;
     return `<div class="rastro especialE">${alto}<section class="papel">${fala(`${TOMBO[v.tombo][0]} Foi só um galo, mas ${quem(v)} não ${v.js.length > 1 ? 'lembram' : 'lembra'} do dia. Vamos pelos bolsos: toque nas coisas <b>na ordem em que aconteceram</b>.${comF ? ' <button class="filmeM" data-a="filme" data-x="feito:abre" data-k="fabre">▶ Ver o tombo</button>' : ''}`)}
       ${linha}${v.nota !== null ? `<p class="miudo">${v.nota ? 'O que ficou na linha está certo.' : 'Nada ficou no lugar desta vez.'} Tente outra ordem para o resto.</p>` : ''}

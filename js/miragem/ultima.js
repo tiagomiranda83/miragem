@@ -1,13 +1,13 @@
 // A última tentativa: às vezes, quem foi preso se solta no caminho da viatura, e a pessoa tem um lance para impedir.
 // A resposta é uma só e está na tela. Acertou, o filme é da recaptura. Errou, a pessoa escapa, mas a peça já está a
-// salvo, o caso continua resolvido, com as mesmas estrelas, e o nome volta para a lista de suspeitos.
+// salvo, o caso continua resolvido, e o nome volta para a lista de suspeitos.
 // Ninguém da Justiça falha aqui: a escapada é sempre no meio da rua, com fumaça, tinta branca ou três malas iguais.
-import { GANGUE, TRACOS } from './caso.js?v=d7ba46c3';
-import { ficha } from './tracos.js?v=d7ba46c3';
-import { retrato } from '../cenario.js?v=d7ba46c3';
-import { jm, seq } from '../util.js?v=d7ba46c3';
-import { B, C, D, O, Q, T, ator, claquete, poe, povo } from './estudio.js?v=d7ba46c3';
-import { primeiro } from './bilheteria.js?v=d7ba46c3';
+import { GANGUE, TRACOS } from './caso.js?v=61c5be71';
+import { ficha } from './tracos.js?v=61c5be71';
+import { retrato } from '../cenario.js?v=61c5be71';
+import { jm, seq } from '../util.js?v=61c5be71';
+import { B, C, D, O, Q, T, ator, claquete, poe, povo } from './estudio.js?v=61c5be71';
+import { primeiro } from './bilheteria.js?v=61c5be71';
 
 const X = '#2b2338', P = '#fffaf0', CZ = '#d8d3c8', CE = '#b4aea2';
 const svg = (s, vb = '0 0 120 150') => `<svg viewBox="${vb}" aria-hidden="true">${s}</svg>`;
@@ -78,7 +78,7 @@ const DESENHO = {
 export function pagina(f, joga) {
   claquete('u', true); const s = GANGUE[f.q], n = primeiro(s), at = f.k === 'sosias' ? `<p class="fichaU"><b>Ficha de ${n}:</b> ${['cabelo', ...f.tem].map((a) => ficha(a, s[a])).join(', ')}.</p>` : '';
   const troca = f.troca ? `<ol class="trocaU" aria-label="Trocas, na ordem">${f.troca.map(([a, b]) => `<li><b>${a + 1}</b>⇄<b>${b + 1}</b></li>`).join('')}</ol>` : '';
-  return `<div class="desafioF ultU u-${f.k}" data-novo="ult${f.k}"><header>${retrato(s)}<p><b>Ainda não acabou!</b>${CENA[f.i % CENA.length]}</p></header><p>${FALA[f.k](n, f)}</p>${at}${troca}<div class="opU n${f.op.length}">${f.op.map((_, i) => { const [d, t, l] = DESENHO[f.k](f, i); return `<button data-k="fu${i}" ${joga ? `data-m="${jm({ fuga: i })}"` : 'disabled'} ${l ? `aria-label="${l}"` : ''}>${d}${t ? `<span>${t}</span>` : ''}</button>`; }).join('')}</div><p class="saiD"><small>A peça já está a salvo, e as estrelas não mudam. Se escapar, ${n} volta para a lista de suspeitos.</small></p></div>`;
+  return `<div class="desafioF ultU u-${f.k}" data-novo="ult${f.k}"><header>${retrato(s)}<p><b>Ainda não acabou!</b>${CENA[f.i % CENA.length]}</p></header><p>${FALA[f.k](n, f)}</p>${at}${troca}<div class="opU n${f.op.length}">${f.op.map((_, i) => { const [d, t, l] = DESENHO[f.k](f, i); return `<button data-k="fu${i}" ${joga ? `data-m="${jm({ fuga: i })}"` : 'disabled'} ${l ? `aria-label="${l}"` : ''}>${d}${t ? `<span>${t}</span>` : ''}</button>`; }).join('')}</div><p class="saiD"><small>A peça já está a salvo, e o caso é seu. Se escapar, ${n} volta para a lista de suspeitos.</small></p></div>`;
 }
 // no jornal: qual era o lance
 export function revela({ f, foi }) {

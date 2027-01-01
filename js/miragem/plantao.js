@@ -2,18 +2,18 @@
 // flagrantes de esquina. E os vestígios: um lugar sem ninguém, com uma prova.
 // Duas regras valem para tudo daqui: **nunca mente** e **nunca resolve sozinho** (sempre sobram pelo menos duas saídas).
 // Chega depois da abertura, junto com as frases (`chegaResto`).
-import { semAcento } from '../util.js?v=d7ba46c3';
-import { ponto } from '../dados/mapa.js?v=d7ba46c3';
-import { LUGAR } from './imaginario.js?v=d7ba46c3';
-import { MODO, transporte } from './mundo.js?v=d7ba46c3';
-import { ESCALA, GANGUE, INICIO, LUGARES, PECA, TRACOS, assuntos, letras, quando } from './caso.js?v=d7ba46c3';
-import { sal } from './falas.js?v=d7ba46c3';
-import { noLugar } from './imaginario.js?v=d7ba46c3';
-import { abriu } from './rede.js?v=d7ba46c3';
-import { LUXO, luxoDe } from './luxo.js?v=d7ba46c3';
-import { dizTraco } from './tracos.js?v=d7ba46c3';
-import { fala as falaE, quemE } from './parceria.js?v=d7ba46c3';
-import { ROUBOS, contaRoubo, roubosDe } from './saber.js?v=d7ba46c3';
+import { semAcento } from '../util.js?v=61c5be71';
+import { ponto } from '../dados/mapa.js?v=61c5be71';
+import { LUGAR } from './imaginario.js?v=61c5be71';
+import { MODO, transporte } from './mundo.js?v=61c5be71';
+import { ESCALA, GANGUE, INICIO, LUGARES, PECA, TRACOS, assuntos, letras, quando } from './caso.js?v=61c5be71';
+import { sal } from './falas.js?v=61c5be71';
+import { noLugar } from './imaginario.js?v=61c5be71';
+import { abriu } from './rede.js?v=61c5be71';
+import { LUXO, luxoDe } from './luxo.js?v=61c5be71';
+import { dizTraco } from './tracos.js?v=61c5be71';
+import { fala as falaE, quemE } from './parceria.js?v=61c5be71';
+import { ROUBOS, contaRoubo, roubosDe } from './saber.js?v=61c5be71';
 
 export const FONTES = ['policia', 'agente', 'tv', 'ladrao', 'malandro', 'estudo', 'esbanja', 'marca'];
 const maiu = (s) => s[0].toUpperCase() + s.slice(1), FICHA = (obj) => ({ prender: TRACOS, autenticar: PECA, traidor: ESCALA })[obj], valores = (F, a) => (Array.isArray(F[a].v) ? F[a].v : Object.keys(F[a].v));

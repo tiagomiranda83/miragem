@@ -1,15 +1,15 @@
 // De trás para a frente: começa com a pessoa presa. A cada passo, o que há na mala conta de que cidade ela tinha vindo;
 // voltando até o começo, a equipe descobre como a peça viajou, quem ajudou e por quê. No fim, tudo passa na ordem certa.
-import { erro, inteiro, jm, seq } from '../util.js?v=d7ba46c3';
-import { GANGUE, dados, distinta } from '../miragem/caso.js?v=d7ba46c3';
-import { LUGAR, noLugar } from '../miragem/imaginario.js?v=d7ba46c3';
-import { MODO, bandeira, cidadesDe, transporte } from '../miragem/mundo.js?v=d7ba46c3';
-import { NIVEIS, estrelas, notaDe, novaPeca, premia, topo } from '../miragem/especial.js?v=d7ba46c3';
-import { B, G, T, figurao, gente, moeda } from '../miragem/luxo.js?v=d7ba46c3';
-import * as F from '../miragem/filmes.js?v=d7ba46c3';
-import { liga } from '../miragem/ajustes.js?v=d7ba46c3';
-import { ELENCO } from '../miragem/arte.js?v=d7ba46c3';
-import { retrato } from '../cenario.js?v=d7ba46c3';
+import { erro, inteiro, jm, seq } from '../util.js?v=61c5be71';
+import { GANGUE, dados, distinta } from '../miragem/caso.js?v=61c5be71';
+import { LUGAR, noLugar } from '../miragem/imaginario.js?v=61c5be71';
+import { MODO, bandeira, cidadesDe, transporte } from '../miragem/mundo.js?v=61c5be71';
+import { NIVEIS, novaPeca, premia, topo } from '../miragem/especial.js?v=61c5be71';
+import { B, G, T, figurao, gente, moeda } from '../miragem/luxo.js?v=61c5be71';
+import * as F from '../miragem/filmes.js?v=61c5be71';
+import { liga } from '../miragem/ajustes.js?v=61c5be71';
+import { ELENCO } from '../miragem/arte.js?v=61c5be71';
+import { retrato } from '../cenario.js?v=61c5be71';
 
 const maiu = (s) => s[0].toUpperCase() + s.slice(1);
 // o que sobra na mala de cada cidade: um achado para cada assunto do Almanaque
@@ -42,7 +42,7 @@ const abre = (v) => ({ titulo: 'O fim', l: [{ c: v.rota.at(-1), h: 17, cam: 'a',
 export default {
   id: 'inverso', nome: 'De trás para a frente', cor: '#4b3b78', min: 1, max: 7, semPc: true, aparelho: true,
   resumo: 'Este caso começa pela prisão. Volte cidade por cidade, com o que há na mala, e descubra como tudo aconteceu.',
-  regras: ['A pessoa já está presa. A cada passo, dois achados contam de que cidade ela veio antes.', 'As fichas dos destinos estão na tela: toque em “ficha” para comparar. Errar não acaba o caso, só custa estrela.', 'Pelo caminho aparecem três lembranças: guarde o que elas dizem sobre o esconderijo, a ajuda e o motivo.', 'No começo da história, responda como tudo aconteceu e assista ao filme na ordem certa.'],
+  regras: ['A pessoa já está presa. A cada passo, dois achados contam de que cidade ela veio antes.', 'As fichas dos destinos estão na tela: toque em “ficha” para comparar. Errar não acaba o caso.', 'Pelo caminho aparecem três lembranças: guarde o que elas dizem sobre o esconderijo, a ajuda e o motivo.', 'No começo da história, responda como tudo aconteceu e assista ao filme na ordem certa.'],
   opcoes: [NIVEIS],
   criar(js, op) { const R = dados(`${Math.random()}`), nivel = [0, 1, 2].includes(op.nivel) ? op.nivel : 1, m = monta(R, nivel); return { js, nivel, ...m, i: m.n - 1, preso: R.um(seq(GANGUE.length).filter((i) => GANGUE[i].num === undefined)), q: R.ate(60), erros: 0, nao: [], fase: 'volta', fez: {} }; },
   vez: (e) => e.js,
@@ -55,14 +55,14 @@ export default {
     i: e.i, sabe: seq(e.n).map((k) => (k >= e.i ? e.rota[k] : null)), op: p?.op || null, achados: p ? p.ks.map((k) => [ACHADO[k][0], ACHADO[k][1](ant), k]) : null, nao: e.nao, erros: e.erros, q: e.q, fase: e.fase, lembra: TIPOS.filter((x) => e.i <= e.quando[x]).map((x) => [x, COMO[x].l[e.como[x].op[e.como[x].certa]][1]]), pergunta: t ? { t, op: e.como[t].op } : null, fez: Object.fromEntries(Object.entries(e.fez).map(([k, r]) => [k, e.como[k].op[r]])), ...(fim && { rota: e.rota, como: e.como }), ini: e.rota.at(-1), fim: e.fim || null }; },
   pontos: () => null, denovo: () => 'Outro caso ao contrário', status: (v) => (v.fim ? '' : v.fase === 'como' ? 'O começo da história' : 'De onde a pessoa veio?'),
   musica: (v) => (v.fim ? { nome: 'triunfo', sem: v.q } : { nome: v.sabe[v.i], sem: v.q, hora: 17, tempo: 'sol', fundo: LUGAR[v.sabe[v.i]].fundo }),
-  terminou(v) { premia('inverso', notaDe(v.erros), v.rota[0]); },
+  terminou(v) { premia('inverso', v.rota[0]); },
   tecla(ctx, v, k) { if (!ctx.local.filme) return false; if (k === 'Escape') F.acoes.ffecha(ctx); else if (k === 'ArrowRight') F.acoes.fvai(ctx, 1); else if (k === 'ArrowLeft') F.acoes.fvai(ctx, -1); else return false; return true; },
   desenhar(v, ctx) {
     const L = ctx.local, comF = liga('filmes'), aqui = LUGAR[v.sabe[v.i]], s = GANGUE[v.preso], filme = F.tela(L, v);
     const caminho = `<ol class="voltaE" aria-label="O caminho">${v.sabe.map((x, k) => `<li class="${k === v.i ? 'aquiE' : x ? 'jaE' : ''}">${x ? `<img src="${bandeira(LUGAR[x])}" alt="">${LUGAR[x].nome}` : '?'}</li>`).join('')}</ol>`, alto = topo(v.sabe[v.i], v.i === v.n - 1 ? 17 : 6 + (v.i * 5) % 14, aqui.nome, v.fase === 'como' || v.fim ? 'onde tudo começou' : v.i === v.n - 1 ? 'onde a fuga acabou' : `${v.n - 1 - v.i} ${v.n - 1 - v.i > 1 ? 'passos' : 'passo'} para trás`);
     const lembra = v.lembra.length ? `<section class="lembraE"><b>O que já se sabe</b>${v.lembra.map(([t, x]) => `<p><small>${COMO[t].nome}</small>${x}${v.fez[t] !== undefined ? ` <mark>${maiu(COMO[t].l[v.fez[t]][0])}.</mark>` : ''}</p>`).join('')}</section>` : '';
     const fala = (t) => `<blockquote class="falaE">${retrato(ELENCO.iris)}<p>${t}</p></blockquote>`, preso = `<figure class="presoE">${retrato(s)}<figcaption><b>${s.nome}</b><small>já está sob custódia</small></figcaption></figure>`;
-    if (v.fim) return `<div class="rastro especialE">${alto}<section class="papel">${estrelas(notaDe(v.erros))}<h3>Foi assim, e agora na ordem certa.</h3>${caminho}<p>${s.nome} levou ${v.tesouro}, ${COMO.porque.l[v.fez.porque][0]}. A peça viajou ${COMO.onde.l[v.fez.onde][0]}, e quem ajudou foi ${COMO.quem.l[v.fez.quem][0]}.</p>${novaPeca()}${comF ? '<button class="bt" data-a="filme" data-x="feito:fim" data-livre="1" data-k="ffim">▶ Ver tudo, do começo<small>sem som, com legenda</small></button>' : ''}</section></div>${filme}`;
+    if (v.fim) return `<div class="rastro especialE">${alto}<section class="papel"><h3>Foi assim, e agora na ordem certa.</h3>${caminho}<p>${s.nome} levou ${v.tesouro}, ${COMO.porque.l[v.fez.porque][0]}. A peça viajou ${COMO.onde.l[v.fez.onde][0]}, e quem ajudou foi ${COMO.quem.l[v.fez.quem][0]}.</p>${novaPeca()}${comF ? '<button class="bt" data-a="filme" data-x="feito:fim" data-livre="1" data-k="ffim">▶ Ver tudo, do começo<small>sem som, com legenda</small></button>' : ''}</section></div>${filme}`;
     if (v.fase === 'como') { const { t, op } = v.pergunta; return `<div class="rastro especialE">${alto}<section class="papel">${fala('Chegamos ao começo. Com o que ficou pelo caminho, dá para contar a história toda.')}${caminho}${lembra}<h3>${COMO[t].p}</h3><div class="opE">${op.map((x, i) => `<button data-k="r${t}${i}" class="${v.nao.includes(i) ? 'viuQ' : ''}" ${v.nao.includes(i) ? 'disabled' : `data-m="${jm({ r: i })}"`}>${maiu(COMO[t].l[x][0])}</button>`).join('')}</div></section></div>${filme}`; }
     return `<div class="rastro especialE">${alto}<section class="papel">${v.i === v.n - 1 ? preso : ''}${fala(`${RECADO[v.n - 1 - v.i] || 'Quase no começo. O que mais a mala conta?'}${v.i === v.n - 1 && comF ? ' <button class="filmeM" data-a="filme" data-x="feito:abre" data-k="fabre">▶ Ver o fim</button>' : ''}`)}${caminho}
       <h3>Achados na mala</h3><ul class="achadosE">${v.achados.map(([i, t]) => `<li><i>${i}</i>${t}</li>`).join('')}</ul><h3>De que cidade a pessoa veio?</h3><div class="origemE">${v.op.map((x, i) => { const c = LUGAR[x], ab = L.ficha === `${v.i}.${i}`; return `<div class="${v.nao.includes(i) ? 'viuQ' : ''}"><button class="cidE" data-k="v${v.i}${i}" ${v.nao.includes(i) ? 'disabled' : `data-m="${jm({ veio: i })}"`}><img src="${bandeira(c)}" alt=""><span><b>${c.nome}</b><small>${c.pais}</small></span></button><button class="fichaB" data-a="ficha" data-x="${v.i}.${i}" data-k="fi${v.i}${i}" aria-expanded="${ab}">ficha</button>${ab ? `<dl>${[...FICHA, ['bandeira', 'Bandeira']].filter(([k]) => c[k]).map(([k, n]) => `<dt>${n}</dt><dd>${c[k]}</dd>`).join('')}</dl>` : ''}</div>`; }).join('')}</div>${lembra}</section></div>${filme}`;

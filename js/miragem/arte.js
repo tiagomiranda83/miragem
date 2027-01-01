@@ -1,4 +1,5 @@
 // Desenhos do Rastro da Miragem que não são cidades: peças do leilão, elenco e ilhas.
+import { veste } from './gentes.js?v=61c5be71';
 const METAL = { ouro: ['#f0be4a', '#b9832a'], prata: ['#dfe4ea', '#98a3b0'], cobre: ['#dd8a5c', '#9c5230'], 'aço azul': ['#7fa0c9', '#456690'] };
 const PEDRA = { vermelha: '#d63a4a', verde: '#2f9d66', azul: '#2f62d0', amarela: '#ffe14d' };
 const volta = (n, f) => Array.from({ length: n }, (_, i) => f((i / n) * 360, i)).join('');
@@ -73,7 +74,8 @@ const ABAS = {
 export const iconeAba = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ABAS[k]}</svg>`;
 // rosto de cada testemunha: sempre o mesmo naquele lugar daquela cidade
 const HOMEM = [1, 4, 5, 7, 8, 11, 14, 16, 17, 20, 23, 24, 27, 29];
-export function testemunha(cid, k) {
+function deSempre(cid, k) {
   let h = k * 7; for (const x of cid) h = (h * 31 + x.charCodeAt(0)) >>> 0; const pele = h % 6;
   return { cabelo: ['preto', 'castanho', 'loiro', 'ruivo', 'grisalho', 'preto', HOMEM.includes(k) ? 'careca' : 'castanho', 'castanho'][(h >>> 3) % 8], pele, jeito: HOMEM.includes(k) ? 1 : [0, 2, 3][(h >>> 6) % 3], roupa: ['#4f8a6d', '#8a4f5e', '#4b6f9c', '#c07a3c', '#7a5aa0', '#2f8c9c'][(h >>> 9) % 6] };
 }
+export const testemunha = (cid, k, c) => (c ? veste(c, k, deSempre(cid, k)) : deSempre(cid, k));

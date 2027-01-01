@@ -1,20 +1,20 @@
-import { JOGOS, MODOS, carregaJogo } from './jogos/lista.js?v=d7ba46c3';
-import { Convidado, Dono, MAX_GENTE } from './sala.js?v=d7ba46c3';
-import { desenho } from './desenhos.js?v=d7ba46c3';
-import { monta } from './monta.js?v=d7ba46c3';
-import { carrega, muda, painel, visual } from './aparencia.js?v=d7ba46c3';
-import { LUZES, cena as cenaCidade, temMonumento, usaMotor } from './cenario.js?v=d7ba46c3';
-import { podeGL } from './cena.js?v=d7ba46c3';
-import * as trilha from './trilha.js?v=d7ba46c3';
-import { chegaResto, musica, emblemaDe, nomeDoCaso, ondeParou, rosto, proximoCap, resumoCarreira } from './jogos/rastro.js?v=d7ba46c3';
-import { ESCOLA, aulasFeitas, proximaAula } from './miragem/escola.js?v=d7ba46c3';
-import { NUVEM } from './endereco.js?v=d7ba46c3';
-import { aoGuardar, apagar, carreiraDe, chave, comecar, criar, desempacota, editar, empacota, guarda, perfilAtual, perfis, recebe, usar } from './perfis.js?v=d7ba46c3';
-import { ZULMIRA } from './miragem/memoria.js?v=d7ba46c3';
-import * as ajustes from './miragem/ajustes.js?v=d7ba46c3';
-import { LUGAR } from './miragem/imaginario.js?v=d7ba46c3';
-import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=d7ba46c3';
-import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=d7ba46c3';
+import { JOGOS, MODOS, carregaJogo } from './jogos/lista.js?v=61c5be71';
+import { Convidado, Dono, MAX_GENTE } from './sala.js?v=61c5be71';
+import { desenho } from './desenhos.js?v=61c5be71';
+import { monta } from './monta.js?v=61c5be71';
+import { carrega, muda, painel, visual } from './aparencia.js?v=61c5be71';
+import { LUZES, cena as cenaCidade, temMonumento, usaMotor } from './cenario.js?v=61c5be71';
+import { podeGL } from './cena.js?v=61c5be71';
+import * as trilha from './trilha.js?v=61c5be71';
+import { chegaResto, musica, emblemaDe, nomeDoCaso, ondeParou, rosto, proximoCap, resumoCarreira } from './jogos/rastro.js?v=61c5be71';
+import { ESCOLA, aulasFeitas, proximaAula } from './miragem/escola.js?v=61c5be71';
+import { NUVEM } from './endereco.js?v=61c5be71';
+import { aoGuardar, apagar, carreiraDe, chave, comecar, criar, desempacota, editar, empacota, guarda, perfilAtual, perfis, recebe, usar } from './perfis.js?v=61c5be71';
+import { ZULMIRA } from './miragem/memoria.js?v=61c5be71';
+import * as ajustes from './miragem/ajustes.js?v=61c5be71';
+import { LUGAR } from './miragem/imaginario.js?v=61c5be71';
+import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=61c5be71';
+import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=61c5be71';
 
 // Quem já jogava dentro do Quintal (mesmo endereço) traz o apelido e a carreira
 try { for (const k of ['perfil', 'carreira', 'anotacoes', 'som']) if (!localStorage.getItem('miragem-' + k) && localStorage.getItem('quintal-' + k)) localStorage.setItem('miragem-' + k, localStorage.getItem('quintal-' + k)); } catch { /* navegação privada */ }
@@ -114,7 +114,7 @@ function guardaCaso() {
   guarda.por('miragem-salvo', s);
 }
 // ---------- nuvem: só existe com um endereço em endereco.js, e só para o perfil que a pessoa ligar ----------
-let N$, nuvemT, nuvemE = ''; const nuvem$ = async () => (N$ ||= await import('./nuvem.js?v=d7ba46c3')), naNuvem = (id) => NUVEM && perfis().find((p) => p.id === id)?.nuvem;
+let N$, nuvemT, nuvemE = ''; const nuvem$ = async () => (N$ ||= await import('./nuvem.js?v=61c5be71')), naNuvem = (id) => NUVEM && perfis().find((p) => p.id === id)?.nuvem;
 async function sobe(id = perfilAtual()?.id) { clearTimeout(nuvemT); nuvemT = null; if (!naNuvem(id)) return; try { const chegou = await (await nuvem$()).sincroniza(id); nuvemE = ''; if (chegou && !sala && $('.entradaM')) desenhaCasa(); } catch { nuvemE = 'Sem contato com a nuvem agora. O progresso está guardado aqui e sobe depois.'; } if ($('.perfisT')) desenhaPerfis(); }
 if (NUVEM) { aoGuardar((id) => { if (naNuvem(id)) { clearTimeout(nuvemT); nuvemT = setTimeout(sobe, 4000, id); } }); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' || nuvemT) sobe(); }); addEventListener('online', () => sobe()); }
 function esqueceCaso(k) { const s = salvos(); delete s[k]; guarda.por('miragem-salvo', s); }
@@ -238,7 +238,7 @@ function desenhaCasa() {
 }
 function desenhaPerfis() {
   const l = perfis();
-  app.innerHTML = `<main class="perfisT"><h1>Quem vai jogar?</h1><p>Cada perfil tem a própria história, as estrelas e os casos pela metade.</p>
+  app.innerHTML = `<main class="perfisT"><h1>Quem vai jogar?</h1><p>Cada perfil tem a própria história, a patente e os casos pela metade.</p>
     <ul>${l.map((p) => `<li><button class="usaP" data-g="usar" data-x="${p.id}"><span>${esc(p.avatar)}</span><b>${esc(p.nome)}</b><small>${esc(resumoCarreira(carreiraDe(p.id)))}</small></button>
       <p><button class="discreto" data-g="editar" data-x="${p.id}" aria-label="Editar ${esc(p.nome)}">Editar</button><button class="discreto" data-g="levar" data-x="${p.id}" aria-label="Levar ${esc(p.nome)} para outro aparelho">Levar</button><button class="discreto" data-g="apagar" data-x="${p.id}" aria-label="Apagar ${esc(p.nome)}">Apagar</button>${NUVEM ? `<button class="discreto nuvemP" data-g="nuvem" data-x="${p.id}" aria-pressed="${!!p.nuvem}">${p.nuvem ? '☁️ Na nuvem' : 'Guardar na nuvem'}</button>` : ''}</p></li>`).join('')}
       <li><button class="usaP novoP" data-g="novoPerfil"><span>+</span><b>Novo perfil</b></button></li></ul>
@@ -366,11 +366,11 @@ const AJ = {
 };
 // ---------- em casa e por link: criar um caso, torneio, passa e joga ----------
 let C$ = null, rasc = null, listaAberta = false, roda = [{ n: '', k: false }, { n: '', k: false }], chegouCaso = null, telaC = null;
-const casa$ = async () => (C$ ||= await import('./caseiro.js?v=d7ba46c3'));
+const casa$ = async () => (C$ ||= await import('./caseiro.js?v=61c5be71'));
 const desenhaC = () => { if (sala) return; monta(app, telaC === 'editor' ? C$.editor(rasc, listaAberta) : telaC === 'passa' ? C$.passa(roda) : C$.torneio(guarda.ler('miragem-torneio'), perfil.nome)); };
 async function abreC(t) { if (!perfil && !(await pedePerfil())) return; await casa$(); telaC = t; if (t === 'editor') rasc ||= { ...C$.vazio(), ...(guarda.ler('miragem-rascunho') || {}) }; if (t === 'passa') while (roda.length < 3) roda.push({ n: '', k: false }); app.innerHTML = ''; desenhaC(); scrollTo(0, 0); }
 async function envia(titulo, texto, url) { if (navigator.share) { try { await navigator.share({ title: titulo, text: texto, url }); return; } catch (e) { if (e.name === 'AbortError') return; } } try { await navigator.clipboard.writeText(`${texto} ${url}`); avisar('Link copiado. É só colar na conversa.'); } catch { prompt('Copie o link:', url); } }
-function anotaTorneio(i, v) { const t = guarda.ler('miragem-torneio'); if (!t || t.feitos[i]) return; t.feitos[i] = [v.meu === 'ok' ? v.estrelas : 0, Math.max(0, Math.min(999, v.t - 32))]; guarda.por('miragem-torneio', t); }
+function anotaTorneio(i, v) { const t = guarda.ler('miragem-torneio'); if (!t || t.feitos[i]) return; t.feitos[i] = [v.meu === 'ok' ? 1 : 0, Math.max(0, Math.min(999, v.t - 32))]; guarda.por('miragem-torneio', t); }
 const CASEIRO = {
   abreCidades() { listaAberta = !listaAberta; }, criaTorneio(x) { guarda.por('miragem-torneio', C$.novoTorneio(x, $('[data-ed=torneio]')?.value)); }, esqueceTorneio() { if (confirm('Encerrar este torneio? O placar some deste aparelho.')) localStorage.removeItem(chave('miragem-torneio')); },
   jogaTorneio(x) { const t = guarda.ler('miragem-torneio'); GERAL.direto('livre', { semente: C$.sementeDe(t, +x), nivel2: t.nivel, torneio: +x }); return true; }, mandaTorneio() { const t = guarda.ler('miragem-torneio'); envia('Rastro da Miragem', `${t.nome}: cinco casos, o mesmo para todo mundo. Já joguei. Sua vez!`, C$.linkTorneio(t, perfil.nome)); },
@@ -384,7 +384,7 @@ app.addEventListener('change', (ev) => { const { pequeno } = ev.target.dataset; 
 const CHEGA = {
   async caso(cod) { await casa$(); chegouCaso = C$.leCaso(cod); if (!chegouCaso) return desenhaRecado('Esse link de caso não funcionou', 'Peça para copiar e mandar de novo, inteiro.'); desenhaRecado(...C$.convite(chegouCaso), null, '<button class="bt" data-g="aceitaCaso">Investigar</button>'); },
   async torneio(cod) { await casa$(); const t = C$.leTorneio(cod); if (!t) return desenhaRecado('Esse link de torneio não funcionou', 'Peça para copiar e mandar de novo, inteiro.'); if (!perfil && !(await pedePerfil({ titulo: 'Como você quer aparecer no placar?' }))) return casa(); const meu = guarda.ler('miragem-torneio'); if (meu && meu.id !== t.id && !confirm(`Trocar o torneio “${meu.nome}” por “${t.nome}”?`)) return casa(); guarda.por('miragem-torneio', C$.juntaTorneio(meu, t)); abreC('torneio'); },
-  dia(x) { const m = /^(\d{4}-\d{1,2}-\d{1,2})\.([0-3])\.(\d{1,3})\.(.{1,40})$/.exec(x); if (!m) return casa(); const n = m[4].replace(/[<>&"]/g, '').slice(0, 14), d = guarda.ler('miragem-duelos') || {}; d[m[1]] = [...(d[m[1]] || []).filter((y) => y.n !== n), { n, e: +m[2], h: +m[3] }].slice(-20); guarda.por('miragem-duelos', Object.fromEntries(Object.entries(d).slice(-30))); desenhaRecado(`${esc(n)} ${+m[2] ? `fez ${'★'.repeat(+m[2])} em ${m[3]} horas` : 'deixou escapar'}`, `É o caso do dia ${m[1].split('-').reverse().join('/')}, igual para todo mundo. Sua vez?`, null, `<button class="bt" data-g="diaDe" data-x="${m[1]}">Jogar o mesmo caso</button>`); },
+  dia(x) { const m = /^(\d{4}-\d{1,2}-\d{1,2})\.([0-3])\.(\d{1,3})\.(.{1,40})$/.exec(x); if (!m) return casa(); const n = m[4].replace(/[<>&"]/g, '').slice(0, 14), d = guarda.ler('miragem-duelos') || {}; d[m[1]] = [...(d[m[1]] || []).filter((y) => y.n !== n), { n, e: +m[2], h: +m[3] }].slice(-20); guarda.por('miragem-duelos', Object.fromEntries(Object.entries(d).slice(-30))); desenhaRecado(`${esc(n)} ${+m[2] ? `resolveu em ${m[3]} horas` : 'deixou escapar'}`, `É o caso do dia ${m[1].split('-').reverse().join('/')}, igual para todo mundo. Sua vez?`, null, `<button class="bt" data-g="diaDe" data-x="${m[1]}">Jogar o mesmo caso</button>`); },
 };
 // ---------- cliques ----------
 const GERAL = {
@@ -404,7 +404,7 @@ const GERAL = {
   usar(x) { usar(x); perguntaQuem = false; perfil = perfilAtual(); ajustes.veste(); casa(); sobe(x); },
   async novoPerfil() { if (await pedePerfil({ titulo: 'Novo perfil', botao: 'Criar' })) casa(); },
   async editar(x) { if (await pedePerfil({ titulo: 'Editar perfil', atual: perfis().find((p) => p.id === x) })) desenhaPerfis(); },
-  apagar(x) { const p = perfis().find((y) => y.id === x); if (!confirm(`Apagar o perfil ${p.nome}? A história, as estrelas e os casos guardados somem deste aparelho e não dá para desfazer.`)) return; apagar(x); perfil = perfilAtual(); if (!perfis().length) { perguntaQuem = false; casa(); } else desenhaPerfis(); },
+  apagar(x) { const p = perfis().find((y) => y.id === x); if (!confirm(`Apagar o perfil ${p.nome}? A história, a patente e os casos guardados somem deste aparelho e não dá para desfazer.`)) return; apagar(x); perfil = perfilAtual(); if (!perfis().length) { perguntaQuem = false; casa(); } else desenhaPerfis(); },
   async levar(x) {
     const p = perfis().find((y) => y.id === x), url = `${location.origin}${location.pathname}#${naNuvem(x) ? `nuvem=${p.nuvem}` : `perfil=${empacota(x)}`}`;
     if (navigator.share) { try { await navigator.share({ title: 'Rastro da Miragem', text: `Perfil ${p.nome}`, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }

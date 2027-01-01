@@ -1,10 +1,10 @@
 // Praça em dupla: uma pessoa lê as charadas, a outra vê a multidão. No meio do caminho, trocam de lugar. Serve para conversar
 // na sala de casa, para jogar longe (a charada vai por escrito) e para um aparelho só, passando de mão em mão.
-import { erro, inteiro, jm, seq } from '../util.js?v=d7ba46c3';
-import { dados } from '../miragem/caso.js?v=d7ba46c3';
-import { LUGAR, TODAS, noLugar } from '../miragem/imaginario.js?v=d7ba46c3';
-import { LARG, VINHETAS, cenaPraca, dizAlguem, dizVin, lupa, monta } from '../miragem/praca.js?v=d7ba46c3';
-import { estrelas, notaDe, novaPeca, premia } from '../miragem/especial.js?v=d7ba46c3';
+import { erro, inteiro, jm, seq } from '../util.js?v=61c5be71';
+import { dados } from '../miragem/caso.js?v=61c5be71';
+import { LUGAR, TODAS, noLugar } from '../miragem/imaginario.js?v=61c5be71';
+import { LARG, VINHETAS, cenaPraca, dizAlguem, dizVin, lupa, monta } from '../miragem/praca.js?v=61c5be71';
+import { novaPeca, premia } from '../miragem/especial.js?v=61c5be71';
 
 const N = 6, METADE = 3, FUNDO = ['bem lá no fundo', 'bem lá no fundo', 'do meio para o fundo', 'do meio para o fundo', 'do meio para a frente', 'do meio para a frente', 'bem na frente', 'bem na frente'];
 const alvoDe = (e) => e.alvos[e.ja.length], lugarDe = (e) => { const v = e.vagas.find((x) => x[0] === 'v' && x[3] === alvoDe(e)); return [`Está ${v[2] < LARG / 3 ? 'do lado esquerdo' : v[2] > (LARG * 2) / 3 ? 'do lado direito' : 'pelo meio'} da praça.`, `Está ${FUNDO[v[1]]}.`]; };
@@ -29,11 +29,11 @@ export default {
   visao(e, pid) { const fim = !!e.fim, le = e.um || e.le.includes(pid), ve = fim || e.um || !e.le.includes(pid), d = fim ? [] : dicas(e); return { js: e.js, um: e.um, cid: e.cid, h: e.h, ja: e.ja, erros: e.erros, q: e.q, le: e.le, papel: e.um ? 'tudo' : le ? 'le' : 've', vagas: ve ? e.vagas : null, dicas: le && !fim ? d : null, mandou: e.mandou, recados: ve && !fim ? e.mandou.map((i) => d[i]) : [], quase: e.quase, fim: e.fim || null }; },
   pontos: () => null, denovo: () => 'Outra praça', status: (v, ctx) => (v.fim ? '' : v.um ? '' : v.papel === 'le' ? `Você lê. Procura: ${v.js.filter((p) => !v.le.includes(p)).map((p) => ctx.nome(p, true)).join(', ')}` : `Você procura. Lê: ${v.le.map((p) => ctx.nome(p, true)).join(', ')}`).replace(/[<>&]/g, ''),
   musica: (v) => (v.fim ? { nome: 'triunfo', sem: v.q } : { nome: v.cid, sem: v.q, hora: v.h, tempo: 'sol', fundo: LUGAR[v.cid].fundo }),
-  terminou(v) { premia('dupla', notaDe(Math.floor(v.erros / 2)), v.cid); },
+  terminou(v) { premia('dupla', v.cid); },
   desenhar(v, ctx) {
     const L = ctx.local, c = LUGAR[v.cid]; if (L.n !== v.ja.length) Object.assign(L, { n: v.ja.length, quem: null, praca: false });
     const placar = `<ol class="achadosD" aria-label="${v.ja.length} de ${N} encontrados">${seq(N).map((i) => `<li class="${v.ja[i] ? 'tem' : ''}">${v.ja[i] ? lupa(['v', 0, 0, v.ja[i]]) : i + 1}</li>`).join('')}</ol>`, alto = `<header class="altoD"><h3>${c.nome}, ${v.h}h</h3><p>${HISTORIA[v.q % HISTORIA.length](c)}</p>${placar}</header>`;
-    if (v.fim) return `<div class="rastro especialE duplaD">${alto}<section class="papel">${estrelas(notaDe(Math.floor(v.erros / 2)))}<h3>Seis charadas, seis abraços.</h3><p>${v.erros ? `Pelo caminho, ${v.erros} ${v.erros > 1 ? 'pessoas foram cumprimentadas' : 'pessoa foi cumprimentada'} por engano. Todas gostaram.` : 'Nenhum engano. Vocês ensaiaram?'}</p><ul class="quemD">${v.ja.map((k) => `<li>${lupa(['v', 0, 0, k])}<b>${dizVin(k).n}</b></li>`).join('')}</ul>${novaPeca()}</section></div>`;
+    if (v.fim) return `<div class="rastro especialE duplaD">${alto}<section class="papel"><h3>Seis charadas, seis abraços.</h3><p>${v.erros ? `Pelo caminho, ${v.erros} ${v.erros > 1 ? 'pessoas foram cumprimentadas' : 'pessoa foi cumprimentada'} por engano. Todas gostaram.` : 'Nenhum engano. Vocês ensaiaram?'}</p><ul class="quemD">${v.ja.map((k) => `<li>${lupa(['v', 0, 0, k])}<b>${dizVin(k).n}</b></li>`).join('')}</ul>${novaPeca()}</section></div>`;
     const charada = `<section class="papel charadaD" data-novo="ch${v.ja.length}"><h3>${v.ja.length + 1}ª charada</h3><blockquote>${v.dicas?.[0] || ''}</blockquote>${v.dicas ? v.dicas.map((t, i) => (i && (v.mandou.includes(i) || (v.um && L.mais?.[`${v.ja.length}.${i}`])) ? `<p class="extraD">${t}</p>` : '')).join('') : ''}`;
     const praca = () => { const quem = L.quem, x = quem != null ? v.vagas[quem] : null, marca = (y) => (v.ja.includes(y[3]) ? 'achouP' : ''), toque = (y, i) => (y[0] === 'v' && v.ja.includes(y[3]) ? '' : `role="button" tabindex="0" aria-label="${y[0] === 'v' ? 'Alguém ocupado' : 'Alguém de passagem'}" data-k="pp${i}" data-a="quem" data-x="${i}"`), chave = [v.cid, 'dupla', v.h, v.ja.join('.')].join('|'), s = globalThis.document?.querySelector?.('.pracaS'), tem = !!s?.firstChild && s.dataset.fixo === chave;
       return `<div class="palcoP ${L.pertoP ? 'pertoP' : ''}"><div class="rolaP" data-rola="${v.cid}" tabindex="-1">${tem ? `<svg class="pracaS" data-fixo="${chave}"></svg>` : cenaPraca(v.vagas, c, v.h, { toque, marca, chave })}</div>${quem == null ? '' : `<style>.pracaS [data-k="pp${quem}"] .alvoP { fill: rgba(255, 246, 200, .55); stroke: #d9402f; stroke-width: 3; }</style>`}<button class="zoomP" data-a="zoom" data-k="zoomP" aria-label="${L.pertoP ? 'Afastar' : 'Aproximar'}" aria-pressed="${!!L.pertoP}">${L.pertoP ? '−' : '+'}</button>${x ? `<div class="bolhaP" data-novo="bo${quem}">${lupa(x)}<p>${x[0] === 'v' ? 'É quem a charada descreve?' : dizAlguem(quem)}</p>${x[0] === 'v' ? `<button class="bt" data-k="esse" data-m="${jm({ toca: quem })}">É!</button>` : ''}<button class="discreto" data-a="quem" data-x="-1" data-k="calaP" aria-label="Fechar">✕</button></div>` : ''}</div>`; };

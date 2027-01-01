@@ -1,12 +1,12 @@
 // As lendas de cada lugar: o encontro na paisagem, o filminho no estilo de lá e o álbum no Caderno do mundo.
 // Encontrar é de graça: a figura aparece num canto da cidade, e tocar nela conta a história. Não dá pista nem gasta hora.
 // Quem aparece (`mito`) também é tipo de pista e está no Almanaque. O álbum guarda ainda o símbolo e a pessoa da história.
-import { LENDAS } from '../dados/lendas.js?v=d7ba46c3';
-import { LUGAR, TODAS, noLugar } from './imaginario.js?v=d7ba46c3';
-import { figura } from './mitos.js?v=d7ba46c3';
-import { sal } from './falas.js?v=d7ba46c3';
-import { ELENCO } from './arte.js?v=d7ba46c3';
-import { T, ator, chao, mexe, poe, vai } from './estudio.js?v=d7ba46c3';
+import { LENDAS } from '../dados/lendas.js?v=61c5be71';
+import { LUGAR, TODAS, noLugar } from './imaginario.js?v=61c5be71';
+import { figura } from './mitos.js?v=61c5be71';
+import { sal } from './falas.js?v=61c5be71';
+import { ELENCO } from './arte.js?v=61c5be71';
+import { T, ator, chao, mexe, poe, vai } from './estudio.js?v=61c5be71';
 
 export const espalha = (L) => { for (const id in LENDAS) if (L[id]) Object.assign(L[id], { mito: LENDAS[id].mito, simbolo: LENDAS[id].simbolo, figura: LENDAS[id].figura }); };
 espalha(LUGAR);

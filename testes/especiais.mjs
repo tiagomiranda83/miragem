@@ -16,7 +16,7 @@ const filmes = (G, v) => { const c = ctx(G); G.desenhar(v, c); for (const x of [
     for (let s = 0; s < v.n; s++) if (e.ordem[s] === null) G.jogar(e, 'A', { poe: pos.indexOf(s) }); if (q % 7 === 0 && !e.presa.includes(0)) { G.jogar(e, 'A', { tira: 0 }); G.jogar(e, 'A', { poe: pos.indexOf(0) }); } G.jogar(e, 'A', { confere: 1 }); assert.equal(e.fase, 'mala');
     v = olha(G, e); const onde = v.com.lastIndexOf(true); assert(onde > 0 && onde < v.n - 1); if (q % 5 === 0) G.jogar(e, 'A', { onde: 0 }); G.jogar(e, 'A', { onde }); assert(e.fim); v = olha(G, e); if (q < 6) filmes(G, v); G.terminou(v); soma(`lapso ${nivel}`);
   }
-  assert(car.conta.lapso === Q * 3 && car.museu.length && car.est.xlapso === 3);
+  assert(car.conta.lapso === Q * 3 && car.museu.length && car.est.xlapso === 1);
 }
 { // ---------- de trás para a frente ----------
   const V = await import('../js/jogos/inverso.js'), G = V.default, { LUGAR } = await import('../js/miragem/imaginario.js');
