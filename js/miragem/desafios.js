@@ -1,12 +1,12 @@
 // Desafios curtos no meio do caso: sempre opcionais, com uma resposta só, e tudo o que é preciso
 // para acertar está na tela ou no Almanaque. Dois tipos de prêmio: `rumo` mostra a próxima cidade,
 // `horas` dá mais prazo. Errar custa 1 hora, e não dá para tentar de novo.
-import { LUGAR, noLugar } from './imaginario.js?v=f1f16f51';
-import { transporte } from './mundo.js?v=f1f16f51';
-import { FATO } from './falas.js?v=f1f16f51';
-import { ESTILOS } from '../trilha.js?v=f1f16f51';
-import { retrato, sombra } from '../cenario.js?v=f1f16f51';
-import { esc, jm } from '../util.js?v=f1f16f51';
+import { LUGAR, noLugar } from './imaginario.js?v=1abdb575';
+import { transporte } from './mundo.js?v=1abdb575';
+import { FATO } from './falas.js?v=1abdb575';
+import { ESTILOS } from '../trilha.js?v=1abdb575';
+import { retrato, sombra } from '../cenario.js?v=1abdb575';
+import { esc, jm } from '../util.js?v=1abdb575';
 
 export const HORAS = 3;
 const TOCA = { flauta: 'flauta', marimba: 'marimba', violao: 'violão', nylon: 'violão de nylon', vibra: 'vibrafone', quena: 'quena, a flauta dos Andes', sanfona: 'sanfona', violino: 'violino', piano: 'piano', trompete: 'trompete', surdina: 'trompete com surdina', clarinete: 'clarinete', sax: 'saxofone', harpa: 'harpa', koto: 'koto, a harpa deitada do Japão', oud: 'alaúde', sitar: 'sitar', kalimba: 'kalimba', bambu: 'flauta de bambu', arcos: 'orquestra de cordas', aco: 'violão de cordas de aço', rhodes: 'piano elétrico', coro: 'coro de vozes', gaita: 'gaita de fole', didge: 'didgeridoo', guzheng: 'guzheng, a cítara chinesa', ranat: 'ranat, o xilofone tailandês', kora: 'kora, a harpa africana', ney: 'flauta de junco', caixinha: 'caixinha de música', sino: 'sinos', gamelao: 'gamelão', bandolim: 'bandolim', charango: 'charango', cravo: 'cravo', assobio: 'assobio', duduk: 'duduk, o oboé da Armênia' };
@@ -27,7 +27,7 @@ const tres = (R, X) => { const op = R.mistura([X.vai, ...R.mistura(X.voos.filter
 // X: { cid, vai, voos, dentro, temp, cidades, tribunal }
 export const TIPOS = {
   sombra: { sinal: '🌘', nome: 'Sombra na parede', desde: 1, premio: 'rumo', pede: 'Quem fugiu deixou este contorno desenhado. De qual cidade é?', faz: (R, X) => { const t = tres(R, X); return t && { ...t, alvo: X.vai }; } },
-  som: { sinal: '🎵', nome: 'Assobio na escada', desde: 2, premio: 'rumo', pede: 'Alguém ouviu quem fugiu assobiar esta música. Compare com a de cada cidade.', faz: (R, X) => { const t = tres(R, X); return t && t.op.every((y) => ESTILOS[y]) && new Set(t.op.map(descreveMusica)).size === 3 && { ...t, alvo: X.vai }; } },
+  som: { sinal: '🎼', nome: 'Programa de concerto', desde: 2, premio: 'rumo', pede: 'No chão, um programa de concerto com o nome da cidade rasgado. Leia e compare com o de cada uma.', faz: (R, X) => { const t = tres(R, X); return t && t.op.every((y) => ESTILOS[y]) && new Set(t.op.map(descreveMusica)).size === 3 && { ...t, alvo: X.vai }; } },
   papel: { sinal: '🧾', nome: 'Papel no chão', desde: 1, premio: 'rumo', pede: 'Caiu do bolso de quem fugiu. Em que cidade vai ser o lanche?', faz: (R, X) => { const t = tres(R, X), x = LUGAR[X.vai], cs = t && t.op.map((y) => LUGAR[y]); if (!t || new Set(cs.map((y) => y.comida)).size < 3) return null; return { ...t, papel: { nome: ['Reserva de mesa', 'Pedido para viagem', 'Vale-lanche'][R.ate(3)], itens: [`2 × ${x.comida.split(',')[0]}`, `${1 + R.ate(4)} × água`], paga: X.dentro ? 'em reais, sem fiado' : `em ${x.moeda}`, pe: X.dentro ? `Decoração: ${x.festa || x.marco}` : x.oi ? `No fim, agradeça: ‘${x.oi}’` : 'Não esqueça a gorjeta' } }; } },
   caminho: { sinal: '🧭', nome: 'Direção certa', desde: 1, premio: 'rumo', faz: (R, X) => { const t = tres(R, X); if (!t) return null; const v = t.op.map((y) => { const p = transporte(X.cid, y); return { h: p.h, modo: p.modo, r: rumo(X.cid, y) }; }), a = v[t.certa]; return v.filter((y) => y.r === a.r).length === 1 && { ...t, rumo: a.r, h: a.h, modo: a.modo }; } },
   mala: { sinal: '🧳', nome: 'O que havia na mala', desde: 0, premio: 'rumo', pede: 'A mala abriu na esteira. Para qual destes lugares ela foi arrumada?', faz: (R, X) => { const t = tres(R, X); return t && new Set(t.op.map((y) => LUGAR[y].fundo)).size === 3 && { ...t, itens: R.mistura(MALA[LUGAR[X.vai].fundo]), pais: t.op.map((y) => PAISAGEM[LUGAR[y].fundo]) }; } },
@@ -66,7 +66,7 @@ export function pagina(d, L, { joga, semPrazo, quemPede }) {
   const bt = (i, dentro, cl = '') => `<button class="${cl}" data-k="de${i}" ${joga ? `data-m="${jm({ desa: i })}"` : 'disabled'}>${dentro}</button>`, cidade = (y) => LUGAR[y].nome;
   const corpo = {
     sombra: () => `<div class="sombraD">${sombra(d.alvo)}</div><div class="opD op3">${d.op.map((y, i) => bt(i, cidade(y))).join('')}</div>`,
-    som: () => `<div class="somD">${ouve(d.alvo === undefined ? '' : `?${d.alvo}`, 'O assobio', L)}<small>${descreveMusica(d.alvo)}</small></div><div class="linhaD">${d.op.map((y, i) => `<p class="opD">${bt(i, `${cidade(y)}<small>${descreveMusica(y)}</small>`)}${ouve(y, `<span class="so-leitor">Ouvir a de ${cidade(y)}</span>`, L)}</p>`).join('')}</div>`,
+    som: () => `<div class="somD"><b>Hoje, no palco:</b> <span>${descreveMusica(d.alvo)}</span>${ouve(d.alvo === undefined ? '' : `?${d.alvo}`, 'Tocar um trecho', L)}</div><div class="linhaD">${d.op.map((y, i) => `<p class="opD">${bt(i, `${cidade(y)}<small>${descreveMusica(y)}</small>`)}${ouve(y, `<span class="so-leitor">Ouvir a de ${cidade(y)}</span>`, L)}</p>`).join('')}</div>`,
     papel: () => `<div class="papelD"><b>${d.papel.nome}</b><ul>${d.papel.itens.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p>Pagar ${esc(d.papel.paga)}</p><em>${esc(d.papel.pe)}</em></div><div class="opD op3">${d.op.map((y, i) => bt(i, cidade(y))).join('')}</div>`,
     caminho: () => `<div class="rosaD" aria-hidden="true"><svg viewBox="-60 -60 120 120"><circle r="54" fill="#fffdf6" stroke="#2b2338" stroke-width="4"/><path d="M0-27L8 0 0 27-8 0z" fill="#d9402f"/><path d="M-8 0h16L0 27z" fill="#8d99a6"/>${[['N', 0, -34], ['S', 0, 45], ['L', 39, 5], ['O', -39, 5]].map(([t, x, y]) => `<text x="${x}" y="${y}" font-size="15" font-weight="700" text-anchor="middle" fill="#2b2338">${t}</text>`).join('')}</svg></div><div class="opD op3">${d.op.map((y, i) => bt(i, cidade(y))).join('')}</div>`,
     mala: () => `<ul class="malaD">${d.itens.map((x) => `<li>${x}</li>`).join('')}</ul><div class="opD op3">${d.op.map((y, i) => bt(i, `${cidade(y)}<small>${d.pais[i]}</small>`)).join('')}</div>`,

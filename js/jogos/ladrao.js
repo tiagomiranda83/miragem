@@ -1,13 +1,13 @@
 // Você é o ladrão: uma pessoa foge, as outras caçam. Quem foge escolhe o destino e quais pistas deixa,
 // e pode plantar algumas. A equipe lê, desconfia, confere e vota. Robôs completam os grupos pequenos.
 // O ladrão vence se despistar a equipe duas vezes em seis viagens.
-import { NIVEL, acaso, erro, esc, inteiro, jm, seq, sorteia } from '../util.js?v=f1f16f51';
-import { LUGAR, noLugar } from '../miragem/imaginario.js?v=f1f16f51';
-import { FRASE } from '../miragem/falas.js?v=f1f16f51';
-import { TEMA } from '../miragem/ajudas.js?v=f1f16f51';
-import { REGIOES, bandeira, cidadesDe, terraDe } from '../miragem/mundo.js?v=f1f16f51';
-import { cena } from '../cenario.js?v=f1f16f51';
-import { mapa } from './rastro.js?v=f1f16f51';
+import { NIVEL, acaso, erro, esc, inteiro, jm, seq, sorteia } from '../util.js?v=1abdb575';
+import { LUGAR, noLugar } from '../miragem/imaginario.js?v=1abdb575';
+import { FRASE } from '../miragem/falas.js?v=1abdb575';
+import { TEMA } from '../miragem/ajudas.js?v=1abdb575';
+import { REGIOES, bandeira, cidadesDe, terraDe } from '../miragem/mundo.js?v=1abdb575';
+import { cena } from '../cenario.js?v=1abdb575';
+import { mapa } from './rastro.js?v=1abdb575';
 
 const TOTAL = 6, ESCAPA = 2, CONFERE = 2;
 const NOMES = ['a capa', 'o chapéu', 'a luva', 'o bigode', 'a bengala', 'o monóculo'];
@@ -18,7 +18,7 @@ function prepara(e) {
   const dentro = !!REGIOES[e.regiao].dentro, novas = cidadesDe(e.regiao).filter((x) => !e.rota.includes(x.id)), todas = cidadesDe(e.regiao).filter((x) => x.id !== e.cid);
   for (let q = 0; q < 400; q++) {
     const base = q < 200 ? novas : todas;
-    const l = []; for (const x of mistura(base)) if (l.length < 4 && l.every((y) => (dentro ? y.uf !== x.uf : y.pais !== x.pais && (e.regiao !== 'mundo' || y.moeda !== x.moeda)))) l.push(x); if (l.length < 4) continue;
+    const l = []; for (const x of mistura(base)) if (l.length < 4 && l.every((y) => (dentro ? (y.uf || y.id) !== (x.uf || x.id) : y.pais !== x.pais && (e.regiao !== 'mundo' || y.moeda !== x.moeda)))) l.push(x); if (l.length < 4) continue;
     const t = mistura(TIPOS(dentro)).filter((d) => l.every((x) => x[d]) && new Set(l.map((x) => x[d])).size === 4); if (t.length < 4) continue; e.op = l.map((x) => x.id); e.tipos = t.slice(0, 4); return;
   }
   throw new Error('sem destinos');
@@ -38,7 +38,7 @@ export default {
   regras: ['A cada viagem, quem foge escolhe um destino entre quatro e deixa duas pistas.', 'As pistas podem ser plantadas: falam de outra cidade. Quem foge tem quatro para gastar no jogo inteiro.', 'A equipe lê as pistas, pode conferir uma delas (duas vezes no jogo) e vota no destino. Vale o destino mais votado, e empate favorece a equipe.', 'Quem foge vence se despistar a equipe duas vezes em seis viagens.', 'Os robôs têm assuntos em que se atrapalham. Quem foge conhece a ficha deles.'],
   opcoes: [
     { id: 'quem', nome: 'Quem foge', padrao: 'eu', valores: [['eu', 'Quem criou a sala'], ['roda', 'Uma pessoa por vez'], ['robo', 'Um robô']] },
-    { id: 'regiao', nome: 'Onde', padrao: 'mundo', valores: [['mundo', 'O mundo todo'], ['europa', 'Europa'], ['sul', 'América do Sul'], ['brasil', 'Brasil']] },
+    { id: 'regiao', nome: 'Onde', padrao: 'mundo', valores: [['mundo', 'O mundo todo'], ['europa', 'Europa'], ['sul', 'América do Sul'], ['brasil', 'Brasil'], ['maravilhas', 'As maravilhas do mundo'], ['jp', 'Japão']] },
     { id: 'plantadas', nome: 'Pistas plantadas', padrao: 4, valores: [[3, 'Três'], [4, 'Quatro'], [5, 'Cinco']] }, NIVEL,
   ],
   criar(js, op, agora, robos = []) {

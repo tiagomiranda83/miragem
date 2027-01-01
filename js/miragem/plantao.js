@@ -2,15 +2,17 @@
 // flagrantes de esquina. E os vestígios: um lugar sem ninguém, com uma prova.
 // Duas regras valem para tudo daqui: **nunca mente** e **nunca resolve sozinho** (sempre sobram pelo menos duas saídas).
 // Chega depois da abertura, junto com as frases (`chegaResto`).
-import { semAcento } from '../util.js?v=f1f16f51';
-import { ponto } from '../dados/mapa.js?v=f1f16f51';
-import { LUGAR } from './imaginario.js?v=f1f16f51';
-import { MODO, transporte } from './mundo.js?v=f1f16f51';
-import { ESCALA, GANGUE, INICIO, LUGARES, PECA, TRACOS, assuntos, letras, quando } from './caso.js?v=f1f16f51';
-import { sal } from './falas.js?v=f1f16f51';
-import { ROUBOS, contaRoubo, roubosDe } from './saber.js?v=f1f16f51';
+import { semAcento } from '../util.js?v=1abdb575';
+import { ponto } from '../dados/mapa.js?v=1abdb575';
+import { LUGAR } from './imaginario.js?v=1abdb575';
+import { MODO, transporte } from './mundo.js?v=1abdb575';
+import { ESCALA, GANGUE, INICIO, LUGARES, PECA, TRACOS, assuntos, letras, quando } from './caso.js?v=1abdb575';
+import { sal } from './falas.js?v=1abdb575';
+import { noLugar } from './imaginario.js?v=1abdb575';
+import { LUXO, luxoDe } from './luxo.js?v=1abdb575';
+import { ROUBOS, contaRoubo, roubosDe } from './saber.js?v=1abdb575';
 
-export const FONTES = ['policia', 'agente', 'tv', 'ladrao', 'malandro', 'estudo'];
+export const FONTES = ['policia', 'agente', 'tv', 'ladrao', 'malandro', 'estudo', 'esbanja'];
 const maiu = (s) => s[0].toUpperCase() + s.slice(1), FICHA = (obj) => ({ prender: TRACOS, autenticar: PECA, traidor: ESCALA })[obj], valores = (F, a) => (Array.isArray(F[a].v) ? F[a].v : Object.keys(F[a].v));
 
 // ---------- meias verdades sobre o destino ----------
@@ -60,6 +62,8 @@ const FAZ = {
   ladrao: (R, c, cid, S) => { for (const t of R.mistura(['letra', 'gaba', 'aposta'])) { if (t === 'gaba' && c.obj !== 'traidor') { const m = meia(R, c, S.ja); if (m) return { t, meio: m }; } if (t === 'gaba') continue; const pd = parcial(R, c, cid, 'letra'); if (t === 'letra' && pd) return { t, pd }; if (t === 'aposta' && !S.ate && c.prazo !== 9999 && c.rota.indexOf(cid) <= c.rota.length / 2 - 0.5) { S.ate = true; return { t, ate: S.alvo, ...(pd && { pd }) }; } } return null; },
   // quem foge se distraiu com um roubo famoso daquele país: rende tempo, e uma história de verdade
   estudo: (R, c, cid, S) => { if (S.estudou || c.prazo === 9999) return null; const novo = (l) => l.filter((i) => !S.lidos.includes(i)), da = roubosDe(cid), i = R.um(novo(da).length ? novo(da) : novo(ROUBOS.map((_, k) => k)).length ? novo(ROUBOS.map((_, k) => k)) : ROUBOS.map((_, k) => k)); S.estudou = true; return { t: 'leu', i, j: R.ate(60), horas: 2 }; },
+  // alguém filmou quem foge gastando à toa. No vídeo sobra uma verdade
+  esbanja: (R, c, cid, S) => { if (S.luxo) return null; const pd = R.n() < 0.5 ? parcial(R, c, cid, R.um(['letra', 'rumo'])) : null, meio = pd ? null : meia(R, c, S.ja); if (!pd && !meio) return null; S.luxo = true; return { t: 'luxo', ...(pd ? { pd } : { meio }) }; },
   malandro: (R, c, cid, S) => { const f = R.um(CENAS_M.map((_, i) => i).filter((i) => !S.cenas.includes(i))), pd = R.n() < 0.65 ? parcial(R, c, cid, 'entre') : null, meio = pd ? null : meia(R, c, S.ja); if (!pd && !meio) return null; S.cenas.push(f); return { t: 'flagra', i: f, premio: pd ? { pd } : { meio } }; },
 };
 // a hora da aposta: um bom ritmo chega antes, um passeio não. Nunca de madrugada
@@ -81,7 +85,15 @@ export function semeia(c, R, aj, lidos = []) {
     }
   });
   if (Object.keys(P).length) c.plan = P; if (fontes.includes('ladrao')) c.zomba = R.ate(60);
+  if (aj.p_infiltra) semeiaVagalume(c, R, chance);
 }
+// Vaga-Lume trabalha disfarçada dentro da quadrilha. Nem sempre pode acender: em cada cidade boa, ou avisa que o embarque
+// está errado, ou fica no escuro. O escuro não quer dizer nada, e o silêncio dela sai igual em cidade certa e errada
+function semeiaVagalume(c, R, chance) {
+  c.vaga = { i: R.ate(60), pode: Object.fromEntries(c.rota.slice(0, -1).map((x) => [x, R.n() < 0.35 + chance * 0.3])), mudo: 1 + R.ate(5) };
+}
+// quem está de malas prontas para o lugar errado: uma vez por caso, se ela puder falar
+export const acende = (c, T, x) => !!c.vaga && !T.vaga && c.rota.includes(T.cid) && !!c.vaga.pode[T.cid] && !c.rota.includes(x) && !c.sosia?.[x];
 function semeiaVestigios(c, R) { // sobretudo onde há pouca gente para ouvir; no máximo quatro cartões por cidade
   const F = FICHA(c.obj), S = c.obj === 'prender' ? GANGUE[c.culpado] : c.cat[c.culpado]; let fila = [];
   c.rota.slice(0, -1).forEach((cid) => {
@@ -95,6 +107,11 @@ function semeiaVestigios(c, R) { // sobretudo onde há pouca gente para ouvir; n
 const AGENTES = ['Girassol', 'Guarda-Chuva', 'Terça-Feira', 'Meia-Noite', 'Canela', 'Vírgula', 'Pantufa', 'Binóculo', 'Caramelo', 'Rodapé', 'Sete Chaves', 'Pé de Meia'];
 const nome = (x) => LUGAR[x].nome;
 const TXT = {
+  esbanja: { luxo: LUXO.map((l) => () => l[1]) },
+  infiltra: {
+    psiu: [(n) => `Não embarque. Estou na cozinha do esconderijo, e ninguém aqui falou ${noLugar.de(LUGAR[n.nao])}.`, (n) => `Psiu! Passei a roupa de quem você procura. Não havia nada nos bolsos sobre ${nome(n.nao)}.`, (n) => `Desfaça a mala. Ouvi atrás da porta: ${nome(n.nao)} não está nos planos.`, (n) => `Servi o café da reunião. Riram de você, a caminho ${noLugar.de(LUGAR[n.nao])}.`, (n) => `Volte dois passos. O mapa daqui tem alfinetes, e nenhum fica ${noLugar.em(LUGAR[n.nao])}.`],
+    mudo: [() => 'Hoje não posso falar. Estão contando os guardanapos.', () => 'Agora não dá. O chefe resolveu ajudar na cozinha.', () => 'Só escrevi para dizer que não posso escrever.', () => 'Estou no escuro. Tente não levar para o lado pessoal.', () => 'Há três pessoas lendo por cima do meu ombro. Oi, pessoal. Receita de pudim: seis ovos.'],
+  },
   policia: {
     nao: [(n) => `Revistamos o embarque para ${nome(n.nao)}. Só havia uma excursão de aposentados, todos cantando.`, (n) => `A barreira na saída para ${nome(n.nao)} pegou dois fugitivos. Eram pombos-correio.`, (n) => `Nosso cão farejador dormiu na fila para ${nome(n.nao)}. Quando passa ladrão, ele acorda.`, (n) => `A lista de quem foi para ${nome(n.nao)}: três dentistas, uma noiva e um palhaço. Conferimos até o nariz.`, (n) => `Só saiu uma pessoa daqui para ${nome(n.nao)}: a sogra do delegado. Ele insistiu em levar as malas.`],
     ou: [() => 'Duas pessoas ligaram para a delegacia e viram a mesma fuga. Só não concordam num ponto.', () => 'O retrato falado ficou ótimo. Pena o café derramado na parte importante.', () => 'O guarda anotou tudo na palma da mão. Depois, lavou a mão.', () => 'Tínhamos a descrição completa. O cachorro da delegacia comeu metade.', () => 'Nosso desenhista é excelente em paisagens. No retrato, ficou em dúvida.'],
@@ -132,9 +149,9 @@ const CENAS_M = [
 ];
 export const cenasM = CENAS_M.length;
 const um = (l, i) => l[i % l.length];
-export const quemFala = (n) => ({ policia: `Polícia, ${nome(n.cid)}`, agente: `Agente ${um(AGENTES, sal(n.cid, 'agente'))}`, tv: `TV ${nome(n.cid)}`, ladrao: n.t0 === 'zomba' ? 'Um postal' : 'Um bilhete sem assinatura', malandro: CENAS_M[(n.i || 0) % CENAS_M.length][0], estudo: 'Quem foge se distraiu' })[n.plan];
-export const aviso = (n) => ({ policia: '📻 Recado da polícia local', agente: '🕵️ Recado do agente local', tv: '📺 Plantão na TV', ladrao: '🎩 Um bilhete para você', malandro: '🕶️ Tem coisa estranha na esquina', estudo: '📚 Quem foge perdeu a hora lendo' })[n.plan];
-export const sinal = { policia: '📻', agente: '🕵️', tv: '📺', ladrao: '🎩', malandro: '🕶️', estudo: '📚' };
+export const quemFala = (n) => ({ policia: `Polícia, ${nome(n.cid)}`, agente: `Agente ${um(AGENTES, sal(n.cid, 'agente'))}`, tv: `TV ${nome(n.cid)}`, ladrao: n.t0 === 'zomba' ? 'Um postal' : 'Um bilhete sem assinatura', malandro: CENAS_M[(n.i || 0) % CENAS_M.length][0], estudo: 'Quem foge se distraiu', esbanja: luxoDe(n.i)[0], infiltra: 'Vaga-Lume, infiltrada' })[n.plan];
+export const aviso = (n) => ({ policia: '📻 Recado da polícia local', agente: '🕵️ Recado do agente local', tv: '📺 Plantão na TV', ladrao: '🎩 Um bilhete para você', malandro: '🕶️ Tem coisa estranha na esquina', estudo: '📚 Quem foge perdeu a hora lendo', esbanja: '🎞️ Filmaram quem foge gastando à toa', infiltra: n.t0 === 'mudo' ? '✨ Vaga-Lume não pode falar agora' : '✨ Vaga-Lume acendeu' })[n.plan];
+export const sinal = { policia: '📻', agente: '🕵️', tv: '📺', ladrao: '🎩', malandro: '🕶️', estudo: '📚', esbanja: '🎞️', infiltra: '✨' };
 const LENDO = ['Passou a tarde na biblioteca daqui. A página marcada:', 'Foi ao museu “só para olhar” e ficou horas diante desta história:', 'Comprou um livro usado, sentou num banco e esqueceu da fuga. O capítulo era este:', 'Entrou numa palestra sobre crimes famosos e ainda fez pergunta. O assunto:', 'Deixou aberto, na mesa do café, um recorte de jornal:'];
 export const historia = (n) => (n.plan === 'estudo' ? `${um(LENDO, n.j || 0)} “${ROUBOS[n.i][2]}” (${nome(ROUBOS[n.i][0][0])}, ${ROUBOS[n.i][1]}).` : n.plan === 'malandro' ? (n.feito ? CENAS_M[n.i % CENAS_M.length][3] : CENAS_M[n.i % CENAS_M.length][1]) : um(TXT[n.plan][n.t0], n.i)(n));
 // o que se tira de cada recado, em uma linha
@@ -148,14 +165,15 @@ export function apurado(n, obj) {
   if (n.horas) l.push(`A pessoa se atrasou, e você ganhou <b>${n.horas} horas</b>.`);
   if (n.curta) l.push('Ninguém quer perder a festa: aqui, cada conversa leva <b>1 hora a menos</b>.');
   if (n.ate) l.push(`A aposta: achar a pessoa até <b>${quando(n.ate)}</b>. Perder não custa nada.`);
+  if (n.t0 === 'mudo') l.push('<em>Isso não quer dizer nada sobre esta cidade.</em>');
   if (n.t0 === 'zomba') l.push('A pessoa não passou por aqui.');
   if (n.sumiu) l.push('<em>Aqui dizia como a pessoa é. A tinta sumiu.</em>');
   return l;
 }
 // o cartão do recado: na chegada, no lugar do “Você sabia?”; depois, aberto como mensagem
-export function cartaP(n, { obj, joga, aberta = false, bt = '', hora = '' }) {
+export function cartaP(n, { obj, joga, aberta = false, bt = '', hora = '', filme = null }) {
   const l = apurado(n, obj);
-  return `<div class="plantaoP pl-${n.plan} ${aberta ? 'abertaP' : ''}" data-novo="pl${n.cid}${n.t0}${n.feito ? 'f' : ''}">${ICONE[n.plan]}<div><small>${quemFala(n)}${n.plan === 'tv' ? ' <mark>ao vivo</mark>' : ''}${aberta && hora ? `<i>${hora}</i>` : ''}</small><p>${n.plan === 'estudo' ? um(LENDO, n.j || 0) : historia(n)}</p>${n.plan !== 'estudo' ? '' : aberta ? contaRoubo(n.i) : `<details class="rouboD"><summary><b>${ROUBOS[n.i][2]}</b> <small>${nome(ROUBOS[n.i][0][0])}, ${ROUBOS[n.i][1]}</small></summary>${contaRoubo(n.i)}</details>`}${l.length ? `<p class="apuradoP">${l.join(' ')}</p>` : ''}${n.plan === 'malandro' && !n.feito && joga ? `<button class="bt" data-k="flagra" data-m="${bt}">${CENAS_M[n.i % CENAS_M.length][2]}<small>1 hora, e alguém fica devendo</small></button>` : ''}</div></div>`;
+  return `<div class="plantaoP pl-${n.plan} ${aberta ? 'abertaP' : ''}" data-novo="pl${n.cid}${n.t0}${n.feito ? 'f' : ''}">${ICONE[n.plan]}<div><small>${quemFala(n)}${n.plan === 'tv' ? ' <mark>ao vivo</mark>' : ''}${aberta && hora ? `<i>${hora}</i>` : ''}</small><p>${n.plan === 'estudo' ? um(LENDO, n.j || 0) : historia(n)}</p>${n.plan !== 'estudo' ? '' : aberta ? contaRoubo(n.i) : `<details class="rouboD"><summary><b>${ROUBOS[n.i][2]}</b> <small>${nome(ROUBOS[n.i][0][0])}, ${ROUBOS[n.i][1]}</small></summary>${contaRoubo(n.i)}</details>`}${l.length ? `<p class="apuradoP">${l.join(' ')}</p>` : ''}${n.plan === 'esbanja' && filme != null ? `<button class="bt claro filmeB" data-a="filme" data-x="luxo:${filme}" data-k="fl${filme}">▶ Ver o vídeo<small>sem som, com legenda</small></button>` : ''}${n.plan === 'malandro' && !n.feito && joga ? `<button class="bt" data-k="flagra" data-m="${bt}">${CENAS_M[n.i % CENAS_M.length][2]}<small>1 hora, e alguém fica devendo</small></button>` : ''}</div></div>`;
 }
 
 // ---------- vestígios ----------
@@ -208,6 +226,8 @@ const COISA = {
 const cenaV = (k) => `<svg class="cenaVe" viewBox="0 0 96 72" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-300" width="696" height="72" fill="#d8cfe6"/><path d="M-300 46h696v26h-696z" fill="#b9accf"/><ellipse cx="48" cy="60" rx="34" ry="6" fill="#2b2338" opacity=".16"/>${COISA[k]}<g transform="translate(14 56)">${p('M-7 8L-3-6h7l5 14z', '#f7c843')}<text y="6" x="1" text-anchor="middle" font-size="10" font-weight="700" fill="#2b2338">1</text></g><g transform="rotate(-7 48 8)"><path d="M-200 8h500" stroke="#f7c843" stroke-width="8"/><path d="M-200 8h500" stroke="#2b2338" stroke-width="8" stroke-dasharray="5 11"/></g></svg>`;
 const ic = (x) => `<svg class="iconeP" viewBox="0 0 80 72" aria-hidden="true">${x}</svg>`;
 const ICONE = {
+  esbanja: ic(p('M10 22h60v40H10z', '#2b2338') + r(16, 28, 48, 28, '#ffe9b8', 2) + [0, 1, 2, 3, 4, 5, 6].map((i) => r(12 + i * 8.6, 23.5, 4, 3, '#fffaf0', 1) + r(12 + i * 8.6, 57.5, 4, 3, '#fffaf0', 1)).join('') + r(31, 24, 18, 14, '#2b2338', 1) + r(26, 37, 28, 3.4, '#2b2338', 1.6) + r(31, 33, 18, 3, '#d8433b') + o(40, 46, 7, '#e8b98a') + r(33, 43, 6, 4, '#14101f', 1) + r(41, 43, 6, 4, '#14101f', 1) + o(58, 34, 4, '#f2bd4b') + o(22, 48, 4, '#f2bd4b')),
+  infiltra: ic(`<g class="mv brilho">${o(40, 50, 26, 'rgba(255, 230, 120, .35)')}</g>` + p('M32 34q8-6 16 0l3 20q-11 14-22 0z', '#ffe27a') + p('M31 24q9-10 18 0l2 14q-11 6-22 0z', '#3a3052') + o(40, 18, 8, '#2b2338') + li('M36 11l-6-7M44 11l6-7', '#2b2338', 2) + `<g class="mv respira">${p('M30 26Q8 14 10 34q8 10 21 4zM50 26q22-12 20 8-8 10-21 4z', '#cfe0fb', 'opacity=".85"')}</g>` + o(37, 18, 1.7, '#fff') + o(43, 18, 1.7, '#fff')),
   estudo: ic(r(14, 40, 52, 26, '#fffaf0', 2) + p('M12 38q14-6 28 2 14-8 28-2v28q-14-6-28 2-14-8-28-2z', '#fff6e0') + li('M40 40v28M18 45q9-3 17 1M18 52q9-3 17 1M18 59q9-3 17 1M45 46q9-4 17-1M45 53q9-4 17-1', '#b8a37a', 1.8) + o(40, 22, 13, '#e8b98a') + p('M26 20q14-6 28 0-1 8-7 8-5 0-7-4-2 4-7 4-6 0-7-8z', '#2b2338') + o(33, 21, 2, '#fff') + o(47, 21, 2, '#fff') + p('M27 14q3-10 13-10t13 10q-13-5-26 0z', '#4b3a56')),
   policia: ic(li('M56 26V6', '#cfd6ea', 3) + o(56, 6, 3, '#ff8a8a') + r(12, 22, 56, 42, '#8fb4e8', 9) + r(18, 28, 28, 30, '#2b3560', 5) + [0, 1, 2, 3].map((y) => [0, 1, 2, 3].map((x) => o(23 + x * 6, 34 + y * 6, 1.7, '#cfe0fb')).join('')).join('') + `<circle class="mv ledP" cx="57" cy="34" r="4.4" fill="#e4344a"/>` + r(51, 44, 12, 4, '#2b3560', 2) + r(51, 51, 12, 4, '#2b3560', 2)),
   agente: ic(p('M22 26q18-20 36 0z', '#5a4636') + r(14, 24, 52, 5, '#5a4636', 2.5) + o(40, 34, 11, '#e2a877') + p('M6 34h68v32H6z', '#fffaf0') + li('M40 34v32', '#cfc5b2', 1.6) + li('M11 56h23M11 61h18M46 56h23M46 61h15', '#a99fb8', 2) + r(11, 38, 23, 3, E, 1) + `<g class="mv olhosP"><circle cx="28" cy="48" r="4.6" fill="${E}"/><circle cx="52" cy="48" r="4.6" fill="${E}"/><circle cx="29" cy="47" r="1.6" fill="#fff"/><circle cx="53" cy="47" r="1.6" fill="#fff"/></g>`),

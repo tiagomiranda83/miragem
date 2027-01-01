@@ -1,20 +1,20 @@
-import { JOGOS, MODOS, carregaJogo } from './jogos/lista.js?v=f1f16f51';
-import { Convidado, Dono, MAX_GENTE } from './sala.js?v=f1f16f51';
-import { desenho } from './desenhos.js?v=f1f16f51';
-import { monta } from './monta.js?v=f1f16f51';
-import { carrega, muda, painel, visual } from './aparencia.js?v=f1f16f51';
-import { LUZES, cena as cenaCidade, temMonumento, usaMotor } from './cenario.js?v=f1f16f51';
-import { podeGL } from './cena.js?v=f1f16f51';
-import * as trilha from './trilha.js?v=f1f16f51';
-import { chegaResto, musica, nivelPatente, nomeDoCaso, ondeParou, rosto, proximoCap, resumoCarreira } from './jogos/rastro.js?v=f1f16f51';
-import { ESCOLA, aulasFeitas, proximaAula } from './miragem/escola.js?v=f1f16f51';
-import { NUVEM } from './endereco.js?v=f1f16f51';
-import { aoGuardar, apagar, carreiraDe, chave, comecar, criar, desempacota, editar, empacota, guarda, perfilAtual, perfis, recebe, usar } from './perfis.js?v=f1f16f51';
-import { ZULMIRA } from './miragem/memoria.js?v=f1f16f51';
-import * as ajustes from './miragem/ajustes.js?v=f1f16f51';
-import { LUGAR } from './miragem/imaginario.js?v=f1f16f51';
-import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=f1f16f51';
-import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=f1f16f51';
+import { JOGOS, MODOS, carregaJogo } from './jogos/lista.js?v=1abdb575';
+import { Convidado, Dono, MAX_GENTE } from './sala.js?v=1abdb575';
+import { desenho } from './desenhos.js?v=1abdb575';
+import { monta } from './monta.js?v=1abdb575';
+import { carrega, muda, painel, visual } from './aparencia.js?v=1abdb575';
+import { LUZES, cena as cenaCidade, temMonumento, usaMotor } from './cenario.js?v=1abdb575';
+import { podeGL } from './cena.js?v=1abdb575';
+import * as trilha from './trilha.js?v=1abdb575';
+import { chegaResto, musica, nivelPatente, nomeDoCaso, ondeParou, rosto, proximoCap, resumoCarreira } from './jogos/rastro.js?v=1abdb575';
+import { ESCOLA, aulasFeitas, proximaAula } from './miragem/escola.js?v=1abdb575';
+import { NUVEM } from './endereco.js?v=1abdb575';
+import { aoGuardar, apagar, carreiraDe, chave, comecar, criar, desempacota, editar, empacota, guarda, perfilAtual, perfis, recebe, usar } from './perfis.js?v=1abdb575';
+import { ZULMIRA } from './miragem/memoria.js?v=1abdb575';
+import * as ajustes from './miragem/ajustes.js?v=1abdb575';
+import { LUGAR } from './miragem/imaginario.js?v=1abdb575';
+import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=1abdb575';
+import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=1abdb575';
 
 // Quem já jogava dentro do Quintal (mesmo endereço) traz o apelido e a carreira
 try { for (const k of ['perfil', 'carreira', 'anotacoes', 'som']) if (!localStorage.getItem('miragem-' + k) && localStorage.getItem('quintal-' + k)) localStorage.setItem('miragem-' + k, localStorage.getItem('quintal-' + k)); } catch { /* navegação privada */ }
@@ -48,7 +48,7 @@ function avisar(msg) {
   clearTimeout(tAviso); tAviso = setTimeout(() => { a.className = ''; }, Math.max(3200, 1400 + msg.length * 62)); // tempo de ler com calma; um toque tira antes
 }
 $('#aviso').addEventListener('click', () => { clearTimeout(tAviso); $('#aviso').className = ''; });
-trilha.liga(som);
+trilha.liga(som && !ajustes.semSom());
 const toca = (l) => trilha.notas(l);
 // a música acompanha a tela: início, sala, cidade, voo, final
 function tocaTrilha() { const h = new Date().getHours(); trilha.toca(!sala || !foto ? { nome: 'casa', hora: h } : foto.fase === 'jogo' ? (JOGOS[foto.jogo].musica || musica)(foto.v, local) : { nome: 'quartel' }); }
@@ -106,7 +106,7 @@ async function abreMesa(jogo) {
 }
 // ---------- casos guardados ----------
 // Cada perfil guarda um caso em andamento de cada tipo. Sair guarda; parar a partida desiste.
-const tipoSalvo = (st) => (st.quem.length > 1 ? 'equipe' : st.e.tipo === 'campanha' && st.e.aula != null ? 'escola' : st.e.tipo);
+const tipoSalvo = (st) => (st.quem.length < 2 && st.e.modo === 'equipes' ? 'times' : st.quem.length > 1 ? 'equipe' : st.e.tipo === 'campanha' && st.e.aula != null ? 'escola' : st.e.tipo);
 const salvos = () => { const s = guarda.ler('miragem-salvo') || {}; return Object.fromEntries(Object.entries(s).filter(([, x]) => x?.st?.e?.caso && !x.st.e.fim)); };
 function guardaCaso() {
   const { st } = sala; if (st.fase !== 'jogo' || !st.e?.caso) return;
@@ -114,7 +114,7 @@ function guardaCaso() {
   guarda.por('miragem-salvo', s);
 }
 // ---------- nuvem: só existe com um endereço em endereco.js, e só para o perfil que a pessoa ligar ----------
-let N$, nuvemT, nuvemE = ''; const nuvem$ = async () => (N$ ||= await import('./nuvem.js?v=f1f16f51')), naNuvem = (id) => NUVEM && perfis().find((p) => p.id === id)?.nuvem;
+let N$, nuvemT, nuvemE = ''; const nuvem$ = async () => (N$ ||= await import('./nuvem.js?v=1abdb575')), naNuvem = (id) => NUVEM && perfis().find((p) => p.id === id)?.nuvem;
 async function sobe(id = perfilAtual()?.id) { clearTimeout(nuvemT); nuvemT = null; if (!naNuvem(id)) return; try { const chegou = await (await nuvem$()).sincroniza(id); nuvemE = ''; if (chegou && !sala && $('.entradaM')) desenhaCasa(); } catch { nuvemE = 'Sem contato com a nuvem agora. O progresso está guardado aqui e sobe depois.'; } if ($('.perfisT')) desenhaPerfis(); }
 if (NUVEM) { aoGuardar((id) => { if (naNuvem(id)) { clearTimeout(nuvemT); nuvemT = setTimeout(sobe, 4000, id); } }); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' || nuvemT) sobe(); }); addEventListener('online', () => sobe()); }
 function esqueceCaso(k) { const s = salvos(); delete s[k]; guarda.por('miragem-salvo', s); }
@@ -228,7 +228,8 @@ function desenhaCasa() {
     <div class="modosM">${novato ? escola('principalM') + historia('') : historia('principalM') + escola('')}
       ${bt('dia', 'Caso do dia', 'Igual para todo mundo')}${bt('livre', 'Casos sem fim', 'Tudo misturado')}</div>
     ${novato ? '' : `<div class="tempoM"><span>Quanto tempo você tem?</span>${[['3', '3 min'], ['10', '10 min'], ['30', 'Meia hora']].map(([k, n]) => `<button data-g="tempo" data-x="${k}">${n}</button>`).join('')}</div>`}
-    <h2 class="subM">Com mais gente</h2><div class="modosM genteM"><button data-g="abrir" data-x="rastro"><b>Em equipe</b><small>Cada um no seu aparelho</small></button><button data-g="passa"><b>Passa e joga</b><small>Todos neste aparelho</small></button><button data-g="ladrao"><b>Você é o ladrão</b><small>Fuja e plante pistas</small></button><button data-g="criarCaso"><b>Criar um caso</b><small>E mandar por link</small></button><button data-g="torneio"><b>Torneio</b><small>${guarda.ler('miragem-torneio')?.nome ? esc(guarda.ler('miragem-torneio').nome) : 'Cinco casos por link'}</small></button></div>
+    ${ajustes.liga('e_lapso') || ajustes.liga('e_inverso') ? `<h2 class="subM">Casos especiais</h2><div class="modosM genteM espM">${ajustes.liga('e_lapso') ? `<button data-g="especial" data-x="lapso"><i>🍌</i><b>O dia que sumiu</b><small>Um tombo bobo e o seu próprio dia para remontar</small></button>` : ''}${ajustes.liga('e_inverso') ? `<button data-g="especial" data-x="inverso"><i>⏪</i><b>De trás para a frente</b><small>Começa pela prisão</small></button>` : ''}</div>` : ''}
+    <h2 class="subM">Com mais gente</h2><div class="modosM genteM"><button data-g="abrir" data-x="rastro"><b>Em equipe</b><small>Cada um no seu aparelho</small></button><button data-g="passa"><b>Passa e joga</b><small>Todos neste aparelho</small></button><button data-g="ladrao"><b>Você é o ladrão</b><small>Fuja e plante pistas</small></button>${ajustes.liga('e_times') ? (S.times ? `<button data-g="retoma" data-x="times"><b>Miragem contra Avesso</b><small>Continuar, ${ondeParou(S.times.st.e)}</small></button>` : '<button data-g="times"><b>Miragem contra Avesso</b><small>Duas equipes, a mesma peça</small></button>') : ''}${ajustes.liga('e_dupla') ? '<button data-g="dupla"><b>Praça em dupla</b><small>Uma pessoa lê, a outra procura</small></button>' : ''}<button data-g="criarCaso"><b>Criar um caso</b><small>E mandar por link</small></button><button data-g="torneio"><b>Torneio</b><small>${guarda.ler('miragem-torneio')?.nome ? esc(guarda.ler('miragem-torneio').nome) : 'Cinco casos por link'}</small></button></div>
     ${cartoes.length ? `<section class="voltar papel">${cartoes.join('')}</section>` : ''}
     <div class="entrada"><form data-s="codigo"><label for="cod">Já tem sala?</label><input id="cod" name="cod" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Código" required pattern="[A-Za-z]{5}" title="As cinco letras do código"><button class="bt claro">Entrar</button></form>
       <button class="discreto" data-g="visual" data-x="jogo">Do seu jeito: ajustes, cores e som</button></div></main>`;
@@ -301,7 +302,7 @@ function telaLobby() {
     <section class="cabeca">${desenho(G.id)}<div><h1>${G.nome}</h1><p>${G.resumo}</p></div></section>
     ${convite}
     <div class="colunas"><section class="papel turma"><h2>Quem joga</h2><ul>${js.map((j) => `<li class="${j.on ? '' : 'caiu'}"><span class="bola" style="--cor:${j.cor}">${esc(j.avatar)}</span><b>${esc(j.nome)}</b><small>${j.id === foto.eu ? 'você' : j.on ? (j.tipo === 'local' && !G.aparelho ? 'este jogo pede um aparelho por pessoa' : status[j.tipo]) : 'fora do ar'}</small>${dono && j.id !== 'p1' ? `<button data-g="remover" data-x="${j.id}" aria-label="Tirar ${esc(j.nome)}">Tirar</button>` : ''}</li>`).join('')}</ul>
-      ${dono && js.length < MAX_GENTE ? `<div class="linha"><button class="bt claro" data-g="pc">Pôr um robô</button>${G.aparelho ? '<button class="bt claro" data-g="local">Pôr alguém neste aparelho</button>' : ''}</div>` : ''}
+      ${dono && js.length < MAX_GENTE ? `<div class="linha">${G.semPc ? '' : '<button class="bt claro" data-g="pc">Pôr um robô</button>'}${G.aparelho ? '<button class="bt claro" data-g="local">Pôr alguém neste aparelho</button>' : ''}</div>` : ''}
       ${jogam > G.max ? `<p class="miudo">Jogam ${G.max} por vez. Os outros assistem e entram na próxima.</p>` : ''}</section>
     <section class="papel ajustes"><h2>Como vai ser</h2>${dono ? `<div class="opA modoL">${MODOS.map(([k, n]) => `<button data-g="troca" data-x="${k}" data-k="mo${k}" aria-checked="${foto.jogo === k}" role="radio">${n}</button>`).join('')}</div>` : ''}${(G.opcoes || []).filter((o) => (!o.soComPc || (temPc && !G.semPc)) && (!o.so || o.so(foto.op))).map((o) => o.tipo === 'texto' ? `<label class="texto">${o.nome}${dono ? `<textarea data-op="${o.id}" data-k="o${o.id}" rows="6" placeholder="Pergunta; certa; errada; errada; errada">${esc(foto.op[o.id])}</textarea>` : '<small>Escritas por quem criou a sala.</small>'}<small>${o.ajuda}</small></label>` : `<fieldset ${dono ? '' : 'disabled'}><legend>${o.nome}</legend><div>${o.valores.map(([v, t]) => `<label><input type="radio" name="${o.id}" data-op="${o.id}" data-k="o${o.id}${v}" value='${JSON.stringify(v)}' ${foto.op[o.id] === v ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>${o.ajuda ? `<p class="miudo">${o.ajuda}</p>` : ''}</fieldset>`).join('')}</section></div>
     <section class="papel regras"><h2>Como se joga</h2><ul>${G.regras.map((r) => `<li>${r}</li>`).join('')}</ul></section>
@@ -363,7 +364,7 @@ const AJ = {
 };
 // ---------- em casa e por link: criar um caso, torneio, passa e joga ----------
 let C$ = null, rasc = null, listaAberta = false, roda = [{ n: '', k: false }, { n: '', k: false }], chegouCaso = null, telaC = null;
-const casa$ = async () => (C$ ||= await import('./caseiro.js?v=f1f16f51'));
+const casa$ = async () => (C$ ||= await import('./caseiro.js?v=1abdb575'));
 const desenhaC = () => { if (sala) return; monta(app, telaC === 'editor' ? C$.editor(rasc, listaAberta) : telaC === 'passa' ? C$.passa(roda) : C$.torneio(guarda.ler('miragem-torneio'), perfil.nome)); };
 async function abreC(t) { if (!perfil && !(await pedePerfil())) return; await casa$(); telaC = t; if (t === 'editor') rasc ||= { ...C$.vazio(), ...(guarda.ler('miragem-rascunho') || {}) }; if (t === 'passa') while (roda.length < 3) roda.push({ n: '', k: false }); app.innerHTML = ''; desenhaC(); scrollTo(0, 0); }
 async function envia(titulo, texto, url) { if (navigator.share) { try { await navigator.share({ title: titulo, text: texto, url }); return; } catch (e) { if (e.name === 'AbortError') return; } } try { await navigator.clipboard.writeText(`${texto} ${url}`); avisar('Link copiado. É só colar na conversa.'); } catch { prompt('Copie o link:', url); } }
@@ -385,14 +386,16 @@ const CHEGA = {
 };
 // ---------- cliques ----------
 const GERAL = {
-  criarCaso: () => abreC('editor'), torneio: () => { if (sala) fechaSala(); return abreC('torneio'); }, passa: () => abreC('passa'), ladrao: () => abreMesa('ladrao'),
+  criarCaso: () => abreC('editor'), torneio: () => { if (sala) fechaSala(); return abreC('torneio'); }, passa: () => abreC('passa'), ladrao: () => abreMesa('ladrao'), dupla: () => abreMesa('dupla'),
+  times: () => GERAL.direto('livre', { modo: 'equipes', nivel2: (guarda.ler('miragem-carreira')?.casos || 0) > 14 ? 'agente' : 'recruta' }),
+  async especial(x) { await abreMesa(x); if (sala) { const n = guarda.ler('miragem-carreira')?.casos || 0; sala.opcao('nivel', n > 20 ? 2 : n > 5 ? 1 : 0); sala.iniciar(); } },
   async aceitaCaso() { if (!perfil && !(await pedePerfil({ titulo: 'Quem vai investigar?' }))) return; GERAL.direto('criado', { cria: C$.paraJogo(chegouCaso) }); },
   async troca(x) { await carregaJogo(x); sala.trocarJogo(x); },
   abrir: (x) => abreMesa(x), casa, denovo: (x) => { location.hash = 'sala=' + x; if (!sala) entra(x); },
   visual(x) { abaAj = x || abaAj; desenhaAjustes(); const d = $('#visual'); if (!d.open) d.showModal(); }, voltarLance: () => sala.pede('volta', foto.eu), dica: () => sala.pede('dica', foto.eu),
   tela() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); },
   // da entrada direto para o jogo, sem passar pela sala
-  async direto(x, mais = {}) { await abreMesa('rastro'); if (sala) { for (const [k, v] of Object.entries({ tempo: 'tanto', diaDe: null, roda: null, semente: null, torneio: null, cria: null, ...mais })) sala.opcao(k, v); sala.opcao('tipo', x); sala.iniciar(); } },
+  async direto(x, mais = {}) { await abreMesa('rastro'); if (sala) { for (const [k, v] of Object.entries({ tempo: 'tanto', modo: 'juntos', diaDe: null, roda: null, semente: null, torneio: null, cria: null, ...mais })) sala.opcao(k, v); sala.opcao('tipo', x); sala.iniciar(); } },
   tempo: (x) => GERAL.direto('livre', { tempo: x }),
   async diaDe(x) { if (sala && foto?.quem.length > 1) return avisar('Os casos do arquivo são para jogar sozinho.'); if (sala) { sala.opcao('tipo', 'dia'); sala.opcao('diaDe', x); sala.lobby(); sala.iniciar(); } else await GERAL.direto('dia', { diaDe: x }); },
   perfis: () => { desenhaPerfis(); scrollTo(0, 0); }, retoma: (x) => retoma(x),
@@ -418,7 +421,7 @@ const GERAL = {
   desistir() { if (confirm(varios() ? `${jogador(foto.eu).nome} desiste e perde esta partida?` : 'Desistir? A vitória vai para o outro lado.')) sala.pede('desiste', foto.eu); },
   votar: (x) => sala.pede(x), denovoja: () => sala.pede('denovo'),
   codigo() { if (confirm('Trocar o código? O link antigo para de funcionar. Quem está na sala agora continua.')) sala.trocarCodigo(); },
-  som() { som = !som; guarda.por('miragem-som', som); trilha.liga(som); desenha(); },
+  som() { som = !som; guarda.por('miragem-som', som); trilha.liga(som && !ajustes.semSom()); desenha(); },
   regras() { regrasAbertas = !regrasAbertas; desenha(); },
   reacao: (x) => sala.reacao(x),
   // quem achar um defeito manda este texto: ele traz o caso inteiro, sem nada da pessoa
@@ -439,7 +442,7 @@ $('#visual').addEventListener('change', (ev) => { if (ev.target.dataset.fam) { a
 $('#visual').addEventListener('input', (ev) => { const k = ev.target.dataset.vol; if (k) trilha.volume(k, ev.target.value / 100); });
 $('#visual').addEventListener('click', (ev) => {
   if (ev.target.id === 'visual') return ev.target.close(); const b = ev.target.closest('button[data-aj], button[data-a]'); if (!b) return;
-  AJ[b.dataset.aj || b.dataset.a]?.(b.dataset.x); ajustes.veste(); desenhaAjustes(); if (sala) desenha(false);
+  AJ[b.dataset.aj || b.dataset.a]?.(b.dataset.x); ajustes.veste(); trilha.liga(som && !ajustes.semSom()); desenhaAjustes(); if (sala) desenha(false);
 });
 // deslizar o dedo sobre o quadro
 let dedo = null;

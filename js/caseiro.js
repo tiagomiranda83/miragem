@@ -1,11 +1,11 @@
 // Em casa e por link: criar um caso, torneio de cinco casos e o passa e joga. Só é baixado quando alguém abre.
 // Tudo o que chega por link passa por `limpo` e `confere`: só entra o que tem a forma certa.
-import { esc } from './util.js?v=f1f16f51';
-import { LUGAR } from './miragem/imaginario.js?v=f1f16f51';
-import { REGIOES, cidadesDe } from './miragem/mundo.js?v=f1f16f51';
-import { GANGUE, dados, distinta } from './miragem/caso.js?v=f1f16f51';
-import { BRIGA, REGRAS } from './miragem/campanha.js?v=f1f16f51';
-import { retrato } from './cenario.js?v=f1f16f51';
+import { esc } from './util.js?v=1abdb575';
+import { LUGAR } from './miragem/imaginario.js?v=1abdb575';
+import { REGIOES, cidadesDe } from './miragem/mundo.js?v=1abdb575';
+import { GANGUE, dados, distinta } from './miragem/caso.js?v=1abdb575';
+import { BRIGA, REGRAS } from './miragem/campanha.js?v=1abdb575';
+import { retrato } from './cenario.js?v=1abdb575';
 
 const limpo = (t, n) => String(t ?? '').replace(/[<>&"`\u0000-\u001f]/g, '').trim().slice(0, n);
 const codigo = (o) => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -13,9 +13,9 @@ const abreCodigo = (c) => { try { return JSON.parse(new TextDecoder().decode(Uin
 const semente = () => [...crypto.getRandomValues(new Uint8Array(5))].map((b) => b.toString(16).padStart(2, '0')).join('');
 
 // ---------- criar um caso ----------
-const ONDE = ['mundo', 'brasil', 'sul', 'americas', 'europa', 'africa', 'asia'];
+const ONDE = ['mundo', 'brasil', 'sul', 'americas', 'europa', 'africa', 'asia', 'maravilhas'];
 const EXTRAS = ['mentira', 'cifra', 'cena', 'peruca', 'omite', 'persegue', 'apaga', 'caca', 'anonimo'];
-const outra = (r) => (r === 'mundo' ? distinta : REGIOES[r].dentro ? (a, b) => a.uf !== b.uf : (a, b) => a.id !== b.id && a.pais !== b.pais);
+const outra = (r) => (r === 'mundo' ? distinta : REGIOES[r].dentro ? (a, b) => (a.uf || a.id) !== (b.uf || b.id) : (a, b) => a.id !== b.id && a.pais !== b.pais);
 export const vazio = () => ({ t: '', tes: '', abre: '', fecha: '', r: 'mundo', rota: [], c: -1, reg: [], d: 1, nomes: [], niver: '', s: semente() });
 const combinam = (reg, x) => !BRIGA.some((b) => b.includes(x) && reg.some((y) => y !== x && b.includes(y)));
 export const podeIr = (k) => { const f = outra(k.r), l = k.rota.map((x) => LUGAR[x]); return cidadesDe(k.r).filter((x) => l.every((y) => f(x, y))).sort((a, b) => a.nome.localeCompare(b.nome)); };

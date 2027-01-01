@@ -22,7 +22,7 @@ export const ELENCO = {
   // a equipe
   taina: f('Tainá Rios', 'preto', 5, 2, '#2f8c6b', 'flor'), bento: f('Bento Faro', 'grisalho', 0, 1, '#7a5a8c', 'boina'), amara: f('Amara Diallo', 'preto', 3, 3, '#d98a2c', 'turbante'), kenji: f('Kenji Mori', 'preto', 4, 1, '#c03f4f', 'capacete'), zofia: f('Zofia Nowak', 'loiro', 0, 3, '#6b4fb0', 'fone'), zeca: f('Zeca Atalho', 'grisalho', 2, 1, '#c07a3c', 'cracha'),
   // amigos
-  zulmira: f('Dona Zulmira', 'grisalho', 3, 3, '#c9486b', 'flor'), vitinho: f('Vitinho', 'preto', 1, 2, '#f0b33f', 'boina'), carmo: f('Mestre Carmo', 'grisalho', 1, 1, '#4f7f5a', 'palha'),
+  cremilda: f('Dona Cremilda', 'grisalho', 5, 0, '#e0b43a', 'turbante'), zulmira: f('Dona Zulmira', 'grisalho', 3, 3, '#c9486b', 'flor'), vitinho: f('Vitinho', 'preto', 1, 2, '#f0b33f', 'boina'), carmo: f('Mestre Carmo', 'grisalho', 1, 1, '#4f7f5a', 'palha'),
 };
 // as ilhas dos países imaginários, no mapa
 const FORMA = ['M-13 2c-2-8 6-12 13-11s15 1 14 8-7 10-15 9-11 1-12-6z', 'M-10-8c7-6 18-2 20 5s-3 12-11 11-7-4-13-3-6-7 4-13z', 'M-14 4c0-6 5-6 7-11s13-5 15 1 8 5 5 10-8 3-13 5-14 2-14-5z'];

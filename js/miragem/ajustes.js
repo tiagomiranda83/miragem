@@ -1,7 +1,7 @@
 // O jogo do jeito de cada um. Tudo o que pode ser ligado, desligado ou dosado mora aqui.
 // `regra`: muda o caso, e por isso vale o que está no aparelho de quem começou. O resto é só de quem olha.
 // O caso do dia ignora as regras daqui: ele é igual para todo mundo.
-import { guarda } from '../perfis.js?v=f1f16f51';
+import { guarda } from '../perfis.js?v=1abdb575';
 
 const L = (id, nome, dica, x = {}) => ({ id, nome, dica, padrao: true, ...x }), R = { regra: true };
 const N = (id, nome, dica, op, padrao, x = {}) => ({ id, nome, dica, op, padrao, ...x });
@@ -25,15 +25,19 @@ export const GRUPOS = [
   ] },
   { id: 'cenas', sinal: '🎬', nome: 'Cenas no lugar da conversa', itens: [
     N('cenas', 'Com que frequência aparecem', 'Nessas cidades, a investigação acontece de outro jeito. Quem prefere conversar pode, sempre.', QUANTO, 'pouco', R),
-    L('c_multidao', '👥 Na multidão', '', R), L('c_quarto', '🛏️ O quarto do hotel', '', R), L('c_ruas', '👣 A pé pelas ruas', '', R), L('c_malas', '🧳 Esteira de bagagens', '', R), L('c_escuta', '📞 Linha cruzada', '', R), L('c_painel', '🛫 Painel de partidas', '', R), L('c_fotos', '📸 Duas fotos', '', R), L('c_praca', '🔎 Praça cheia', 'Ache três coisas na multidão e complete o bilhete.', R), L('c_flagra', '📷 Distraiu, dançou', 'Quem foge se distraiu no meio do povo. Ache e fotografe.', R),
+    L('c_multidao', '👥 Na multidão', '', R), L('c_quarto', '🛏️ O quarto do hotel', '', R), L('c_ruas', '👣 A pé pelas ruas', '', R), L('c_malas', '🧳 Esteira de bagagens', '', R), L('c_escuta', '🗒️ Três recados', '', R), L('c_painel', '🛫 Painel de partidas', '', R), L('c_fotos', '📸 Duas fotos', '', R), L('c_praca', '🔎 Praça cheia', 'Ache três coisas na multidão e complete o bilhete.', R), L('c_gestos', '🙌 Só por gestos', 'A testemunha é uma criança que não fala: faz gestos, com a legenda embaixo.', R), L('c_flagra', '📷 Distraiu, dançou', 'Quem foge se distraiu no meio do povo. Ache e fotografe.', R),
+  ] },
+  { id: 'mundo', sinal: '🌍', nome: 'Mundo e casos especiais', itens: [
+    L('cidadesN', 'Cidades novas no mapa', 'As maravilhas do mundo e mais lugares no México, em Portugal, no Egito, na Índia e no Japão. Desligado, os casos usam só as cidades de antes.', R), L('paises', 'Escola em outros países', 'As mesmas lições no México, em Portugal, no Egito, na Índia e no Japão.'),
+    L('e_lapso', '🍌 O dia que sumiu', 'Caso especial: um tombo bobo, a memória falhando e o próprio dia para remontar.'), L('e_inverso', '⏪ De trás para a frente', 'Caso especial: começa com a pessoa presa, e você descobre como tudo aconteceu.'), L('e_dupla', '👀 Praça em dupla', 'Caso especial: uma pessoa lê as charadas, a outra vê a multidão.'), L('e_times', '🎭 Miragem contra Avesso', 'Caso especial: duas equipes na mesma sala atrás da mesma peça.'),
   ] },
   { id: 'plantao', sinal: '📻', nome: 'Plantão da cidade', itens: [
     N('plantao', 'Com que frequência aparece', 'Recados que chegam no meio do caso. Nunca mentem, mas também não contam tudo.', QUANTO, 'pouco', R),
-    L('p_policia', 'Polícia local', '', R), L('p_agente', 'Agente local da Agência', '', R), L('p_tv', 'Plantão na TV', 'Conta o que há na cidade e o que a câmera viu.', R), L('p_ladrao', 'Bilhetes de quem foge', 'Provocações, dicas e apostas.', R), L('p_estudo', 'Quem foge estuda roubos famosos', 'Perdeu a hora lendo, e você ganha 2 horas. São histórias de verdade.', R), L('p_malandro', 'Flagrantes de esquina', 'Pequenas trapaças: ajude, e alguém conta o que viu.', R),
+    L('p_policia', 'Polícia local', '', R), L('p_agente', 'Agente local da Agência', '', R), L('p_tv', 'Plantão na TV', 'Conta o que há na cidade e o que a câmera viu.', R), L('p_ladrao', 'Bilhetes de quem foge', 'Provocações, dicas e apostas.', R), L('p_esbanja', 'Quem foge esbanjando', 'Alguém filmou a pessoa gastando à toa, e no vídeo sobra uma pista.', R), L('p_infiltra', 'Vaga-Lume, infiltrada na quadrilha', 'Uma vez por caso, se puder falar, ela avisa que o embarque é para a cidade errada. A partir da temporada 3.', R), L('p_estudo', 'Quem foge estuda roubos famosos', 'Perdeu a hora lendo, e você ganha 2 horas. São histórias de verdade.', R), L('p_malandro', 'Flagrantes de esquina', 'Pequenas trapaças: ajude, e alguém conta o que viu.', R),
   ] },
   { id: 'desafio', sinal: '🎯', nome: 'Desafios no meio do caso', itens: [
     N('desafio', 'Com que frequência aparecem', 'São sempre opcionais. Acertou, ganha tempo ou a direção certa.', QUANTO, 'pouco', R),
-    L('d_sombra', 'Sombra de monumento', '', R), L('d_som', 'Música para reconhecer', 'Sempre com a descrição por escrito.', R), L('d_papel', 'Papel achado no chão', '', R), L('d_caminho', 'Direção e horas de viagem', '', R), L('d_mala', 'O que havia na mala', '', R), L('d_clima', 'Inverno aqui, verão lá', '', R), L('d_metade', 'Bilhete rasgado', '', R), L('d_intruso', 'O que não é daqui', '', R),
+    L('d_sombra', 'Sombra de monumento', '', R), L('d_som', 'Programa de concerto', 'Tudo por escrito. Tocar a música é opcional.', R), L('d_papel', 'Papel achado no chão', '', R), L('d_caminho', 'Direção e horas de viagem', '', R), L('d_mala', 'O que havia na mala', '', R), L('d_clima', 'Inverno aqui, verão lá', '', R), L('d_metade', 'Bilhete rasgado', '', R), L('d_intruso', 'O que não é daqui', '', R),
     L('d_cofre', 'Cofre com senha', '', R), L('d_retrato', 'Retrato falado', '', R), L('d_ordem', 'Linha do tempo', '', R), L('d_alibi', 'Álibi impossível', '', R), L('d_choque', 'Frases que não combinam', '', R), L('d_aula', 'Cacau pergunta, você ensina', '', R), L('d_prova', 'A prova que vale', '', R),
   ] },
   { id: 'equipe', sinal: '🧑‍🤝‍🧑', nome: 'Ajuda da equipe', itens: [
@@ -43,11 +47,11 @@ export const GRUPOS = [
   ] },
   { id: 'ritmo', sinal: '👓', nome: 'Ritmo e leitura', itens: [
     N('ritmo', 'Ritmo', '“Acompanha você”: tropeçou, o prazo aumenta e mentem menos; ficou fácil, o prazo encolhe um pouco.', [['auto', 'Acompanha você'], ['passeio', 'Passeio, sem prazo'], ['normal', 'Sempre igual'], ['correria', 'Correria']], 'auto', R), N('letra', 'Tamanho da letra', '', [['normal', 'Normal'], ['grande', 'Grande'], ['enorme', 'Enorme']], 'normal'),
-    L('voz', 'Ler as conversas em voz alta', 'Com a voz do próprio aparelho.', { padrao: false }), L('resmungo', 'Resmungos dos personagens', 'Cada pessoa murmura no próprio tom.'), L('calmo', 'Menos movimento', '', { padrao: false }), L('contraste', 'Contraste alto e botões maiores', '', { padrao: false }), L('legenda', 'Descrever as peças por escrito', 'Nos leilões, metal, pedra, borda e desenho aparecem em palavras.', { padrao: false }),
+    L('semsom', 'Jogar sem som nenhum', 'Esconde tudo o que toca ou fala. Você não perde nada: nenhuma pista depende de som, e tudo o que se ouve também está escrito.', { padrao: false }), L('voz', 'Ler as conversas em voz alta', 'Com a voz do próprio aparelho.', { padrao: false }), L('resmungo', 'Resmungos dos personagens', 'Cada pessoa murmura no próprio tom.'), L('calmo', 'Menos movimento', '', { padrao: false }), L('contraste', 'Contraste alto e botões maiores', '', { padrao: false }), L('legenda', 'Descrever as peças por escrito', 'Nos leilões, metal, pedra, borda e desenho aparecem em palavras.', { padrao: false }),
     L('comparar', 'Comparar os destinos na pista', 'Toque na pista para ver só aquele assunto em cada destino.'), L('telegrama', 'Caderno resumido', 'As pistas em poucas palavras, com a frase inteira a um toque.'), L('glossario', 'Explicar palavra difícil', 'Palavra sublinhada tem explicação.'),
   ] },
   { id: 'graca', sinal: '🎩', nome: 'Graça e memória', itens: [
-    L('jornal', 'Classificados, horóscopo e errata no jornal', ''), L('gato', 'O gato que furta chapéus', ''), L('girias', 'Gírias de cada lugar', 'Toque na expressão para saber o que ela quer dizer.'), L('ouvegiria', 'Ouvir a gíria ao tocar', 'Com a voz do aparelho, na língua de lá.'), L('soltas', 'Peças à solta', 'Perdeu um caso? A peça fica com quem levou, e dá para buscar na sala Resgate.', R), L('postais', 'Postais da prisão', ''), L('livros', 'A obra completa de Hugo', 'Durante as viagens de cinema.'), L('zulmira', 'Dona Zulmira liga depois de 45 minutos', '“Já comeu?”'), L('bichos', 'Um bicho em cada cidade', 'Toque nele.'), L('festas', 'Festas e estações do ano de verdade', 'Pela data do aparelho.'), L('agora', 'O que é verdade agora mesmo', 'Hora, sol, lua e distância, calculados neste minuto.'), L('apostas', 'Apostas da mesa', 'Com mais gente, cada um aposta em quem foi.'), L('objetos', 'Objetos guardados que ajudam depois', '', R), L('chefe', 'Prender agora ou seguir até o chefe', 'No fim de alguns casos, a partir da temporada 4.', R), L('poupar', 'Pedir pena leve', 'Quem você poupou volta com uma dica.', R),
+    L('jornal', 'Classificados, horóscopo e errata no jornal', ''), L('gato', 'O gato que furta chapéus', ''), L('girias', 'Gírias de cada lugar', 'Toque na expressão para saber o que ela quer dizer.'), L('ouvegiria', 'Falar a gíria ao tocar', 'O significado aparece sempre por escrito. A voz é do aparelho, na língua de lá.'), L('museu', 'Museu das peças', 'Uma sala no Quartel que se enche com o que você recupera.'), L('filmes', 'Minivídeos', 'Filminhos sem som, com legenda: maravilhas do mundo, quem foge esbanjando e outros.'), L('soltas', 'Peças à solta', 'Perdeu um caso? A peça fica com quem levou, e dá para buscar na sala Resgate.', R), L('postais', 'Postais da prisão', ''), L('livros', 'A obra completa de Hugo', 'Durante as viagens de cinema.'), L('zulmira', 'Dona Zulmira liga depois de 45 minutos', '“Já comeu?”'), L('bichos', 'Um bicho em cada cidade', 'Toque nele.'), L('festas', 'Festas e estações do ano de verdade', 'Pela data do aparelho.'), L('agora', 'O que é verdade agora mesmo', 'Hora, sol, lua e distância, calculados neste minuto.'), L('apostas', 'Apostas da mesa', 'Com mais gente, cada um aposta em quem foi.'), L('objetos', 'Objetos guardados que ajudam depois', '', R), L('chefe', 'Prender agora ou seguir até o chefe', 'No fim de alguns casos, a partir da temporada 4.', R), L('poupar', 'Pedir pena leve', 'Quem você poupou volta com uma dica.', R),
   ] },
   { id: 'honra', sinal: '🏅', nome: 'Desafios de honra', itens: [
     L('semalm', 'Jogar sem Almanaque', '', { padrao: false, regra: true }), L('semequipe', 'Jogar sem chamar a equipe', '', { padrao: false, regra: true }), L('oito', 'No máximo oito conversas por caso', '', { padrao: false, regra: true }), L('trocada', 'Temporada trocada', 'Os mesmos capítulos, cada um com uma regra diferente.', { padrao: false, regra: true }),
@@ -60,6 +64,7 @@ export const limpa = (o) => Object.fromEntries(Object.entries(o && typeof o === 
 // guarda só o que foge do padrão
 export const ler = () => ({ ...PADRAO, ...limpa(guarda.ler('miragem-ajustes')) });
 export const liga = (k) => ler()[k];
+export const semSom = () => !!liga('semsom'); // tudo o que toca ou fala fica quieto; o que importa já está escrito
 export function muda(k, v) { const a = { ...limpa(guarda.ler('miragem-ajustes')) }; if (!vale(k, v)) return; a[k] = v; guarda.por('miragem-ajustes', limpa(a)); }
 export const troca = (o) => guarda.por('miragem-ajustes', limpa(o));
 export const regras = (a = ler()) => Object.fromEntries(REGRA.map((k) => [k, a[k]]));
@@ -105,4 +110,4 @@ export function pagina(aberto) {
     ${fora ? '<p class="linha"><button class="discreto" data-a="padrao" data-k="padrao">Voltar tudo como veio</button></p>' : ''}</section>`;
 }
 // aparência que vale para a página inteira
-export function veste() { const a = ler(), h = document.documentElement; h.dataset.letra = a.letra; h.classList.toggle('calmo', a.calmo); h.classList.toggle('contraste', a.contraste); }
+export function veste() { const a = ler(), h = document.documentElement; h.dataset.letra = a.letra; h.classList.toggle('calmo', a.calmo); h.classList.toggle('contraste', a.contraste); h.classList.toggle('semsom', a.semsom); }

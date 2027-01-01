@@ -1,7 +1,8 @@
 // O que é verdade neste minuto: hora, sol, lua e distâncias calculados na hora, no aparelho.
 // É curiosidade, nunca pista: não cita nenhum dos destinos que estão no mapa.
-import { km } from '../dados/mapa.js?v=f1f16f51';
-import { LUGAR, TODAS, noLugar } from './imaginario.js?v=f1f16f51';
+import { km } from '../dados/mapa.js?v=1abdb575';
+import { NOVAS } from '../dados/novas.js?v=1abdb575';
+import { LUGAR, TODAS, noLugar } from './imaginario.js?v=1abdb575';
 
 const A = 'America/', E = 'Europe/', F = 'Africa/', S = 'Asia/', SP = `${A}Sao_Paulo`;
 export const FUSO = {
@@ -12,6 +13,7 @@ export const FUSO = {
   cairo: `${F}Cairo`, marrakech: `${F}Casablanca`, nairobi: `${F}Nairobi`, cabo: `${F}Johannesburg`, luanda: `${F}Luanda`, lagos: `${F}Lagos`, acra: `${F}Accra`, dacar: `${F}Dakar`, lalibela: `${F}Addis_Ababa`, zanzibar: `${F}Dar_es_Salaam`, antananarivo: 'Indian/Antananarivo', maputo: `${F}Maputo`, tombuctu: `${F}Bamako`,
   dubai: `${S}Dubai`, agra: `${S}Kolkata`, pequim: `${S}Shanghai`, toquio: `${S}Tokyo`, bangkok: `${S}Bangkok`, singapura: `${S}Singapore`, seul: `${S}Seoul`, hanoi: `${S}Ho_Chi_Minh`, angkor: `${S}Phnom_Penh`, katmandu: `${S}Kathmandu`, petra: `${S}Amman`, samarcanda: `${S}Samarkand`, bali: `${S}Makassar`, sydney: 'Australia/Sydney', auckland: 'Pacific/Auckland',
 };
+for (const x of NOVAS) FUSO[x.id] = x.fuso || FUSO[x.irma];
 const RAD = Math.PI / 180, mil = (n) => Math.round(n).toLocaleString('pt-BR');
 // hora local de verdade; devolve null se o aparelho não conhece o fuso
 export function relogio(id, d = new Date()) {

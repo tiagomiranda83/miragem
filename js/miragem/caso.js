@@ -14,12 +14,12 @@
 //   caca      na terceira conversa na mesma cidade, a caçadora de recompensas alcança você
 //   comando   a recruta viaja e já chega conversando com duas pessoas
 //   anonimo   um bilhete ao contrário diz o caminho; em "armadilha", diz o caminho errado
-import { semAcento, seq } from '../util.js?v=f1f16f51';
-import { IMAGINARIAS, LUGAR } from './imaginario.js?v=f1f16f51';
-import { DIFICIL, REGIOES, cidadesDe, transporte } from './mundo.js?v=f1f16f51';
-import { DOLUGAR, ESTRANHO } from './objetos.js?v=f1f16f51';
-import { FATO, FRASE, ONDE } from './falas.js?v=f1f16f51';
-import { OLHO, TRACOS } from './tracos.js?v=f1f16f51';
+import { semAcento, seq } from '../util.js?v=1abdb575';
+import { IMAGINARIAS, LUGAR } from './imaginario.js?v=1abdb575';
+import { DIFICIL, REGIOES, cidadesDe, transporte } from './mundo.js?v=1abdb575';
+import { DOLUGAR, ESTRANHO } from './objetos.js?v=1abdb575';
+import { FATO, FRASE, ONDE } from './falas.js?v=1abdb575';
+import { OLHO, TRACOS } from './tracos.js?v=1abdb575';
 export { FATO, FRASE, ONDE, TRACOS };
 
 export const AT = Object.keys(TRACOS), AT4 = AT.slice(0, 4), VELHOS = 35, AT11 = AT.slice(0, 11); const VA = AT.map((k) => Object.keys(TRACOS[k].v));
@@ -125,7 +125,7 @@ export function dados(semente) {
   return { n, ate, um: (l) => l[ate(l.length)], mistura };
 }
 // no mundo todo, também moeda e língua diferem; numa região basta outro país; no Brasil, outra cidade
-const regraDe = (r) => (!r || r === 'mundo' ? distinta : REGIOES[r].dentro ? (a, b) => a.uf !== b.uf : (a, b) => a.id !== b.id && a.pais !== b.pais);
+const regraDe = (r) => (!r || r === 'mundo' ? distinta : REGIOES[r].dentro ? (a, b) => (a.uf || a.id) !== (b.uf || b.id) : (a, b) => a.id !== b.id && a.pais !== b.pais);
 export const distinta = (a, b) => a.id !== b.id && a.pais !== b.pais && a.moeda !== b.moeda && a.lingua !== b.lingua;
 
 // teclado de telefone, código de luz (Morse) e número da letra: entram na temporada 5, com a tabela na tela
@@ -172,9 +172,11 @@ function falsoTraco(cfg, reg, c, R, p) {
 }
 export function gerar(cfg, R) { cansados = cfg.rec?.lug.length ? new Set(cfg.rec.lug) : null; let c; try { c = cfg.obj === 'reunir' ? gerarBusca(cfg, R) : gerarFuga(cfg, R); } finally { cansados = null; } c.regiao = cfg.regiao || 'mundo'; if (c.todos && !c.reg.comando && !cfg.semPergunta) { c.perg = 2; const n = cfg.nivel ?? cfg.temp ?? 0; if (n > 0 && c.obj !== 'autenticar' && !cfg.semFoto) c.foto = true; if (n > 1 && !cfg.semFrente && (c.reg.mentira || c.reg.blefe || c.reg.avesso)) c.frente = true; } c.dentro = !!REGIOES[c.regiao].dentro; return c; }
 
+// quem desligou as cidades novas joga só com as de antes; numa região feita quase só delas, valem todas
+const daqui = (cfg) => { const l = cidadesDe(cfg.regiao), v = cfg.semNovas ? l.filter((x) => !x.irma) : l; return v.length > 13 ? v : l; };
 function gerarFuga(cfg, R) {
   const reg = Object.fromEntries((cfg.reg || []).map((k) => [k, true])), n = cfg.passos, c = { obj: cfg.obj, reg, voos: {}, lug: {}, gente: {}, sosia: {}, ...(cfg.vario && { vario: true }) };
-  const cidades = cidadesDe(cfg.regiao), outra = regraDe(cfg.regiao), dentro = !!REGIOES[cfg.regiao || 'mundo'].dentro, comFato = reg.mentira || reg.blefe || reg.avesso, inicio = cfg.de && cidades.find((x) => x.id === cfg.de);
+  const cidades = daqui(cfg), outra = regraDe(cfg.regiao), dentro = !!REGIOES[cfg.regiao || 'mundo'].dentro, comFato = reg.mentira || reg.blefe || reg.avesso, inicio = cfg.de && cidades.find((x) => x.id === cfg.de);
   c.at = cfg.at || AT.filter(((l) => (k) => k === 'cabelo' || l.includes(k))(R.mistura((cfg.semTracos ? AT11 : AT).slice(1).filter((k) => k !== 'bando' || (cfg.temp ?? (cfg.nivel ?? 0) * 3) > 2)).slice(0, 4))); // a cor do cabelo e mais quatro, sorteados a cada caso
   const quemHa = seq(cfg.semNovatos ? VELHOS : GANGUE.length); c.elenco = cfg.elenco?.filter((i) => quemHa.includes(i)) || (cfg.culpado === undefined || cfg.obj !== 'prender' ? R.mistura(quemHa).slice(0, 14) : [cfg.culpado, ...R.mistura(quemHa.filter((i) => i !== cfg.culpado && GANGUE[i].num === undefined)).slice(0, 13)]).sort((a, b) => a - b); if (cfg.rival) c.quemRival = cfg.rival; if (cfg.voz) c.voz = cfg.voz;
   const menos = cfg.domina?.length ? new Set(cfg.domina) : null, vezes = (x) => cfg.visitas?.[x.id] || 0, menosVista = (op) => { const a = R.um(op), b = R.um(op); return vezes(a) <= vezes(b) ? a : b; }; // cidades menos visitadas saem mais
@@ -276,7 +278,7 @@ function gerarFuga(cfg, R) {
 const permuta = (l) => (l.length < 2 ? [l] : l.flatMap((x, i) => permuta([...l.slice(0, i), ...l.slice(i + 1)]).map((r) => [x, ...r])));
 const percurso = (de, ordem, dorminhoco = true) => { let t = INICIO, a = de; const h = []; for (const x of ordem) { t = dorminhoco ? chega(t, a, x) : t + voo(a, x); for (let k = 0; k < 2; k++) t = dorminhoco ? dorme(t + conversa(x)) : t + 2; h.push(t); a = x; } return h; };
 function gerarBusca(cfg, R) {
-  const reg = Object.fromEntries((cfg.reg || []).map((k) => [k, true])), m = cfg.pecas, cidades = cidadesDe(cfg.regiao), outra = regraDe(cfg.regiao), dentro = !!REGIOES[cfg.regiao || 'mundo'].dentro, base = R.mistura(reg.fora ? [...R.mistura(IMAGINARIAS).slice(0, 5), ...R.mistura(cidades).slice(0, 14)] : cidades), nos = [];
+  const reg = Object.fromEntries((cfg.reg || []).map((k) => [k, true])), m = cfg.pecas, cidades = daqui(cfg), outra = regraDe(cfg.regiao), dentro = !!REGIOES[cfg.regiao || 'mundo'].dentro, base = R.mistura(reg.fora ? [...R.mistura(IMAGINARIAS).slice(0, 5), ...R.mistura(cidades).slice(0, 14)] : cidades), nos = [];
   const quer = m + 4; if (reg.fora) base.sort((a, b) => !!b.imag - !!a.imag);
   for (const x of base) if (nos.length < quer && nos.every((y) => outra(x, y))) nos.push(x); if (nos.length < quer) return gerarBusca(cfg, R);
   const mist = R.mistura(nos), ini = reg.fora ? mist.find((x) => !x.imag) || mist[0] : mist[0], alvos = R.mistura(mist.filter((x) => x !== ini)).slice(0, m);

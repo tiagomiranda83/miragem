@@ -1,9 +1,9 @@
 // Pré-temporada: a Escola de Agentes. Missões curtas; cada uma acrescenta uma coisa só.
 // Campos além dos de um capítulo: abas (as que já foram ensinadas), pronto (o mandado já vem
 // assinado), semPrazo (sem relógio) e facil (todas as pistas são bandeiras).
-import { LUGAR } from './imaginario.js?v=f1f16f51';
-import { FATO, GANGUE, TRACOS } from './caso.js?v=f1f16f51';
-import { todas } from './falas.js?v=f1f16f51';
+import { LUGAR } from './imaginario.js?v=1abdb575';
+import { FATO, GANGUE, TRACOS } from './caso.js?v=1abdb575';
+import { todas } from './falas.js?v=1abdb575';
 
 const m = (curso, sinal, t, aprende, tam, abas, abre, fecha, extra = {}) => ({ curso, sinal, t, aprende, obj: 'prender', regiao: 'brasil', reg: [], at: ['cabelo', 'paixao', 'veiculo', 'gosto'], elenco: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], folga: 2.2, tesouro: 'a mala de treino', abas, abre, fecha, [extra.obj === 'reunir' ? 'pecas' : 'passos']: tam, ...extra });
 const A = ['cidade', 'mapa'], B = [...A, 'almanaque'], C = [...A, 'caderno', 'suspeitos', 'almanaque'];
@@ -17,7 +17,19 @@ export const ESCOLA = [
   m('Exploração', '🧩', 'Duas metades', 'Planejar a viagem', 2, C, 'Sem fuga desta vez: o mapa de treino foi partido em dois. As cartas dizem onde está cada metade.', 'Pensar antes de viajar poupa muita viagem.', { obj: 'reunir', folga: 2.4, tesouro: 'o mapa de treino' }),
   m('Formatura', '🎓', 'A prova final', 'Fazer tudo sem ajuda', 4, C, 'Agora é com você. Tem código, tem mentira e tem prazo. Se travar, peça ajuda, mas tente antes.', 'Parabéns, agente! Sua mesa no Quartel-General está pronta.', { reg: ['cifra', 'mentira'], folga: 1.9, sempre: true, calada: true }),
 ];
-export const PAISES = [['br', 'Brasil', true], ['mx', 'México'], ['pt', 'Portugal'], ['eg', 'Egito'], ['in', 'Índia'], ['jp', 'Japão']]; // onde treinar; por enquanto, só o Brasil
+export const PAISES = [['br', 'Brasil', true], ['mx', 'México', true], ['pt', 'Portugal', true], ['eg', 'Egito', true], ['in', 'Índia', true], ['jp', 'Japão', true]]; // onde treinar: as mesmas oito lições, em outras cidades
+// quem recebe a turma em cada país: [nome, o que diz na primeira lição, o que diz na formatura]
+export const TURMA = {
+  mx: ['Dona Lupita', 'Bem-vindo à turma do México! Eu sou a Dona Lupita. A Escola pendurou um estandarte em cada cidade do treino. Um colega disfarçado fugiu com a mala: pergunte por ele e vá atrás.', '¡Órale! Formatura com mariachi e tudo. O chapéu é seu.'],
+  pt: ['Mestre Baltasar', 'Ora viva! Sou o Mestre Baltasar, da turma de Portugal. Em cada cidade do treino há um estandarte da Escola. Um colega disfarçado fugiu com a mala: pergunte por ele e vá atrás.', 'Muito bem, pá! Hoje há pastel de nata para toda a gente.'],
+  eg: ['Doutora Nadia', 'Ahlan! Sou a Doutora Nadia, da turma do Egito. A Escola pendurou um estandarte em cada cidade do treino. Um colega disfarçado fugiu com a mala: pergunte por ele e vá atrás.', 'Mabrouk! Seu nome entrou na parede da Escola. Em hieróglifo, para ficar chique.'],
+  in: ['Professora Meera', 'Namastê! Sou a Professora Meera, da turma da Índia. Em cada cidade do treino há um estandarte da Escola. Um colega disfarçado fugiu com a mala: pergunte por ele e vá atrás.', 'Shabash! Isso quer dizer “muito bem”, e hoje é com você.'],
+  jp: ['Professor Haru', 'Yōkoso! Sou o Professor Haru, da turma do Japão. A Escola pendurou um estandarte em cada cidade do treino. Um colega disfarçado fugiu com a mala: pergunte por ele e vá atrás.', 'Omedetō! O sino do templo tocou uma vez a mais por sua causa.'],
+};
+export const PAIS = Object.fromEntries(PAISES.map(([iso, n]) => [iso, n]));
+// a mesma lição em outro país: outras cidades, outra pessoa na porta da sala
+export const licao = (i, pais) => (TURMA[pais] ? { ...ESCOLA[i], regiao: pais, pais, mestre: TURMA[pais][0], ...(i === 0 && { abre: TURMA[pais][1] }), ...(i === ESCOLA.length - 1 && { fecha: TURMA[pais][2] }) } : ESCOLA[i]);
+export const naTurma = (car, pais) => (pais && pais !== 'br' ? Object.fromEntries(ESCOLA.map((_, i) => [i, car?.turmas?.[pais + i] || 0])) : car?.escola || {});
 export const proximaAula = (car) => ESCOLA.findIndex((_, i) => !car?.escola?.[i]); // -1: já se formou
 export const aulasFeitas = (car) => ESCOLA.filter((_, i) => car?.escola?.[i]).length;
 

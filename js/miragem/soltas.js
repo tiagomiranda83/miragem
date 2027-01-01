@@ -1,12 +1,12 @@
 // Peças à solta: perder um caso não é o fim. A peça fica com quem a levou, e há três jeitos de recuperá-la: resolver o
 // capítulo de novo, esbarrar na mesma pessoa em outro caso, ou sair em missão. Nada aqui tem data para acabar.
-import { retrato } from '../cenario.js?v=f1f16f51';
-import { GANGUE, dados } from './caso.js?v=f1f16f51';
-import { LUGAR, TODAS, noLugar } from './imaginario.js?v=f1f16f51';
+import { retrato } from '../cenario.js?v=1abdb575';
+import { GANGUE, dados } from './caso.js?v=1abdb575';
+import { LUGAR, TODAS, noLugar } from './imaginario.js?v=1abdb575';
 const jm = (m) => JSON.stringify(m).replace(/"/g, '&quot;'), maiu = (s) => s[0].toUpperCase() + s.slice(1), MAX = 12, primeiro = (i) => GANGUE[i].nome.split(' ')[0], lista = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} e ${l.at(-1)}`);
 
 // ---------- o que muda na carreira quando um caso acaba ----------
-export const conta = (v) => v.aula == null && ['campanha', 'livre'].includes(v.tipo) && ['prender', 'autenticar', 'reunir'].includes(v.obj) && !!v.tesouro;
+export const conta = (v) => v.aula == null && !v.time && ['campanha', 'livre'].includes(v.tipo) && ['prender', 'autenticar', 'reunir'].includes(v.obj) && !!v.tesouro;
 const volta = (c, l, dia) => { const novas = l.filter(({ t }) => t && !c.acervo.some((x) => x.t === t)); c.acervo = [...c.acervo, ...novas.map(({ t, q = -1 }) => ({ t, q, d: dia }))].slice(-150); c.soltas = c.soltas.filter((x) => !l.some((y) => y.t === x.t)); return l.map((x) => x.t); };
 // devolve { fugiu, voltaram }: o que o jornal conta
 export function fecha(c, v, id, dia, liga) {

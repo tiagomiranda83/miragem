@@ -1,6 +1,6 @@
 // Quem mora em cada cidade: nome próprio, sempre o mesmo naquele lugar, e o que se diz em cada ofício.
 // Nada daqui é pista: vale igual em cidade certa ou errada, e para quem mente e quem não mente.
-import { sal } from './falas.js?v=f1f16f51';
+import { sal } from './falas.js?v=1abdb575';
 
 const HOMEM = [1, 4, 5, 7, 8, 11, 14, 16, 17, 20, 23, 24, 27, 29]; // a mesma ordem de LUGARES em caso.js
 const n = (m, f) => [m.split(','), f.split(',')];
@@ -53,11 +53,12 @@ const NOMES = {
   'x-marevia': n('Brumildo,Faroaldo,Nebulino,Maresio,Orvalhino,Garoaldo,Chuvisco,Cinzento,Encoberto,Mormaço,Pardinho,Serenato,Umidino,Vaporino', 'Brumilda,Garoa,Neblina,Maresia,Nevélia,Orvalha,Bruma Maria,Cinzênia,Cortina,Embaçada,Fumacinha,Gotícula,Mormaça,Nublina,Nuvenita,Serração,Umidélia'),
   'x-corvalia': n('Grasno,Plumério,Ninhoberto,Penacho,Corvino,Bicudo,Alado,Asdrúgalo,Galhardo,Garrido,Pousado,Rapinel,Tortílio,Voadino', 'Plumélia,Gralha,Penélia,Asália,Ninha,Poleira,Aquilina,Bicolina,Envergadura,Garrida,Graveta,Migração,Planária,Pousália,Rasante,Tortília,Voalina'),
   'x-perpetuas': n('Dezembrino,Meiodílio,Tardívio,Segundo,Cedônio,Ponteirão,Anuário,Calendário,Domingo,Janeirino,Ontenor,Quinzênio,Sabatino,Setembrino', 'Primeira,Agorinha,Vespertina,Demora,Pontualina,Horácia,Amanhã,Cedilha,Dominga,Eternina,Horinha,Janeirina,Madrugada,Semanália,Sestina,Setembrina,Véspera'),
+  ph: n('José,Ramon,Andres,Emilio,Carlito,Rodel,Jun-Jun,Benigno,Danilo,Efren,Isko,Manny,Nonoy,Rico', 'Maria Clara,Imelda,Corazon,Luzviminda,Ligaya,Marikit,Rosalinda,Tala,Dalisay,Amihan,Divina,Gloria,Lualhati,Mayumi,Perla,Rowena,Teresita'),
   'x-dunaria': n('Arenoso,Camélio,Oásio,Cactônio,Solano,Ventânio,Bússolo,Calorino,Dunaldo,Figueiro,Mirajoso,Portalino,Sedento,Tamarino', 'Dunalva,Areiana,Tamarina,Solária,Oasília,Miralda,Ampulheta,Brisa,Caravana,Dunília,Escaldina,Figueira,Miragenta,Palmira,Portália,Sombrinha,Ventânia'),
   'x-valdelua': n('Lunaldo,Eclípcio,Noturno,Estrelino,Minguante,Cometo,Astrônio,Boreal,Crepusco,Luarindo,Marésio,Orbital,Planetino,Telescópio', 'Luanara,Crescência,Estrelita,Noitilda,Galáxia,Serena,Alvorada,Aurora,Cometa,Constância,Eclipsa,Lunária,Maré,Meia-Lua,Nebulosa,Plêiade,Vigília'),
   'x-escarpa': n('Penhasco,Rochedo,Altino,Firmino,Juramento,Paredão,Balancim,Cumprimento,Declívio,Honorato,Justino,Pedrosvaldo,Prometeu,Verdílio', 'Palavrina,Escarpina,Firmeza,Altiva,Pedralva,Promessa,Abissália,Balança,Constância,Equilíbria,Honorina,Justina,Ladeira,Penha,Rocha,Selena,Verdade'),
 };
-const USA = { ar: 'cone', uy: 'cone', cl: 'cone', py: 'cone', pe: 'andes', bo: 'andes', ec: 'andes', cu: 'caribe', do: 'caribe', co: 'caribe', ve: 'caribe', pa: 'caribe', cr: 'caribe', gt: 'mx', ca: 'us', au: 'gb', bs: 'jm', at: 'de', jo: 'ae', tz: 'ke', mz: 'ao', ml: 'sn' };
+const USA = { ar: 'cone', uy: 'cone', cl: 'cone', py: 'cone', pe: 'andes', bo: 'andes', ec: 'andes', cu: 'caribe', do: 'caribe', co: 'caribe', ve: 'caribe', pa: 'caribe', cr: 'caribe', gt: 'mx', ca: 'us', au: 'gb', bs: 'jm', at: 'de', jo: 'ae', iq: 'ae', tz: 'ke', mz: 'ao', ml: 'sn' };
 const MULHER = [...Array(31).keys()].filter((k) => !HOMEM.includes(k));
 export function nome(c, k) { // o nome de quem trabalha ali: nunca muda, para dar gosto de reencontrar
   const h = HOMEM.includes(k), l = NOMES[USA[c.iso] || c.iso]?.[h ? 0 : 1]; return l ? l[(sal(c.id, 'mora') + (h ? HOMEM : MULHER).indexOf(k)) % l.length] : '';

@@ -1,6 +1,9 @@
 // O caderno do mundo: o que aconteceu em cada cidade, como se fala por lá e os roubos famosos de cada canto.
 // Tudo de verdade (menos os seis países inventados): quem joga aprende sem perceber. Chega depois da abertura.
-import { LUGAR, noLugar } from './imaginario.js?v=f1f16f51';
+import { semSom } from './ajustes.js?v=1abdb575';
+import { NOVAS } from '../dados/novas.js?v=1abdb575';
+import { sal } from './falas.js?v=1abdb575';
+import { LUGAR, noLugar } from './imaginario.js?v=1abdb575';
 
 // ---------- história: [quando, o que houve]. Nunca cita o nome da cidade, porque também serve para pegar mentira ----------
 export const HIST = {
@@ -185,6 +188,7 @@ const FALAS = {
   samarcanda: ['Rahmat|“obrigado”|d', 'choyxona|casa de chá|c', 'mehmon|a visita, que vem antes de todos|c'],
   portobruma: ['brumou|“não vi nada, e tenho testemunhas”|c', 'Fala pro nariz|“siga em frente e não pergunte”|d'], santelmo: ['ventoso|pessoa que muda de ideia|c', 'Sino mudo|“segredo guardado”|d'], selene: ['meio-noite|qualquer hora do dia|c', 'Boa noite|cumprimento oficial, a qualquer hora|o'], mirapasso: ['areiar|chegar atrasado com boa desculpa|c', 'Já choveu?|“e aí?”|o'], altavigia: ['degrauzinho|um favor pequeno|c', 'Sobe e me conta|“duvido”|d'], ninhoalto: ['pena leve|boa notícia|c', 'Apita!|“fale logo!”|e'],
 };
+for (const x of NOVAS) { HIST[x.id] = x.hist; FALAS[x.id] = x.falas; }
 export const GIRIAS = Object.fromEntries(Object.entries(FALAS).map(([k, l]) => [k, l.map((x) => { const [e, s, u] = x.split('|'); return { e, s, u }; })]));
 const maiu = (s) => { const i = s.search(/[\p{L}]/u); return s.slice(0, i) + s[i].toUpperCase() + s.slice(i + 1); }, baixo = (s) => s[0].toLowerCase() + s.slice(1);
 // [antes, depois] da expressão, por jeito de usar
@@ -198,6 +202,7 @@ export function tempero(cid, n) {
   const l = GIRIAS[cid]; if (!l) return ''; const i = n % l.length, g = l[i], [a, d] = MOLDE[g.u][Math.floor(n / l.length) % MOLDE[g.u].length], x = a ? g.e : maiu(g.e), ponto = g.u === 'e' || g.u === 'o' ? (/[?!.]$/.test(x) ? '' : g.u === 'e' ? '!' : '.') : '';
   return `${a}<button class="giriaB" data-a="giria" data-x="${cid}.${i}">${x}</button>${ponto}${/[?!]$/.test(x) ? d.replace(/^[.,]/, '') : d}`;
 }
+export const contaUma = (id) => (HIST[id]?.length ? dizHist(HIST[id][sal(id, 'museu') % HIST[id].length]) : ''); // para a etiqueta do museu
 export const giria = (x) => { const [cid, i] = String(x).split('.'), g = GIRIAS[cid]?.[+i]; return g ? { ...g, cid } : null; };
 const LING = { Brasil: 'pt-BR', Portugal: 'pt-PT', Angola: 'pt-PT', 'Moçambique': 'pt-PT', 'Estados Unidos': 'en-US', 'Canadá': 'en-CA', 'Reino Unido': 'en-GB', Irlanda: 'en-IE', 'Austrália': 'en-AU', 'Nova Zelândia': 'en-NZ', 'África do Sul': 'en-ZA', Singapura: 'en-SG', Jamaica: 'en-GB', Bahamas: 'en-GB', 'Nigéria': 'en-GB', Gana: 'en-GB', Argentina: 'es-AR', Uruguai: 'es-AR', 'México': 'es-MX', Espanha: 'es-ES', 'França': 'fr-FR', Senegal: 'fr-FR', Mali: 'fr-FR', Madagascar: 'fr-FR', 'Itália': 'it-IT', 'Países Baixos': 'nl-NL', 'Grécia': 'el-GR', 'Islândia': 'is-IS', Turquia: 'tr-TR', 'Rússia': 'ru-RU', Egito: 'ar-EG', Marrocos: 'ar-MA', 'Emirados Árabes Unidos': 'ar-AE', 'Jordânia': 'ar-JO', 'Quênia': 'sw-KE', 'Tanzânia': 'sw-TZ', 'Índia': 'hi-IN', Nepal: 'ne-NP', China: 'zh-CN', 'Japão': 'ja-JP', 'Tailândia': 'th-TH', 'Coreia do Sul': 'ko-KR', 'Vietnã': 'vi-VN', 'Indonésia': 'id-ID', Alemanha: 'de-DE', 'Áustria': 'de-AT', 'Tchéquia': 'cs-CZ', 'Suécia': 'sv-SE', 'Polônia': 'pl-PL' };
 export const falaDe = (cid) => { const p = LUGAR[cid]?.pais; return LING[p] || (['Peru', 'Cuba', 'Chile', 'Bolívia', 'Colômbia', 'Equador', 'Paraguai', 'Venezuela', 'Panamá', 'Costa Rica', 'Guatemala', 'República Dominicana'].includes(p) ? 'es-419' : 'pt-BR'); };
@@ -277,13 +282,14 @@ espalha(LUGAR);
 function ano(q) { const n = +(q.match(/\d+/)?.[0] || 0); return /a\.C\./.test(q) ? -n : n; }
 
 // ---------- o caderno do mundo: o que a pessoa já ouviu, visitou e leu ----------
-const ABAS = [['girias', 'Gírias'], ['historia', 'História'], ['roubos', 'Roubos'], ['prova', 'Prova da Íris']];
+const ABAS = [['maravilhas', 'Maravilhas'], ['girias', 'Gírias'], ['historia', 'História'], ['roubos', 'Roubos'], ['prova', 'Prova da Íris']];
 const TOTAL_G = Object.values(GIRIAS).flat().length, seq = (n) => [...Array(n).keys()], jx = (x) => String(x).replace(/"/g, '&quot;');
 const fatos = (selos) => selos.flatMap((id) => (HIST[id] || []).map(([q, f]) => ({ id, q, f }))).sort((a, b) => ano(a.q) - ano(b.q));
-export function caderno(car, L, folhas) {
-  const k = L.cad || 'girias', gs = [...new Set(car.girias)].map((x) => ({ x, ...giria(x) })).filter((g) => g.e), H = fatos(car.selos.filter((id) => LUGAR[id])), Rb = car.roubos.filter((i) => ROUBOS[i]), porC = [...new Set(gs.map((g) => g.cid))].sort((a, b) => LUGAR[a].nome.localeCompare(LUGAR[b].nome));
+export function caderno(car, L, folhas, maravilhas) {
+  const k = L.cad || (car.girias.length ? 'girias' : 'maravilhas'), gs = [...new Set(car.girias)].map((x) => ({ x, ...giria(x) })).filter((g) => g.e), H = fatos(car.selos.filter((id) => LUGAR[id])), Rb = car.roubos.filter((i) => ROUBOS[i]), porC = [...new Set(gs.map((g) => g.cid))].sort((a, b) => LUGAR[a].nome.localeCompare(LUGAR[b].nome));
   const corpo = {
-    girias: () => (gs.length ? `<p>${gs.length} de ${TOTAL_G} expressões ouvidas por aí. Toque para escutar.</p>${folhas(porC, 6, (l) => l.map((c) => `<section class="giriasC"><h4>${LUGAR[c].nome}</h4><dl>${gs.filter((g) => g.cid === c).map((g) => `<div><dt><button data-a="ouve" data-x="${g.x}" data-k="ov${g.x}">🔊 ${g.e}</button></dt><dd>${g.s}</dd></div>`).join('')}</dl></section>`).join(''))}` : '<p>As expressões que as testemunhas soltarem aparecem aqui, com o que querem dizer.</p>'),
+    maravilhas: () => maravilhas?.() || '',
+    girias: () => (gs.length ? `<p>${gs.length} de ${TOTAL_G} expressões colhidas por aí, com o que cada uma quer dizer.${semSom() ? '' : ' O alto-falante lê na língua de lá, se você quiser.'}</p>${folhas(porC, 6, (l) => l.map((c) => `<section class="giriasC"><h4>${LUGAR[c].nome}</h4><dl>${gs.filter((g) => g.cid === c).map((g) => `<div><dt><button data-a="ouve" data-x="${g.x}" data-k="ov${g.x}"><span class="altoS">🔊 </span>${g.e}</button></dt><dd>${g.s}</dd></div>`).join('')}</dl></section>`).join(''))}` : '<p>As expressões que as testemunhas soltarem aparecem aqui, com o que querem dizer.</p>'),
     historia: () => (H.length ? `<p>${H.length} acontecimentos, nas cidades por onde você passou, do mais antigo ao mais novo.</p>${folhas(H, 9, (l) => `<ol class="linhaH">${l.map((h) => `<li><b>${h.q}</b><p><small>${LUGAR[h.id].nome}${LUGAR[h.id].imag ? ', país imaginário' : ''}</small>${maiu(h.f)}.</p></li>`).join('')}</ol>`)}` : '<p>Cada cidade visitada acrescenta páginas a esta linha do tempo.</p>'),
     roubos: () => (Rb.length ? `<p>${Rb.length} de ${ROUBOS.length} histórias que distraíram quem fugia. Todas aconteceram.</p>${folhas([...Rb].reverse(), 3, (l) => l.map((i) => contaRoubo(i)).join(''))}` : '<p>De vez em quando, quem foge perde a hora lendo sobre roubos famosos. O que a pessoa leu fica guardado aqui.</p>'),
     prova: () => paginaProva(car, L, gs, H),

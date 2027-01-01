@@ -8,6 +8,8 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 - Novidades entrando em níveis irregulares: rivais, parceiros em lados opostos, pistas conflitantes, mentora, informação plantada, sistema fora do ar.
 - **Ninguém da Justiça erra, engana ou aceita agrado neste jogo** (pedido de 30/12/2026): nem juiz, nem fórum, nem defensoria. O que atrapalha é a quadrilha fantasiada (balcão falso, crachá falso, impostor), a vida (faltou luz, esquilo no cabo) ou o prazo legal (pedido depois das 17h só vale no dia seguinte). Regras curiosas de fórum só em países **imaginários**, e o jogador precisa lembrar delas depois.
 - Visual bonito e atual, sem exagero. Botão "limpar tudo" onde fizer sentido.
+- **Nada depende de som** (31/12/2026): “nem sempre poderei ouvir coisas”. Tudo o que toca ou fala também está escrito, e nenhuma cena, desafio ou texto pede para escutar. Ajustes > “Jogar sem som nenhum” (`semsom`) esconde os botões de tocar.
+- Crianças e pessoas idosas jogam: acidente, só bobo e sem perigo; nada que assuste.
 - Publicar direto (commit e push) quando ele pedir mudanças.
 - **O que pesa é a repetição e a dificuldade, não o tamanho** (dez/2026). Não há teto de KB. Antes de acrescentar regra, veja se a novidade tira toques ou frases repetidas (`testes/medida.mjs`).
 
@@ -21,7 +23,7 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 ## Arquivos
 | Onde | O quê |
 | --- | --- |
-| `js/miragem/campanha.js` | dez temporadas (região, aperto, elenco, jeitos de descrever), 59 capítulos (`k(id, temporada, título, objetivo, tamanho, complicações, folga, abertura, fecho, extra)`), pedidos de amigos (`PEDIDOS`), detetives rivais (`RIVAIS`), textos das regras, casos avulsos |
+| `js/miragem/campanha.js` | onze temporadas (região, aperto, elenco, jeitos de descrever), 66 capítulos (`k(id, temporada, título, objetivo, tamanho, complicações, folga, abertura, fecho, extra)`), pedidos de amigos (`PEDIDOS`), detetives rivais (`RIVAIS`), textos das regras, casos avulsos |
 | `js/miragem/equipe.js` | a equipe: quem entra em que temporada, patentes, o que cada pessoa faz |
 | `js/miragem/quadrinhos.js` | páginas de quadrinhos por `id` de capítulo |
 | `js/miragem/objetos.js` | objetos da paisagem: `ESTRANHO` (fora do lugar) e `DOLUGAR` |
@@ -34,6 +36,12 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 | `js/miragem/saber.js` | o caderno do mundo: `HIST` (três ou quatro fatos por cidade), `FALAS` (gírias, com o que querem dizer), `ROUBOS` (roubos famosos, de verdade) e a prova da Íris. Chega depois da abertura e põe `hist` em cada `LUGAR` |
 | `js/miragem/interroga.js` | a conversa depois da prisão (`JEITOS`, `VIDA`) e o “conte de novo” (`CONTOS`). Chega depois da abertura |
 | `js/miragem/forum.js` | os três balcões de Ninho Alto, por que o sistema caiu e onde estava a pessoa que o impostor imitava |
+| `js/miragem/filmes.js`, `js/miragem/luxo.js` | minivídeos: quadros desenhados com câmera e legenda, e as doze cenas de quem foge esbanjando. Chega depois da abertura |
+| `js/miragem/gestos.js` | a criança que só faz gestos (cena `gestos`): o que cada gesto quer dizer e o desenho |
+| `js/miragem/museu.js` | o Museu da Agência: desenhos das peças, alas, visitantes, caixas do depósito |
+| `js/miragem/times.js` | Miragem contra Avesso: nomes, peças que uma equipe prega na outra, a cortina de trocar de mãos |
+| `js/miragem/especial.js` | o que os casos especiais têm em comum: alto da tela, estrelas, prêmio na carreira |
+| `js/jogos/lapso.js`, `js/jogos/inverso.js`, `js/jogos/dupla.js` | casos especiais: O dia que sumiu, De trás para a frente, Praça em dupla. Só são baixados quando alguém abre |
 | `js/miragem/soltas.js` | peças à solta, Operação Resgate e o que volta para casa |
 | `js/miragem/moradores.js` | nome de quem trabalha em cada lugar de cada cidade (por cultura), falas de cada ofício e de quem já conhece a pessoa |
 | `js/miragem/agora.js` | fatos calculados na hora: relógio de verdade, sol, lua, distância |
@@ -56,11 +64,12 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 | `js/nuvem.js`, `js/endereco.js` | progresso na nuvem. Desligado enquanto `ENDERECO` estiver vazio |
 | `js/perfis.js` | perfis deste aparelho, onde cada um guarda o progresso, link de levar para outro aparelho |
 | `js/jogos/rastro.js` | jogadas (`jogar`), o que cada um vê (`visao`), robô, todas as telas |
-| `js/monumentos.js` | monumentos das 36 cidades novas e 14 antigos completados. Chega depois da abertura (`chegamMonumentos`): `completo()`, em `app.js`, só deixa uma partida começar com tudo aqui |
-| `js/cenario.js` | cenas das 89 cidades, retratos, chapéus (`ENFEITE`), o que os outros aprontam (`EVENTOS`), fugas e chegadas, viagens por terra e mar, em SVG |
+| `js/monumentos2.js` | monumentos das 36 cidades de janeiro de 2027 e, em `ERA`, as sete maravilhas antigas como contam que eram |
+| `js/monumentos.js` | monumentos das 36 cidades de dezembro e 14 antigos completados. Chega depois da abertura (`chegamMonumentos`): `completo()`, em `app.js`, só deixa uma partida começar com tudo aqui |
+| `js/cenario.js` | cenas das 131 cidades, retratos, chapéus (`ENFEITE`), o que os outros aprontam (`EVENTOS`), fugas e chegadas, viagens por terra e mar, em SVG |
 | `js/cena.js` | motor das cenas em WebGL 2: céu, nuvens, luz, água, chuva, neve e o globo dos voos |
 | `js/trilha.js`, `js/oficina.js` | trilha composta na hora (99 estilos), sons do lugar e efeitos; a oficina sintetiza os instrumentos num Worker |
-| `js/dados/` | cidades (fatos reais), `cultura.js` (gente famosa, esporte, obrigado ou gíria, orgulho local) e mapa |
+| `js/dados/` | cidades (fatos reais), `novas.js` (36 cidades num formato só, com brio, história, gírias e as listas de `MARAVILHAS`), `paises.js` (estado, apelido e estandarte dos países da escola), `cultura.js` (gente famosa, esporte, obrigado ou gíria, orgulho local) e mapa |
 | `js/app.js`, `js/sala.js` | entrada, sala, rede; quem cria a sala manda na partida |
 | `js/aparencia.js`, `css/estilo.css` | paletas e estilos (o CSS ainda traz regras de outros jogos do Quintal que podem ser limpas) |
 
@@ -139,7 +148,7 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 - Fonte nova: `FONTES`, `FAZ`, `TXT`, `ICONE`, uma chave `p_...` em Ajustes e um caso no teste.
 
 ## Cenas no lugar da conversa
-- Em algumas cidades (`c.cena[cidade]`, sorteio à parte: semente + `q`) a investigação é outra coisa: achar alguém na multidão, procurar no quarto, seguir um caminho no mapa, escolher a mala, a ligação ou a partida certa, comparar duas fotos. `{cena: resposta}`.
+- Em algumas cidades (`c.cena[cidade]`, sorteio à parte: semente + `q`) a investigação é outra coisa: achar alguém na multidão, procurar no quarto, seguir um caminho no mapa, escolher a mala, o recado ou a partida certa, comparar duas fotos, entender uma criança que só faz gestos. `{cena: resposta}`.
 - Só em cidades certas do meio do caminho, sem sósia, cifra, mentora nem objeto na paisagem. Onde há cena não há desafio, vestígio nem plantão. Não há em `reunir`, em `comando` nem na escola.
 - Acertar custa o mesmo que uma conversa e rende destino e um assunto da ficha, sempre verdadeiros. Errar, 1 hora. Três erros: alguém da equipe resolve. “Prefiro ouvir as pessoas” abre as testemunhas de sempre.
 - **Resposta única, só com o que está na tela**: `testes/cenas.mjs` resolve cada tipo como uma pessoa faria. `certa` nunca vai para a visão.
@@ -172,6 +181,31 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 - Volta de quatro jeitos: resolver o capítulo; esbarrar em quem a levou (40% nos casos sem culpado fixo, `e.traz`); confissão de alguém; ou a sala Resgate. `{resgate: i}` vai atrás de uma, com o mandado assinado, e a pessoa levou mais uma coisa no caminho; `{resgate: 'todas'}` busca de duas a quatro, e o que se achou fica achado mesmo se o prazo acabar.
 - Sem data e sem punição. O que volta fica em `carreira.acervo`.
 
+## Mundo de janeiro de 2027
+- **Cidade nova é uma linha em `NOVAS`** (`js/dados/novas.js`): `irma` é a cidade do mesmo país de quem ela herda moeda, língua, bandeira, agradecimento, fuso e música. Falta só o desenho em `monumentos2.js`, uma frase em `DE_OUTRO_JEITO` e a região em `mundo.js`. Fatos, sempre de verdade.
+- `MARAVILHAS` tem quatro listas de sete (antigas, novas, natureza e as que faltaram). Região `maravilhas`, usada na temporada 11. Página no Caderno do mundo, com um filminho para cada uma já visitada (`CONTO` em `filmes.js`).
+- **Escola em seis países**: as mesmas oito lições (`licao(i, pais)`), em seis cidades de cada país. O estandarte (`bandEst`) é inventado pela Escola, e o texto diz isso; o resto é verdade. Estrelas em `carreira.turmas` (`mx0`…`jp7`); valem também para a escola do Brasil.
+- Ajuste `cidadesN` desligado: os casos usam só as cidades de antes (`daqui(cfg)` em `caso.js`).
+
+## Minivídeos
+- `quadros(tipo, x, v)` devolve `{titulo, l: [{c, h, cam, frente, fundo, txt}]}`. Tipos: `mar` (maravilha), `luxo` (recado de quem esbanja) e `feito` (montado por quem chama). Sem som, com pausar, voltar e fechar; com pouco movimento, só andam no toque. Botão que funciona depois do fim da partida precisa de `data-livre="1"`.
+- Quem foge aparece de cartola, óculos e cachecol: o disfarce nunca mostra nada da ficha.
+
+## Vaga-Lume e quem esbanja
+- `esbanja` é uma fonte do plantão: uma verdade (`pd` ou `meio`) por caso.
+- **Vaga-Lume** (`c.vaga`, temporada 3 em diante): infiltrada na quadrilha. Em `acende(c, T, destino)`, se a pessoa embarca para a cidade errada e ela pode falar ali, a viagem não acontece, nada se perde e o destino fica riscado. Uma vez por caso. O recado “hoje não posso falar” sai igual em cidade certa e errada: o silêncio não é pista. A temporada 11 conta quem ela é.
+
+## Casos especiais
+- **O dia que sumiu** (`lapso.js`): de quatro a seis coisas do bolso para pôr em ordem; a ordem é uma só (conferida por força bruta em `monta`). Depois, achar em que parada ficou a mala. Sem relógio.
+- **De trás para a frente** (`inverso.js`): começa pela prisão; a cada passo, dois achados apontam a cidade anterior; três lembranças respondem como a peça viajou, quem ajudou e por quê. O nome da peça só aparece no fim, porque entregaria a primeira cidade.
+- **Praça em dupla** (`dupla.js`): quem lê não recebe a praça, quem procura não recebe a charada; dá para mandar tudo por escrito. Trocam de papel depois da terceira. Com uma pessoa só na sala, vira um aparelho de mão em mão (`e.um`).
+- **Miragem contra Avesso** (`modo: 'equipes'` em `rastro.js`): dois times em `e.times.miragem` e `e.times.avesso`. Um aparelho só (`e.um`): a vez muda a cada viagem, com a cortina, e `trocaTela` guarda filtros e notas de cada equipe. Duas peças por equipe, 2 horas cada. Fora rivais, Téo e sabotagem (`TIRA`). Não mexe na forma nem nas peças à solta.
+- Entram pela abertura do jogo e cada um tem chave em Ajustes > Mundo e casos especiais. Terminar leva a peça para o museu.
+
+## Museu das peças
+- `carreira.museu` guarda o id da cidade (peça da cidade) ou `_id` do capítulo (peça com nome próprio). `entra(c, v)` põe a peça quando o caso acaba bem. `carreira.caixas` são as peças dos casos resolvidos antes de o museu existir: a pessoa abre uma a uma.
+- Desenho por palavra do nome (`ARTE`). Peça à solta deixa o pedestal vazio, com um bilhete.
+
 ## Contra a repetição
 - `carreira.rec` lembra o que já passou: `cena` (últimas 14), `cul` (últimos 9 culpados), `lug` (últimos 11 lugares), `giro` (em que jeito parou cada tipo de pista) e `gente` (quem já conversou com a pessoa, `cidade.lugar`). Não vai no link de levar o perfil.
 - `gerar` usa `cfg.rec` para fugir dos culpados e lugares recentes. `vez(e, tipo, n, s)` gira os jeitos de dizer uma pista; `n.z` (número geral da conversa) gira tudo o que é enfeite: saudação, pergunta, palpite, `VI`.
@@ -196,7 +230,7 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 - Cada perfil escolhe em “Quem vai jogar?”. “Levar” passa a dar um link `#nuvem=`. Antes de mandar, `sincroniza` junta o melhor dos dois lados; caso pela metade, vale o mais novo. Ajustes não sobem: são de cada aparelho.
 
 ## Mundo e viagens
-- Cada temporada tem `regiao`, `aperto` (quanto o prazo encolhe) e `elenco` (quem pode ter sido, 14 ou mais): 1 América do Sul, 2 América do Norte e Central, 3 Brasil, 4 Europa, 5 África, 6 mares e países imaginários, 7 Ásia e Oceania, 8 Brasil de novo, 9 Rota da Seda, 10 mundo todo. A escola é no Brasil. Casos sem fim e caso do dia usam o mundo todo.
+- Cada temporada tem `regiao`, `aperto` (quanto o prazo encolhe) e `elenco` (quem pode ter sido, 14 ou mais): 1 América do Sul, 2 América do Norte e Central, 3 Brasil, 4 Europa, 5 África, 6 mares e países imaginários, 7 Ásia e Oceania, 8 Brasil de novo, 9 Rota da Seda, 10 mundo todo, 11 maravilhas do mundo. A escola é no Brasil e em mais cinco países. Casos sem fim e caso do dia usam o mundo todo.
 - `brio` em `cultura.js` tem duas frases: a que todo morador diz e a barbaridade que entrega quem mente (argentino elogiando Pelé). Pode ter graça, nunca ofender.
 - “no Rio de Janeiro”, “da Cidade do Panamá”: use `noLugar.em`, `.de`, `.para` e `.o` (`imaginario.js`), nunca `em ${nome}`.
 - Pista só vale se separar todos os destinos do mapa (`tresLugares` filtra os tipos). Dentro do Brasil valem `bandEst`, `apelido`, `festa`, `comida`, `marco` e `geo`.
@@ -205,7 +239,7 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 - `transporte(a, b)` escolhe avião, trem, ônibus, carro ou barco e as horas. Só rotas que façam sentido na vida real.
 - `estilo` (jeito de fugir; não confundir com o traço `mania`) aparece na chegada à segunda cidade certa e filtra suspeitos. São quatro estilos divididos entre os treze, para não entregar o nome.
 - Cacau, a recruta, entra com 4 casos resolvidos (`RECRUTA_EM`): separa suspeitos e oferece o mandado quando sobra um. Ela só usa o que está nas pistas.
-- País novo na escola: dados em `cidades.js`, região `dentro: true` em `mundo.js`, bandeiras, monumentos em `M`, músicas em `ESTILOS`, e liberar em `PAISES`.
+- País novo na escola: seis cidades em `novas.js`, `ESTADO` e `ESTANDARTE` em `paises.js`, a turma em `TURMA` e `PAISES` (`escola.js`) e a lista de países em `mundo.js`.
 
 ## Conversas e textos que mudam
 - São 31 lugares em `LUGARES` (`caso.js`), de dois a quatro sorteados por cidade. Lugar novo também precisa de uma linha em `OLHO` (`tracos.js`). **Lugar novo só no fim da lista** (há casos guardados com o número). Cada um precisa de: desenho em `CASAS` e, se for homem, `HOMEM` (`arte.js`); tipo de pista dentro do Brasil em `TIPO_BR`; paisagem em `SO_EM`, se só existir em algumas; seis gestos em `FAZ` (`falas.js`), falas em `OFICIO` e, se for homem, `HOMEM` também em `moradores.js`; formatos em `PODE` e cenário em `TIPO` ou `PAISAGEM` (`conversa.js`).
@@ -252,7 +286,7 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 - Lugares, ícones das abas e rosto das testemunhas ficam em `js/miragem/arte.js`.
 
 ## Testar e publicar
-1. `node testes/regras.mjs 150`: joga todos os capítulos usando só a tela. Tem que dar 100% `ok`, inclusive na escola (com rival, um ou outro caso em 1.000 pode falhar: o caminho vencedor existe, mas o jogador simulado escolhe mal); a coluna "errando 1 em 4" mostra a dificuldade (hoje entre 71% e 100%). A `folga` do capítulo ajusta o prazo.
+1. `node testes/regras.mjs 150`: joga todos os capítulos usando só a tela. Tem que dar 100% `ok`, inclusive na escola dos seis países (com rival, um ou outro caso em 1.000 pode falhar: o caminho vencedor existe, mas o jogador simulado escolhe mal); a coluna "errando 1 em 4" mostra a dificuldade (hoje entre 71% e 100%). A `folga` do capítulo ajusta o prazo.
 2. `node testes/telas.mjs`: desenha todas as telas de todos os casos, jogada a jogada, e acusa texto quebrado.
 3. `python3 testes/tela.py [caminho do peerjs]`: três navegadores jogando juntos. Leva de 10 a 25 minutos: deixe em segundo plano e espere o "tudo certo".
 4. `python3 testes/escola.py`: escola, perfis, sair e continuar, levar o perfil para outro aparelho.
@@ -260,19 +294,19 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 6. `node testes/falas.mjs`: todas as variações de texto e a troca de formatos.
 7. `node testes/perguntas.mjs`: pergunta, foto, frente a frente e casos antigos.
 8. `node testes/plantao.mjs`: verdade e medida de cada recado, vestígios, custos e número de testemunhas.
-9. `node testes/cenas.mjs`: resolve as nove cenas só com a tela, custos e vazamentos. `node testes/ajustes.mjs`: combinações de ajustes ao acaso, garagem, imprevistos, desafios e códigos.
+9. `node testes/cenas.mjs`: resolve as dez cenas só com a tela, custos e vazamentos. `node testes/ajustes.mjs`: combinações de ajustes ao acaso, garagem, imprevistos, desafios e códigos.
 10. `node testes/novidades.mjs`: conversa depois da prisão, conte de novo, história, gírias, roubos, peças à solta e o perfil que leva tudo. `node testes/medida.mjs`: toques por caso e frases repetidas, para comparar antes e depois.
-11. `python3 testes/casa.py`, `node testes/criados.mjs` e `node testes/ladrao.mjs`: casos criados, links, torneio, passa e joga e o ladrão.
-12. `node testes/tamanho.mjs`: peso da primeira visita, só para saber. Modo que só alguns usam entra com `import()`.
-13. `python3 testes/semrede.py`: abre, joga e cria um caso com o servidor desligado.
-14. `python3 testes/nuvem.py`: dois aparelhos e um banco de mentira que segue as regras.
-15. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
+11. `node testes/especiais.mjs`: joga os quatro casos especiais só com a tela, confere que a resposta é uma só e que nada vaza; passa por filmes, museu e bandeiras. `python3 testes/especiais.py [peerjs]`: os mesmos no navegador, com dois aparelhos.
+12. `python3 testes/casa.py`, `node testes/criados.mjs` e `node testes/ladrao.mjs`: casos criados, links, torneio, passa e joga e o ladrão.
+13. `node testes/tamanho.mjs`: peso da primeira visita, só para saber. Modo que só alguns usam entra com `import()`.
+14. `python3 testes/semrede.py`: abre, joga e cria um caso com o servidor desligado.
+15. `python3 testes/nuvem.py`: dois aparelhos e um banco de mentira que segue as regras.
+16. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
 
-## Pedidos do dono, por fazer (atualizado no fim de dez/2026)
+## Pedidos do dono, por fazer (atualizado em 31/12/2026)
 Sem complicar, aos poucos, e sem repetir a mesma novidade toda hora.
-1. **Mais países na escola**: México, Portugal, Egito, Índia, Japão.
-2. **Chegar ao 10**: ele deu 9,7 em 30/12/2026. Ouvir o que achou da praça cheia, da conversa depois da prisão e das peças à solta antes de acrescentar mais regras.
-3. **Do plano de 114 melhorias, ainda por fazer**: 30 (caso contado de trás para a frente), 33 (duas equipes na mesma sala), 53, 59, 61 e 71 (os maiores, deixados na reserva). Pela metade: 16 (falta a criança que descreve com gestos), 39 (a conversa entre duas pessoas é curta), 108 (arte por região ainda vem toda na primeira visita). Dependem dele: 60 (cidades que a família pedir) e 76 (dois aparelhos em redes diferentes).
+1. **Chegar ao 10**: ele deu 9,7 em 30/12/2026. Ouvir o que achou do mundo novo, dos casos especiais e do museu antes de acrescentar mais.
+2. **Do plano de 114 melhorias, ainda por fazer**: 53, 59, 61 e 71 (os maiores, deixados na reserva). Pela metade: 39 (a conversa entre duas pessoas é curta), 108 (arte por região ainda vem toda na primeira visita). Dependem dele: 60 (cidades que a família pedir) e 76 (dois aparelhos em redes diferentes).
 
 ## Outras ideias
 - Vozes.

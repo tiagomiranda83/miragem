@@ -6,8 +6,10 @@ const Q = +process.argv[2] || 12, op = { tipo: 'campanha', modo: 'juntos', ordem
 const CHARADA = { janela: /chove|cortina|rua entra/, quadro: /arte|paisagem|moldura/, relogio: /ponteiros|sem sair do lugar|tique/, espelho: /mão direita|Só mostra|Repete/, telefone: /Toca|gancho|alô/, gaveta: /meias|quadril|emperra/, abajur: /chapéu|lua pequena|Acende/, travesseiro: /fada|cabeça passa|segredo/, mala: /passagem|camisas|aeroportos/, tapete: /pisa|contos|embaixo/, lixeira: /papel o dia|ninguém quer|boca aberta/ };
 // a frase diz uma coisa só sobre a pessoa: serve para quem a tem, e só para quem a tem
 const bateP = (p, t) => { for (const k of Object.keys(P.VER)) { if ((p[k] || k === 'cor' || k === 'pano') && P.DIZ[k].some((f) => f(p) === t)) return true; } return P.DIZ.enigmas[p.leva]?.includes(t) || false; };
+const GE = await import('../js/miragem/gestos.js');
 // quem joga vê: pistas, desenho e o que já se sabe do caso
 export const resolve = {
+  gestos: (d) => d.op.flatMap((y, i) => (d.gs.every((x) => GE.bate(x, y, d.de)) ? [i] : [])),
   multidao: (d) => d.op.flatMap((p, i) => (d.ks.every(([k, x]) => C.traje[k](p) === x) ? [i] : [])), painel: (d) => d.op.flatMap((l, i) => (d.cs.every(([k, x]) => C.CANHOTO[k].bate(l, x)) ? [i] : [])),
   quarto: (d) => d.rs.map((t) => { const l = Object.keys(CHARADA).filter((k) => CHARADA[k].test(t)); assert.equal(l.length, 1, `charada ambígua: ${t}`); return l[0]; }),
   ruas: (d) => { const [c, l] = C.anda(d.pontos[0], d.passos); return d.pontos.flatMap(([a, b], i) => (a === c && b === l ? [i] : [])); },
@@ -36,6 +38,8 @@ if (process.argv[1].endsWith('cenas.mjs')) {
     }
   }
   for (let q = 0; q < Q * 30; q++) { aju = { cenas: ['nunca', 'pouco', 'muito'][q % 3] }; for (const k of C.TIPOS_C) if (Math.random() < 0.4) aju[`c_${k}`] = false; const e = R.criar(['A'], op); R.jogar(e, 'A', { cap: q % CAPITULOS.length }); const l = Object.values(e.caso.cena || {}); if (aju.cenas === 'nunca') assert(!l.length); assert(l.every((d) => aju[`c_${d.k}`] !== false)); const s = R.criar(['A'], op); R.jogar(s, 'A', { aula: q % ESCOLA.length }); assert(!s.caso.cena); }
-  console.log('cenas ok:', JSON.stringify(conta));
+  // nada no jogo depende de som: nenhuma cena nem desafio manda escutar
+{ const { TIPOS } = await import('../js/miragem/desafios.js'), fonte = (await import('node:fs')).readFileSync(new URL('../js/miragem/cenas.js', import.meta.url), 'utf8'); for (const k in TIPOS) assert(!/escut|ouça|ouvir|ouviu/i.test(`${TIPOS[k].nome} ${TIPOS[k].pede}`), 'desafio pede para ouvir: ' + k); assert(!/pede: [^\n]{0,200}(escute|ouça)/i.test(fonte)); }
+console.log('cenas ok:', JSON.stringify(conta));
 }
 function ctx(L) { return { eu: 'A', local: L, guarda: { ler: (k) => (k === 'miragem-carreira' ? car : null), por() {} }, depois() {}, efeito() {}, nome: (p) => p, redesenhar() {}, avisar() {} }; }

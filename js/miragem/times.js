@@ -1,0 +1,17 @@
+// Miragem contra Avesso: duas equipes na mesma sala atrás da mesma peça. Cada uma tem as próprias pistas e o próprio relógio.
+// Com vários aparelhos, cada equipe usa os seus; com um só, ele passa de uma equipe para a outra a cada viagem.
+export const TIMES = { miragem: { nome: 'Miragem', da: 'da Miragem', sinal: '🎩', cor: '#6a4aa8', grito: 'Some, mas chega primeiro.' }, avesso: { nome: 'Avesso', da: 'do Avesso', sinal: '🪞', cor: '#c8583a', grito: 'Ao contrário, mas na frente.' } };
+export const outro = (t) => (t === 'miragem' ? 'avesso' : 'miragem');
+// peças que uma equipe prega na outra: duas por caso, sempre leves
+const PECAS = [
+  ['Trocar as meias da mala deles', 'Alguém trocou todas as meias da mala por meias de Natal. Escolher um par levou tempo.'], ['Pedir trinta pizzas no nome deles', 'Chegaram trinta pizzas no nome da sua equipe. Foi preciso comer algumas.'], ['Virar as placas da rua', 'As placas da rua estavam viradas. Vocês conheceram muito bem o estacionamento.'], ['Mandar uma serenata', 'Uma serenata parou debaixo da janela. Seria feio sair no meio.'], ['Esconder o guarda-chuva', 'O guarda-chuva apareceu dentro da geladeira. Ninguém sabe explicar.'], ['Soltar balões no elevador', 'O elevador estava cheio de balões. Estourar, só com calma.'], ['Dar corda no despertador', 'O despertador tocou às três, às quatro e às cinco. Era um galo de lata.'], ['Encomendar um retrato', 'Um pintor insistiu em fazer o retrato da equipe. Ficou parecido com uma jarra.'],
+];
+export const CUSTO = 2, QUANTAS = 2;
+export const pecaDe = (n, k) => PECAS[(n * 3 + k) % PECAS.length];
+export const TIRA = new Set(['rival', 'parceiro', 'conflito', 'caca', 'sabota', 'comando']);
+export const historia = (t) => `Alguém por conta própria passou a perna nas duas quadrilhas e levou a peça que as duas queriam. Pela honra, a equipe <b>${TIMES[t].da}</b> quer achar primeiro. A Íris topou, com uma condição: quem achar devolve ao museu.`;
+const maiu = (s) => s[0].toUpperCase() + s.slice(1);
+export const faixa = (v, jm, joga) => { const t = TIMES[v.time.eu], o = TIMES[outro(v.time.eu)], k = v.time.usou; return `<p class="timeR" style="--ct:${t.cor}">${t.sinal} <b>${t.nome}</b><span>${o.sinal} ${o.nome}: ${v.time.outro}</span></p>${joga && k < QUANTAS && v.time.podePregar ? `<button class="chamaE pecaR" data-k="prega" data-m="${jm({ prega: 1 })}">🤡 ${pecaDe(v.n, k + (v.time.eu === 'avesso' ? 4 : 0))[0]}<u> (−${CUSTO} h para eles)</u></button>` : ''}${v.time.levou ? `<p class="alerta">🤡 ${v.time.levou} Lá se foram ${CUSTO} horas.</p>` : ''}`; };
+export const cortina = (v, primeira) => { const t = TIMES[v.time.eu]; return `<div class="rastro"><article class="cortinaT" style="--ct:${t.cor}" data-novo="ct${v.time.eu}${v.idas.length}"><i>${t.sinal}</i><h2>Vez da equipe ${t.da}</h2><p>${primeira ? `“${t.grito}” Cada equipe joga até fazer uma viagem. Depois, o aparelho muda de mãos.` : `Passe o aparelho. Quem é ${TIMES[outro(v.time.eu)].da} olha para o teto.`}</p><button class="bt grande" data-a="cortina" data-k="cortina">${maiu(primeira ? 'começar' : 'somos nós')}</button></article></div>`; };
+// o que é de cada equipe na tela (filtros, notas riscadas, conversa aberta) muda junto com o aparelho
+export function trocaTela(L, t) { const guarda = L.porTime || {}, { porTime, timeV, ...meu } = L; if (timeV) guarda[timeV] = meu; for (const k of Object.keys(L)) delete L[k]; Object.assign(L, guarda[t] || {}, { porTime: guarda, timeV: t }); }

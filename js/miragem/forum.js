@@ -1,6 +1,6 @@
 // O fórum: aqui a Justiça funciona, sempre. Quem apronta é a quadrilha, que abre balcão falso na calçada,
 // ou a vida, que derruba a luz e atrasa o estagiário. Ninguém da Justiça engana ninguém neste jogo.
-import { retrato } from '../cenario.js?v=f1f16f51';
+import { retrato } from '../cenario.js?v=1abdb575';
 const jm = (m) => JSON.stringify(m).replace(/"/g, '&quot;');
 
 // ---------- por que os mandados pararam por umas horas ----------

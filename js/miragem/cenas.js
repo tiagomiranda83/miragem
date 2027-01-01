@@ -2,14 +2,15 @@
 // multidão, revistar um quarto, seguir passos pelo mapa, reconhecer uma mala, escolher a ligação certa, ler o painel de
 // partidas, comparar duas fotos. Cada cena tem **uma resposta só, com tudo na tela**, e quem erra três vezes recebe ajuda:
 // ninguém fica preso. Quem preferir pode ouvir as pessoas da cidade, como sempre. Chega depois da abertura.
-import { retrato } from '../cenario.js?v=f1f16f51';
-import { MODO, transporte } from './mundo.js?v=f1f16f51';
-import { LUGAR, TODAS, noLugar } from './imaginario.js?v=f1f16f51';
-import { ESCALA, GANGUE, LUGARES, MAIS, PECA, assuntos, tipoDe } from './caso.js?v=f1f16f51';
-import { DOLUGAR, OBJETOS } from './objetos.js?v=f1f16f51';
-import { casa } from './arte.js?v=f1f16f51';
-import { sal } from './falas.js?v=f1f16f51';
-import { DIZ as VE, FAZENDO, VINHETAS, cenaPraca, codigo, distraido, dizAlguem, dizVin, lupa, monta as montaPraca } from './praca.js?v=f1f16f51';
+import * as GE from './gestos.js?v=1abdb575';
+import { retrato } from '../cenario.js?v=1abdb575';
+import { MODO, transporte } from './mundo.js?v=1abdb575';
+import { LUGAR, TODAS, noLugar } from './imaginario.js?v=1abdb575';
+import { ESCALA, GANGUE, LUGARES, MAIS, PECA, assuntos, tipoDe } from './caso.js?v=1abdb575';
+import { DOLUGAR, OBJETOS } from './objetos.js?v=1abdb575';
+import { casa } from './arte.js?v=1abdb575';
+import { sal } from './falas.js?v=1abdb575';
+import { DIZ as VE, FAZENDO, VINHETAS, cenaPraca, codigo, distraido, dizAlguem, dizVin, lupa, monta as montaPraca } from './praca.js?v=1abdb575';
 
 const jm = (m) => JSON.stringify(m).replace(/"/g, '&quot;'), um = (l, n) => l[n % l.length], seq = (n) => [...Array(n).keys()], maiu = (s) => s[0].toUpperCase() + s.slice(1);
 const B = (x, y, w, h, c, q = 0, e = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${c}" ${e}/>`, D = (d, c, e = '') => `<path d="${d}" fill="${c}" ${e}/>`, T = (d, c, w = 2) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, O = (x, y, q, c, e = '') => `<circle cx="${x}" cy="${y}" r="${q}" fill="${c}" ${e}/>`, E = '#2b2338';
@@ -72,7 +73,7 @@ const DIZ = {
   conta: [(x) => `Esta já é a ${ORD[x]} cidade.`, (x) => `É a ${ORD[x]} cidade, e o meu pé sabe disso.`, (x) => `Contando com esta, já são ${x} cidades.`],
   objeto: [(x) => `Estou com ${x} na bolsa.`, (x) => `${maiu(x)}? Está aqui comigo.`, (x) => `Ninguém desconfia de que levo ${x}.`],
 };
-const ALO = ['Alô? Fale baixo.', 'Sou eu. Quem mais seria?', 'Está ouvindo esse chiado?', 'Não diga nomes.', 'Tenho uma ficha só.', 'Até que enfim você atendeu.', 'Aqui faz eco.', 'Escute sem me interromper.'], TCHAU = ['Desligo. Tem gente na fila.', 'Preciso ir, o táxi buzinou.', 'Beijo na mamãe.', 'Queime esta conversa.', 'Depois eu ligo a cobrar.', 'A ficha caiu. A do telefone.', 'Tem um pombo me olhando.', 'Não me espere para jantar.'];
+const ALO = ['Querida titia,', 'Recepção, por favor:', 'Lembrete para mim:', 'Para quem interessar:', 'Escrevo depressa.', 'Bilhete número três:', 'Prezado carteiro,', 'Leia sentado:'], TCHAU = ['Um abraço, e rasgue isto.', 'O táxi buzinou. Termino depois.', 'Beijo na mamãe.', 'Coma este papel. É de arroz.', 'P. S.: não tem P. S.', 'A tinta está acaban…', 'Um pombo está lendo por cima do meu ombro.', 'Não me espere para jantar.'];
 // ---------- painel de partidas ----------
 const HOJE = { ok: ['no horário', 'okV'], tarde: ['atrasado', 'tardeV'], ja: ['última chamada', 'jaV'] }, hm = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 export const CANHOTO = {
@@ -86,6 +87,9 @@ const FOTO = (l, d, S, joga, qual) => `<svg class="fotoC" viewBox="0 36 400 178"
 // ---------- os tipos de cena ----------
 // X: { cid, vai, ant, i, rota, voos, dentro, nivel (0 a 9), cidades, tesouro, h }
 export const CENAS = {
+  gestos: { sinal: '🙌', nome: 'Só por gestos', pede: () => 'Cada gesto diz uma coisa sobre a próxima cidade. Qual delas combina com os três?', faz: (R, X) => GE.sorteia(R, X), leva: true, dicas: (d) => [GE.POR_QUE[d.ar % GE.POR_QUE.length]],
+    corpo: (d, S, { joga, cid }) => { const quer = d.gs.map(([k]) => k).filter((k) => k !== 'inicial'); return `<div class="gestosC">${d.gs.map((x) => `<figure>${GE.desenho(x, d.ar)}<figcaption>${GE.GESTO[x[0]].diz(x[1])}</figcaption></figure>`).join('')}</div><div class="opGe">${d.op.map((y, i) => `<button class="${S.nao.includes(i) ? 'viuQ' : ''}" data-k="cn${i}" ${joga && !S.nao.includes(i) ? `data-m="${jm({ cena: i })}"` : 'disabled'}><b>${LUGAR[y].nome}</b><small>${quer.map((k) => GE.GESTO[k].ver(y, cid.id ?? cid)).join(', ')}</small></button>`).join('')}</div>`; },
+    erro: ['A criança balançou a cabeça: não, não e não.', 'Ela cruzou os braços, suspirou e começou tudo de novo.', 'Ela riu tanto que precisou sentar. Não era isso.', 'Polegar para baixo. Os dois.'], fim: ['Ela pulou, bateu palma e fez joinha com as duas mãos. Acertou!', 'A criança ergueu os braços, como quem ganha a Copa.', 'Ela apertou a sua mão, muito séria. Negócio fechado.'] },
   multidao: { sinal: '👥', nome: 'Na multidão', pede: () => 'Alguém nesta praça comprou a passagem de quem você procura. Ache essa pessoa.', faz: (R, X) => {
     const n = X.nivel < 2 ? 9 : X.nivel < 6 ? 12 : 16, novo = () => ({ cabelo: R.um(CABELO), pele: R.ate(6), jeito: R.ate(4), roupa: R.um(ROUPA)[0], chapeu: R.n() < 0.45 ? '' : R.um(Object.keys(CHAPEU)) }), alvo = novo(), ks = R.mistura(Object.keys(traje)).slice(0, n > 9 ? 4 : 3), bate = (p) => ks.every((k) => traje[k](p) === traje[k](alvo)), l = [alvo];
     for (let q = 0; q < 900 && l.length < n; q++) { let p = novo(); if (l.length <= n * 0.7) { const troca = R.um(ks); p = { ...alvo, pele: p.pele, jeito: troca === 'oculos' ? p.jeito : alvo.jeito, [troca === 'oculos' ? 'pele' : troca]: troca === 'oculos' ? p.pele : p[troca] }; } if (bate(p) || l.some((y) => ['cabelo', 'pele', 'jeito', 'roupa', 'chapeu'].every((k) => y[k] === p[k]))) continue; if (l.length <= ks.length && ks.filter((k) => traje[k](p) !== traje[k](alvo)).length > 1) continue; l.push(p); }
@@ -108,13 +112,13 @@ export const CENAS = {
     const op = R.mistura(l); return { ant: X.ant, op, certa: op.indexOf(l[0]) }; }, dicas: (d) => ['Na dúvida, o Almanaque ajuda.'],
     corpo: (d, S, { joga }) => `<div class="malasC">${d.op.map((l, i) => `<button class="${S.nao.includes(i) ? 'viuQ' : ''}" data-k="cn${i}" ${joga && !S.nao.includes(i) ? `data-m="${jm({ cena: i })}"` : 'disabled'}>${mala(i)}<span>${l.map(([k, y]) => `<u><i>${ITEM[k][0]}</i>${maiu(ITEM[k][1](LUGAR[y]))}</u>`).join('')}</span></button>`).join('')}<i class="esteiraC" aria-hidden="true"></i></div>`,
     erro: ['A dona apareceu na hora: “Essa é minha!”', 'Dentro, só meias. Muitas meias.', 'O fiscal tossiu. Não era essa.', 'Era de um violinista. Ele não gostou.'], fim: ['No fundo falso, a próxima passagem e um papel dobrado.', 'Um bolso secreto. Todo mundo tem um, mas este valia a pena.', 'A etiqueta estava em branco. O forro, não.'] },
-  escuta: { sinal: '📞', nome: 'Linha cruzada', pede: () => 'Só uma destas ligações é de quem você procura. As outras erram um fato.', faz: (R, X) => {
+  escuta: { sinal: '🗒️', nome: 'Três recados', pede: () => 'No bloco do hotel ficaram três recados. Só um é de quem você procura: os outros erram um fato.', faz: (R, X) => {
     const usa = [['veio', X.ant, () => R.um(X.cidades.filter((y) => !X.rota.slice(0, X.i + 1).includes(y.id))).id], ['conta', X.i + 1, () => X.i + 1 + R.um(X.i > 1 ? [-1, 1, 2] : [1, 2])], ...(X.i > 1 ? [['comeco', X.rota[0], () => R.um(X.cidades.filter((y) => !X.rota.slice(0, X.i + 1).includes(y.id))).id]] : []), ...(X.tesouro ? [['objeto', X.tesouro, () => R.um(TODAS.filter((y) => y.tesouro && y.tesouro !== X.tesouro)).tesouro]] : [])]; if (usa.length < 3) return null;
     const ks = R.mistura(usa).slice(0, 3), al = R.mistura(ALO), tc = R.mistura(TCHAU), q0 = R.ate(12), faz = (erra, j) => ({ f: R.mistura(ks.map(([k, x, falso], i) => [k, erra.includes(i) ? falso() : x, q0 + j])), a: al[j], z: tc[j] }), erros = R.mistura([0, 1, 2]), l = [faz([], 0), faz(X.nivel < 3 ? [erros[0], erros[1]] : [erros[0]], 1), faz(X.nivel < 3 ? [erros[2], erros[0]] : [erros[1]], 2)], op = R.mistura(l);
     return { op, certa: op.indexOf(l[0]), passou: X.rota.slice(0, X.i + 1), tesouro: X.tesouro || null }; },
     dicas: (d) => [`Caminho: ${d.passou.slice(0, -1).map((x) => LUGAR[x].nome).join(', ')} e aqui.`, ...(d.tesouro ? [`Levaram ${d.tesouro}.`] : [])],
-    corpo: (d, S, { joga }) => `<div class="escutaC">${d.op.map((l, i) => `<button class="${S.nao.includes(i) ? 'viuQ' : ''}" data-k="cn${i}" ${joga && !S.nao.includes(i) ? `data-m="${jm({ cena: i })}"` : 'disabled'}><b><span><u>Linha </u>${i + 1}</span><svg viewBox="0 0 90 20" aria-hidden="true">${seq(18).map((j) => { const h = 3 + ((j * 7 + i * 5) % 15); return `<rect class="mv ondaC" style="animation-delay:-${((j * 3 + i) % 9) / 9}s" x="${j * 5}" y="${10 - h / 2}" width="3" height="${h}" rx="1.500"/>`; }).join('')}</svg></b><span>“${i % 2 ? '' : `<s>${l.a} </s>`}${l.f.map(([k, x, q]) => um(DIZ[k], q)(x)).join(' ')}${i % 2 ? `<s> ${l.z}</s>` : ''}”</span></button>`).join('')}</div>`,
-    erro: ['Era alguém combinando um almoço. Com vontade.', 'Você ouviu dez minutos sobre um joelho.', 'Do outro lado, só uma receita de bolo.', 'A linha caiu, e com ela a sua teoria.'], fim: ['Você ficou na linha certa até o fim, e a pessoa falou demais.', 'A telefonista anotou o resto da conversa. Com letra bonita.', '“…e não conte a ninguém”, disse a voz. Você não contou: anotou.'] },
+    corpo: (d, S, { joga }) => `<div class="escutaC">${d.op.map((l, i) => `<button class="${S.nao.includes(i) ? 'viuQ' : ''}" data-k="cn${i}" ${joga && !S.nao.includes(i) ? `data-m="${jm({ cena: i })}"` : 'disabled'}><b>Recado ${i + 1}</b><span>${i % 2 ? '' : `<s>${l.a} </s>`}${l.f.map(([k, x, q]) => um(DIZ[k], q)(x)).join(' ')}${i % 2 ? `<s> ${l.z}</s>` : ''}</span></button>`).join('')}</div>`,
+    erro: ['Era de alguém combinando um almoço. Com vontade.', 'Era a lista de compras de um senhor muito dramático.', 'Assinado: o vendedor de guarda-chuvas. Pista molhada.', 'Quem escreveu isso está no saguão, procurando a caneta.'], fim: ['A letra era a mesma do bilhete do museu. Até o pingo do i.', 'No verso do recado, a marca da caneta entregou o resto.', '“Não mostre a ninguém”, dizia o fim. A camareira mostrou.'] },
   painel: { sinal: '🛫', nome: 'Painel de partidas', pede: () => 'Do canhoto da passagem só se lê um pedaço. Qual é a partida?', faz: (R, X) => {
     const outros = X.voos.filter((y) => y !== X.vai), n = X.nivel < 3 ? 5 : 6; if (outros.length < 2) return null; for (let t = 0; t < 400; t++) {
       const ms = new Set(); while (ms.size < n) ms.add((9 + R.ate(12)) * 60 + 5 * R.ate(12)); const ls = [...ms].sort((a, b) => a - b).map((m) => ({ m, p: 1 + R.ate(9), a: R.um(['A', 'B', 'C']), s: R.um(['ok', 'ok', 'tarde', 'ja']) })), alvo = R.ate(n), x = ls[alvo], h = Math.floor(x.m / 60);
@@ -191,5 +195,5 @@ export function pagina(d, { joga, h, semPrazo, custa, cid, L }) {
   const C = CENAS[d.k], S = d.S, dicas = C.dicas(d, S), resta = LIMITE - S.nao.length;
   return `<div class="atoC c-${d.k}" data-novo="cena${d.k}"><header><i>${C.sinal}</i><p><b>${C.nome}</b>${C.pede(d)}</p></header>${dicas.length ? `<ul class="dicasC">${dicas.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}${C.corpo(d, S, { joga, h, cid, L })}${S.nao.length ? `<p class="erroC" data-novo="er${S.nao.length}">${textoErro(d, S)}${resta === 1 ? ' <b>Se errar de novo, alguém da equipe ajuda.</b>' : ''}</p>` : ''}<p class="saiC"><small>${semPrazo ? 'Sem pressa: não há relógio.' : C.livre ? `Procurar é de graça. No fim, ${custa} horas.` : C.passo ? `Cada olhada leva ${MAIS} hora.` : `${custa} horas. Errou, mais ${MAIS}.`}</small>${C.livre && joga && d.luz == null ? `<button class="discreto" data-k="dicaP" data-m="${jm({ cena: 'dica' })}">Uma luz${semPrazo ? '' : ` (${MAIS} hora)`}</button>` : ''}<button class="discreto" data-a="semcena" data-k="semcena">Prefiro ouvir as pessoas</button></p></div>`;
 }
-export { polaroide } from './praca.js?v=f1f16f51';
+export { polaroide } from './praca.js?v=1abdb575';
 export const fazendo = (cod) => FAZENDO[+cod[6]] || 'de passagem';
