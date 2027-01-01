@@ -1,8 +1,8 @@
 // Peças à solta: perder um caso não é o fim. A peça fica com quem a levou, e há três jeitos de recuperá-la: resolver o
 // capítulo de novo, esbarrar na mesma pessoa em outro caso, ou sair em missão. Nada aqui tem data para acabar.
-import { retrato } from '../cenario.js?v=61c5be71';
-import { GANGUE, dados, primeiro as curtoN } from './caso.js?v=61c5be71';
-import { LUGAR, TODAS, noLugar } from './imaginario.js?v=61c5be71';
+import { retrato } from '../cenario.js?v=814ad8f3';
+import { GANGUE, dados, primeiro as curtoN } from './caso.js?v=814ad8f3';
+import { LUGAR, TODAS, noLugar } from './imaginario.js?v=814ad8f3';
 const jm = (m) => JSON.stringify(m).replace(/"/g, '&quot;'), maiu = (s) => s[0].toUpperCase() + s.slice(1), MAX = 12, primeiro = (i) => curtoN(GANGUE[i]), lista = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} e ${l.at(-1)}`);
 
 // ---------- o que muda na carreira quando um caso acaba ----------
@@ -12,6 +12,7 @@ const volta = (c, l, dia) => { const novas = l.filter(({ t }) => t && !c.acervo.
 export function fecha(c, v, id, dia, liga) {
   const out = { fugiu: null, voltaram: [] }; if (v.aula != null) return out;
   if (v.resgate) {
+    if (v.rastroS && v.meu !== 'ok') return out;
     const { modo, l } = v.resgate; if (modo === 'todas') out.voltaram = volta(c, (v.achadas || []).map((i) => l[i]).filter(Boolean), dia); else if (v.meu === 'ok') out.voltaram = volta(c, [...l, ...c.soltas.filter((x) => x.q === l[0].q)], dia);
     if (v.meu === 'ok' && v.confessou && modo === 'uma') out.voltaram.push(...delata(c, dia)); return { ...out, voltaram: [...new Set(out.voltaram)] };
   }
@@ -24,8 +25,9 @@ export function fecha(c, v, id, dia, liga) {
   }
   if (v.meu === 'ok') {
     out.voltaram = volta(c, c.soltas.filter((x) => x.t === v.tesouro || (id && x.id === id) || (v.obj === 'prender' && (v.bando?.jeito ? v.bando.presos.includes(x.q) : x.q === v.culpado))), dia); if (v.confessou) out.voltaram.push(...delata(c, dia));
-  } else if (liga && conta(v) && ['errado', 'prazo'].includes(v.meu) && !c.soltas.some((x) => x.t === v.tesouro)) {
-    out.fugiu = { t: v.tesouro, q: v.obj === 'prender' ? v.culpado : -1, cid: v.rota.at(-1), d: dia, ...(id && { id }) }; c.soltas = [...c.soltas, out.fugiu].slice(-MAX); c.acervo = c.acervo.filter((x) => x.t !== v.tesouro);
+  } else if (liga && conta(v) && ['errado', 'prazo', 'rival'].includes(v.meu) && !c.soltas.some((x) => x.t === v.tesouro)) {
+    const foi = v.idas.findLast((x) => !v.rota.includes(x)); // quem escapou se lembra de como foi
+    out.fugiu = { t: v.tesouro, q: v.obj === 'prender' ? v.culpado : v.aberto?.q ?? -1, cid: v.rota.at(-1), d: dia, por: v.meu, ...(foi && { foi }), ...(id && { id }) }; c.soltas = [...c.soltas, out.fugiu].slice(-MAX); c.acervo = c.acervo.filter((x) => x.t !== v.tesouro);
   }
   return out;
 }
@@ -46,9 +48,9 @@ export function capitulo(r) {
 export const novoEncontro = (car, elenco, R, menos) => { const l = car.soltas.filter((x) => x.q >= 0 && x.q !== menos && GANGUE[x.q].num === undefined && (!elenco || elenco.includes(x.q))); return l.length && R.n() < 0.4 ? R.um(l).q : null; };
 
 // ---------- telas ----------
-export function sala(car, joga, br) {
+export function sala(car, joga, br, celular) {
   const l = car.soltas;
-  return `<section class="papel resgateQ"><h3>Peças à solta</h3>${l.length ? `<p>Perder um caso não perde a peça: ela fica com quem a levou, e dá para buscar quando você quiser. Não há data.</p>${l.length > 1 && joga ? `<button class="bt" data-k="rgT" data-m="${jm({ resgate: 'todas' })}">Buscar ${Math.min(4, l.length)} de uma vez</button>` : ''}<ul>${l.map((x, i) => `<li>${x.q >= 0 ? retrato(GANGUE[x.q]) : '<span class="retrato">?</span>'}<div><b>${maiu(x.t)}</b><small>${x.q >= 0 ? `Com ${GANGUE[x.q].nome}` : 'Com alguém da quadrilha'}, ${noLugar.em(LUGAR[x.cid] || LUGAR.paris)}, desde ${br(x.d)}</small></div>${joga ? `<button class="bt claro" data-k="rg${i}" data-m="${jm({ resgate: i })}">Ir atrás</button>` : ''}</li>`).join('')}</ul>` : '<p>Nada escapou por enquanto. Se um dia escapar, a peça espera aqui até você ir buscar.</p>'}${car.acervo.length ? `<p class="miudo">${car.acervo.length} ${car.acervo.length > 1 ? 'peças já foram resgatadas e estão' : 'peça já foi resgatada e está'} em Troféus, Resgatadas.</p>` : ''}</section>`;
+  return `<section class="papel resgateQ"><h3>Peças à solta</h3>${l.length ? `<p>Perder um caso não perde a peça: ela fica com quem a levou, e dá para buscar quando você quiser: pelo celular, em três enigmas, ou viajando, num caso curto. Não há data.</p>${l.length > 1 && joga ? `<button class="bt" data-k="rgT" data-m="${jm({ resgate: 'todas' })}">Buscar ${Math.min(4, l.length)} de uma vez</button>` : ''}<ul>${l.map((x, i) => `<li>${x.q >= 0 ? retrato(GANGUE[x.q]) : '<span class="retrato">?</span>'}<div><b>${maiu(x.t)}</b><small>${x.q >= 0 ? `Com ${GANGUE[x.q].nome}` : 'Com alguém da quadrilha'}, ${noLugar.em(LUGAR[x.cid] || LUGAR.paris)}, desde ${br(x.d)}</small></div>${joga ? `<span class="duasR">${celular ? `<button class="bt" data-k="ra${i}" data-m="${jm({ rastro: i })}">Rastro digital</button>` : ''}<button class="bt claro" data-k="rg${i}" data-m="${jm({ resgate: i })}">Viajar atrás</button></span>` : ''}</li>`).join('')}</ul>` : '<p>Nada escapou por enquanto. Se um dia escapar, a peça espera aqui até você ir buscar.</p>'}${car.acervo.length ? `<p class="miudo">${car.acervo.length} ${car.acervo.length > 1 ? 'peças já foram resgatadas e estão' : 'peça já foi resgatada e está'} em Troféus, Resgatadas.</p>` : ''}</section>`;
 }
-export const jornal = (x, v) => `${x.fugiu ? `<p class="insignia soltaJ"><i>🧭</i><span><b>Ainda dá para recuperar.</b> ${maiu(x.fugiu.t)} está ${x.fugiu.q >= 0 ? `com ${GANGUE[x.fugiu.q].nome}` : 'com a quadrilha'}. No Quartel-General, a sala Resgate mostra o caminho.</span></p>` : ''}${x.voltaram.length && (v.resgate || x.voltaram.some((t) => t !== v.tesouro)) ? `<p class="insignia"><i>🏺</i><span><b>${x.voltaram.length > 1 ? 'Voltaram para casa' : 'Voltou para casa'}:</b> ${lista(x.voltaram)}.</span></p>` : ''}`;
+export const jornal = (x, v) => `${x.fugiu ? `<p class="insignia soltaJ"><i>🧭</i><span><b>Ainda dá para recuperar.</b> ${maiu(x.fugiu.t)} está ${x.fugiu.q >= 0 ? `com ${GANGUE[x.fugiu.q].nome}` : 'com a quadrilha'}. No Quartel-General, a sala Resgate espera por você, sem data.</span></p>` : ''}${x.voltaram.length && (v.resgate || x.voltaram.some((t) => t !== v.tesouro)) ? `<p class="insignia"><i>🏺</i><span><b>${x.voltaram.length > 1 ? 'Voltaram para casa' : 'Voltou para casa'}:</b> ${lista(x.voltaram)}.</span></p>` : ''}`;
 export const acervo = (car, br) => (car.acervo.length ? `<p>${car.acervo.length} ${car.acervo.length > 1 ? 'peças que tinham escapado e voltaram' : 'peça que tinha escapado e voltou'}.</p><ul class="acervoP">${[...car.acervo].reverse().map((x) => `<li><i>🏺</i><p><b>${maiu(x.t)}</b><small>${x.q >= 0 && GANGUE[x.q] ? `Estava com ${GANGUE[x.q].nome}. ` : ''}Voltou em ${br(x.d)}.</small></p></li>`).join('')}</ul>` : '<p>Quando uma peça escapar e você for buscá-la, ela ganha um lugar aqui, com etiqueta e tudo.</p>');

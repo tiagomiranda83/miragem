@@ -2,7 +2,7 @@
 // da mesma cidade. Nada daqui é pista, e ninguém vira piada pela roupa, pela fé ou pelo jeito de ser.
 // Os desenhos estão em `trajes.js`. Nas cidades grandes há de tudo: tribos urbanas, cabelo de toda cor, gente que não cabe
 // em “ele” ou “ela” (nesses casos, o nome serve para todo mundo e o texto diz “do banco”, “da livraria”).
-import { sal } from './falas.js?v=61c5be71';
+import { sal } from './falas.js?v=814ad8f3';
 
 const HOMEM = new Set([1, 4, 5, 7, 8, 11, 14, 16, 17, 20, 23, 24, 27, 29]); // a mesma ordem de LUGARES em caso.js
 const l = (t) => t.split(' ');
@@ -57,8 +57,15 @@ export const nomeNeutro = (c, k) => um(NEUTRO[c.iso].split(','), sal(c.id, k, 'n
 export const papelNeutro = (k) => PAPEL[k];
 
 // { pele, cabelo, jeito, roupa, penteado, cor, chapeu }: o que `retrato` precisa saber
-export function veste(c, k, antes) {
-  const h = sal(c.id, k, 'gente'), ela = !HOMEM.has(k), neutro = ehNeutro(c, k), [peles, fios] = TOM[GRANDE[c.id] && !['kp', 'sa', 'ir'].includes(c.iso) && h % (MISTA.has(c.id) ? 3 : 9) === 0 ? 'mundo' : DE[c.iso] || 'mundo'], r = { ...antes, pele: um(peles, h >>> 2), cabelo: um(fios, h >>> 5) }; if (!ela && h % 9 === 4) r.cabelo = 'careca';
+// Cada cidade distribui os visuais entre os lugares antes de repetir algum: duas testemunhas da mesma visita quase nunca saem iguais.
+const SORTE = new Map(), visual = (r) => `${r.penteado || ''}|${(r.chapeu || [r.cabelo, r.pele]).join('+').replace(/:\w+/g, '')}`;
+function sorte(c, k) {
+  if (!SORTE.has(c.id)) { const ja = {}; SORTE.set(c.id, PAPEL.map((_, j) => { let melhor = null; for (let n = 0; n < 9 && melhor?.q !== 0; n++) { const h = sal(c.id, j, n ? `gente${n}` : 'gente'), v = visual(arruma(c, j, {}, h)), q = ja[v] || 0; if (!melhor || q < melhor.q) melhor = { h, v, q }; } ja[melhor.v] = melhor.q + 1; return melhor.h; })); }
+  return SORTE.get(c.id)[k] ?? sal(c.id, k, 'gente');
+}
+export const veste = (c, k, antes) => arruma(c, k, antes, sorte(c, k));
+function arruma(c, k, antes, h) {
+  const ela = !HOMEM.has(k), neutro = ehNeutro(c, k), [peles, fios] = TOM[GRANDE[c.id] && !['kp', 'sa', 'ir'].includes(c.iso) && h % (MISTA.has(c.id) ? 3 : 9) === 0 ? 'mundo' : DE[c.iso] || 'mundo'], r = { ...antes, pele: um(peles, h >>> 2), cabelo: um(fios, h >>> 5) }; if (!ela && h % 9 === 4) r.cabelo = 'careca';
   const natural = r.cabelo === 'careca' ? 'preto' : r.cabelo, poe = (t) => { const x = TRIBO[t]; if (!x) { r.chapeu = t.split('+'); return; } const cor = um(l(x[1]), h >>> 9); r.penteado = ela || neutro ? x[0] : DELE[x[0]] || x[0]; r.cor = cor === '=' ? natural : cor; r.chapeu = x[2].split('+').filter((y) => ela || neutro || !/^(brilho|gata|presilhas)/.test(y) || t === 'drag' || t === 'dragA'); r.chapeu = r.chapeu.map((y) => (y === 'barba' ? `barba:${natural}` : y)); if (/barba/.test(x[2]) && ela) { r.penteado = 'chanel'; r.chapeu = ['redondo']; } };
   const meu = (t) => !(ela ? SO_ELE : SO_ELA).test(t);
   const grande = GRANDE[c.id], traje = CIDADE[c.id] || T[c.iso];

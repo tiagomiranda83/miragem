@@ -1,5 +1,6 @@
 // joga a campanha inteira usando só o que aparece na tela
 import R, { GANGUE, chegaResto } from '../js/jogos/rastro.js'; import assert from 'node:assert';
+import './larga.mjs';
 import { LUGAR } from '../js/miragem/imaginario.js'; import { ESCALA, FRASE, FATO, ONDE, AGENCIA, parecido, gira, letras, quando, dados, voo } from '../js/miragem/caso.js'; import { CAPITULOS, PEDIDOS, arruma, avulso, proximoCap, abertoAte } from '../js/miragem/campanha.js'; import { ESTRANHO } from '../js/miragem/objetos.js'; import { todas } from '../js/miragem/falas.js'; import { semAcento } from '../js/util.js'; import { EQUIPE } from '../js/miragem/equipe.js'; import { ESCOLA, PAISES, conselho } from '../js/miragem/escola.js';
 import { doAlvo } from '../js/miragem/rede.js'; import { resolve as resolveCh } from './charadas.mjs'; import { resolveBalcao, resolveChefe, resolveFuga, resolveImpr, resolveSala } from './resolve.mjs'; import { decifra } from '../js/miragem/caso.js';
 // FORMA=2 ou FORMA=-3 testa os extremos da dificuldade que acompanha quem joga

@@ -1,5 +1,6 @@
 // Perguntas, foto e frente a frente: quem fala a verdade acerta, quem mente erra, e nada escapa pela tela
 import assert from 'node:assert/strict'; import R, { GANGUE, chegaResto } from '../js/jogos/rastro.js'; import { CAPITULOS } from '../js/miragem/campanha.js'; import { INICIO, assuntos, conversa, custo, dorme, parecido, repara } from '../js/miragem/caso.js'; import { LUGAR } from '../js/miragem/imaginario.js';
+import './larga.mjs';
 const op = { tipo: 'campanha', modo: 'juntos', ordem: 'todos', memo: 'eu', nivel: 'medio' }, Q = +process.argv[2] || 60, conta = { onde: 0, sobre: 0, foto: 0, frente: 0, confessou: 0, velho: 0 };
 await chegaResto(); const nega = (f, re) => assert.throws(f, (x) => re.test(x.message), String(re)), novo = (cap) => { const e = R.criar(['A'], op); R.jogar(e, 'A', { cap }); return e; };
 for (let q = 0; q < Q; q++) for (let cap = 0; cap < CAPITULOS.length; cap++) {

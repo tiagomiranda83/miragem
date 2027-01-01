@@ -1,14 +1,14 @@
 // O dia que sumiu: um tombo bobo, um galo na testa e algumas horas de branco. Com o que ficou nos bolsos, a pessoa põe o
 // próprio dia em ordem e descobre onde deixou a mala. Tudo se resolve lendo: a ordem é uma só, e nada custa nada.
-import { erro, esc, inteiro, jm, seq } from '../util.js?v=61c5be71';
-import { dados } from '../miragem/caso.js?v=61c5be71';
-import { LUGAR, TODAS, noLugar } from '../miragem/imaginario.js?v=61c5be71';
-import { NIVEIS, novaPeca, premia, topo } from '../miragem/especial.js?v=61c5be71';
-import { G, T, gente } from '../miragem/luxo.js?v=61c5be71';
-import * as F from '../miragem/filmes.js?v=61c5be71';
-import { liga } from '../miragem/ajustes.js?v=61c5be71';
-import { ELENCO } from '../miragem/arte.js?v=61c5be71';
-import { retrato } from '../cenario.js?v=61c5be71';
+import { erro, esc, inteiro, jm, seq } from '../util.js?v=814ad8f3';
+import { dados } from '../miragem/caso.js?v=814ad8f3';
+import { LUGAR, TODAS, noLugar } from '../miragem/imaginario.js?v=814ad8f3';
+import { NIVEIS, novaPeca, premia, topo } from '../miragem/especial.js?v=814ad8f3';
+import { G, T, gente } from '../miragem/luxo.js?v=814ad8f3';
+import * as F from '../miragem/filmes.js?v=814ad8f3';
+import { liga } from '../miragem/ajustes.js?v=814ad8f3';
+import { ELENCO } from '../miragem/arte.js?v=814ad8f3';
+import { retrato } from '../cenario.js?v=814ad8f3';
 
 // [sinal, lugar, artigo do lugar, o que estava no bolso, a marca que o lugar deixa nas outras coisas, a lembrança, quem estava lá]
 const PARADA = [

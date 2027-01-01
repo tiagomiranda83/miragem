@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'; let car = {}, aju = {}; const loja = {};
 globalThis.localStorage = { getItem: (k) => (/carreira/.test(k) ? JSON.stringify(car) : /ajustes/.test(k) ? JSON.stringify(aju) : loja[k] ?? null), setItem(k, v) { loja[k] = v; }, removeItem(k) { delete loja[k]; } };
 const { default: R, chegaResto } = await import('../js/jogos/rastro.js'); await chegaResto();
+await import('./larga.mjs');
 const V = '?v=' + (await import('node:fs')).readFileSync(new URL('../js/jogos/rastro.js', import.meta.url), 'utf8').match(/\?v=(\w+)/)[1], de = (f) => import(`../js/miragem/${f}.js${V}`);
 const M = await de('costumes'), { LUGAR, TODAS } = await de('imaginario'), { CAPITULOS, arruma } = await de('campanha'), { custo, dorme, GANGUE } = await de('caso'), G = await de('gentes'), { testemunha } = await de('arte'), rostoDe = (cid, k) => testemunha(cid, k, LUGAR[cid]);
 const ctx = (L = { viu: true }) => ({ eu: 'A', local: L, guarda: { ler: (k) => (k === 'miragem-carreira' ? car : null), por() {} }, depois() {}, efeito() {}, nome: (p) => p, redesenhar() {}, avisar() {} }), limpo = (h) => h.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' '), ruim = /undefined|NaN|\[object|null|\{\{|  \./;

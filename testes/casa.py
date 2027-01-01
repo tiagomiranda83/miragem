@@ -12,7 +12,7 @@ try:
   with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     def novo(nome,id,url=U,w=384,h=853):
-        c=b.new_context(viewport={'width':w,'height':h},has_touch=True); c.add_init_script(FECHA+CLIP+(perfil(nome,id) if nome else '')); g=c.new_page(); g.on('pageerror',lambda e:erros.append((nome,str(e)))); g.on('console',lambda m:erros.append((nome,m.text[:200])) if m.type=='error' else None); g.on('dialog',lambda d:d.accept()); g.goto(url); g.wait_for_timeout(700); return g
+        c=b.new_context(viewport={'width':w,'height':h},has_touch=True); c.add_init_script(FECHA+CLIP+(perfil(nome,id) if nome else '')); g=c.new_page(); g.add_init_script("setInterval(()=>document.querySelector('.maisM')?.setAttribute('open',''),60)"); g.on('pageerror',lambda e:erros.append((nome,str(e)))); g.on('console',lambda m:erros.append((nome,m.text[:200])) if m.type=='error' else None); g.on('dialog',lambda d:d.accept()); g.goto(url); g.wait_for_timeout(700); return g
     def foto(g,n,full=True):
         g.wait_for_timeout(350); g.screenshot(path=f'{F}/{n}.png',full_page=full); w=g.evaluate('[document.documentElement.scrollWidth,innerWidth]')
         if w[0]>w[1]: erros.append((n,'estoura largura',w))

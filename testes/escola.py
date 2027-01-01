@@ -12,7 +12,7 @@ try:
   with sync_playwright() as p:
     b=p.chromium.launch()
     def aba(c,url=U):
-        g=c.new_page(); g.on('pageerror',lambda e:erros.append(str(e))); g.on('console',lambda m:erros.append(m.text) if m.type=='error' else None); g.on('dialog',lambda d:d.accept()); g.goto(url); return g
+        g=c.new_page(); g.add_init_script("setInterval(()=>document.querySelector('.maisM')?.setAttribute('open',''),60)"); g.on('pageerror',lambda e:erros.append(str(e))); g.on('console',lambda m:erros.append(m.text) if m.type=='error' else None); g.on('dialog',lambda d:d.accept()); g.goto(url); return g
     def foto(g,n):
         g.wait_for_timeout(900); g.screenshot(path=f'{F}/{n}.png',full_page=True); w=g.evaluate('[document.documentElement.scrollWidth,innerWidth]')
         if w[0]>w[1]: erros.append((n,'estoura largura',w))

@@ -5,8 +5,8 @@
 //   certo(d, r)  confere uma resposta
 //   toca(d, s, x) o que um toque muda no que a pessoa está montando (`s` mora só no aparelho dela)
 //   manda(d, s)  a resposta pronta para enviar, ou null enquanto falta alguma coisa
-import { esc, seq, semAcento } from '../util.js?v=61c5be71';
-import { LUGAR, TODAS } from './imaginario.js?v=61c5be71';
+import { esc, seq, semAcento } from '../util.js?v=814ad8f3';
+import { LUGAR, TODAS } from './imaginario.js?v=814ad8f3';
 
 const perm = (l) => (l.length < 2 ? [l] : l.flatMap((x, i) => perm([...l.slice(0, i), ...l.slice(i + 1)]).map((r) => [x, ...r])));
 const igual = (a, b) => Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((x, i) => x === b[i]);

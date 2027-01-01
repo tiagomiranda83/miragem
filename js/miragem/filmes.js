@@ -1,19 +1,19 @@
 // Minivídeos: três ou quatro quadros desenhados na hora, com a câmera andando e a legenda sempre escrita.
 // Não têm som e não prendem ninguém: dá para pausar, voltar, pular e fechar. Com pouco movimento, só andam no toque.
 // `quadros(tipo, x, v)` monta o filme; `tela(L, v)` desenha; `acoes` são os botões. Chega depois da abertura.
-import { LUGAR, noLugar } from './imaginario.js?v=61c5be71';
-import { MARAVILHAS, maravilhaDe } from '../dados/novas.js?v=61c5be71';
-import { ERA, cidade } from '../cenario.js?v=61c5be71';
-import { B, G, O, T, Q, figurao, luxoDe, moeda, rep } from './luxo.js?v=61c5be71';
-export { gente } from './luxo.js?v=61c5be71';
-import { apurado } from './plantao.js?v=61c5be71';
-import { liga } from './ajustes.js?v=61c5be71';
-import { ESTILOS, VERSO, claquete } from './estudio.js?v=61c5be71';
-import { roteiro } from './bilheteria.js?v=61c5be71';
-import { filme as lenda } from './lendas.js?v=61c5be71';
-export * as lendas from './lendas.js?v=61c5be71';
-export * as temas from './temas.js?v=61c5be71';
-export * as cine from './bilheteria.js?v=61c5be71';
+import { LUGAR, noLugar } from './imaginario.js?v=814ad8f3';
+import { MARAVILHAS, maravilhaDe } from '../dados/novas.js?v=814ad8f3';
+import { ERA, cidade } from '../cenario.js?v=814ad8f3';
+import { B, G, O, T, Q, figurao, luxoDe, moeda, rep } from './luxo.js?v=814ad8f3';
+export { gente } from './luxo.js?v=814ad8f3';
+import { apurado } from './plantao.js?v=814ad8f3';
+import { liga } from './ajustes.js?v=814ad8f3';
+import { ESTILOS, VERSO, claquete } from './estudio.js?v=814ad8f3';
+import { roteiro } from './bilheteria.js?v=814ad8f3';
+import { filme as lenda } from './lendas.js?v=814ad8f3';
+export * as lendas from './lendas.js?v=814ad8f3';
+export * as temas from './temas.js?v=814ad8f3';
+export * as cine from './bilheteria.js?v=814ad8f3';
 
 // ---------- as maravilhas: três legendas para cada uma ----------
 export const CONTO = {

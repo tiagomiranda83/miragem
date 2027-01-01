@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'; let car = {}, aju = {};
 globalThis.localStorage = { getItem: (k) => (/carreira/.test(k) ? JSON.stringify(car) : /ajustes/.test(k) ? JSON.stringify(aju) : null), setItem() {}, removeItem() {} };
 const { default: R, GANGUE, chegaResto } = await import('../js/jogos/rastro.js'); await chegaResto(); const { CAPITULOS, PEDIDOS } = await import('../js/miragem/campanha.js'), { ESCOLA } = await import('../js/miragem/escola.js'), P = await import('../js/miragem/plantao.js'), F = await import('../js/miragem/filmes.js'), { TRACOS } = await import('../js/miragem/tracos.js'), { conversa, custo, dorme, MAIS } = await import('../js/miragem/caso.js');
+await import('./larga.mjs');
 const Q = +process.argv[2] || 12, op = { tipo: 'campanha', modo: 'juntos', ordem: 'todos', memo: 'eu', nivel: 'medio' }, ruim = /undefined|NaN|\[object|null/, conta = {}, soma = (k, n = 1) => { conta[k] = (conta[k] || 0) + n; }, nega = (f) => assert.throws(f, (x) => x.constructor.name === 'Aviso');
 const CHEIA = { casos: 30, est: Object.fromEntries(CAPITULOS.slice(0, -1).map((c) => [c.id, 2])) }, novo = (m) => { const e = R.criar(['A'], op); R.jogar(e, 'A', m); return e; }, um = (l) => l[Math.floor(Math.random() * l.length)];
 // cada opção da ficha tem a sua prova, e nenhuma prova serve a duas opções

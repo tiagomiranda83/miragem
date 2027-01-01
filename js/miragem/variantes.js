@@ -1,8 +1,8 @@
 // Cada pessoa com o seu caso: o capítulo é o mesmo, mas a peça roubada, o tamanho da viagem e uma complicação a mais
 // saem de um sorteio. Os chefões e o que é da história (o atlas, o guarda-chuva) não mudam: nesses, a surpresa é a
 // segunda peça, que a quadrilha levou de passagem na primeira cidade.
-import { dados } from './caso.js?v=61c5be71';
-import { BRIGA, CAPITULOS, POOL } from './campanha.js?v=61c5be71';
+import { dados } from './caso.js?v=814ad8f3';
+import { BRIGA, CAPITULOS, POOL } from './campanha.js?v=814ad8f3';
 
 // capítulo: [o que trocar na abertura, [[como fica na abertura, nome da peça, fecho (se muda)], ...]]
 // o jeito original é sempre o primeiro sorteio possível, e não precisa estar aqui

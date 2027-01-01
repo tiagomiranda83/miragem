@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'; let car = {}, aju = {};
 globalThis.localStorage = { getItem: (k) => (/carreira/.test(k) ? JSON.stringify(car) : /ajustes/.test(k) ? JSON.stringify(aju) : null), setItem() {}, removeItem() {} };
 const { default: R, GANGUE, chegaResto } = await import('../js/jogos/rastro.js'); await chegaResto(); const { CAPITULOS, PEDIDOS } = await import('../js/miragem/campanha.js'), { ESCOLA } = await import('../js/miragem/escola.js'), C = await import('../js/miragem/cenas.js'), P = await import('../js/miragem/praca.js'), { LUGAR } = await import('../js/miragem/imaginario.js'), { conversa, dorme, MAIS } = await import('../js/miragem/caso.js');
+await import('./larga.mjs');
 const Q = +process.argv[2] || 12, op = { tipo: 'campanha', modo: 'juntos', ordem: 'todos', memo: 'eu', nivel: 'medio' }, conta = {}, soma = (k) => { conta[k] = (conta[k] || 0) + 1; }, nega = (f) => assert.throws(f, (x) => x.constructor.name === 'Aviso'), ruim = /undefined|NaN|\[object|null/;
 const CHARADA = { janela: /chove|cortina|rua entra/, quadro: /arte|paisagem|moldura/, relogio: /ponteiros|sem sair do lugar|tique/, espelho: /mão direita|Só mostra|Repete/, telefone: /Toca|gancho|alô/, gaveta: /meias|quadril|emperra/, abajur: /chapéu|lua pequena|Acende/, travesseiro: /fada|cabeça passa|segredo/, mala: /passagem|camisas|aeroportos/, tapete: /pisa|contos|embaixo/, lixeira: /papel o dia|ninguém quer|boca aberta/ };
 // a frase diz uma coisa só sobre a pessoa: serve para quem a tem, e só para quem a tem

@@ -1,10 +1,10 @@
 // O caderno do mundo: o que aconteceu em cada cidade, como se fala por lá e os roubos famosos de cada canto.
 // Tudo de verdade (menos os seis países inventados): quem joga aprende sem perceber. Chega depois da abertura.
-import { lista as listaM } from './costumes.js?v=61c5be71';
-import { semSom } from './ajustes.js?v=61c5be71';
-import { NOVAS } from '../dados/novas.js?v=61c5be71';
-import { sal } from './falas.js?v=61c5be71';
-import { LUGAR, noLugar } from './imaginario.js?v=61c5be71';
+import { lista as listaM } from './costumes.js?v=814ad8f3';
+import { semSom } from './ajustes.js?v=814ad8f3';
+import { NOVAS } from '../dados/novas.js?v=814ad8f3';
+import { sal } from './falas.js?v=814ad8f3';
+import { LUGAR, noLugar } from './imaginario.js?v=814ad8f3';
 
 // ---------- história: [quando, o que houve]. Nunca cita o nome da cidade, porque também serve para pegar mentira ----------
 export const HIST = {

@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict'; import { resolveChefe, resolveFuga, resolveDesafio, resolveImpr } from './resolve.mjs';
 let car = { casos: 40 }, aju = {}; globalThis.localStorage = { getItem: (k) => (/carreira/.test(k) ? JSON.stringify(car) : /ajustes/.test(k) ? JSON.stringify(aju) : null), setItem(k, v) { if (/ajustes/.test(k)) aju = JSON.parse(v); }, removeItem() {} }; globalThis.sessionStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 const { default: R, chegaResto } = await import('../js/jogos/rastro.js'), A = await import('../js/miragem/ajustes.js'), { CAPITULOS, PEDIDOS, avulso } = await import('../js/miragem/campanha.js'), { GARAGEM, horasCom, imprevisto } = await import('../js/miragem/viagem.js'), { TIPOS, acertou, pagina, semeia } = await import('../js/miragem/desafios.js'), { dados, gerar, decifra, voo } = await import('../js/miragem/caso.js'), { cidadesDe } = await import('../js/miragem/mundo.js'), { LUGAR } = await import('../js/miragem/imaginario.js'), { semAcento } = await import('../js/util.js'); void avulso; void gerar;
+await import('./larga.mjs');
 const CHEIA = { casos: 40, poupou: [3, 5, 20], est: Object.fromEntries(CAPITULOS.slice(0, -1).map((c) => [c.id, 2])) }; car = CHEIA;
 const Q = +process.argv[2] || 6, op = { tipo: 'campanha', modo: 'juntos', ordem: 'todos', memo: 'eu', nivel: 'medio' }, um = (l) => l[Math.floor(Math.random() * l.length)], ruim = /undefined|NaN|\[object|null/;
 // a página de ajustes: cada botão muda uma coisa e volta

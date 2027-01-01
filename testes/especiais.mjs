@@ -58,6 +58,7 @@ const filmes = (G, v) => { const c = ctx(G); G.desenhar(v, c); for (const x of [
 }
 { // ---------- filminhos, maravilhas, museu e a escola em outros países ----------
   const M = await import('../js/jogos/rastro.js'), R = M.default, F = await import('../js/miragem/filmes.js'), mu = await import('../js/miragem/museu.js'), { MARAVILHAS, NOVAS } = await import('../js/dados/novas.js'), { TODAS } = await import('../js/miragem/imaginario.js'), { LUXO } = await import('../js/miragem/luxo.js'), { CAPITULOS, arruma } = await import('../js/miragem/campanha.js'), { ESCOLA, TURMA } = await import('../js/miragem/escola.js'), fs = await import('node:fs');
+  await import('./larga.mjs');
   const limpo = (h) => { assert(!/NaN|undefined/.test(h), 'quebrado'); const t = h.replace(/<svg[\s\S]*?<\/svg>/g, ''); assert(!ruim.test(t), t.match(ruim) && t.slice(Math.max(0, t.match(ruim).index - 80), t.match(ruim).index + 60)); return t; };
   for (const g of Object.values(MARAVILHAS)) { assert.equal(g.l.length, 7); for (const [c] of g.l) { assert(F.temFilme(c), c); const q = F.quadros('mar', c); assert.equal(q.l.length, 3); for (let i = 0; i < 3; i++) limpo(F.tela({ filme: { tipo: 'mar', x: c, q: i } }, {})); } }
   for (let i = 0; i < LUXO.length; i++) for (let q = 0; q < 4; q++) limpo(F.tela({ filme: { tipo: 'luxo', x: 0, q } }, { obj: 'prender', notas: [{ cid: 'rodes', plan: 'esbanja', t0: 'luxo', i, meio: { a: 'cabelo', v: ['ruivo', 'preto'] } }] }));

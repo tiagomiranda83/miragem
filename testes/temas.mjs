@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict'; import { existsSync } from 'node:fs';
 let car = {}; globalThis.localStorage = { getItem: (k) => (/carreira/.test(k) ? JSON.stringify(car) : null), setItem() {}, removeItem() {} }; globalThis.sessionStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 const { arruma, CAPITULOS, TEMPORADAS, PEDIDOS } = await import('../js/miragem/campanha.js'), { LUGAR, TODAS } = await import('../js/miragem/imaginario.js'), { default: R, chegaResto, GANGUE } = await import('../js/jogos/rastro.js'); await chegaResto();
+await import('./larga.mjs');
 const T = await import('../js/miragem/temas.js'), P = await import('../js/miragem/patentes.js'), A = await import('../js/miragem/alianca.js'), M = await import('../js/miragem/memoria.js'), C = await import('../js/cenario.js'), B = await import('../js/miragem/bandos.js'), { nome } = await import('../js/miragem/moradores.js'), { FAMILIAS } = P, { DETALHE, qual, texto } = await import('../js/miragem/detalhes.js'), { TRACOS } = await import('../js/miragem/tracos.js'), { CONTOS_M } = await import('../js/dados/contos.js'), { DEUSES } = await import('../js/dados/deuses.js');
 await C.chegamMonumentos(); const ruim = /undefined|NaN|\[object|null/, limpo = (h) => h.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/data-[mx]="[^"]*"/g, '');
 // ---------- trilhas ----------

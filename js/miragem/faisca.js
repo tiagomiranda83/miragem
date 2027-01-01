@@ -2,10 +2,10 @@
 // fonte furada. Uma vez por caso, a pessoa pergunta e depois confere as três fontes no Almanaque: se uma delas erra um fato
 // sobre a cidade, é só apontar. Julgou certo, a resposta vale e é sempre verdadeira. Julgou errado, ela apaga a resposta.
 // Uma resposta não conferida nunca entra no caderno.
-import { FATO } from './falas.js?v=61c5be71';
-import { LUGAR } from './imaginario.js?v=61c5be71';
-import { cidadesDe } from './mundo.js?v=61c5be71';
-import { jm, seq } from '../util.js?v=61c5be71';
+import { FATO } from './falas.js?v=814ad8f3';
+import { LUGAR } from './imaginario.js?v=814ad8f3';
+import { cidadesDe } from './mundo.js?v=814ad8f3';
+import { jm, seq } from '../util.js?v=814ad8f3';
 
 const um = (l, n) => l[n % l.length];
 const FONTE = ['um blog de viagem com três leitores', 'a placa da rodoviária', 'a resenha de uma lanchonete', 'um folheto molhado', 'a legenda de uma foto de gato', 'a ata do clube do dominó', 'um trabalho de escola nota sete', 'o verso de um cardápio', 'o perfil de um papagaio famoso', 'um cartaz na porta do cinema', 'a letra miúda de uma passagem', 'o jornal do bairro', 'um comentário com duas curtidas', 'a embalagem de um sabonete'];

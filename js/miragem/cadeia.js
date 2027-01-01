@@ -3,10 +3,10 @@
 // pedidos, o intercâmbio, o resgate e os casos sem fim. Caso do dia, torneio, caso criado e escola são casos de arquivo:
 // contam uma história antiga, iguais para todos, e não prendem ninguém de novo.
 // `car.cad`: { l: quem está preso, na ordem; f: quantas vezes cada um escapou; s: quem já cumpriu a pena; n: portões abertos }
-import { GANGUE } from './caso.js?v=61c5be71';
-import { CAPITULOS, jogado } from './campanha.js?v=61c5be71';
-import { BANDOS, bandoDe } from './bandos.js?v=61c5be71';
-import { retrato } from '../cenario.js?v=61c5be71';
+import { GANGUE } from './caso.js?v=814ad8f3';
+import { CAPITULOS, jogado } from './campanha.js?v=814ad8f3';
+import { BANDOS, bandoDe } from './bandos.js?v=814ad8f3';
+import { retrato } from '../cenario.js?v=814ad8f3';
 
 export const LISTA = 14, PORTOES = 'oavesso'; // depois deste capítulo, todo mundo volta
 const ZECA = 7, BORIS = 13, seq = (n) => Array.from({ length: n }, (_, i) => i), num = (i) => GANGUE[i]?.num !== undefined;

@@ -1,25 +1,27 @@
 // Bilheteria: que filme passa em cada momento, com que elenco e em que estilo. Um filme é um bilhete pequeno, que cabe
 // na carreira: { g: a prateleira, k: o roteiro, e: o estilo, q: quem, cid, t: a peça, s: semente, h: hora, todos }.
 // `roteiro(b)` vira filme; `sorteia` escolhe sem repetir o que passou há pouco. Quem perdeu um acha na Cinemateca.
-import { LUGAR, noLugar } from './imaginario.js?v=61c5be71';
-import { GANGUE, dados, horaDe, primeiro, quando } from './caso.js?v=61c5be71';
-import { BANDOS, bandoDe } from './bandos.js?v=61c5be71';
-import { ELENCO } from './arte.js?v=61c5be71';
-import { CAPITULOS, TEMPORADAS, jogado } from './campanha.js?v=61c5be71';
-import { REGIOES } from './mundo.js?v=61c5be71';
-import { DO_PAIS } from './escola.js?v=61c5be71';
-import { desenho } from './museu.js?v=61c5be71';
-import { ESTILOS, GIRO, ator } from './estudio.js?v=61c5be71';
-import { LENDAS } from '../dados/lendas.js?v=61c5be71';
-import { figura } from './mitos.js?v=61c5be71';
-import { BANDO, FOGE, MARCO, PEGO, RESGATE, VOLTA } from './cinema.js?v=61c5be71';
-import { DISFARCE, GRAU, MARCA, RACHA, TRAICAO, UNIAO } from './cinema3.js?v=61c5be71';
-import { FAMILIAS } from './patentes.js?v=61c5be71';
-import { TEMA, TITULO_T } from './temas.js?v=61c5be71';
-import { ABRE, ADEUS, FECHO, INTER, cartaz, despede, formatura, objetivos } from './cinema2.js?v=61c5be71';
+import { LUGAR, noLugar } from './imaginario.js?v=814ad8f3';
+import { GANGUE, dados, horaDe, primeiro, quando } from './caso.js?v=814ad8f3';
+import { BANDOS, bandoDe } from './bandos.js?v=814ad8f3';
+import { ELENCO } from './arte.js?v=814ad8f3';
+import { CAPITULOS, TEMPORADAS, jogado } from './campanha.js?v=814ad8f3';
+import { REGIOES } from './mundo.js?v=814ad8f3';
+import { DO_PAIS } from './escola.js?v=814ad8f3';
+import { desenho } from './museu.js?v=814ad8f3';
+import { ESTILOS, GIRO, ator } from './estudio.js?v=814ad8f3';
+import { LENDAS } from '../dados/lendas.js?v=814ad8f3';
+import { figura } from './mitos.js?v=814ad8f3';
+import { BANDO, FOGE, MARCO, PEGO, RESGATE, VOLTA } from './cinema.js?v=814ad8f3';
+import { DISFARCE, GRAU, MARCA, RACHA, TRAICAO, UNIAO } from './cinema3.js?v=814ad8f3';
+import { FAMILIAS } from './patentes.js?v=814ad8f3';
+import { TEMA, TITULO_T } from './temas.js?v=814ad8f3';
+import { ABERTA, CREDITOS, ENTRE, TITULO4, TRAILER, VIRADA } from './cinema4.js?v=814ad8f3';
+import { ABRE, ADEUS, FECHO, INTER, cartaz, despede, formatura, objetivos } from './cinema2.js?v=814ad8f3';
 
-export const PRATELEIRAS = { PEGO, FOGE, RESGATE, VOLTA, BANDO, RACHA, UNIAO, TRAICAO, MARCO, FECHO };
+export const PRATELEIRAS = { PEGO, FOGE, RESGATE, VOLTA, BANDO, RACHA, UNIAO, TRAICAO, MARCO, FECHO, VIRADA, ABERTA };
 const TITULO = {
+  ...TITULO4,
   PEGO: { cisne: 'Fuga a pedal', estatua: 'O homem de gesso', varal: 'Roupa suja', esteira: 'Bagagem extraviada', giratoria: 'A porta que não acabava', balao: 'Ventos contrários', cavalo: 'Meio cavalo', sorvete: 'Dois de morango', rolante: 'Devagar, quase parando', canhao: 'O homem-bala', karaoke: 'Bis!', cachorros: 'Cão que ladra pede mais', passaporte: 'Próximo!', vagonete: 'Fim da linha', labirinto: 'Primeira à esquerda', sombrinha: 'Com vento a favor', rede: 'O peixe graúdo', surpresa: 'Festa surpresa', tapete: 'Enrolado', elevador: 'Todos os andares', cheiro: 'Alô, mãe?', trator: 'O espantalho' },
   FOGE: { mar: 'Dois quilômetros por hora', submarino: 'O pato que mergulhava', baloes: 'Todos, por favor', buraco: 'O terceiro passo', magica: 'O último truque', floricultura: 'Girassol', fantasiado: 'Baile de farda' },
   RESGATE: { ima: 'Atração', cisnes: 'A esquadra', desfile: 'Alegoria', troca: 'Peguei!', palhacos: 'Cabem mais onze' },
@@ -41,7 +43,7 @@ function elenco(b) {
   const nb = (id, q) => BANDOS.find((x) => x.id === id) || bandoDe(q); z.ba = nb(b.ba, p); z.bb = nb(b.bb, p); z.anfitria = GANGUE[b.anf] || GANGUE[0];
   z.lenda = LENDAS[c.id] ? { mito: LENDAS[c.id].mito, ...figura(c.id) } : null; z.A = (acao, x) => ator(p, { acao, ...x }); z.ator = (q, acao, x) => ator(q || GANGUE[0], { acao, ...x }); z.g = (i) => GANGUE[i]; z.e = (k) => ELENCO[k]; z.desenho = (i) => desenho(['o sino', 'a coroa', 'o vaso', 'a máscara', 'a chave', 'a tocha'][i % 6]); return z;
 }
-const titulo0 = (b) => (b.g === 'ABRE' ? TEMPORADAS[b.k].nome : b.g === 'INTER' ? `Adeus, Escola ${DO_PAIS[b.k]}` : b.g === 'GRAU' ? `Formatura: ${FAMILIAS[+b.k + 1][0]}` : b.g === 'MARCA' ? marca(b.k)[0] : b.g === 'TEMA' ? TITULO_T(b.k) : TITULO[b.g]?.[b.k] || 'Filme');
+const titulo0 = (b) => (b.g === 'ENTRE' ? ENTRE[b.k][1] : b.g === 'TRAILER' ? 'Rastro da Miragem, o trailer' : b.g === 'CREDITOS' ? 'Créditos' : b.g === 'ABRE' ? TEMPORADAS[b.k].nome : b.g === 'INTER' ? `Adeus, Escola ${DO_PAIS[b.k]}` : b.g === 'GRAU' ? `Formatura: ${FAMILIAS[+b.k + 1][0]}` : b.g === 'MARCA' ? marca(b.k)[0] : b.g === 'TEMA' ? TITULO_T(b.k) : TITULO[b.g]?.[b.k] || 'Filme');
 const marca = (k) => { const [a, v] = k.split('.'); return MARCA[a][v]; };
 const moldura = (b, z) => ({ cid: b.cid, h: b.h ?? 15, s: b.s || 0, hora: b.hora || quando(32 + ((b.s || 0) * 7) % 60), lugar: z.cidade, giro: !!b.e, curto: ['MARCA', 'TEMA', 'GRAU'].includes(b.g) ? 'Você' : b.g === 'VOLTA' ? 'A peça' : b.todos ? 'A turma' : b.e ? lim(z.n, 13) : 'Você', faixa: !b.e ? `EDIÇÃO EXTRA: ${titulo0(b)}. A Agência comenta amanhã. Previsão do tempo: depois do comercial. Receita de bolo: depois da previsão.` : b.g === 'VOLTA' ? `URGENTE: ${z.T} volta para casa. Vigia nega ter dormido. Previsão do tempo: depois do comercial.` : b.todos ? `URGENTE: ${z.oBando} sob custódia. Discutem quem teve a ideia. Trânsito lento perto da delegacia. Previsão do tempo: depois do comercial.` : `URGENTE: ${z.p.nome} em fuga. ${z.T} no centro da confusão. Trânsito lento por causa de um pedalinho. Previsão do tempo: depois do comercial.` });
 export function roteiro(b) {
@@ -51,6 +53,8 @@ export function roteiro(b) {
     return { titulo: `Temporada ${b.k + 1}: ${S.nome}`, id, m: { ...m, cid: S.heroi, h: 18 }, l: [{ e: 'normal', faz: () => cartaz(b.k + 1, S.nome, cor), txt: A[2] }, { e: A[0], faz: () => A[1](z), txt: A[3] }, { e: 'normal', faz: () => objetivos([['🗂️', [`${caps} casos`, 'para resolver']], ['🧵', ['Achar a base', 'da quadrilha']], b.k % 2 ? ['🔐', ['Abrir o cofre', 'das duas bases']] : ['🎓', ['Intercâmbio', 'em mais países']]]), txt: `No mural da Íris: ${onde}. Um objetivo por vez, sem pressa e sem prazo.` }] };
   }
   if (b.g === 'INTER') { const I = INTER[b.k]; return { titulo: `Adeus, Escola ${DO_PAIS[b.k]}`, id, m: { ...m, h: 17 }, l: [{ e: 'normal', faz: () => formatura(z), txt: I[1] }, { e: I[0], faz: () => I[3](z), txt: I[2] }, { e: 'normal', h: 18, faz: () => despede(z), txt: ADEUS[b.k] }] }; }
+  if (b.g === 'ENTRE') return { titulo: `Enquanto isso: ${ENTRE[b.k][1].toLowerCase().replace('téo', 'Téo').replace('íris', 'Íris').replace('faísca', 'Faísca').replace('olimpo', 'Olimpo').replace('avesso', 'Avesso').replace('meia-noite', 'Meia-Noite')}`, id, m, l: ENTRE[b.k][2](z).map(([faz, txt], i) => ({ e: i ? 'normal' : 'quadrinho', faz, txt })) };
+  if (b.g === 'TRAILER' || b.g === 'CREDITOS') return { titulo: titulo0(b), id, m, l: (b.g === 'TRAILER' ? TRAILER : CREDITOS)(z).map(([faz, txt, e]) => ({ e: e || 'normal', faz, txt })) };
   const f = b.g === 'GRAU' ? GRAU(+b.k) : b.g === 'MARCA' ? marca(b.k)[1] : b.g === 'TEMA' ? TEMA(b.k) : PRATELEIRAS[b.g]?.[b.k]; if (!f) return null;
   return { titulo: titulo0(b), id, giro: !!b.e, m, l: f(z).map(([faz, txt, e]) => ({ e: b.e || e || 'normal', faz, txt })) };
 }
@@ -63,17 +67,24 @@ export function sorteia(car, g, R, b = {}, so) {
 export const guarda = (car, bs) => { car.cine = [...(car.cine || []), ...bs].slice(-40); car.telas = { ...(car.telas || {}) }; for (const b of bs) { const k = `${b.g}.${b.k}`; car.telas[k] = (car.telas[k] || 0) + 1; } };
 // o que passa quando um caso acaba bem. `era`: o capítulo já tinha sido resolvido antes
 export function aoFim(v, car, C, { era, fechou, ali, grau, temas }) {
-  if (v.aula != null || v.meu !== 'ok' || v.time) return []; const R = dados(`${v.n}k${car.casos}`), prende = v.obj === 'prender', b = { cid: v.cid, t: v.tesouro, h: horaDe(v.t), ...(prende && { q: v.culpado }) }, D = C && !C.amigo && !era ? DO_CAPITULO[C.id] : null, l = [], novo = (g, k, x) => ({ g, k, s: R.ate(900), ...b, ...x });
+  if (v.aula != null || !v.meu || v.time) return []; const R = dados(`${v.n}k${car.casos}`), prende = v.obj === 'prender', fim = C?.id === 'depois' && !era ? [{ g: 'CREDITOS', k: 'fim', cid: 'salvador', h: 19, s: 1 }] : [];
+  if (v.meu !== 'ok') { const q = prende ? v.culpado : v.aberto?.q; return [...(q != null && q >= 0 && !v.bando ? [sorteia(car, 'ABERTA', R, { cid: v.cid, t: v.tesouro, h: horaDe(v.t), q })] : []), ...fim]; }
+  const b = { cid: v.virou?.cid || v.cid, t: v.tesouro, h: horaDe(v.t), ...(prende && { q: v.culpado }) }, D = C && !C.amigo && !era ? DO_CAPITULO[C.id] : null, l = [], novo = (g, k, x) => ({ g, k, s: R.ate(900), ...b, ...x });
+  if (v.virou) l.push(sorteia(car, 'VIRADA', R, { ...b, q: prende ? v.culpado : v.virou.q }));
   if (D) l.push(D[0] === 'RESGATE' ? sorteia(car, 'RESGATE', R, b, [D[1]]) : novo(D[0], D[1]));
-  else if (v.bando?.jeito) { // quem foi preso aparece junto; quem sumiu ganha a própria fuga
+  else if (v.virou) { /* o filme da virada já passou */ } else if (v.bando?.jeito) { // quem foi preso aparece junto; quem sumiu ganha a própria fuga
     const P = v.bando.presos, F = v.bando.todos.filter((q) => !P.includes(q)); l.push(P.length > 1 ? sorteia(car, 'BANDO', R, { ...b, todos: P }) : sorteia(car, 'PEGO', R, { ...b, q: P[0] })); if (F.length) l.push(sorteia(car, 'FOGE', R, { ...b, q: F.includes(v.bando.peca) ? v.bando.peca : F[0] }));
   } else if (v.bando) l.push(sorteia(car, 'BANDO', R, { ...b, todos: v.bando.todos })); else if (v.escapou) l.push(v.escapou === 'bando' ? sorteia(car, 'RESGATE', R, b, [C?.leva || 'ima']) : sorteia(car, 'FOGE', R, b));
   else if (prende && (v.fugiu || R.n() < 0.72)) l.push(sorteia(car, 'PEGO', R, b)); else if (v.obj !== 'traidor') l.push(sorteia(car, 'VOLTA', R, b));
   if (C?.id === 'oavesso' && !era) l.push(novo('MARCO', 'fuga')); if (fechou) l.push(novo('INTER', v.inter.iso));
-  if (ali) { const { g, ...x } = ali; l.push(sorteia(car, g, R, { cid: v.cid, h: 20, ...x })); } for (const k of grau || []) l.push({ g: 'GRAU', k: String(k), cid: TEMPORADAS[k].heroi, h: 18, s: k }); for (const k of temas || []) l.push({ g: 'TEMA', k, cid: v.cid, h: 16, s: R.ate(900) }); return l;
+  if (ali) { const { g, ...x } = ali; l.push(sorteia(car, g, R, { cid: v.cid, h: 20, ...x })); } for (const k of grau || []) l.push({ g: 'GRAU', k: String(k), cid: TEMPORADAS[k].heroi, h: 18, s: k }); for (const k of temas || []) l.push({ g: 'TEMA', k, cid: v.cid, h: 16, s: R.ate(900) }); return [...l, ...fim];
 }
+// entre um caso e outro: uma cena curta da Agência ou do esconderijo, que a pessoa ainda não viu
+export function entreato(car, temp) { const ja = car.telas || {}, l = Object.keys(ENTRE).filter((k) => ENTRE[k][0] <= temp && !ja[`ENTRE.${k}`]), R = dados(`e${car.casos}${Object.keys(ja).length}`); return l.length ? { g: 'ENTRE', k: R.um(l), cid: TEMPORADAS[temp].heroi, h: 15, s: R.ate(900) } : null; }
+export const trailer = () => ({ g: 'TRAILER', k: 'um', cid: 'paris', h: 17, s: 5 });
+export const ENTREATOS = Object.keys(ENTRE);
 export const TEMAS = TEMA.ids;
-export const especial = (b) => ['MARCO', 'FECHO', 'ABRE', 'INTER', 'RESGATE', 'GRAU', 'TEMA', 'UNIAO', 'TRAICAO'].includes(b.g);
+export const especial = (b) => ['MARCO', 'FECHO', 'ABRE', 'INTER', 'RESGATE', 'GRAU', 'TEMA', 'UNIAO', 'TRAICAO', 'VIRADA', 'ENTRE', 'CREDITOS'].includes(b.g);
 // a abertura de uma temporada, na primeira vez em que se entra nela
 export const abertura = (k) => ({ g: 'ABRE', k, cid: TEMPORADAS[k].heroi, h: 18, s: k * 7 + 3 });
 // filmes que a pessoa já merece e ainda não viu: quem jogava antes de haver cinema não perde nada
@@ -85,10 +96,10 @@ export function estreias(car) {
 }
 export const titulo = (b) => roteiro(b)?.titulo || '';
 export const estilo = (b) => (b.e ? ESTILOS[b.e].nome : 'Produção especial');
-export const TOTAL = Object.values(PRATELEIRAS).reduce((a, x) => a + Object.keys(x).length, 0) + ABRE.length + Object.keys(INTER).length + 12 + Object.values(MARCA).reduce((a, x) => a + Object.keys(x).length, 0) + TEMA.ids.length;
-const ICONE = { PEGO: '🚓', FOGE: '💨', RESGATE: '🚁', VOLTA: '🏺', BANDO: '👥', MARCO: '⭐', FECHO: '⭐', ABRE: '🎬', INTER: '🎓', RACHA: '🕸️', UNIAO: '🤝', TRAICAO: '🗡️', GRAU: '🎓', MARCA: '🎩', TEMA: '🌍' };
-const ALAS = [['todos', 'Todos'], ['especiais', 'Especiais'], ['capturas', 'Prisões'], ['fugas', 'Fugas'], ['voltas', 'Devoluções']];
-const ALA = { PEGO: 'capturas', BANDO: 'capturas', FOGE: 'fugas', RESGATE: 'fugas', VOLTA: 'voltas', RACHA: 'fugas', MARCA: 'fugas' };
+export const TOTAL = Object.values(PRATELEIRAS).reduce((a, x) => a + Object.keys(x).length, 0) + ABRE.length + Object.keys(ENTRE).length + 2 + Object.keys(INTER).length + 12 + Object.values(MARCA).reduce((a, x) => a + Object.keys(x).length, 0) + TEMA.ids.length;
+const ICONE = { PEGO: '🚓', FOGE: '💨', RESGATE: '🚁', VOLTA: '🏺', BANDO: '👥', MARCO: '⭐', FECHO: '⭐', ABRE: '🎬', INTER: '🎓', RACHA: '🕸️', UNIAO: '🤝', TRAICAO: '🗡️', GRAU: '🎓', MARCA: '🎩', TEMA: '🌍', VIRADA: '📱', ABERTA: '💨', ENTRE: '☕', TRAILER: '🎬', CREDITOS: '🎞️' };
+const ALAS = [['todos', 'Todos'], ['especiais', 'Especiais'], ['capturas', 'Prisões'], ['fugas', 'Fugas'], ['voltas', 'Devoluções'], ['entreatos', 'Entreatos']];
+const ALA = { PEGO: 'capturas', BANDO: 'capturas', FOGE: 'fugas', RESGATE: 'fugas', VOLTA: 'voltas', RACHA: 'fugas', MARCA: 'fugas', VIRADA: 'capturas', ABERTA: 'fugas', ENTRE: 'entreatos' };
 // a Cinemateca, na estante: cada filme visto vira um cartaz, e dá para ver de novo
 export function cinemateca(car, L, folhas) {
   const ult = new Map(); for (const b of car.cine || []) ult.set(`${b.g}.${b.k}`, b); const l = [...ult.values()].reverse(), ala = L.cineA || 'todos', ver = l.filter((b) => ala === 'todos' || (ALA[b.g] || 'especiais') === ala), n = Object.keys(car.telas || {}).length;

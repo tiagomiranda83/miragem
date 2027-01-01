@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'; import { CAPITULOS, arruma } from '../js/miragem/campanha.js'; import { LUGAR, TODAS } from '../js/miragem/imaginario.js'; import { FRASE, todas } from '../js/miragem/falas.js';
 let car = arruma({ casos: 30, est: Object.fromEntries(CAPITULOS.map((c) => [c.id, 2])) }); globalThis.localStorage = { getItem: (k) => (/carreira/.test(k) ? JSON.stringify(car) : null), setItem() {}, removeItem() {} }; globalThis.sessionStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 const { default: R, chegaResto } = await import('../js/jogos/rastro.js'); await chegaResto(); const F = await import('../js/miragem/filmes.js'), N = F.lendas; N.espalha(LUGAR); const ruim = /undefined|NaN|\[object|null/, Q = +process.argv[2] || 4, semA = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+await import('./larga.mjs');
 assert.equal(TODAS.length, Object.keys(N.LENDAS).length); assert.equal(new Set(Object.values(N.LENDAS).map((l) => l.mito)).size, TODAS.length, 'lenda repetida');
 const estilos = {};
 for (const c of TODAS) { const l = N.LENDAS[c.id]; assert(l && l.f.length === 3 && l.simbolo && l.figura, c.id); assert(l.f.every((x) => x.length > 12 && x.length < 145 && /[.!?”]$/.test(x)), `${c.id}: frase`); for (const n of [c.nome, c.pais]) if (n.length > 3) assert(!semA(l.mito).includes(semA(n)), `${c.id}: o nome do lugar está na pista`); assert(c.mito && /^(o|a|os|as) |^[A-ZÁÉÍÓÚÂÊÔ]/.test(c.mito), c.mito);

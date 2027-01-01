@@ -13,6 +13,7 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 - Crianças e pessoas idosas jogam: acidente, só bobo e sem perigo; nada que assuste.
 - Publicar direto (commit e push) quando ele pedir mudanças.
 - **Sem estrelas** (01/01/2027): “se ganho, ok, se não, próximo desafio, não gosto das métricas de estrela”. Nada de nota por caso, em tela nenhuma.
+- **Ninguém resolve o caso no lugar de quem joga** (01/01/2027): “se perder, não quero outro resolvendo o caso”. Nem outra agência, nem rival, nem a polícia sozinha. Perdeu, vem a virada pelo celular; se ela falhar, o caso fica em aberto.
 - **Duas pessoas no mesmo capítulo têm casos diferentes**: peça, viagem e suspeito. Quem garante é `variantes.js`; quem mede é `testes/sorteio.mjs`.
 - **O que pesa é a repetição e a dificuldade, não o tamanho** (dez/2026). Não há teto de KB. Antes de acrescentar regra, veja se a novidade tira toques ou frases repetidas (`testes/medida.mjs`).
 
@@ -87,6 +88,10 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 | `js/dados/novas3.js`, `js/monumentos5.js` | as 50 cidades da terceira leva e os monumentos delas |
 | `js/dados/novas4.js`, `js/monumentos6.js` | as 75 da quarta leva (Oriente, Ásia, América Central, Oceania, gelo, deserto, países fechados) e os monumentos; em `VIDA`, o movimento das 52 cidades antigas que eram paradas |
 | `js/miragem/cadeia.js` | quem está preso sai da lista de suspeitos; os portões abrem no fim da temporada 9; mural de procurados |
+| `js/miragem/virada.js`, `js/dados/abertos.js` | a virada: oito enigmas do celular, telas, recados de quem escapou; o que sobra em cada capítulo em aberto |
+| `js/jogos/posts.js` | caso especial Rastro digital: cinco etapas da virada em fila |
+| `js/miragem/replay.js` | melhores momentos do caso e retrospectiva da carreira, em canvas, com imagem e vídeo para mandar |
+| `js/miragem/cinema4.js` | filmes da virada, dos casos em aberto, entreatos, trailer e créditos |
 | `js/miragem/ultima.js` | a última tentativa: seis enigmas de um lance para impedir a fuga de quem foi preso |
 | `js/miragem/estudio.js` | atores, objetos de cena e os vinte estilos dos filmes (cinema mudo, cordel, sombra, telejornal…) |
 | `js/miragem/cinema.js`, `js/miragem/cinema2.js` | os roteiros: captura, fuga, resgate, devolução, bando, marco, abertura e fecho de temporada, intercâmbio, Quartel-General |
@@ -105,12 +110,24 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 
 Sem compilação: módulos ES puros. Dados do jogador ficam em `localStorage` com prefixo `miragem-`. `miragem-carreira`, `miragem-anotacoes` e `miragem-salvo` são de cada perfil (a chave termina em `@id`): use sempre `guarda` de `perfis.js`, nunca `localStorage` direto. `miragem-carreira` guarda `{casos, selos, presos, est: {capítulo: 1}, pass: [capítulos perdidos], modos: [costumes aprendidos], leis, escola: {missão: 1}, visitas: {cidade: vezes}, viu: [novidades já explicadas]}`. `miragem-salvo` guarda um caso pela metade de cada tipo (`campanha`, `escola`, `dia`, `livre`, `equipe`): Sair guarda, Desistir apaga. `est` usa o `id` do capítulo ou do pedido: a ordem pode mudar, **o `id` nunca**. Leia a carreira sempre com `arruma(...)`, que converte os formatos antigos. Em `est` só importa se há valor: quem jogava antes tem 1, 2 ou 3, e vale o mesmo.
 
-## Ganhou, ok; não ganhou, próximo desafio (pedido de 01/01/2027)
-- `jogado(car, id)` é o que abre o capítulo seguinte: resolvido (`est`) ou perdido (`pass`). Perdeu, outra agência termina o caso, o fecho do capítulo aparece “no relatório dela” e a história anda. O capítulo fica na lista como **revanche**, e resolver tira de `pass`.
-- Chefão perdido vai preso pela outra agência (`cadeia.prende`), e os portões da temporada 9 se abrem do mesmo jeito. Na revanche com culpado fixo, o caso é lembrança: não prende nem solta ninguém.
+## Perdeu? A virada, e depois o caso em aberto (pedido de 01/01/2027)
+- `encerra` nunca fecha um caso perdido de primeira: se `e.vira` existe (modo `juntos`, fora escola, caso do dia, torneio e caso criado), nasce `T.vir`, e a partir daí a única jogada é `{vira: 'vai' | resposta | 'larga'}`. Três etapas (o perfil, a cidade, o lugar), sem relógio, com bateria de três ou quatro barras. Passou: `T.virou` guarda a cidade, o caso é `ok`, e o bando inteiro cai junto. Não passou, ou largou: o caso acaba como perdido.
+- Enigma novo: um item em `FAZ`, em `FASE` e em `TELA` (`virada.js`), a frase de erro em `explica` e um jeito de resolver em `testes/virada.mjs`. **Resposta única, tudo na tela, errar ensina.** Só se olha o que é público: o jogo nunca manda invadir nada. Opção nova em `TRACOS` dos seis assuntos de `POSTS` precisa de duas publicações.
+- `ABERTO` (`js/dados/abertos.js`) traz, para **cada capítulo**, o que sobrou em cima da mesa: a pessoa escapou, mas a informação de que a história precisa ficou. Capítulo novo precisa de uma linha ali. `ENTREGA`: só Madame Miragem e Avesso vão para a cadeia quando escapam, e porque se entregam.
+- `jogado(car, id)` é o que abre o capítulo seguinte: resolvido (`est`) ou perdido (`pass`). O capítulo fica na lista como “em aberto”, e resolver tira de `pass`. Revanche com culpado fixo é lembrança: não prende nem solta ninguém.
+- Quem escapou manda recado no Quartel-General, e se lembra de como foi (`soltas`: `por` e `foi`). `{rastro: i}` abre a virada direto, sem viajar; `{resgate: i}` continua sendo o caso curto.
 - `T.estrelas` continua existindo **só por dentro**, para a dificuldade que acompanha. Nunca mostre.
 - Formatura: jogar todos os capítulos da temporada, resolver dois terços (`minimo`) e cumprir um objetivo.
 - O que antes dava ou tirava estrela agora é tempo: a terceira dica custa 2 horas, e seguir o peixe maior rende 4 horas no caso seguinte.
+
+## Melhores momentos e retrospectiva (`replay.js`)
+- Uma janela só (`janela`) pinta tudo num canvas de 720 por 1280, para ver, pausar e mandar como imagem ou vídeo (`MediaRecorder`; MP4 quando o aparelho grava, senão WebM). Tudo é feito no aparelho. Só é baixado quando alguém toca.
+- `roteiro(v)` escolhe uma frase por cidade (mentira, sósia, peruca, flagrante, desvio…) e, se o caso ficou em aberto, o lance que decidiu. `retro(car, …)` é a carreira em até nove telas, com `paradas`. Com pouco movimento, mostra direto o quadro final de cada tela.
+- O tipo de detetive da retrospectiva não é nota: nenhum é melhor que o outro.
+
+## Entreatos, trailer e créditos (`cinema4.js`)
+- `ENTRE`: cenas curtas da Agência e do esconderijo, entre um caso e outro (no começo de um capítulo, a cada dois casos, só com “Filmes: sempre”). Cada uma passa sozinha uma vez; depois mora na Cinemateca. O primeiro número é a temporada a partir da qual ela pode aparecer.
+- `VIRADA` (prisões por causa de um post), `ABERTA` (quem escapou, rindo), `TRAILER` (na entrada, botão “Ver o trailer”) e `CREDITOS` (depois do último capítulo).
 
 ## Cada pessoa com o seu caso (`variantes.js`)
 - `capitulo(C, i)` aplica uma variação: outra peça (`VARIA`, com textos que continuam certos), uma cidade a mais ou a menos, e em 62% das vezes uma complicação **já ensinada** e compatível (`BRIGA`). Nos capítulos de peça da história, some também um tesouro da primeira cidade (`e.tambem`).
@@ -309,7 +326,7 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 - O encontro aparece na paisagem enquanto a pessoa não conhece aquela lenda; tocar é de graça e não dá pista. `carreira.lendas` guarda, e o álbum fica no Caderno do mundo. Respeito com fé viva: a graça é com a situação, nunca com a crença. Chave `lendas`. Teste: `node testes/lendas.mjs`.
 
 ## Testemunhas de todo tipo (`gentes.js`, `trajes.js`)
-- `veste(c, k)`: sempre a mesma pessoa no mesmo lugar da mesma cidade. Ordem: nome neutro, tribo da cidade grande (`GRANDE`), traje da cidade (`CIDADE`) ou do país (`T`), cabelo do dia a dia. **Nunca é pista**, e ninguém vira piada pela roupa, pela fé ou pelo jeito de ser.
+- `veste(c, k)`: sempre a mesma pessoa no mesmo lugar da mesma cidade, e cada cidade distribui os visuais antes de repetir algum (`sorte`). Ordem: nome neutro, tribo da cidade grande (`GRANDE`), traje da cidade (`CIDADE`) ou do país (`T`), cabelo do dia a dia. **Nunca é pista**, e ninguém vira piada pela roupa, pela fé ou pelo jeito de ser.
 - Nas cidades grandes, uma em cada seis tem nome que serve para todo mundo (`NEUTRO`) e é apresentada pelo lugar: “Robin, da livraria”. Nada de “ele” nem “ela”.
 - País novo precisa entrar em `POVO`; se tiver traje de uso real, em `T`. Cidade grande discreta (`DISCRETO`) não recebe tribo de fora. Chave `gentes`.
 
@@ -374,6 +391,9 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 - `conselho(v, L, aba)` só usa o que está na tela e nunca diz o destino. O teste joga a escola seguindo só os conselhos: se eles entrarem em círculo, o teste acusa.
 - Se mudar a estrutura do caso (`gerar`), lembre que há casos guardados no aparelho das pessoas.
 
+## Classes do CSS
+- O CSS é um arquivo só, sem escopo. **Antes de criar uma classe, procure o nome** (`grep -n "\.nome\b" css/estilo.css`): em 01/01/2027, `fotoV`, `okV` e `opsV`, criadas para a virada, já existiam, e quebraram as miniaturas dos lugares e dois minijogos. Nenhum teste acusa: só a foto da tela mostra.
+
 ## Cenas iluminadas
 - `cena(cidade, hora, {tempo, parada})` devolve um `.cenaV` com `data-vivo`: o `monta()` só atualiza os `data-*`, e `cena.js` cuida do resto. Sem WebGL 2, ou com Ajustes > Cenários > Leves, `cena()` devolve o SVG de `cidade()`. Aparelho que não acompanha cai sozinho para as leves.
 - `partes()` separa cada cidade em fundo, monumento, primeiro plano e janelas (viram texturas) e no que se mexe (fica em SVG por cima). `#fe01fe` marca o que acende à noite.
@@ -413,22 +433,26 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 11. `node testes/charadas.mjs 40`: sorteia e resolve as treze charadas nos três níveis. `node testes/escolas.mjs 12`: joga intercâmbio, parceria, Faísca, bando e operações só com a tela (uns três minutos).
 12. `node testes/especiais.mjs`: joga os quatro casos especiais só com a tela, confere que a resposta é uma só e que nada vaza; passa por filmes, museu e bandeiras. `python3 testes/especiais.py [peerjs]`: os mesmos no navegador, com dois aparelhos.
 13. `python3 testes/casa.py`, `node testes/criados.mjs` e `node testes/ladrao.mjs`: casos criados, links, torneio, passa e joga e o ladrão.
-14. `node testes/cadeia.mjs 9`: joga a história errando o último lance, confere cadeia, fugas, migração e desenha todos os filmes. `node testes/lendas.mjs 6`: as 325 lendas, o álbum e a pista. `node testes/costumes.mjs`: boas maneiras, jeito do lugar e testemunhas. `node testes/sorteio.mjs 60`: quão diferente é o mesmo capítulo para duas pessoas.
+14. `node testes/virada.mjs 3000`: gera caçadas pelo celular e resolve cada etapa só com a tela, desenha os filmes novos e confere o replay de todos os capítulos. Os testes que medem o caso em si importam `testes/larga.mjs`, que larga o celular na hora em que a pessoa perde. `node testes/cadeia.mjs 9`: joga a história errando o último lance, confere cadeia, fugas, migração e desenha todos os filmes. `node testes/lendas.mjs 6`: as 325 lendas, o álbum e a pista. `node testes/costumes.mjs`: boas maneiras, jeito do lugar e testemunhas. `node testes/sorteio.mjs 60`: quão diferente é o mesmo capítulo para duas pessoas.
 15. `node testes/temas.mjs`: trilhas, patentes, alianças, bandeiras, nomes, contos e cidades da terceira leva. `CAPS=pirataseco,nuvem node testes/regras.mjs 30` joga só alguns capítulos; `2/3` quer dizer que pegou duas de três pessoas.
 16. `node testes/tamanho.mjs`: peso da primeira visita, só para saber. Modo que só alguns usam entra com `import()`.
 17. `python3 testes/semrede.py`: abre, joga e cria um caso com o servidor desligado.
 18. `python3 testes/nuvem.py`: dois aparelhos e um banco de mentira que segue as regras.
 19. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
 
+## Lançamento
+- Versão 1.0, 01/01/2027. A entrada de quem nunca jogou mostra só o essencial; o resto fica em “Mais jeitos de jogar”. “Instalar neste aparelho” aparece quando o navegador deixa; no iPhone, a instrução fica escrita.
+- `img/capa.jpg` (1200 por 630) é a imagem que aparece quando alguém manda o link. Fica fora de `LISTA` do `sw.js`.
+
 ## Conferência dos fatos
+- São 325 lugares: 319 de verdade e 6 inventados.
+- Em 01/01/2027, à noite, todas as frases de cidades, histórias, cartas, lendas e contos foram relidas uma a uma, e as que soaram duvidosas foram abertas em fonte. Mudaram nove: Assuã (não foi a primeira represa do Nilo), Nara (Fujiwara veio antes), Éfeso (biblioteca por volta de 125), lago Ness, Mindelo, ovos de dinossauro, Uppsala, Darwin (ele não reparou nos bicos; foi John Gould, em Londres) e Estônia (o último serviço a ir para a internet foi o divórcio).
 - Fonte usada: Wikipédia em inglês e, para lendas e costumes, páginas de turismo e universidades. Em 01/01/2027 foram abertas as páginas das cidades mais arriscadas da quarta leva; três textos mudaram (o restaurante de 1725 em Madri é lenda da própria casa; a escola de Oimiakon fecha a −55 °C; a medida de −71,2 °C nunca foi oficial). O resto foi relido, mas não aberto página a página.
 - Cidade nova: abra a fonte **antes** de escrever, e confira principalmente “o mais antigo”, “o primeiro” e “o maior”.
 
 ## Pedidos do dono, por fazer (atualizado em 01/01/2027)
-Sem complicar, aos poucos, e sem repetir a mesma novidade toda hora.
-1. **Ajustes finos para o 10**: ele disse “depois os ajustes finos”. Ouvir o que achou dos bandos que se separam, das testemunhas novas e das boas maneiras antes de acrescentar mais.
-2. **Terminar a conferência em fonte** das lendas e das cidades das primeiras levas, aos poucos.
-3. **Do plano de 114 melhorias, ainda por fazer**: 53, 59, 61 e 71 (os maiores, deixados na reserva). Pela metade: 39 (a conversa entre duas pessoas é curta), 108 (arte por região ainda vem toda na primeira visita). Dependem dele: 60 (cidades que a família pedir) e 76 (dois aparelhos em redes diferentes).
+1. **Ouvir quem jogar a versão 1.0**: o que cansou, o que ficou fácil ou difícil demais. Ajuste fino antes de novidade.
+2. **Do plano de 114 melhorias, na reserva**: 53, 59, 61 e 71. Pela metade: 39 e 108. Dependem dele: 60 (cidades que a família pedir) e 76 (dois aparelhos em redes diferentes).
 
 ## Outras ideias
 - Vozes.

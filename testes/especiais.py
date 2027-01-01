@@ -9,7 +9,7 @@ try:
   with sync_playwright() as p:
     b=p.chromium.launch(args=['--disable-gpu','--disable-webgl','--disable-webgl2','--disable-3d-apis','--disable-features=WebRtcHideLocalIpsWithMdns'])
     def novo(nome,larg=390,alt=780,url=U):
-        g=b.new_context(viewport={'width':larg,'height':alt}).new_page(); g.on('pageerror',lambda e:erros.append((nome,str(e)))); g.on('console',lambda m:erros.append((nome,m.text)) if m.type=='error' else None); g.on('dialog',lambda d:d.accept()); g.goto(url); g.wait_for_timeout(1500); return g
+        g=b.new_context(viewport={'width':larg,'height':alt}).new_page(); g.add_init_script("setInterval(()=>document.querySelector('.maisM')?.setAttribute('open',''),60)"); g.on('pageerror',lambda e:erros.append((nome,str(e)))); g.on('console',lambda m:erros.append((nome,m.text)) if m.type=='error' else None); g.on('dialog',lambda d:d.accept()); g.goto(url); g.wait_for_timeout(1500); return g
     def perfil(g,nome): g.fill('dialog input[name=nome]',nome); g.click('dialog .bt:not(.claro)')
     def larg(g,n):
         w=g.evaluate('[document.documentElement.scrollWidth,innerWidth]')

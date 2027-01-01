@@ -22,7 +22,7 @@ CAR={'casos':9,'selos':['paris'],'est':{'primeiro':3},'viu':['assunto'],'presos'
 def aba(b,perfil=True):
     c=b.new_context(viewport={'width':384,'height':712}); 
     if perfil: c.add_init_script("if(!localStorage.getItem('miragem-perfis')){localStorage.setItem('miragem-perfis',JSON.stringify([{id:'aaaaaaaaaa',nome:'Bia',avatar:'🐼'}]));localStorage.setItem('miragem-atual','aaaaaaaaaa');localStorage.setItem('miragem-carreira@aaaaaaaaaa',JSON.stringify("+json.dumps(CAR)+"))}")
-    g=c.new_page(); g.on('pageerror',lambda e:er.append(str(e))); g.on('dialog',lambda d:d.accept()); return c,g
+    g=c.new_page(); g.add_init_script("setInterval(()=>document.querySelector('.filmeF [data-k=ffecha]')?.click(),150)"); g.add_init_script("setInterval(()=>document.querySelector('.maisM')?.setAttribute('open',''),60)"); g.on('pageerror',lambda e:er.append(str(e))); g.on('dialog',lambda d:d.accept()); return c,g
 car=lambda g:g.evaluate("JSON.parse(localStorage.getItem('miragem-carreira@aaaaaaaaaa'))")
 try:
   with sync_playwright() as p:

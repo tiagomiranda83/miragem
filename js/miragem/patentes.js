@@ -2,8 +2,8 @@
 // Andante, Intermezzo e Avanti. No fim da temporada vem a formatura, com UM objetivo entre três, à escolha de quem joga.
 // Tudo é conta feita a partir da carreira: nada aqui tranca a história, vence ou se perde. `car.dipl` só guarda os
 // diplomas já entregues, para o jornal e o filme saberem o que é novo.
-import { CAPITULOS, jogado, PEDIDOS, TEMPORADAS } from './campanha.js?v=61c5be71';
-import { REGIOES } from './mundo.js?v=61c5be71';
+import { CAPITULOS, jogado, PEDIDOS, TEMPORADAS } from './campanha.js?v=814ad8f3';
+import { REGIOES } from './mundo.js?v=814ad8f3';
 
 export const GRAUS = ['Andante', 'Intermezzo', 'Avanti'];
 const p = (d, c, x = '') => `<path d="${d}" fill="${c}"${x}/>`, t = (d, c, w = 4) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, o = (x, y, r, c, e = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"${e}/>`;
@@ -68,7 +68,7 @@ export const titulo = (car) => (car?.est ? nome(posto(car)) : FAMILIAS[0][0]);
 export function falta(car, q = posto(car)) {
   if (q.k === null) return q.f ? 'Não há patente acima desta. Só a paisagem.' : 'Resolva o primeiro capítulo para ganhar a primeira patente.';
   const n = casosDe(car, q.k), d = degraus(q.k), N = caps[q.k].length, prox = d.find((x) => x > n); if (prox !== undefined) return `${prox - n > 1 ? `Faltam ${prox - n} casos` : 'Falta um caso'} para ${FAMILIAS[q.f][0]} ${GRAUS[d.indexOf(prox)]}.`;
-  const f = N - jogados(car, q.k), r = minimo(q.k) - naTemp(car, q.k); return f > 0 ? `${f > 1 ? `Faltam ${f} capítulos` : 'Falta um capítulo'} e um objetivo para a formatura.` : r > 0 ? `${r > 1 ? `Faltam ${r} revanches` : 'Falta uma revanche'} e um objetivo para a formatura.` : 'Falta um objetivo, só um, para a formatura.';
+  const f = N - jogados(car, q.k), r = minimo(q.k) - naTemp(car, q.k); return f > 0 ? `${f > 1 ? `Faltam ${f} capítulos` : 'Falta um capítulo'} e um objetivo para a formatura.` : r > 0 ? `${r > 1 ? `Faltam ${r} casos em aberto` : 'Falta um caso em aberto'} e um objetivo para a formatura.` : 'Falta um objetivo, só um, para a formatura.';
 }
 // cada punhado de diplomas dá à equipe mais uma ajuda por caso
 export const BONUS = [3, 8]; export const bonus = (car) => BONUS.filter((n) => (car.dipl || []).length >= n).length;

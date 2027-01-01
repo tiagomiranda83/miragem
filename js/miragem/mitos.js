@@ -1,7 +1,7 @@
 // Desenho de cada lenda, com os pés em (0, 0) e uns cem de altura. `c` é a cor principal e `d`, a do enfeite.
 // `figura(id)` devolve { svg, mexe }: o desenho e o jeito de se mexer. Os bichos comuns vêm de bichos.js.
-import { LENDAS } from '../dados/lendas.js?v=61c5be71';
-import { BICHO } from './bichos.js?v=61c5be71';
+import { LENDAS } from '../dados/lendas.js?v=814ad8f3';
+import { BICHO } from './bichos.js?v=814ad8f3';
 const p = (d, c, x = '') => `<path d="${d}" fill="${c}" ${x}/>`, o = (x, y, r, c, e = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${e}/>`, e = (x, y, a, b, c, g = 0) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" ${g ? `transform="rotate(${g} ${x} ${y})"` : ''}/>`, l = (d, c, w = 3) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, r = (x, y, w, h, c, q = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${q}"/>`;
 const X = '#2b2338', P = '#fffaf0', PELE = '#c98a5f', rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join(''), v = (x, y, s, k = 1, g = 0) => `<g transform="translate(${x} ${y}) rotate(${g}) scale(${k})">${s}</g>`, olhos = (x, y, d = 9, q = 2.2, c = X) => o(x - d / 2, y, q, c) + o(x + d / 2, y, q, c), riso = (x, y, w = 8) => l(`M${x - w / 2} ${y}q${w / 2} ${w * 0.55} ${w} 0`, X, 1.8);
 const tom = (c, k) => '#' + [1, 3, 5].map((i) => Math.max(0, Math.min(255, Math.round(parseInt(c.slice(i, i + 2), 16) * k))).toString(16).padStart(2, '0')).join('');

@@ -1,12 +1,12 @@
 // Gente que lembra e graça que se espalha: desculpas, postais, epílogos, o diário da Íris, medalhas,
 // classificados e companhia. Nada daqui muda um caso, a não ser os objetos guardados e o recado de
 // quem você poupou, que têm chave nos ajustes.
-import { BANDOS, NOVOS, bandoDe } from './bandos.js?v=61c5be71';
-import { GANGUE } from './caso.js?v=61c5be71';
-import { CAPITULOS, TEMPORADAS } from './campanha.js?v=61c5be71';
-import { MARAVILHAS } from '../dados/novas.js?v=61c5be71';
-import { CIDADES } from '../dados/cidades.js?v=61c5be71';
-import { sal } from './falas.js?v=61c5be71';
+import { BANDOS, NOVOS, bandoDe } from './bandos.js?v=814ad8f3';
+import { GANGUE } from './caso.js?v=814ad8f3';
+import { CAPITULOS, TEMPORADAS } from './campanha.js?v=814ad8f3';
+import { MARAVILHAS } from '../dados/novas.js?v=814ad8f3';
+import { CIDADES } from '../dados/cidades.js?v=814ad8f3';
+import { sal } from './falas.js?v=814ad8f3';
 const um = (l, ...s) => l[sal(...s) % l.length];
 
 // ---------- quem é preso sempre tem uma desculpa (na ordem de GANGUE) ----------
@@ -30,7 +30,7 @@ export const postal = (i, nome, vez) => (POSTAL_DE[i] && vez % 2 ? POSTAL_DE[i] 
 export const CARINHO = {
   errado: ['Todo mundo aqui já prendeu a pessoa errada. Eu prendi um espelho.', 'Pediram desculpas ao inocente com um bolo. O bolo estava bom.', 'Errar o nome dói um dia. Errar o café dói mais. Vamos de novo?'],
   prazo: ['O relógio ganhou hoje. Relógio não tem história para contar.', 'Você estava no caminho certo, só faltou caminho. Tente começar pelos destinos mais perto.', 'Ninguém corre mais que o fuso. Descanse e volte.'],
-  rival: ['Chegar em segundo também é chegar. Só não conte para o Hugo que eu disse isso.', 'Hoje foi deles. O arquivo está cheio de dias que foram seus.', 'Deixe comemorarem. A festa deles tem salgadinho murcho.'],
+  rival: ['Chegar em segundo também é chegar. Ainda mais quando o primeiro volta de mãos abanando.', 'Hoje ninguém levou. O caso continua com o seu nome na capa.', 'A fanfarra foi embora. O caso, não.'],
 };
 // ---------- manchete conforme o jeito de resolver ----------
 export function subtitulo(v, falas) { // uma linha a mais, só quando há o que contar

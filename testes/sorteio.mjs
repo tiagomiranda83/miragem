@@ -2,6 +2,7 @@
 // Uso: node testes/sorteio.mjs [vezes]
 import assert from 'node:assert/strict'; let car = {}; const L = { getItem: (k) => (/carreira/.test(k) ? JSON.stringify(car) : null), setItem() {}, removeItem() {} }; globalThis.localStorage = L; globalThis.sessionStorage = L;
 const { default: R, chegaResto } = await import('../js/jogos/rastro.js'); await chegaResto(); const { CAPITULOS } = await import('../js/miragem/campanha.js');
+await import('./larga.mjs');
 const N = +process.argv[2] || 60, op = { tipo: 'campanha', modo: 'juntos', ordem: 'todos', memo: 'eu', nivel: 'medio' }, soma = { rotas: 0, pecas: 0, fixas: 0, iguais: 0 };
 CAPITULOS.forEach((C, cap) => {
   car = { casos: cap + 3, est: Object.fromEntries(CAPITULOS.slice(0, cap).map((x) => [x.id, 1])), selos: [], presos: [], leis: [], escola: {} }; const rota = new Set(), peca = new Set(), quem = new Set(), tudo = new Set();

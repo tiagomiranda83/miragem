@@ -1,7 +1,7 @@
 // Boas maneiras e o jeito de cada lugar: país fechado, frio de doer, sol de rachar, cidade em guerra. Chega depois da abertura.
 // Tudo aqui é costume de verdade, contado com respeito: a graça é com quem chega sem saber, nunca com quem mora lá.
-import { LUGAR } from './imaginario.js?v=61c5be71';
-import { sal } from './falas.js?v=61c5be71';
+import { LUGAR } from './imaginario.js?v=814ad8f3';
+import { sal } from './falas.js?v=814ad8f3';
 
 // nome | o que acontece | pergunta | resposta certa | outra | outra | por quê
 const T = {
