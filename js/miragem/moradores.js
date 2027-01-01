@@ -1,6 +1,6 @@
 // Quem mora em cada cidade: nome próprio, sempre o mesmo naquele lugar, e o que se diz em cada ofício.
 // Nada daqui é pista: vale igual em cidade certa ou errada, e para quem mente e quem não mente.
-import { sal } from './falas.js?v=dac7b84d';
+import { sal } from './falas.js?v=0948fecd';
 
 const HOMEM = [1, 4, 5, 7, 8, 11, 14, 16, 17, 20, 23, 24, 27, 29]; // a mesma ordem de LUGARES em caso.js
 const n = (m, f) => [m.split(','), f.split(',')];
@@ -50,6 +50,18 @@ const NOMES = {
   uz: n('Rustam,Timur,Jasur,Alisher,Bobur,Sherzod,Anvar,Otabek,Aziz,Botir,Dilshod,Farrukh,Komil,Ulugbek', 'Gulnara,Dilnoza,Zulfiya,Nigora,Feruza,Nargiza,Shahnoza,Malika,Aziza,Barno,Farida,Gulbahor,Iroda,Kamola,Nodira,Saodat,Umida'),
   id: n('Wayan,Made,Nyoman,Ketut,Agung,Budi,Putu,Gede,Adi,Darma,Eka,Gusti,Kadek Surya,Surya', 'Ni Luh,Kadek,Ayu,Komang,Dewi,Sari,Wulan,Indah,Ari,Citra,Desak,Intan,Kartini,Luh Sari,Melati,Ratih,Wayan Rai'),
   nz: n('Wiremu,Tane,Hemi,Rangi,Neil,Ross,Nikau,Murray,Ian,Koro,Matiu,Pita,Rewi,Trevor', 'Aroha,Ngaire,Mere,Moana,Hine,Kiri,Glenys,Anahera,Beryl,Erana,Hana,Huia,Marama,Ngaio,Noeline,Rata,Tui'),
+  no: n('Lars,Olav,Knut,Sverre,Håkon,Bjørn,Arne,Leif,Magnus,Nils,Per,Roald,Sigurd,Trygve', 'Ingrid,Astrid,Solveig,Liv,Kari,Ragnhild,Sigrid,Bodil,Dagny,Eldbjørg,Gerd,Hilde,Inger,Marit,Randi,Siv,Tone'),
+  fi: n('Juhani,Eero,Mikko,Pekka,Timo,Antti,Heikki,Ilmari,Jorma,Kalevi,Matti,Olavi,Seppo,Väinö', 'Aino,Helmi,Tuulikki,Kaisa,Eeva,Anneli,Hilkka,Inkeri,Kerttu,Lempi,Marjatta,Päivi,Raili,Sanni,Taimi,Venla,Ylva'),
+  ro: n('Ion,Mihai,Vasile,Gheorghe,Andrei,Costin,Dragoș,Florin,Ilie,Liviu,Mircea,Nicu,Radu,Traian', 'Ileana,Mirela,Doina,Ana Maria,Crina,Daciana,Elena,Floarea,Ioana,Lavinia,Magda,Nicoleta,Oana,Rodica,Sorina,Viorica,Zamfira'),
+  hu: n('István,Ferenc,László,Béla,Gábor,András,Dezső,Ernő,Géza,Imre,János,Kálmán,Sándor,Zoltán', 'Ilona,Katalin,Erzsébet,Zsuzsa,Ágnes,Boglárka,Csilla,Dóra,Etelka,Gizella,Hajnalka,Judit,Klára,Margit,Piroska,Réka,Tünde'),
+  si: n('Janez,Marko,Matej,Luka,Andrej,Bojan,Ciril,Drago,Franc,Gregor,Jure,Miha,Primož,Tomaž', 'Mojca,Nataša,Breda,Alenka,Branka,Darja,Franja,Irena,Jasna,Katja,Ljudmila,Metka,Neža,Polona,Špela,Tatjana,Vesna'),
+  ge: n('Giorgi,Levan,Zurab,Davit,Irakli,Aleko,Bidzina,Gela,Kakha,Lasha,Nodar,Otar,Shota,Vakhtang', 'Nino,Tamar,Ketevan,Nana,Eteri,Dali,Elene,Gvantsa,Ia,Khatia,Lali,Manana,Natela,Pikria,Rusudan,Salome,Tinatin'),
+  zm: n('Chanda,Mwansa,Bwalya,Mutale,Kelvin,Banda,Chisomo,Joseph,Kunda,Lubasi,Mulenga,Nkandu,Patrick,Sichone', 'Thandiwe,Chipo,Mutinta,Natasha,Luyando,Bupe,Chileshe,Dorcas,Esnart,Inonge,Kasuba,Lweendo,Mapalo,Namukolo,Precious,Towela,Zione'),
+  mn: n('Bat,Ganbold,Temür,Dorj,Bold,Altan,Chuluun,Enkh,Ganzorig,Jargal,Munkh,Otgon,Sükh,Tömör', 'Oyun,Sarnai,Tuya,Solongo,Narantsetseg,Altantsetseg,Bolormaa,Chimeg,Delgermaa,Erdene,Gerel,Khongor,Munkhtsetseg,Nomin,Odval,Saruul,Uyanga'),
+  bt: n('Dorji,Karma,Tshering,Kinley,Ugyen,Jigme,Namgay,Passang,Penjor,Rinzin,Sangay,Tandin,Thinley,Wangchuk', 'Pema,Deki,Choden,Sonam,Yangchen,Chimi,Dechen,Euden,Kuenzang,Lhamo,Norbu,Peldon,Seldon,Tashi,Wangmo,Yeshey,Zangmo'),
+  lk: n('Nuwan,Sanath,Ajith,Chaminda,Dilshan,Gamini,Janaka,Kumara,Lasantha,Mahinda,Nimal,Priyantha,Ruwan,Sunil', 'Kumari,Nirosha,Dilani,Anoma,Chandrika,Damayanthi,Hiruni,Inoka,Kanchana,Lakmini,Malini,Nayana,Priyanka,Ramani,Sandamali,Thilini,Vasanthi'),
+  ir: n('Reza,Dariush,Kaveh,Bahram,Farhad,Behrouz,Cyrus,Ebrahim,Hamid,Jamshid,Kamran,Mehrdad,Parviz,Siavash', 'Shirin,Parisa,Laleh,Nasrin,Mahnaz,Azar,Bahar,Farideh,Golnar,Homa,Jaleh,Katayoun,Mina,Niloufar,Roya,Simin,Yasmin'),
+  fj: n('Jone,Sitiveni,Epeli,Semi,Waisake,Apisai,Filimoni,Isikeli,Josefa,Koroi,Manasa,Peni,Ratu Seru,Viliame', 'Mere,Salote,Litia,Ana,Adi Laisa,Akisi,Elenoa,Kelera,Losana,Makereta,Nanise,Sereana,Taina,Unaisi,Vasiti,Vika,Wati'),
   'x-marevia': n('Brumildo,Faroaldo,Nebulino,Maresio,Orvalhino,Garoaldo,Chuvisco,Cinzento,Encoberto,Mormaço,Pardinho,Serenato,Umidino,Vaporino', 'Brumilda,Garoa,Neblina,Maresia,Nevélia,Orvalha,Bruma Maria,Cinzênia,Cortina,Embaçada,Fumacinha,Gotícula,Mormaça,Nublina,Nuvenita,Serração,Umidélia'),
   'x-corvalia': n('Grasno,Plumério,Ninhoberto,Penacho,Corvino,Bicudo,Alado,Asdrúgalo,Galhardo,Garrido,Pousado,Rapinel,Tortílio,Voadino', 'Plumélia,Gralha,Penélia,Asália,Ninha,Poleira,Aquilina,Bicolina,Envergadura,Garrida,Graveta,Migração,Planária,Pousália,Rasante,Tortília,Voalina'),
   'x-perpetuas': n('Dezembrino,Meiodílio,Tardívio,Segundo,Cedônio,Ponteirão,Anuário,Calendário,Domingo,Janeirino,Ontenor,Quinzênio,Sabatino,Setembrino', 'Primeira,Agorinha,Vespertina,Demora,Pontualina,Horácia,Amanhã,Cedilha,Dominga,Eternina,Horinha,Janeirina,Madrugada,Semanália,Sestina,Setembrina,Véspera'),
@@ -58,7 +70,7 @@ const NOMES = {
   'x-valdelua': n('Lunaldo,Eclípcio,Noturno,Estrelino,Minguante,Cometo,Astrônio,Boreal,Crepusco,Luarindo,Marésio,Orbital,Planetino,Telescópio', 'Luanara,Crescência,Estrelita,Noitilda,Galáxia,Serena,Alvorada,Aurora,Cometa,Constância,Eclipsa,Lunária,Maré,Meia-Lua,Nebulosa,Plêiade,Vigília'),
   'x-escarpa': n('Penhasco,Rochedo,Altino,Firmino,Juramento,Paredão,Balancim,Cumprimento,Declívio,Honorato,Justino,Pedrosvaldo,Prometeu,Verdílio', 'Palavrina,Escarpina,Firmeza,Altiva,Pedralva,Promessa,Abissália,Balança,Constância,Equilíbria,Honorina,Justina,Ladeira,Penha,Rocha,Selena,Verdade'),
 };
-const USA = { ar: 'cone', uy: 'cone', cl: 'cone', py: 'cone', pe: 'andes', bo: 'andes', ec: 'andes', cu: 'caribe', do: 'caribe', co: 'caribe', ve: 'caribe', pa: 'caribe', cr: 'caribe', gt: 'mx', ca: 'us', au: 'gb', bs: 'jm', at: 'de', jo: 'ae', iq: 'ae', tz: 'ke', mz: 'ao', ml: 'sn' };
+const USA = { ar: 'cone', uy: 'cone', cl: 'cone', py: 'cone', pe: 'andes', bo: 'andes', ec: 'andes', cu: 'caribe', do: 'caribe', co: 'caribe', ve: 'caribe', pa: 'caribe', cr: 'caribe', gt: 'mx', ca: 'us', au: 'gb', bs: 'jm', at: 'de', jo: 'ae', iq: 'ae', tz: 'ke', mz: 'ao', ml: 'sn', sr: 'nl', hn: 'mx', tt: 'jm', gl: 'no', dk: 'no', ch: 'de', be: 'fr', tn: 'ma', cv: 'pt', st: 'pt', tl: 'pt', om: 'ae' };
 const MULHER = [...Array(31).keys()].filter((k) => !HOMEM.includes(k));
 export function nome(c, k) { // o nome de quem trabalha ali: nunca muda, para dar gosto de reencontrar
   const h = HOMEM.includes(k), l = NOMES[USA[c.iso] || c.iso]?.[h ? 0 : 1]; return l ? l[(sal(c.id, 'mora') + (h ? HOMEM : MULHER).indexOf(k)) % l.length] : '';

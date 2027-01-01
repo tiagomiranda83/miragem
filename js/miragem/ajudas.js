@@ -1,15 +1,15 @@
 // Ajudas que a pessoa conquista: o jogo só faz por ela o que ela já provou que sabe fazer.
 // Também moram aqui a dica da Íris em três degraus, o glossário e a leitura em voz alta.
-import { semSom } from './ajustes.js?v=dac7b84d';
-import { semAcento } from '../util.js?v=dac7b84d';
-import { LUGAR } from './imaginario.js?v=dac7b84d';
-import { FRASE, todas } from './falas.js?v=dac7b84d';
-import { decifra } from './caso.js?v=dac7b84d';
+import { semSom } from './ajustes.js?v=0948fecd';
+import { semAcento } from '../util.js?v=0948fecd';
+import { LUGAR } from './imaginario.js?v=0948fecd';
+import { FRASE, todas } from './falas.js?v=0948fecd';
+import { decifra } from './caso.js?v=0948fecd';
 
 export const SABE = { dominio: 8, cifra: 3, senha: 5 };
 // assunto de cada pista, com o que ela conta
-export const TEMA = { moeda: 'Moeda', lingua: 'Língua', comida: 'Comida', bandeira: 'Bandeira', bandEst: 'Bandeira do estado', apelido: 'Apelido', festa: 'Festa', marco: 'Para ver', geo: 'Onde fica', famoso: 'Gente famosa', esporte: 'Esporte', oi: 'Obrigado', giria: 'Jeito de falar', plano: 'Programa', fica: 'Mesmo país' };
-const OLHE = { moeda: 'a moeda de cada destino', lingua: 'a língua de cada destino', comida: 'a comida de cada destino', bandeira: 'a bandeira de cada destino', bandEst: 'a bandeira do estado de cada destino', apelido: 'o apelido de cada destino', festa: 'a festa de cada destino', marco: 'o que há para ver em cada destino', geo: 'onde fica cada destino', famoso: 'a gente famosa de cada destino', esporte: 'o esporte de cada destino', oi: 'como se agradece em cada destino', giria: 'o jeito de falar de cada destino', plano: 'o programa de quem vai a cada destino', fica: 'o país de cada destino com o país em que você está' };
+export const TEMA = { moeda: 'Moeda', lingua: 'Língua', comida: 'Comida', bandeira: 'Bandeira', bandEst: 'Bandeira do estado', apelido: 'Apelido', festa: 'Festa', marco: 'Para ver', geo: 'Onde fica', famoso: 'Gente famosa', esporte: 'Esporte', oi: 'Obrigado', giria: 'Jeito de falar', plano: 'Programa', mito: 'Lenda', fica: 'Mesmo país' };
+const OLHE = { moeda: 'a moeda de cada destino', lingua: 'a língua de cada destino', comida: 'a comida de cada destino', bandeira: 'a bandeira de cada destino', bandEst: 'a bandeira do estado de cada destino', apelido: 'o apelido de cada destino', festa: 'a festa de cada destino', marco: 'o que há para ver em cada destino', geo: 'onde fica cada destino', famoso: 'a gente famosa de cada destino', esporte: 'o esporte de cada destino', oi: 'como se agradece em cada destino', giria: 'o jeito de falar de cada destino', plano: 'o programa de quem vai a cada destino', mito: 'a lenda de cada destino', fica: 'o país de cada destino com o país em que você está' };
 // para qual destes destinos a pista aponta. Só compara textos: não sabe se alguém mentiu
 export const aponta = (n, ops) => { if (n.vai) return n.vai; const l = ops.filter((x) => (n.cif ? decifra(n.cif, ops) === semAcento(LUGAR[x].nome) : n.d === 'fica' ? LUGAR[x].pais === LUGAR[n.cid]?.pais : n.d && todas(FRASE[n.d], LUGAR[x]).includes(n.dest))); return l.length === 1 ? l[0] : null; };
 export const domina = (car, d) => (car.dom?.[d] || 0) >= SABE.dominio;

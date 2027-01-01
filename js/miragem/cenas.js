@@ -2,15 +2,15 @@
 // multidão, revistar um quarto, seguir passos pelo mapa, reconhecer uma mala, escolher a ligação certa, ler o painel de
 // partidas, comparar duas fotos. Cada cena tem **uma resposta só, com tudo na tela**, e quem erra três vezes recebe ajuda:
 // ninguém fica preso. Quem preferir pode ouvir as pessoas da cidade, como sempre. Chega depois da abertura.
-import * as GE from './gestos.js?v=dac7b84d';
-import { retrato } from '../cenario.js?v=dac7b84d';
-import { MODO, transporte } from './mundo.js?v=dac7b84d';
-import { LUGAR, TODAS, noLugar } from './imaginario.js?v=dac7b84d';
-import { ESCALA, GANGUE, LUGARES, MAIS, PECA, assuntos, tipoDe } from './caso.js?v=dac7b84d';
-import { DOLUGAR, OBJETOS } from './objetos.js?v=dac7b84d';
-import { casa } from './arte.js?v=dac7b84d';
-import { sal } from './falas.js?v=dac7b84d';
-import { DIZ as VE, FAZENDO, VINHETAS, cenaPraca, codigo, distraido, dizAlguem, dizVin, lupa, monta as montaPraca } from './praca.js?v=dac7b84d';
+import * as GE from './gestos.js?v=0948fecd';
+import { retrato } from '../cenario.js?v=0948fecd';
+import { MODO, transporte } from './mundo.js?v=0948fecd';
+import { LUGAR, TODAS, noLugar } from './imaginario.js?v=0948fecd';
+import { ESCALA, GANGUE, LUGARES, MAIS, PECA, assuntos, tipoDe } from './caso.js?v=0948fecd';
+import { DOLUGAR, OBJETOS } from './objetos.js?v=0948fecd';
+import { casa } from './arte.js?v=0948fecd';
+import { sal } from './falas.js?v=0948fecd';
+import { DIZ as VE, FAZENDO, VINHETAS, cenaPraca, codigo, distraido, dizAlguem, dizVin, lupa, monta as montaPraca } from './praca.js?v=0948fecd';
 
 const jm = (m) => JSON.stringify(m).replace(/"/g, '&quot;'), um = (l, n) => l[n % l.length], seq = (n) => [...Array(n).keys()], maiu = (s) => s[0].toUpperCase() + s.slice(1);
 const B = (x, y, w, h, c, q = 0, e = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${c}" ${e}/>`, D = (d, c, e = '') => `<path d="${d}" fill="${c}" ${e}/>`, T = (d, c, w = 2) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, O = (x, y, q, c, e = '') => `<circle cx="${x}" cy="${y}" r="${q}" fill="${c}" ${e}/>`, E = '#2b2338';
@@ -195,5 +195,5 @@ export function pagina(d, { joga, h, semPrazo, custa, cid, L }) {
   const C = CENAS[d.k], S = d.S, dicas = C.dicas(d, S), resta = LIMITE - S.nao.length;
   return `<div class="atoC c-${d.k}" data-novo="cena${d.k}"><header><i>${C.sinal}</i><p><b>${C.nome}</b>${C.pede(d)}</p></header>${dicas.length ? `<ul class="dicasC">${dicas.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}${C.corpo(d, S, { joga, h, cid, L })}${S.nao.length ? `<p class="erroC" data-novo="er${S.nao.length}">${textoErro(d, S)}${resta === 1 ? ' <b>Se errar de novo, alguém da equipe ajuda.</b>' : ''}</p>` : ''}<p class="saiC"><small>${semPrazo ? 'Sem pressa: não há relógio.' : C.livre ? `Procurar é de graça. No fim, ${custa} horas.` : C.passo ? `Cada olhada leva ${MAIS} hora.` : `${custa} horas. Errou, mais ${MAIS}.`}</small>${C.livre && joga && d.luz == null ? `<button class="discreto" data-k="dicaP" data-m="${jm({ cena: 'dica' })}">Uma luz${semPrazo ? '' : ` (${MAIS} hora)`}</button>` : ''}<button class="discreto" data-a="semcena" data-k="semcena">Prefiro ouvir as pessoas</button></p></div>`;
 }
-export { polaroide } from './praca.js?v=dac7b84d';
+export { polaroide } from './praca.js?v=0948fecd';
 export const fazendo = (cod) => FAZENDO[+cod[6]] || 'de passagem';

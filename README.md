@@ -1,6 +1,6 @@
 # Rastro da Miragem
 
-Jogo de detetive em doze temporadas e 73 capítulos, para jogar sozinho ou em equipe, cada um no seu aparelho. É um site parado (só arquivos), feito para o GitHub Pages.
+Jogo de detetive em doze temporadas e 77 capítulos, em 200 lugares, para jogar sozinho ou em equipe, cada um no seu aparelho. É um site parado (só arquivos), feito para o GitHub Pages.
 
 **Jogar:** https://tiagomiranda83.github.io/miragem/
 
@@ -12,4 +12,4 @@ Para testar no computador, rode `python3 -m http.server` nesta pasta e abra `htt
 
 Como o projeto funciona por dentro: [CLAUDE.md](CLAUDE.md).
 
-Incluídos: PeerJS (MIT), qrcode-generator (MIT), bandeiras do flag-icons (MIT), mapa do Natural Earth (domínio público) e as fontes Bricolage Grotesque e Figtree (SIL OFL).
+Incluídos: PeerJS (MIT), qrcode-generator (MIT), bandeiras do flag-icons (MIT) e dos estados brasileiros do flags-brasil (MIT), mapa do Natural Earth (domínio público) e as fontes Bricolage Grotesque e Figtree (SIL OFL).

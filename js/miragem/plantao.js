@@ -2,17 +2,17 @@
 // flagrantes de esquina. E os vestígios: um lugar sem ninguém, com uma prova.
 // Duas regras valem para tudo daqui: **nunca mente** e **nunca resolve sozinho** (sempre sobram pelo menos duas saídas).
 // Chega depois da abertura, junto com as frases (`chegaResto`).
-import { semAcento } from '../util.js?v=dac7b84d';
-import { ponto } from '../dados/mapa.js?v=dac7b84d';
-import { LUGAR } from './imaginario.js?v=dac7b84d';
-import { MODO, transporte } from './mundo.js?v=dac7b84d';
-import { ESCALA, GANGUE, INICIO, LUGARES, PECA, TRACOS, assuntos, letras, quando } from './caso.js?v=dac7b84d';
-import { sal } from './falas.js?v=dac7b84d';
-import { noLugar } from './imaginario.js?v=dac7b84d';
-import { LUXO, luxoDe } from './luxo.js?v=dac7b84d';
-import { dizTraco } from './tracos.js?v=dac7b84d';
-import { fala as falaE, quemE } from './parceria.js?v=dac7b84d';
-import { ROUBOS, contaRoubo, roubosDe } from './saber.js?v=dac7b84d';
+import { semAcento } from '../util.js?v=0948fecd';
+import { ponto } from '../dados/mapa.js?v=0948fecd';
+import { LUGAR } from './imaginario.js?v=0948fecd';
+import { MODO, transporte } from './mundo.js?v=0948fecd';
+import { ESCALA, GANGUE, INICIO, LUGARES, PECA, TRACOS, assuntos, letras, quando } from './caso.js?v=0948fecd';
+import { sal } from './falas.js?v=0948fecd';
+import { noLugar } from './imaginario.js?v=0948fecd';
+import { LUXO, luxoDe } from './luxo.js?v=0948fecd';
+import { dizTraco } from './tracos.js?v=0948fecd';
+import { fala as falaE, quemE } from './parceria.js?v=0948fecd';
+import { ROUBOS, contaRoubo, roubosDe } from './saber.js?v=0948fecd';
 
 export const FONTES = ['policia', 'agente', 'tv', 'ladrao', 'malandro', 'estudo', 'esbanja'];
 const maiu = (s) => s[0].toUpperCase() + s.slice(1), FICHA = (obj) => ({ prender: TRACOS, autenticar: PECA, traidor: ESCALA })[obj], valores = (F, a) => (Array.isArray(F[a].v) ? F[a].v : Object.keys(F[a].v));
@@ -196,7 +196,7 @@ const VEST = {
   cheiro: { o: 'lenco', l: [['Lenço caído', 'Preso na porta giratória'], ['Travesseiro do hotel', 'A camareira ainda não passou']], v: { lavanda: 'Cheira a lavanda. Duas abelhas já se mudaram.', naftalina: 'Cheira a naftalina. Uma traça saiu correndo.', alho: 'Cheira a alho. Nenhum vampiro à vista.', chiclete: 'Cheira a chiclete, e está grudando.', maresia: 'Cheira a maresia, e tem sal na ponta.', 'hortelã': 'Cheira a hortelã. Dá até para respirar melhor.', 'gasolina': 'Cheira a gasolina. Melhor não acender nada por perto.' } },
   marca: { o: 'foto', l: [['Foto três por quatro', 'Caiu da máquina, borrada'], ['Espelho embaçado', 'Alguém passou a mão no vapor']], v: { tatuagem: 'O rosto não aparece. A tatuagem, sim.', 'dente de ouro': 'Um brilho no lugar do sorriso: dente de ouro.', cicatriz: 'Está tudo borrado, menos a cicatriz.', sardas: 'Parecia respingo. São sardas.', pinta: 'Parecia sujeira. É uma pinta.', 'covinha': 'Não dá para ver quem é, só o sorriso: tem covinhas.' } },
   companhia: { o: 'pote', l: [['Potinho de água', 'Do lado de fora da porta'], ['Banco arranhado', 'O taxista está inconsolável']], v: { papagaio: 'Uma pena verde e meio biscoito: papagaio.', tartaruga: 'Meia folha de alface e um rastro sem pressa: tartaruga.', cachorro: 'Pelo no tapete e um sapato roído: cachorro.', iguana: 'Um pedaço de pele verde e um talo de couve: iguana.', gato: 'Pelo em tudo, até no teto: gato.', 'coruja': 'Uma pena parda e dois olhos no escuro: coruja.', 'porquinho-da-índia': 'Um fiapo de feno e um assobio dentro da caixa: porquinho-da-índia.' } },
-  bando: { o: 'cartao', l: [['Cartão de visita', 'Embaixo do vaso, na recepção'], ['Broche perdido', 'Preso no tapete da entrada']], v: { 'Miragem': 'Um olho desenhado, sem nome: é da turma da Miragem.', 'Avesso': 'Está impresso de cabeça para baixo, de propósito: é da turma do Avesso.', 'por conta': '“Trabalho por conta própria. Não insista.” Está escrito à mão.' } },
+  bando: { o: 'cartao', l: [['Cartão de visita', 'Embaixo do vaso, na recepção'], ['Broche perdido', 'Preso no tapete da entrada']], v: { 'Miragem': 'Um olho desenhado, sem nome: é da turma da Miragem.', 'Avesso': 'Está impresso de cabeça para baixo, de propósito: é da turma do Avesso.', 'por conta': '“Trabalho por conta própria. Não insista.” Está escrito à mão.', 'Picadeiro': 'Purpurina, meia entrada e um nariz vermelho: é da Trupe do Picadeiro.', 'Maré Mansa': 'Uma bandeira de caveira com boia de braço: é dos Piratas da Maré Mansa.', 'Crochê': 'Um paninho de crochê com as iniciais bordadas: é do Clube do Crochê.', 'lobo': '“Mesa para um.” Três reservas, todas para um: é lobo solitário.' } },
   andar: { o: 'passos', l: [['Passos no jardim', 'Ainda frescos na terra molhada'], ['Chão encerado', 'Acabaram de passar o pano']], v: { 'na ponta dos pés': 'Só a ponta do pé marcou o chão: anda na ponta dos pés.', 'saltitando': 'Um pé, um vão, o outro pé: anda saltitando.', 'marchando': 'Passos iguais, medidos a régua: anda marchando.', 'arrastando os pés': 'Dois riscos compridos, sem fim: arrasta os pés.', 'de lado': 'As pegadas vão todas de lado, feito caranguejo.' } },
   risada: { o: 'gravador', l: [['Gravador ligado', 'Esquecido no camarim'], ['Fita sem nome', 'Dentro da caixa do correio']], v: { 'de trem': 'A risada começa devagar e vai pegando velocidade, feito trem.', 'silenciosa': 'A fita está muda, mas dá para ouvir os ombros: risada silenciosa.', 'soluçada': 'Ri, soluça, ri de novo: risada soluçada.', 'contagiosa': 'Na fita, a sala inteira ri junto: risada contagiosa.', 'de porquinho': 'No fim da risada há um ronco. Dois. De porquinho.' } },
   acessorio: { o: 'chapeleira', l: [['Achados e perdidos', 'Na gaveta de baixo, com etiqueta de hoje'], ['Chapeleira', 'No canto do vestiário']], v: { 'bengala': 'A ponta de borracha de uma bengala, bem gasta.', 'leque': 'Uma vareta de leque, com um pedaço de seda.', 'luvas': 'Uma luva só. A outra deve estar com saudade.', 'lenço de bolinhas': 'Um retalho de pano com bolinhas.', 'relógio de bolso': 'Uma correntinha dourada, sem o relógio na ponta: relógio de bolso.' } },

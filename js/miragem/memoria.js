@@ -1,9 +1,11 @@
 // Gente que lembra e graça que se espalha: desculpas, postais, epílogos, o diário da Íris, medalhas,
 // classificados e companhia. Nada daqui muda um caso, a não ser os objetos guardados e o recado de
 // quem você poupou, que têm chave nos ajustes.
-import { MARAVILHAS } from '../dados/novas.js?v=dac7b84d';
-import { CIDADES } from '../dados/cidades.js?v=dac7b84d';
-import { sal } from './falas.js?v=dac7b84d';
+import { BANDOS, NOVOS, bandoDe } from './bandos.js?v=0948fecd';
+import { GANGUE } from './caso.js?v=0948fecd';
+import { MARAVILHAS } from '../dados/novas.js?v=0948fecd';
+import { CIDADES } from '../dados/cidades.js?v=0948fecd';
+import { sal } from './falas.js?v=0948fecd';
 const um = (l, ...s) => l[sal(...s) % l.length];
 
 // ---------- quem é preso sempre tem uma desculpa (na ordem de GANGUE) ----------
@@ -14,6 +16,7 @@ export const DESCULPA = [
   'Eu cabia na mala. Achei que era um convite.', 'Fui tão rápido que cheguei antes da ideia.', 'Eram só pérolas. O colar é que veio junto.', 'Vou pagar. Anote aí. Não, com lápis.', 'Hoje eu sou a vítima. Amanhã, a testemunha.', 'Eu desato qualquer nó, menos este processo.',
   'O plano A era este. O B também. No C você não aparecia.', 'Entrei só para pegar um queijo. O cofre estava no caminho da geladeira.', 'Se eu cantar tudo, tem desconto?', 'Vendo a minha confissão. Preço de ocasião.', 'Eu ia fugir, mas a rua era reta.', 'Roubei o quadro e esqueci a parede. Ou foi o contrário?', 'Perdi o trem por um segundo. Justo o último.', 'Pode ficar com o troco.',
   'Tirei tudo do chapéu. Até a culpa.', 'A porta era pintada. O tombo foi de verdade.', 'Eu ia explicar, mas aí eu…', 'Traduzindo: fui eu. Em três línguas.', 'O vento mudou. Eu não reparei.', 'Estava em exposição. Eu só expus em outro lugar.', 'Tenho recibo de tudo. Quer uma via?', 'Fim do terceiro ato. Aceito flores.', 'Eu só desfiz o que o museu fez.', 'Eu estava certo. A rua é que ia para o lado errado.', 'Desmontei o alarme para limpar. Sobrou uma peça.', 'Omar roubou? Oãn, uobuor oãn ramO.', 'Estava escuro. Eu que o diga: fui eu que apaguei.', 'Apaguei as pistas. Todas. Até as que me ajudavam.', 'Não nego que não neguei.', 'Eu era o último da fila. Virei a fila.', 'Podia ter corrido. Mas para quê?',
+  ...NOVOS.map((x) => x[8]),
 ];
 export const REENCONTRO = ['De novo você? Eu nem desfiz a mala da outra vez.', 'Você outra vez! Já podemos nos tratar por você.', 'A gente precisa parar de se encontrar assim.', 'Se eu soubesse que era você, tinha feito café.', 'Da outra vez você demorou mais. Está melhorando.', 'Mudei tudo: cidade, rota, sapato. Só não mudei você.'];
 // ---------- postais da prisão ----------
@@ -51,7 +54,7 @@ export const DICIONARIO = [['Amigo', 'quem ainda não descobriu.'], ['Atalho', '
 // ---------- fim de temporada ----------
 export const EPILOGO = [
   ['Dolores Disfarce trabalha no teatro da prisão. Faz todos os papéis.', 'O argentino que elogiou Pelé pediu desculpas ao bairro inteiro.', 'Íris pregou na parede a página rasgada. Está torta. Ela diz que é o prego.'],
-  ['Bóris Blefe perdeu os sapatos numa aposta com o carcereiro.', 'Hugo leu no jornal que você venceu. Leu três vezes, para achar o erro.', 'A bússola continua apontando para o meio do mar. Ninguém ousa contrariar.'],
+  ['Bóris Blefe mandou um postal de alto-mar. Apostou que o postal chegava antes da maré. Perdeu.', 'Hugo leu no jornal que você venceu. Leu três vezes, para achar o erro.', 'A bússola continua apontando para o meio do mar. Ninguém ousa contrariar.'],
   ['Cacau recebeu onze telefonemas dos novos amigos. Um era engano. Virou amigo.', 'A sanfona tocou até as cinco. A vizinhança reclamou às seis, dançando.', 'O padeiro ainda procura quem pôs um pinguim no canavial.'],
   ['Florindo Falsário vende autógrafos na cela. São de outras pessoas.', 'Téo mandou ampliar a foto de formatura. O bigode ocupa a parede.', 'Alguém trocou a fechadura da sala do Comissário. Por dentro.'],
   ['O bibliotecário de Tombuctu contou os manuscritos sete vezes. Estão todos lá, e ele também.', 'Dona Ninguém recebeu uma visita. Não se sabe de quem. Nem ela.', 'Ingrid regou as flores que mandou para você. Ficaram congeladas, mas lindas.'],
@@ -123,6 +126,8 @@ export const MEDALHAS = [
   ['roubos', '📚', 'Rato de arquivo', 'Leia vinte histórias de roubos famosos', (c) => c.roubos.length >= 20], ['albumF', '📷', 'Bem na foto', 'Guarde cinco flagrantes no álbum', (c) => c.fotos.length >= 5], ['caderno', '📓', 'Caderno em dia', 'Acerte vinte respostas na prova da Íris', (c) => (c.conta.prova || 0) >= 20],
   ['mala', '🧳', 'Mala pronta', 'Complete o primeiro intercâmbio', (c) => viajou(c) >= 1], ['bolsista', '🎒', 'Bolsista do mundo', 'Complete seis intercâmbios', (c) => viajou(c) >= 6], ['doutor', '🎓', 'Cidadão de doze países', 'Complete os doze intercâmbios', (c) => viajou(c) >= 12],
   ['charada', '🧩', 'Sem quebrar o giz', 'Resolva dez charadas dos países', (c) => soma(c.char) >= 10], ['faisca', '⚡', 'Quem confere é você', 'Julgue certo cinco respostas da Faísca', (c) => (c.conta.faisca || 0) >= 5], ['bando', '👥', 'Pague um, leve quatro', 'Prenda um quarteto inteiro num caso só', (c) => (c.conta.quarteto || 0) > 0],
+  ['revanche', '🔁', 'Revanche', 'Prenda alguém que já tinha escapado de você', (c) => (c.conta.revanche || 0) >= 1], ['lance', '🎯', 'Nem pense nisso', 'Impeça três fugas no último lance', (c) => (c.conta.impediu || 0) >= 3], ['bandoP', '🧶', 'Álbum completo', 'Ponha um bando inteiro na cadeia', (c) => BANDOS.some((b) => GANGUE.every((s, i) => bandoDe(s) !== b || i === 7 || c.cad?.l.includes(i)))], ['cinefilo', '🍿', 'Cinéfilo', 'Veja trinta filmes diferentes', (c) => Object.keys(c.telas || {}).length >= 30],
+  ['conta', '🧚', 'Conta outra!', 'Encontre vinte lendas', (c) => c.lendas.length >= 20], ['folclore', '📖', 'Doutor em folclore', 'Encontre cem lendas', (c) => c.lendas.length >= 100],
   ['base', '🗺️', 'Achou o esconderijo', 'Entre na primeira base da quadrilha', (c) => (c.ops?.bases || []).length >= 1], ['cofres', '🗝️', 'Chaveiro cheio', 'Abra os seis cofres', (c) => (c.ops?.cofres || []).length >= 6], ['elevador', '🛗', 'O botão a mais', 'Encontre o Quartel-General da Miragem', (c) => !!c.ops?.fim],
 ];
 // medalha escondida só mostra a dica: ninguém precisa correr atrás

@@ -20,7 +20,7 @@ export const TRACOS = {
 'dente de ouro': 'dente de ouro', cicatriz: 'tem cicatriz', sardas: 'tem sardas', pinta: 'tem uma pinta', 'covinha': 'tem covinhas' } },
   companhia: { nome: 'Companhia', sinal: '🐾', p: 'Estava só?', v: { papagaio: 'anda com papagaio', tartaruga: 'anda com tartaruga', cachorro: 'anda com cachorro', iguana: 'anda com iguana', gato: 'anda com gato', 'coruja': 'anda com coruja', 'porquinho-da-índia': 'anda com porquinho-da-índia' } },
   // daqui para baixo, os que entraram no fim de dez/2026
-  bando: { nome: 'Bando', sinal: '🎭', p: 'De que lado?', v: { 'Miragem': 'bando da Miragem', 'Avesso': 'bando do Avesso', 'por conta': 'por conta própria' } },
+  bando: { nome: 'Bando', sinal: '🎭', p: 'De que lado?', v: { 'Miragem': 'bando da Miragem', 'Avesso': 'bando do Avesso', 'por conta': 'por conta própria', 'Picadeiro': 'Trupe do Picadeiro', 'Maré Mansa': 'Piratas da Maré Mansa', 'Crochê': 'Clube do Crochê', 'lobo': 'lobo solitário' } },
   andar: { nome: 'Andar', sinal: '🚶', p: 'Como andava?', v: { 'na ponta dos pés': 'anda na ponta dos pés', 'saltitando': 'anda saltitando', 'marchando': 'anda marchando', 'arrastando os pés': 'arrasta os pés', 'de lado': 'anda de lado' } },
   risada: { nome: 'Risada', sinal: '😄', p: 'E a risada?', v: { 'de trem': 'risada de trem', 'silenciosa': 'risada silenciosa', 'soluçada': 'ri aos soluços', 'contagiosa': 'risada contagiosa', 'de porquinho': 'ronca quando ri' } },
   acessorio: { nome: 'Acessório', sinal: '🧤', p: 'O que levava?', v: { 'bengala': 'leva uma bengala', 'leque': 'leva um leque', 'luvas': 'usa luvas', 'lenço de bolinhas': 'usa lenço de bolinhas', 'relógio de bolso': 'leva relógio de bolso' } },
@@ -29,6 +29,6 @@ export const TRACOS = {
 // de cada lugar, no que se repara mais: o barbeiro olha o cabelo; a feirante sente o cheiro. Na ordem de LUGARES
 export const OLHO = ['sapato marca letra', 'voz paixao letra', 'gosto cheiro risada', 'paixao marca acessorio', 'companhia medo andar', 'cheiro marca risada', 'companhia medo letra', 'gosto sapato acessorio', 'mania veiculo andar', 'voz mania risada', 'paixao medo andar', 'gosto companhia risada', 'paixao mania acessorio', 'cheiro gosto bando', 'gosto mania risada', 'voz medo letra', 'voz paixao risada', 'cabelo cheiro acessorio', 'mania sapato letra', 'veiculo companhia bando', 'marca voz letra', 'voz marca bando', 'paixao mania letra', 'sapato marca andar', 'companhia medo andar', 'veiculo cheiro risada', 'veiculo medo andar', 'paixao marca andar', 'sapato medo acessorio', 'companhia veiculo acessorio', 'sapato companhia andar'].map((x) => x.split(' '));
 let DITOS = {}, vindo = null;
-export const chegamDitos = () => (vindo ||= import('./ditos.js?v=dac7b84d').then((m) => { DITOS = m.DITOS; }).catch(() => { vindo = null; /* sem internet: por ora, fica a ficha */ }));
+export const chegamDitos = () => (vindo ||= import('./ditos.js?v=0948fecd').then((m) => { DITOS = m.DITOS; }).catch(() => { vindo = null; /* sem internet: por ora, fica a ficha */ }));
 export const ficha = (a, v) => TRACOS[a]?.v[v] ?? v; // como aparece na ficha do suspeito
 export const dizTraco = (a, v, n) => { const l = DITOS[a]?.[v]; if (!l) chegamDitos(); return l ? l[n % l.length] : `reparei bem: ${ficha(a, v)}`; };

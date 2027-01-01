@@ -37,3 +37,13 @@ export const resolveBalcao = (b) => { const l = b.op.map((x, i) => [x.f, i]).fil
 // quem foi preso mostra, no que diz, o que faz falta: uma pessoa atenta escolhe por estas palavras
 const QUER = { elogio: /reparou no laço|crime comum|Sorte!|telhado…|rima|música da fuga/, cafe: /bolacha|estômago|servia nada|vapor de xícara|mãos geladas|chaleira/, prova: /Provem|nunca pisei|capa parecida|papagaio|com gripe|Mostre uma coisa/, silencio: /segunda escada|essencial é|túmulo|vaso\. Ops|dá nervoso|completar as frases/, piada: /Alguém morreu|Bocejo|quadro torto|testa assim|pinguim|velório/, casa: /Minha mãe|Quinta tem sopa|postal que não|O meu avô|A minha filha|Natal/ };
 export const resolveSala = (a) => { const l = a.op.filter((k) => QUER[k].test(a.f)); assert.equal(l.length, 1, 'fala ambígua: ' + a.f); return l[0]; };
+
+// a última tentativa: o que cada veículo pede, a sola de cada sapato e a sombra de cada companhia, como qualquer pessoa diria
+import { GANGUE as TURMA_T } from '../js/miragem/caso.js';
+const VAI = { caiaque: 'canal', 'balão': 'terraco', trator: 'lama', bicicleta: 'ciclo', patins: 'ladeira', moto: 'avenida', 'conversível': 'avenida', patinete: 'calcada' };
+export function resolveFuga(f) {
+  assert.equal(f.certa, undefined, 'a resposta vazou'); const s = TURMA_T[f.q];
+  if (f.k === 'estatua') return so(quais(f.op, (o) => o.m !== undefined), f); if (f.k === 'rota') return so(quais(f.op, (o) => o === VAI[s.veiculo]), f);
+  if (f.k === 'malas') return f.troca.reduce((p, [a, b]) => (p === a ? b : p === b ? a : p), f.ini); if (f.k === 'sosias') return so(quais(f.op, (o) => Object.keys(o).every((a) => o[a] === s[a])), f);
+  return so(quais(f.op, (o) => o === (f.k === 'pegadas' ? s.sapato : s.companhia)), f);
+}

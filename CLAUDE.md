@@ -9,6 +9,7 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 - **Ninguém da Justiça erra, engana ou aceita agrado neste jogo** (pedido de 30/12/2026): nem juiz, nem fórum, nem defensoria. O que atrapalha é a quadrilha fantasiada (balcão falso, crachá falso, impostor), a vida (faltou luz, esquilo no cabo) ou o prazo legal (pedido depois das 17h só vale no dia seguinte). Regras curiosas de fórum só em países **imaginários**, e o jogador precisa lembrar delas depois.
 - Visual bonito e atual, sem exagero. Botão "limpar tudo" onde fizer sentido.
 - **Nada depende de som** (31/12/2026): “nem sempre poderei ouvir coisas”. Tudo o que toca ou fala também está escrito, e nenhuma cena, desafio ou texto pede para escutar. Ajustes > “Jogar sem som nenhum” (`semsom`) esconde os botões de tocar.
+- **Vídeos divertidos e plurais** (01/01/2027): cada captura, fuga, resgate e devolução de um jeito; repetir “dá sensação de girar em círculos”.
 - Crianças e pessoas idosas jogam: acidente, só bobo e sem perigo; nada que assuste.
 - Publicar direto (commit e push) quando ele pedir mudanças.
 - **O que pesa é a repetição e a dificuldade, não o tamanho** (dez/2026). Não há teto de KB. Antes de acrescentar regra, veja se a novidade tira toques ou frases repetidas (`testes/medida.mjs`).
@@ -23,7 +24,7 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 ## Arquivos
 | Onde | O quê |
 | --- | --- |
-| `js/miragem/campanha.js` | doze temporadas (região, aperto, elenco, jeitos de descrever), 73 capítulos (`k(id, temporada, título, objetivo, tamanho, complicações, folga, abertura, fecho, extra)`), pedidos de amigos (`PEDIDOS`), detetives rivais (`RIVAIS`), textos das regras, casos avulsos |
+| `js/miragem/campanha.js` | doze temporadas (região, aperto, elenco, jeitos de descrever), 77 capítulos (`k(id, temporada, título, objetivo, tamanho, complicações, folga, abertura, fecho, extra)`), pedidos de amigos (`PEDIDOS`), detetives rivais (`RIVAIS`), textos das regras, casos avulsos |
 | `js/miragem/equipe.js` | a equipe: quem entra em que temporada, patentes, o que cada pessoa faz |
 | `js/miragem/quadrinhos.js` | páginas de quadrinhos por `id` de capítulo |
 | `js/miragem/objetos.js` | objetos da paisagem: `ESTRANHO` (fora do lugar) e `DOLUGAR` |
@@ -69,6 +70,14 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 | `js/nuvem.js`, `js/endereco.js` | progresso na nuvem. Desligado enquanto `ENDERECO` estiver vazio |
 | `js/perfis.js` | perfis deste aparelho, onde cada um guarda o progresso, link de levar para outro aparelho |
 | `js/jogos/rastro.js` | jogadas (`jogar`), o que cada um vê (`visao`), robô, todas as telas |
+| `js/miragem/bandos.js` | as 52 pessoas que entraram em janeiro de 2027 e os sete bandos do mundo (`BANDOS`, `bandoDe`) |
+| `js/miragem/cadeia.js` | quem está preso sai da lista de suspeitos; os portões abrem no fim da temporada 9; mural de procurados |
+| `js/miragem/ultima.js` | a última tentativa: seis enigmas de um lance para impedir a fuga de quem foi preso |
+| `js/miragem/estudio.js` | atores, objetos de cena e os vinte estilos dos filmes (cinema mudo, cordel, sombra, telejornal…) |
+| `js/miragem/cinema.js`, `js/miragem/cinema2.js` | os roteiros: captura, fuga, resgate, devolução, bando, marco, abertura e fecho de temporada, intercâmbio, Quartel-General |
+| `js/miragem/bilheteria.js` | que filme passa quando, com que elenco e em que estilo, sem repetir; a Cinemateca |
+| `js/dados/lendas.js`, `js/miragem/lendas.js`, `js/miragem/mitos.js` | a lenda, o símbolo e a pessoa da história de cada um dos 200 lugares; o encontro na paisagem, o filminho e o álbum; os desenhos |
+| `js/dados/novas2.js`, `js/monumentos4.js` | as 45 cidades do segundo pacote de janeiro de 2027 (o Brasil inteiro e 24 países a mais) e os monumentos delas |
 | `js/monumentos3.js` | monumentos das 30 cidades que chegaram com as escolas novas |
 | `js/monumentos2.js` | monumentos das 36 cidades de janeiro de 2027 e, em `ERA`, as sete maravilhas antigas como contam que eram |
 | `js/monumentos.js` | monumentos das 36 cidades de dezembro e 14 antigos completados. Chega depois da abertura (`chegamMonumentos`): `completo()`, em `app.js`, só deixa uma partida começar com tudo aqui |
@@ -171,6 +180,7 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 - **Tudo em `HIST`, `FALAS` e `ROUBOS` é verdade**, menos os seis países inventados: quem joga aprende com isto. Fato novo só com fonte. A história nunca cita o nome da cidade, porque também serve para pegar mentira.
 - Gíria: `expressão|o que quer dizer|jeito`, em que o jeito escolhe a moldura da frase (`MOLDE`). Aparece numa conversa em cada duas, sublinhada; tocar explica e fala na língua de lá. Nada de palavrão nem de duplo sentido.
 - Fonte `estudo` do plantão: quem foge perde a hora lendo sobre um roubo famoso do país, e a pessoa ganha 2 horas. Uma vez por caso, sem repetir os já lidos.
+- **Um `import` que falta some em silêncio**: módulo que chega depois (`chegaResto`) tem `catch`. Foi assim que os bichos sumiram por um dia, em 31/12/2026. `testes/lendas.mjs` importa cada um de verdade.
 - `carreira` guarda `girias`, `roubos`, `fotos`; a prova da Íris soma em `conta.prova`.
 
 ## Pegar mentira, da quarta temporada em diante
@@ -207,7 +217,8 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 - Um de cada vez, sem data nem punição: `agora(car)` diz qual. **Base** (uma por temporada): quatro fios, um por capítulo resolvido, levam a uma cidade só; depois, a porta tem uma charada. **Cofre** (a cada duas bases): senha por dedução; cada um dá 1 hora a mais nos casos da história (`regalia`). **Quartel-General** (o jogo inteiro): quatro portas e o fim da piada. Quem já jogou antes começa com os fios que merece.
 - Tudo sai da semente `carreira.ops.s`. Mudou o sorteio? Rode `testes/escolas.mjs`, que resolve tudo só com a tela.
 
-## Roubo em bando (temporada 11)
+## Roubo em bando (da temporada 2 em diante; a 11 é só disso)
+- Poucos, e espalhados: `chaparadois` (temporada 2), `junina` (3), `pirataseco` (5), `respeitavel` (8) e a temporada 11. Nunca a quadrilha toda: duas ou três pessoas, do mesmo bando quando dá (`deBando`). O segundo intercâmbio de cada pessoa já traz uma dupla, e o Mestre Anacleto explica.
 - `bando` em `reg` e `{bando: 2 | 3 | 4}`. `e.etapas` guarda um caso por pessoa; `proximaEtapa` troca `e.caso` depois de cada prisão. Quem cai entrega o rumo e um assunto da ficha de quem falta. Sobra de horas vai junto. `cfg.fica` deixa a pessoa ficar no mesmo país uma vez por caso.
 - Ao mexer em `rastro.js`, use `doTime(e, T)`, nunca `e.caso` direto: cada time pode estar numa etapa. o que não combina com `bando` está em `BRIGA` e, para as duas equipes, em `TIRA`.
 
@@ -233,6 +244,22 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 - `carreira.museu` guarda o id da cidade (peça da cidade) ou `_id` do capítulo (peça com nome próprio). `entra(c, v)` põe a peça quando o caso acaba bem. `carreira.caixas` são as peças dos casos resolvidos antes de o museu existir: a pessoa abre uma a uma.
 - Desenho por palavra do nome (`ARTE`). Peça à solta deixa o pedestal vazio, com um bilhete.
 
+## Cadeia, última tentativa e mural (pedido de 01/01/2027)
+- **Quem está preso não aparece na lista de suspeitos.** `carreira.cad = {l, f, s, n}`: presos, fugas de cada um, quem cumpriu a pena, portões já abertos. Ao resolver `oavesso` (fim da temporada 9), `abre(car)` solta todo mundo. Vale na história, nos pedidos, no intercâmbio, no resgate e nos casos sem fim. Escola, caso do dia, torneio e caso criado não prendem ninguém.
+- A lista de um caso novo tem 14 nomes (`LISTA`), e pelo menos sete podem ser mesmo. Quem a história vai prender mais adiante (`guardados`) pode estar na lista, mas nunca é culpado antes da hora (`naoCulpa` em `caso.js`). Só se faltar gente, quem está preso há mais tempo cumpre a pena e sai: em ordem, pela porta da frente.
+- **A fuga não é sorteio.** `T.fuga` abre um enigma de um lance (`ultima.js`), resposta única e na tela, `{lance: i}`. Acertou: filme da recaptura. Errou: a pessoa escapa, continua na lista, mas a peça está salva, e o caso vale o mesmo, com as mesmas estrelas. Poucas fugas são da história (`foge: true`, hoje só `numeroquatro`, pelo mar). A escapada é sempre no meio da rua; **ninguém da Justiça falha**.
+- Chaves: `cadeia` e `ultima` (nunca, às vezes, muito). Mexeu aqui? `node testes/cadeia.mjs`.
+
+## Estúdio e Cinemateca
+- Um filme é um bilhete pequeno guardado na carreira (`cine`, os últimos 40): `{g, k, e, q, cid, t, s, h, todos}`. `roteiro(b)` monta os quadros na hora. Prateleiras: `PEGO`, `FOGE`, `RESGATE`, `VOLTA`, `BANDO`, `MARCO`, `FECHO`, e ainda `ABRE` (temporadas) e `INTER` (intercâmbio).
+- `sorteia` foge dos últimos roteiros e dos últimos estilos: o mesmo tombo nunca passa duas vezes igual. O que é raro é raro de propósito: resgate só em capítulo marcado (`DO_CAPITULO`) ou de vez em quando, depois da temporada 2.
+- Todo mundo cai em coisa macia. Tudo tem legenda, pausa e volta; com pouco movimento, só anda no toque. Chave `cineM`: sempre, só os especiais, no toque ou nunca.
+- Roteiro novo: uma linha na prateleira, `(z) => [[desenho, legenda] × 3]`. `testes/cadeia.mjs` desenha todos.
+
+## Lendas
+- Cada lugar tem em `LENDAS`: `mito` (quem), `f` (três frases), `simbolo`, `figura` (pessoa de verdade) e o desenho. O `mito` não pode citar a cidade nem o país, porque também é pista. O que é lenda é contado como lenda; símbolo e figura são de verdade.
+- O encontro aparece na paisagem enquanto a pessoa não conhece aquela lenda; tocar é de graça e não dá pista. `carreira.lendas` guarda, e o álbum fica no Caderno do mundo. Respeito com fé viva: a graça é com a situação, nunca com a crença. Chave `lendas`. Teste: `node testes/lendas.mjs`.
+
 ## Contra a repetição
 - `carreira.rec` lembra o que já passou: `cena` (últimas 14), `cul` (últimos 9 culpados), `lug` (últimos 11 lugares), `giro` (em que jeito parou cada tipo de pista) e `gente` (quem já conversou com a pessoa, `cidade.lugar`). Não vai no link de levar o perfil.
 - `gerar` usa `cfg.rec` para fugir dos culpados e lugares recentes. `vez(e, tipo, n, s)` gira os jeitos de dizer uma pista; `n.z` (número geral da conversa) gira tudo o que é enfeite: saudação, pergunta, palpite, `VI`.
@@ -246,7 +273,7 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 - Tudo continua resolvível: `FORMA=3 node testes/regras.mjs 150` e `FORMA=-3`. Errando 1 em 4, a média vai de 98% (−3) a 93% (3).
 
 ## Suspeitos
-- São 52 em `GANGUE`: a turma da Miragem, a do Avesso e quem age por conta própria. A ficha é um número por assunto, na ordem de `TRACOS` (dezesseis); opção e pessoa nova, só no fim. Pessoa nova precisa de uma linha em `DESCULPA` e em `VIDA`, e de entrar no `elenco` de alguma temporada. Cada caso sorteia cinco assuntos (`c.at`): a cor do cabelo e mais quatro. `bando` (para quem a pessoa trabalha) só da quarta temporada em diante. A escola usa sempre os quatro primeiros.
+- São 104 em `GANGUE`: 52 em `caso.js` e 52 em `bandos.js`, em sete grupos: Miragem, Avesso, Trupe do Picadeiro, Piratas da Maré Mansa, Clube do Crochê, autônomos e lobos solitários (que nunca entram em dupla). A ficha é um número por assunto, na ordem de `TRACOS` (dezesseis); opção e pessoa nova, só no fim. Pessoa nova precisa de uma linha em `DESCULPA` e em `VIDA`, e de entrar no `elenco` de alguma temporada. Cada caso sorteia cinco assuntos (`c.at`): a cor do cabelo e mais quatro. `bando` (para quem a pessoa trabalha) só da quarta temporada em diante. A escola usa sempre os quatro primeiros.
 - Frases de `ditos.js`: com humor, sem dizer se é homem ou mulher, sem zombar de corpo ou sotaque, e todas as de uma opção querem dizer a mesma coisa. O retrato mostra o cabelo e a marca do rosto que estão na ficha.
 - Aba Suspeitos: um botão por assunto, que abre as opções; quem combina primeiro, com o que bateu em verde; quem não combina vira uma fila de rostos.
 - **Mandado emitido aparece em quatro lugares**: botão verde, faixa no alto da aba, selo na aba e na paisagem da cidade.
@@ -326,14 +353,15 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 11. `node testes/charadas.mjs 40`: sorteia e resolve as treze charadas nos três níveis. `node testes/escolas.mjs 12`: joga intercâmbio, parceria, Faísca, bando e operações só com a tela (uns três minutos).
 12. `node testes/especiais.mjs`: joga os quatro casos especiais só com a tela, confere que a resposta é uma só e que nada vaza; passa por filmes, museu e bandeiras. `python3 testes/especiais.py [peerjs]`: os mesmos no navegador, com dois aparelhos.
 13. `python3 testes/casa.py`, `node testes/criados.mjs` e `node testes/ladrao.mjs`: casos criados, links, torneio, passa e joga e o ladrão.
-14. `node testes/tamanho.mjs`: peso da primeira visita, só para saber. Modo que só alguns usam entra com `import()`.
-15. `python3 testes/semrede.py`: abre, joga e cria um caso com o servidor desligado.
-16. `python3 testes/nuvem.py`: dois aparelhos e um banco de mentira que segue as regras.
-17. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
+14. `node testes/cadeia.mjs 9`: joga a história errando o último lance, confere cadeia, fugas, migração e desenha todos os filmes. `node testes/lendas.mjs 6`: as 200 lendas, o álbum e a pista.
+15. `node testes/tamanho.mjs`: peso da primeira visita, só para saber. Modo que só alguns usam entra com `import()`.
+16. `python3 testes/semrede.py`: abre, joga e cria um caso com o servidor desligado.
+17. `python3 testes/nuvem.py`: dois aparelhos e um banco de mentira que segue as regras.
+18. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
 
-## Pedidos do dono, por fazer (atualizado em 31/12/2026)
+## Pedidos do dono, por fazer (atualizado em 01/01/2027)
 Sem complicar, aos poucos, e sem repetir a mesma novidade toda hora.
-1. **Chegar ao 10**: ele deu 9,7 e mira 9,8 (31/12/2026). Ouvir o que achou do intercâmbio, das operações e dos bandos antes de acrescentar mais.
+1. **Chegar ao 10**: ele deu 9,7 e mira 9,9 (01/01/2027). Ouvir o que achou da cadeia, dos filmes, das lendas e dos bandos antes de acrescentar mais.
 2. **Do plano de 114 melhorias, ainda por fazer**: 53, 59, 61 e 71 (os maiores, deixados na reserva). Pela metade: 39 (a conversa entre duas pessoas é curta), 108 (arte por região ainda vem toda na primeira visita). Dependem dele: 60 (cidades que a família pedir) e 76 (dois aparelhos em redes diferentes).
 
 ## Outras ideias

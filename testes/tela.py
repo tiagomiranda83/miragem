@@ -21,7 +21,7 @@ try:
     def novo(nome,larg=390,alt=844,url=U):
         g=b.new_context(viewport={'width':larg,'height':alt}).new_page()
         g.on('pageerror',lambda e:erros.append((nome,str(e)))); g.on('console',lambda m:erros.append((nome,m.text)) if m.type=='error' else None)
-        g.on('dialog',lambda d:d.accept()); g.goto(url); return g
+        g.add_init_script("setInterval(()=>{document.querySelector('.filmeF [data-k=ffecha]')?.click()},150);"); g.on('dialog',lambda d:d.accept()); g.goto(url); return g
     def perfil(g,nome): g.fill('dialog input[name=nome]',nome); g.click('dialog .bt:not(.claro)')
     def foto(g,n,full=True): g.wait_for_timeout(350); g.screenshot(path=f'{F}/{n}.png',full_page=full)
     def larg(g,n):
@@ -46,6 +46,8 @@ try:
         if g.locator('[data-k=comeca], [data-a=hq]').count(): vai(g)
         g.wait_for_selector('.abasR',timeout=9000)
         if T.get('chefe'): g.wait_for_selector('.chefeF',timeout=9000); g.click('[data-k=chnao]'); return
+        if T.get('fuga'): # alguém se soltou: um lance, e o caso acaba
+            g.wait_for_selector('.ultU',timeout=9000); foto(g,'ultima',False); g.click(f"[data-k=fu{T['fuga']['certa']}]"); g.wait_for_timeout(250); return
         if T.get('sala'): # a conversa depois da prisão: ouve e escolhe
             S=T['sala']; g.wait_for_selector('.salaI',timeout=9000); foto(g,'conversa',False); g.click('[data-k=siF]' if S['r']>2 else f"[data-k=si{S['q'][S['r']]['k']}]"); g.wait_for_timeout(250); return
         if T.get('impr'): g.wait_for_selector('.imprF',timeout=9000); g.click(f"[data-k=im{T['impr']['certa']}]"); return
@@ -94,7 +96,7 @@ try:
     c=quadro()['caso']; ci=[(x,j) for x in c['rota'][:-1] for j in range(len(c['gente'][x])) if c['gente'][x][j].get('cif')]
     print(ate_o_fim({9:(B,'210-cap5')})); A.click('[data-g=iniciar]'); A.wait_for_selector('.qg')
     # bilhete cifrado: roda no caderno
-    for z in range(12):
+    for z in range(40):
         cap(4); c=quadro()['caso']; x0=c['rota'][0]; q=[j for j in range(len(c['gente'][x0])) if c['gente'][x0][j].get('cif',{}).get('t')=='cesar']
         if q: break
         A.click('[data-g=parar]'); A.wait_for_selector('.lobby'); A.click('[data-g=iniciar]'); A.wait_for_selector('.qg')

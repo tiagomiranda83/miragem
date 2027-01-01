@@ -1,12 +1,12 @@
 // joga a campanha inteira usando só o que aparece na tela
 import R, { GANGUE, chegaResto } from '../js/jogos/rastro.js'; import assert from 'node:assert';
 import { LUGAR } from '../js/miragem/imaginario.js'; import { ESCALA, FRASE, FATO, ONDE, AGENCIA, parecido, gira, letras, quando, dados, voo } from '../js/miragem/caso.js'; import { CAPITULOS, PEDIDOS, arruma, avulso, proximoCap, abertoAte } from '../js/miragem/campanha.js'; import { ESTRANHO } from '../js/miragem/objetos.js'; import { todas } from '../js/miragem/falas.js'; import { semAcento } from '../js/util.js'; import { EQUIPE } from '../js/miragem/equipe.js'; import { ESCOLA, PAISES, conselho } from '../js/miragem/escola.js';
-import { resolve as resolveCh } from './charadas.mjs'; import { resolveBalcao, resolveChefe, resolveImpr, resolveSala } from './resolve.mjs'; import { decifra } from '../js/miragem/caso.js';
+import { resolve as resolveCh } from './charadas.mjs'; import { resolveBalcao, resolveChefe, resolveFuga, resolveImpr, resolveSala } from './resolve.mjs'; import { decifra } from '../js/miragem/caso.js';
 // FORMA=2 ou FORMA=-3 testa os extremos da dificuldade que acompanha quem joga
 // uma pessoa com muitos casos nas costas: garagem aberta, equipe completa e imprevistos no caminho
 const CHEIA = JSON.stringify({ casos: 40, forma: +process.env.FORMA || 0, est: Object.fromEntries(CAPITULOS.slice(0, -1).map((c) => [c.id, 2])) });
 globalThis.localStorage ||= { getItem: (k) => (/carreira/.test(k) ? CHEIA : null), setItem() {}, removeItem() {} };
-await chegaResto(); (await import('../js/miragem/saber.js')).espalha(LUGAR); const Q = +process.argv[2] || 300; let maior = 0;
+await chegaResto(); (await import('../js/miragem/saber.js')).espalha(LUGAR); (await import('../js/miragem/lendas.js')).espalha(LUGAR); const Q = +process.argv[2] || 300; let maior = 0;
 const conta = (t) => { let m; if ((m = t.match(/^(\d+) − (\d+)$/))) return m[1] - m[2]; if ((m = t.match(/^(\d+) ÷ 3$/))) return m[1] / 3; if ((m = t.match(/raiz quadrada de (\d+)/))) return Math.sqrt(+m[1]); if ((m = t.match(/metade de (\d+)/))) return m[1] / 2; throw t; };
 const abre = (c, ops) => { const r = c.t === 'cesar' ? gira(c.txt, -conta(c.conta)) : c.t === 'espelho' ? [...c.txt].reverse().join('') : c.t === 'vogais' ? null : decifra(c); const l = ops.filter((x) => { const n = semAcento(LUGAR[x].nome); return r ? n === r : n.replace(/[AEIOU]/g, '_') === c.txt; }); assert.equal(l.length, 1, JSON.stringify([c, ops])); return l[0]; };
 // só com o que o Almanaque mostra: a fonte furada é a que não bate com a cidade
@@ -19,6 +19,7 @@ export function joga(e, novato, erra = 0) {
   while (!e.fim && ++k < 160) {
     const v = R.visao(e, 'A', 0); if (v.bando && mem.k !== v.bando.k) { mem.k = v.bando.k; mem.tr = {}; } maior = Math.max(maior, JSON.stringify(v).length); if (v.aula !== null) for (const aba of ESCOLA[v.aula].abas) { const [txt] = conselho(v, {}, aba); assert(txt && !/undefined|null/.test(txt), 'conselho vazio'); } assert(v.culpado === null && v.rota === null); assert(!/"(mente|falsa|culpado|senhaCerta|premio|zomba)":[^n]/.test(JSON.stringify(v)), 'vazou'); if (v.reg.includes('sabota') && v.mandado !== null && !erra) assert(v.elenco.includes(v.mandado) || v.obj !== 'prender'); if (!v.reg.includes('apaga')) assert(!v.notas.some((n) => n.sumiu)); else assert(!v.notas.some((n) => n.a && n.cid !== v.cid), 'a tinta não sumiu');
     if (v.chefe) { R.jogar(e, 'A', { chefe: erra ? 'nao' : resolveChefe(v.chefe) }); continue; }
+    if (v.fuga) { const r = resolveFuga(v.fuga); R.jogar(e, 'A', { fuga: erra && Math.random() < erra ? (r + 1) % v.fuga.op.length : r }); continue; }
     if (v.sala) { R.jogar(e, 'A', { sala: v.sala.agora ? resolveSala(v.sala.agora) : 'fim' }); continue; }
     if (v.balcao) { R.jogar(e, 'A', { balcao: Math.random() < erra ? Math.floor(Math.random() * 3) : resolveBalcao(v.balcao) }); continue; }
     if (v.fai) { const certa = julgaF(v); R.jogar(e, 'A', { fok: Math.random() < erra ? 'tudo' : certa }); continue; }

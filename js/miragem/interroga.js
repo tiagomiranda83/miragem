@@ -1,8 +1,9 @@
 // Conversa de verdade: o interrogatório de quem foi preso e o “conte de novo”, que pega mentira pela contradição.
 // Tudo dentro da lei: a defensora está sempre ao lado, ninguém é obrigado a falar, e ouvir com atenção vale mais do
 // que apertar. Errar aqui não custa nada. Chega depois da abertura (`chegaResto`).
-import { retrato } from '../cenario.js?v=dac7b84d';
-import { GANGUE } from './caso.js?v=dac7b84d';
+import { NOVOS } from './bandos.js?v=0948fecd';
+import { retrato } from '../cenario.js?v=0948fecd';
+import { GANGUE } from './caso.js?v=0948fecd';
 const jm = (m) => JSON.stringify(m).replace(/"/g, '&quot;'), um = (l, n) => l[n % l.length];
 
 // ---------- jeitos de conversar: o que a pessoa diz mostra qual abre a porta ----------
@@ -45,6 +46,7 @@ export const VIDA = [
   'Sabia para que lado fugir, e nunca para que lado ficar. Escolheu um lado: este.', 'Olhava vitrines com o avô, que dizia “um dia”. Quer montar uma, com coisas que se possam tocar.', 'Anotava tudo para um dia devolver. O caderno tem o endereço de cada dono.', 'Perdeu o papel principal aos doze anos. O teatro da cidade precisa de um diretor.',
   'Desfazia o que os outros faziam porque ninguém a chamava para fazer junto. Foi chamada.', 'Andava na contramão atrás do cachorro que fugiu. Achou o cachorro. Estava em casa.', 'Desmontava tudo para entender. Consertou o relógio do Téo. Funcionou por uma hora.', 'Na escola, riam do nome igual dos dois lados. A turma do Vitinho achou o máximo.',
   'Apagava a luz para ninguém ver que chorava. Hoje deixou acesa.', 'Apagou tantos erros que apagou os acertos. Comprou uma caneta.', 'Dizia não porque um dia disse sim e deu errado. Perguntamos se queria um café. “Sim”, ela disse.', 'Era sempre o sétimo de oito irmãos na fila do banho. Trocou de fila e não soube parar.', 'Nunca teve pressa nem motivo. Pediu desculpas com calma, uma por uma. Levou a tarde.',
+  ...NOVOS.map((x) => x[9]),
 ];
 
 // ---------- o interrogatório ----------

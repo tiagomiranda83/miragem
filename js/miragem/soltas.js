@@ -1,8 +1,8 @@
 // Peças à solta: perder um caso não é o fim. A peça fica com quem a levou, e há três jeitos de recuperá-la: resolver o
 // capítulo de novo, esbarrar na mesma pessoa em outro caso, ou sair em missão. Nada aqui tem data para acabar.
-import { retrato } from '../cenario.js?v=dac7b84d';
-import { GANGUE, dados } from './caso.js?v=dac7b84d';
-import { LUGAR, TODAS, noLugar } from './imaginario.js?v=dac7b84d';
+import { retrato } from '../cenario.js?v=0948fecd';
+import { GANGUE, dados } from './caso.js?v=0948fecd';
+import { LUGAR, TODAS, noLugar } from './imaginario.js?v=0948fecd';
 const jm = (m) => JSON.stringify(m).replace(/"/g, '&quot;'), maiu = (s) => s[0].toUpperCase() + s.slice(1), MAX = 12, primeiro = (i) => GANGUE[i].nome.split(' ')[0], lista = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} e ${l.at(-1)}`);
 
 // ---------- o que muda na carreira quando um caso acaba ----------
@@ -28,7 +28,7 @@ const delata = (c, dia) => { const x = c.soltas[0]; return x ? volta(c, [x], dia
 // ---------- as missões ----------
 export function prepara(car, qual, semente, ate) {
   const R = dados(semente), l = car.soltas; if (qual === 'todas') { const p = l.slice(0, 4); if (p.length < 2) return null; return { r: { modo: 'todas', l: p }, cfg: { obj: 'reunir', pecas: p.length, reg: [], folga: 2, nivel: 0, tesouro: `${p.length} peças que estavam à solta` } }; }
-  const x = Number.isInteger(qual) ? l[qual] : null; if (!x) return null; const livres = GANGUE.map((_, i) => i).filter((i) => GANGUE[i].num === undefined), q = x.q >= 0 ? x.q : R.um(livres), ja = new Set([...l, ...car.acervo].map((y) => y.t)), extra = R.um(TODAS.filter((c) => c.tesouro && !ja.has(c.tesouro))); // enquanto fugia, levou mais uma coisa
+  const x = Number.isInteger(qual) ? l[qual] : null; if (!x) return null; const livres = GANGUE.map((_, i) => i).filter((i) => GANGUE[i].num === undefined && i !== 7 && !car.cad?.l.includes(i)), q = x.q >= 0 ? x.q : R.um(livres), ja = new Set([...l, ...car.acervo].map((y) => y.t)), extra = R.um(TODAS.filter((c) => c.tesouro && !ja.has(c.tesouro))); // enquanto fugia, levou mais uma coisa
   return { r: { modo: 'uma', l: [{ ...x, q }, ...(extra ? [{ t: extra.tesouro, q, cid: extra.id }] : [])] }, cfg: { obj: 'prender', passos: ate >= 5 ? 5 : 4, reg: ate >= 1 ? R.um([[], ['mentira'], ['cifra'], ['cena']]) : [], folga: 2.1, nivel: ate >= 6 ? 2 : ate >= 2 ? 1 : 0, culpado: q, pronto: true, tesouro: x.t } };
 }
 // a missão se apresenta como um capítulo

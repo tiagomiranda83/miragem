@@ -1,5 +1,5 @@
 // Tudo o que se diz no jogo de mais de um jeito. O conteúdo é o mesmo; a forma muda a cada conversa
-import { DE_OUTRO_JEITO } from '../dados/novas.js?v=dac7b84d';
+import { DE_OUTRO_JEITO } from '../dados/novas.js?v=0948fecd';
 // e a cada visita. Nada aqui decide coisa alguma: quem quiser conferir uma pista usa `todas`.
 const varia = (...fs) => { const f = (x, q = 0) => fs[q % fs.length](x); f.n = fs.length; return f; };
 export const todas = (f, x) => Array.from({ length: f.n }, (_, q) => f(x, q));
@@ -27,6 +27,8 @@ export const FRASE = {
   giria: varia((x) => `se despediu com um ‘${x.giria}’`, (x) => `atendeu o telefone dizendo ‘${x.giria}’`, (x) => `respondia a tudo com ‘${x.giria}’`, (x) => `espirrou e emendou um ‘${x.giria}’`, (x) => `elogiou o bolo com um ‘${x.giria}’`, (x) => `assustou o garçom com um ‘${x.giria}’`),
   // programa de quem viaja: a sede de alguma coisa, um pedaço da história, um passeio
   plano: varia(...[(t) => `contou que ia ${t}`, (t) => `já tinha na agenda: ‘${t}’`, (t) => `só falava em ${t}`, (t) => `deixou um bilhete: ‘não me esperem, fui ${t}’`, (t) => `perguntou que horas abre, porque queria ${t}`, (t) => `mandou mensagem para a mãe: ‘vou ${t}’`].map((f, i) => (x) => (x.plano ? f(um(x.plano, i)) : undefined))),
+  // quem aparece na lenda de lá: está no Almanaque, e o campo só chega com miragem/lendas.js
+  mito: varia(...[(t) => `perguntou se era verdade a história ${da(t)}`, (t) => `levava lanterna e caderno para procurar ${t}`, (t) => `jurava que um dia ia conhecer ${t}`, (t) => `desenhou no guardanapo ${t}`, (t) => `passou a noite lendo sobre ${t}`, (t) => `comprou uma camiseta com ${t} na frente`, (t) => `contou às crianças da fila a lenda ${da(t)}`].map((f) => (x) => (x.mito ? f(x.mito) : undefined))),
   // a próxima cidade é no mesmo país desta
   fica: varia(() => 'disse que ficaria por aqui mesmo, no país', () => 'guardou o passaporte no fundo da mala: não ia sair do país', () => 'não trocou dinheiro nenhum, porque a viagem era aqui dentro do país', () => 'contou que ia conhecer outra cidade daqui, sem passar por fronteira', () => 'riu quando falaram em alfândega: ‘e quem vai sair do país?’', () => 'pediu um voo doméstico, daqui do país mesmo'),
 };
@@ -39,6 +41,7 @@ export const ONDE = {
   geo: varia((x) => `foi levada ${para(x)}`, (x) => `espera quem souber chegar ${x.geo}`, (x) => `só acha quem sabe chegar ${x.geo}`, (x) => `viajou escondida ${para(x)}`), famoso: varia((x) => `está na terra ${da(x.famoso)}`, (x) => `está numa cidade ligada ao nome ${da(x.famoso)}`, (x) => `está onde todos conhecem a história ${da(x.famoso)}`, (x) => `está ao lado de um retrato ${da(x.famoso)}`),
   esporte: varia((x) => `está onde ninguém perde ${x.esporte}`, (x) => `está onde todo mundo comenta ${x.esporte}`, (x) => `está onde a cidade para por causa ${da(x.esporte)}`), oi: varia((x) => `está onde se agradece assim: ‘${x.oi}’`, (x) => `está com alguém que agradece dizendo ‘${x.oi}’`, (x) => `está onde, em vez de obrigado, se diz ‘${x.oi}’`),
   giria: varia((x) => `está onde o povo diz ‘${x.giria}’`, (x) => `está com alguém que vive dizendo ‘${x.giria}’`, (x) => `está onde ‘${x.giria}’ serve para tudo`),
+  mito: varia(...[(t) => `está na terra onde contam a lenda ${da(t)}`, (t) => `está onde avó conta a neto a história ${da(t)}`, (t) => `está guardada perto de onde passeia ${t}`].map((f) => (x) => (x.mito ? f(x.mito) : undefined))),
   plano: varia(...[(t) => `está onde todo mundo vai para ${t}`, (t) => `está com alguém que foi ${t}`, (t) => `só acha quem for ${t}`].map((f, i) => (x) => (x.plano ? f(um(x.plano, i)) : undefined))),
 };
 // o que a testemunha diz da própria cidade: quem mente tropeça aqui
@@ -147,14 +150,17 @@ const OLHAR = {
   esporte: [(c) => `No rádio, o assunto é ${c.esporte}.`, (c) => `Um cartaz meio rasgado anuncia ${c.esporte}.`, (c) => `Dois amigos discutem no balcão por causa ${da(c.esporte)}.`],
   oi: [(c) => `Alguém segura a porta para você. Responda com um ‘${c.oi}’.`, (c) => `Aprenda antes de sair: ‘${c.oi}’ é obrigado.`],
   giria: [(c) => `Na esquina, alguém solta um ‘${c.giria}’. Você está mesmo aqui.`, (c) => `‘${c.giria}’, diz o motorista. Você finge que entendeu.`],
+  mito: [(c) => `Um menino garante que viu ${c.mito}. A mãe dele confirma.`, (c) => `Num muro, alguém pintou ${c.mito}.`, (c) => `Na banca de lembrancinhas, um ímã mostra ${c.mito}.`],
+  simbolo: [(c) => `Está em toda camiseta daqui: ${c.simbolo}.`, (c) => `O símbolo da cidade aparece até no açucareiro: ${c.simbolo}.`],
+  figura: [(c) => `Nome de rua, de praça e de padaria: ${c.figura}.`, (c) => `Uma placa lembra ${c.figura}.`, (c) => `O guia conta, pela décima vez hoje, a história ${da(c.figura)}.`],
   tesouro: [(c) => `No museu, um segurança não tira o olho ${da(c.tesouro)}.`, (c) => `Vitrine nova no museu: ${c.tesouro}. Por enquanto, ninguém levou.`],
 };
-const FIGURA = { sabia: 1, denovo: 22, famoso: 12, marco: 19, esporte: 10, oi: 11, giria: 25, hora: 14, tempo: 24, tesouro: 3, hist: 13 }; // desenho de arte.js que acompanha
+const FIGURA = { sabia: 1, denovo: 22, famoso: 12, marco: 19, esporte: 10, oi: 11, giria: 25, hora: 14, tempo: 24, tesouro: 3, hist: 13, mito: 17, simbolo: 3, figura: 1 }; // desenho de arte.js que acompanha
 // vez: quantas vezes a pessoa já esteve ali antes. A primeira é sempre o fato da cidade; depois,
 // um rodízio. Nada daqui serve de prova contra testemunha: moeda, língua e comida ficam de fora.
 const SERIO = ['dacar', 'fortaleza', 'amsterda', 'hiroshima']; // assuntos que não combinam com piada
 export function cartao(c, vez, { hora, tempo, dentro, roubado = '', hist = false }) {
-  const n = sal(c.id), serio = SERIO.includes(c.id), ordem = ['famoso', 'hora', 'marco', c.uf ? 'giria' : 'oi', 'tempo', 'esporte', 'tesouro'].filter((k) => (k === 'hora' || k === 'tempo' || c[k]));
+  const n = sal(c.id), serio = SERIO.includes(c.id), ordem = ['famoso', 'hora', 'mito', 'marco', c.uf ? 'giria' : 'oi', 'simbolo', 'tempo', 'esporte', 'figura', 'tesouro'].filter((k) => (k === 'hora' || k === 'tempo' || c[k]));
   const giro = n % ordem.length, volta = ['sabia', ...ordem.slice(giro), ...ordem.slice(0, giro)]; volta.splice(5, 0, 'denovo'); if (hist && c.hist) { volta.splice(1, 0, 'hist'); volta.splice(6, 0, 'hist'); } const k = volta[vez % volta.length], q = Math.floor(vez / volta.length) + n, fato = k === 'sabia' || k === 'denovo';
   const txt = k === 'hist' ? um(c.hist, Math.floor(vez / 3) + n) : k === 'sabia' ? c.sabia : k === 'tesouro' && c.tesouro === roubado ? 'No museu, uma vitrine vazia e um segurança muito sem graça.' : k === 'denovo' ? DE_NOVO[c.id] || DE_OUTRO_JEITO[c.id] || c.sabia : k === 'hora' ? um(HORA.find(([h]) => hora < h)[1], q) : k === 'tempo' ? um(TEMPO[tempo] || TEMPO.limpo, q) : serio && k === 'famoso' ? OLHAR.famoso[0](c) : um(OLHAR[k], q)(c);
   return { k, fig: FIGURA[k], titulo: k === 'hist' ? um(['Aconteceu aqui.', 'Página de história.', 'Uma placa na parede conta:', 'Quem diria?'], vez + n) : fato ? (vez && !serio ? um(SABIA, q) : SABIA[0]) : vez % 2 ? um(VOLTA, vez + n) : '', txt };
