@@ -1,7 +1,7 @@
 // Cinema, quarta bobina: as prisões na virada, os casos que ficam em aberto, os entreatos ("enquanto isso…") que passam
 // entre um caso e outro, o trailer do jogo e os créditos finais. Mesma gramática das outras bobinas.
-import { B, C, CHAO, D, O, POLICIA, Q, T, ator, chao, confete, fundo, mar, mexe, nuvem, poe, povo, rep, some, vai } from './estudio.js?v=814ad8f3';
-import { HEROI } from './cinema2.js?v=814ad8f3';
+import { B, C, CHAO, D, O, POLICIA, Q, T, ator, chao, confete, fundo, mar, mexe, nuvem, poe, povo, rep, some, vai } from './estudio.js?v=6a2f96e8';
+import { HEROI } from './cinema2.js?v=6a2f96e8';
 
 const E = 1.25, Y = CHAO, P2 = '#fffaf0', X = '#2b2338';
 const em = (svg, x, e = E, vira = false, y = Y) => poe(svg, x, y, e, 0, vira);

@@ -2,11 +2,11 @@
 // de quem foge e a de quem joga), a foto de cada cidade e o lance que decidiu. Dá para guardar e mandar como vídeo ou
 // imagem. Tudo é desenhado e gravado no próprio aparelho: nada sai dele sem a pessoa mandar.
 // Não depende de som, e com pouco movimento mostra direto o quadro final.
-import { TERRA, FRONTEIRAS, km, ponto } from '../dados/mapa.js?v=814ad8f3';
-import { LUZES, cidade, retrato } from '../cenario.js?v=814ad8f3';
-import { LUGAR, noLugar } from './imaginario.js?v=814ad8f3';
-import { GANGUE } from './caso.js?v=814ad8f3';
-import { liga } from './ajustes.js?v=814ad8f3';
+import { TERRA, FRONTEIRAS, km, ponto } from '../dados/mapa.js?v=6a2f96e8';
+import { LUZES, cidade, retrato } from '../cenario.js?v=6a2f96e8';
+import { LUGAR, noLugar } from './imaginario.js?v=6a2f96e8';
+import { GANGUE } from './caso.js?v=6a2f96e8';
+import { liga } from './ajustes.js?v=6a2f96e8';
 
 export const L = 720, A = 1280;
 const COR = { mar: '#211436', terra: '#4d3c70', linha: '#2f2150', eu: '#ffd873', ela: '#ff8fab', papel: '#fffaf0', tinta: '#2b2338', erro: '#ff6f5e', ok: '#6fdcb0' };

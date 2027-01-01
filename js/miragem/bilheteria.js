@@ -1,23 +1,23 @@
 // Bilheteria: que filme passa em cada momento, com que elenco e em que estilo. Um filme é um bilhete pequeno, que cabe
 // na carreira: { g: a prateleira, k: o roteiro, e: o estilo, q: quem, cid, t: a peça, s: semente, h: hora, todos }.
 // `roteiro(b)` vira filme; `sorteia` escolhe sem repetir o que passou há pouco. Quem perdeu um acha na Cinemateca.
-import { LUGAR, noLugar } from './imaginario.js?v=814ad8f3';
-import { GANGUE, dados, horaDe, primeiro, quando } from './caso.js?v=814ad8f3';
-import { BANDOS, bandoDe } from './bandos.js?v=814ad8f3';
-import { ELENCO } from './arte.js?v=814ad8f3';
-import { CAPITULOS, TEMPORADAS, jogado } from './campanha.js?v=814ad8f3';
-import { REGIOES } from './mundo.js?v=814ad8f3';
-import { DO_PAIS } from './escola.js?v=814ad8f3';
-import { desenho } from './museu.js?v=814ad8f3';
-import { ESTILOS, GIRO, ator } from './estudio.js?v=814ad8f3';
-import { LENDAS } from '../dados/lendas.js?v=814ad8f3';
-import { figura } from './mitos.js?v=814ad8f3';
-import { BANDO, FOGE, MARCO, PEGO, RESGATE, VOLTA } from './cinema.js?v=814ad8f3';
-import { DISFARCE, GRAU, MARCA, RACHA, TRAICAO, UNIAO } from './cinema3.js?v=814ad8f3';
-import { FAMILIAS } from './patentes.js?v=814ad8f3';
-import { TEMA, TITULO_T } from './temas.js?v=814ad8f3';
-import { ABERTA, CREDITOS, ENTRE, TITULO4, TRAILER, VIRADA } from './cinema4.js?v=814ad8f3';
-import { ABRE, ADEUS, FECHO, INTER, cartaz, despede, formatura, objetivos } from './cinema2.js?v=814ad8f3';
+import { LUGAR, noLugar } from './imaginario.js?v=6a2f96e8';
+import { GANGUE, dados, horaDe, primeiro, quando } from './caso.js?v=6a2f96e8';
+import { BANDOS, bandoDe } from './bandos.js?v=6a2f96e8';
+import { ELENCO } from './arte.js?v=6a2f96e8';
+import { CAPITULOS, TEMPORADAS, jogado } from './campanha.js?v=6a2f96e8';
+import { REGIOES } from './mundo.js?v=6a2f96e8';
+import { DO_PAIS } from './escola.js?v=6a2f96e8';
+import { desenho } from './museu.js?v=6a2f96e8';
+import { ESTILOS, GIRO, ator } from './estudio.js?v=6a2f96e8';
+import { LENDAS } from '../dados/lendas.js?v=6a2f96e8';
+import { figura } from './mitos.js?v=6a2f96e8';
+import { BANDO, FOGE, MARCO, PEGO, RESGATE, VOLTA } from './cinema.js?v=6a2f96e8';
+import { DISFARCE, GRAU, MARCA, RACHA, TRAICAO, UNIAO } from './cinema3.js?v=6a2f96e8';
+import { FAMILIAS } from './patentes.js?v=6a2f96e8';
+import { TEMA, TITULO_T } from './temas.js?v=6a2f96e8';
+import { ABERTA, CREDITOS, ENTRE, TITULO4, TRAILER, VIRADA } from './cinema4.js?v=6a2f96e8';
+import { ABRE, ADEUS, FECHO, INTER, cartaz, despede, formatura, objetivos } from './cinema2.js?v=6a2f96e8';
 
 export const PRATELEIRAS = { PEGO, FOGE, RESGATE, VOLTA, BANDO, RACHA, UNIAO, TRAICAO, MARCO, FECHO, VIRADA, ABERTA };
 const TITULO = {

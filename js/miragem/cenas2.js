@@ -1,10 +1,10 @@
 // Cenas, segunda fornada (janeiro de 2027): retrato falado, teatro de bonecos, dragão de rua, drone, celular com zoom,
 // tecidos do mundo, mar das tormentas, lançamento de foguete, carro elétrico, galeria de deuses e xadrez em um lance.
 // Mesmo contrato de cenas.js: uma resposta só, tudo na tela, três erros e alguém ajuda.
-import { retrato } from '../cenario.js?v=814ad8f3';
-import { CONTOS_M } from '../dados/contos.js?v=814ad8f3';
-import { DEUSES } from '../dados/deuses.js?v=814ad8f3';
-import { LUGAR, noLugar } from './imaginario.js?v=814ad8f3';
+import { retrato } from '../cenario.js?v=6a2f96e8';
+import { CONTOS_M } from '../dados/contos.js?v=6a2f96e8';
+import { DEUSES } from '../dados/deuses.js?v=6a2f96e8';
+import { LUGAR, noLugar } from './imaginario.js?v=6a2f96e8';
 const jm = (m) => JSON.stringify(m).replace(/"/g, '&quot;'), um = (l, n) => l[n % l.length], seq = (n) => [...Array(n).keys()], maiu = (s) => s[0].toUpperCase() + s.slice(1), E = '#2b2338', P2 = '#fffaf0';
 const B = (x, y, w, h, c, q = 0, e = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${c}" ${e}/>`, D = (d, c, e = '') => `<path d="${d}" fill="${c}" ${e}/>`, T = (d, c, w = 2, e = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${e}/>`, O = (x, y, q, c, e = '') => `<circle cx="${x}" cy="${y}" r="${q}" fill="${c}" ${e}/>`;
 const X0 = (t, x, y, fs, c = E, e = '') => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${c}" ${e}>${t}</text>`;

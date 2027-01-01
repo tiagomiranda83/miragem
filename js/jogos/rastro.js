@@ -1,47 +1,47 @@
-import { NIVEL, acaso, erro, esc, inteiro, jm, seq, sorteia } from '../util.js?v=814ad8f3';
-import { FRONTEIRAS, TERRA, ponto } from '../dados/mapa.js?v=814ad8f3';
-import { chegamMonumentos, CALMAS, ESTILO_FUGA, EVENTOS, FUGAS, cena as cenaCidade, clima, retrato, trajeto, voo as globo } from '../cenario.js?v=814ad8f3';
-import { IMAGINARIAS, LUGAR, TODAS, noLugar } from '../miragem/imaginario.js?v=814ad8f3';
-import { AGENCIA, AT4, ESCALA, FRASE, GANGUE, INICIO, LUGARES, MAIS, MANIAS, MORSE, PECA, TECLAS, TRACOS, andar, assuntos, chega, conversa, custo, dados, destinos, direto, doRival, dorme, fechado, gerar, gira, horaDe, letras, novoTime, parecido, pego, perdido, quando, repara, tipoDe, voo } from '../miragem/caso.js?v=814ad8f3';
-import { DIFICIL, MODO, REGIOES, bandeira, cidadesDe, terraDe, transporte } from '../miragem/mundo.js?v=814ad8f3';
-import { BRIGA, POOL, CAPITULOS, EM_BREVE, HISTORIA, jogado, OBJ, PEDIDOS, REGRAS, RIVAIS, TEMPORADAS, abertoAte, arruma, avulso, doDia, idDe, posicao, proximoCap } from '../miragem/campanha.js?v=814ad8f3';
-import { DO_PAIS, ESCOLA, PAISES, TURMA, aulasFeitas, conselho, licao, naTurma, proximaAula } from '../miragem/escola.js?v=814ad8f3';
-import { EQUIPE, RECRUTA_EM, chamadas, cresce, liberados, membro, patenteDe, proximaPatente } from '../miragem/equipe.js?v=814ad8f3';
-import { HQ, NA_HQ } from '../miragem/quadrinhos.js?v=814ad8f3';
-import { DOLUGAR, ESTRANHO, OBJETOS, camada } from '../miragem/objetos.js?v=814ad8f3';
-import { resmunga } from '../trilha.js?v=814ad8f3';
-import { guarda as cofre } from '../perfis.js?v=814ad8f3';
-import { ELENCO, casa, iconeAba, ilha, peca, testemunha } from '../miragem/arte.js?v=814ad8f3';
-import { FATO, VI, abre, cartao, dito as jeito, faz, sal, todas } from '../miragem/falas.js?v=814ad8f3';
-import { agora } from '../miragem/agora.js?v=814ad8f3';
-import { ESTAVA, balcoes, motivo, paginaBalcao } from '../miragem/forum.js?v=814ad8f3';
-import { nome as morador, oficio, revi } from '../miragem/moradores.js?v=814ad8f3';
-import { chegamDitos, dizTraco, ficha } from '../miragem/tracos.js?v=814ad8f3';
-import * as ajustes from '../miragem/ajustes.js?v=814ad8f3';
-import { GARAGEM, garagemDe, horasCom, imprevisto, paginaImprevisto, veiculo } from '../miragem/viagem.js?v=814ad8f3';
-import * as M from '../miragem/costumes.js?v=814ad8f3';
-import { HORAS, TIPOS, acertou, pagina as paginaDesafio, quantos, semeia } from '../miragem/desafios.js?v=814ad8f3';
-import * as det from '../miragem/detalhes.js?v=814ad8f3';
-import * as pat from '../miragem/patentes.js?v=814ad8f3';
-import * as alianca from '../miragem/alianca.js?v=814ad8f3';
-import * as gentes from '../miragem/gentes.js?v=814ad8f3';
-import * as variantes from '../miragem/variantes.js?v=814ad8f3';
-import * as rede from '../miragem/rede.js?v=814ad8f3';
-import * as cadeia from '../miragem/cadeia.js?v=814ad8f3';
-import * as soltas from '../miragem/soltas.js?v=814ad8f3';
-import { CARINHO, CENAS, DESCULPA, DIARIO, DICIONARIO, EPILOGO, GUARDADOS, MEDALHAS, REENCONTRO, conversaDe, etiqueta, livro, miudezas, novas, numeros, postal, subtitulo, trunfoDe } from '../miragem/memoria.js?v=814ad8f3';
-import { dizEstacao, enfeite, festaDe, tempoReal } from '../miragem/calendario.js?v=814ad8f3';
-import { km } from '../dados/mapa.js?v=814ad8f3';
-import * as times from '../miragem/times.js?v=814ad8f3';
-import * as museu from '../miragem/museu.js?v=814ad8f3';
-import { maravilhaDe } from '../dados/novas.js?v=814ad8f3';
-import * as C13 from '../miragem/charadas.js?v=814ad8f3';
-import * as parc from '../miragem/parceria.js?v=814ad8f3';
-import * as faisca from '../miragem/faisca.js?v=814ad8f3';
-import * as inter from '../miragem/intercambio.js?v=814ad8f3';
-import * as ops from '../miragem/operacoes.js?v=814ad8f3';
-import { SABE, TEMA, abreSo, aponta, aprendeu, dica, domina, explica, leia, significado } from '../miragem/ajudas.js?v=814ad8f3';
-import { formatoDe, frenteAFrente, mensagens, palco, vitrine } from '../miragem/conversa.js?v=814ad8f3';
+import { NIVEL, acaso, erro, esc, inteiro, jm, seq, sorteia } from '../util.js?v=6a2f96e8';
+import { FRONTEIRAS, TERRA, ponto } from '../dados/mapa.js?v=6a2f96e8';
+import { chegamMonumentos, CALMAS, ESTILO_FUGA, EVENTOS, FUGAS, cena as cenaCidade, clima, retrato, trajeto, voo as globo } from '../cenario.js?v=6a2f96e8';
+import { IMAGINARIAS, LUGAR, TODAS, noLugar } from '../miragem/imaginario.js?v=6a2f96e8';
+import { AGENCIA, AT4, ESCALA, FRASE, GANGUE, INICIO, LUGARES, MAIS, MANIAS, MORSE, PECA, TECLAS, TRACOS, andar, assuntos, chega, conversa, custo, dados, destinos, direto, doRival, dorme, fechado, gerar, gira, horaDe, letras, novoTime, parecido, pego, perdido, quando, repara, tipoDe, voo } from '../miragem/caso.js?v=6a2f96e8';
+import { DIFICIL, MODO, REGIOES, bandeira, cidadesDe, terraDe, transporte } from '../miragem/mundo.js?v=6a2f96e8';
+import { BRIGA, POOL, CAPITULOS, EM_BREVE, HISTORIA, jogado, OBJ, PEDIDOS, REGRAS, RIVAIS, TEMPORADAS, abertoAte, arruma, avulso, doDia, idDe, posicao, proximoCap } from '../miragem/campanha.js?v=6a2f96e8';
+import { DO_PAIS, ESCOLA, PAISES, TURMA, aulasFeitas, conselho, licao, naTurma, proximaAula } from '../miragem/escola.js?v=6a2f96e8';
+import { EQUIPE, RECRUTA_EM, chamadas, cresce, liberados, membro, patenteDe, proximaPatente } from '../miragem/equipe.js?v=6a2f96e8';
+import { HQ, NA_HQ } from '../miragem/quadrinhos.js?v=6a2f96e8';
+import { DOLUGAR, ESTRANHO, OBJETOS, camada } from '../miragem/objetos.js?v=6a2f96e8';
+import { resmunga } from '../trilha.js?v=6a2f96e8';
+import { guarda as cofre } from '../perfis.js?v=6a2f96e8';
+import { ELENCO, casa, iconeAba, ilha, peca, testemunha } from '../miragem/arte.js?v=6a2f96e8';
+import { FATO, VI, abre, cartao, dito as jeito, faz, sal, todas } from '../miragem/falas.js?v=6a2f96e8';
+import { agora } from '../miragem/agora.js?v=6a2f96e8';
+import { ESTAVA, balcoes, motivo, paginaBalcao } from '../miragem/forum.js?v=6a2f96e8';
+import { nome as morador, oficio, revi } from '../miragem/moradores.js?v=6a2f96e8';
+import { chegamDitos, dizTraco, ficha } from '../miragem/tracos.js?v=6a2f96e8';
+import * as ajustes from '../miragem/ajustes.js?v=6a2f96e8';
+import { GARAGEM, garagemDe, horasCom, imprevisto, paginaImprevisto, veiculo } from '../miragem/viagem.js?v=6a2f96e8';
+import * as M from '../miragem/costumes.js?v=6a2f96e8';
+import { HORAS, TIPOS, acertou, pagina as paginaDesafio, quantos, semeia } from '../miragem/desafios.js?v=6a2f96e8';
+import * as det from '../miragem/detalhes.js?v=6a2f96e8';
+import * as pat from '../miragem/patentes.js?v=6a2f96e8';
+import * as alianca from '../miragem/alianca.js?v=6a2f96e8';
+import * as gentes from '../miragem/gentes.js?v=6a2f96e8';
+import * as variantes from '../miragem/variantes.js?v=6a2f96e8';
+import * as rede from '../miragem/rede.js?v=6a2f96e8';
+import * as cadeia from '../miragem/cadeia.js?v=6a2f96e8';
+import * as soltas from '../miragem/soltas.js?v=6a2f96e8';
+import { CARINHO, CENAS, DESCULPA, DIARIO, DICIONARIO, EPILOGO, GUARDADOS, MEDALHAS, REENCONTRO, conversaDe, etiqueta, livro, miudezas, novas, numeros, postal, subtitulo, trunfoDe } from '../miragem/memoria.js?v=6a2f96e8';
+import { dizEstacao, enfeite, festaDe, tempoReal } from '../miragem/calendario.js?v=6a2f96e8';
+import { km } from '../dados/mapa.js?v=6a2f96e8';
+import * as times from '../miragem/times.js?v=6a2f96e8';
+import * as museu from '../miragem/museu.js?v=6a2f96e8';
+import { maravilhaDe } from '../dados/novas.js?v=6a2f96e8';
+import * as C13 from '../miragem/charadas.js?v=6a2f96e8';
+import * as parc from '../miragem/parceria.js?v=6a2f96e8';
+import * as faisca from '../miragem/faisca.js?v=6a2f96e8';
+import * as inter from '../miragem/intercambio.js?v=6a2f96e8';
+import * as ops from '../miragem/operacoes.js?v=6a2f96e8';
+import { SABE, TEMA, abreSo, aponta, aprendeu, dica, domina, explica, leia, significado } from '../miragem/ajudas.js?v=6a2f96e8';
+import { formatoDe, frenteAFrente, mensagens, palco, vitrine } from '../miragem/conversa.js?v=6a2f96e8';
 
 // Rastro da Miragem: campanha de detetive em temporadas, caso do dia e casos sem fim.
 // As regras dos casos ficam em miragem/caso.js; a história, em miragem/campanha.js.
@@ -49,7 +49,7 @@ export { GANGUE, TRACOS, proximoCap };
 // monumentos, frases, plantão e bichos chegam depois da primeira tela; nenhuma partida começa sem os três primeiros
 let passa = () => '', quemPassa = () => null, P = null, Q = null, W = null, I = null, F = null, U = null, Z = null;
 let vindo = null;
-export const chegaResto = () => (vindo ||= Promise.all([chegamMonumentos(), chegamDitos(), import('../miragem/plantao.js?v=814ad8f3').then((m) => { P = m; }), import('../miragem/cenas.js?v=814ad8f3').then((m) => { Q = m; }), import('../miragem/saber.js?v=814ad8f3').then((m) => { W = m; }), import('../miragem/interroga.js?v=814ad8f3').then((m) => { I = m; }), import('../miragem/filmes.js?v=814ad8f3').then((m) => { F = m; }), import('../miragem/ultima.js?v=814ad8f3').then((m) => { U = m; }), import('../miragem/virada.js?v=814ad8f3').then((m) => { Z = m; }), import('../miragem/bichos.js?v=814ad8f3').then((m) => { ({ passa, quemPassa } = m); }).catch(() => { /* enfeite: o jogo segue sem */ })]).catch((e) => { vindo = null; throw e; }));
+export const chegaResto = () => (vindo ||= Promise.all([chegamMonumentos(), chegamDitos(), import('../miragem/plantao.js?v=6a2f96e8').then((m) => { P = m; }), import('../miragem/cenas.js?v=6a2f96e8').then((m) => { Q = m; }), import('../miragem/saber.js?v=6a2f96e8').then((m) => { W = m; }), import('../miragem/interroga.js?v=6a2f96e8').then((m) => { I = m; }), import('../miragem/filmes.js?v=6a2f96e8').then((m) => { F = m; }), import('../miragem/ultima.js?v=6a2f96e8').then((m) => { U = m; }), import('../miragem/virada.js?v=6a2f96e8').then((m) => { Z = m; }), import('../miragem/bichos.js?v=6a2f96e8').then((m) => { ({ passa, quemPassa } = m); }).catch(() => { /* enfeite: o jogo segue sem */ })]).catch((e) => { vindo = null; throw e; }));
 const FICHAS = { prender: TRACOS, autenticar: PECA, traidor: ESCALA };
 const quem = (c) => (c.obj === 'prender' ? GANGUE : c.cat);
 const FIM = { ok: { prender: 'Caso resolvido!', autenticar: 'Peça recuperada!', reunir: 'Coleção completa!', traidor: 'Impostor desmascarado!' }, errado: 'Escolha errada: o caso escapou!', prazo: 'O prazo acabou!' };
@@ -641,7 +641,7 @@ export default {
   },  acoes: {
     ajuda(ctx) { ctx.local.ajuda = !ctx.local.ajuda; ctx.redesenhar(); },
     comeca(ctx) { ctx.local.viu = true; ctx.redesenhar(); },
-    retro(ctx) { const car = arruma(ctx.guarda.ler('miragem-carreira')); import('../miragem/replay.js?v=814ad8f3').then((m) => m.retro(car, pat.titulo(car), ctx)).catch(() => ctx.avisar('Não consegui montar a retrospectiva agora.')); }, replay(ctx) { const v = visto; if (v) import('../miragem/replay.js?v=814ad8f3').then((m) => m.abre(v, ctx)).catch(() => ctx.avisar('Não consegui montar o filme agora.')); }, raioV(ctx, x) { Z.acoes.raioV(ctx, x); }, quadV(ctx, x) { Z.acoes.quadV(ctx, x); }, filme(ctx, x) { F?.acoes.filme(ctx, x); }, ffecha(ctx) { F?.acoes.ffecha(ctx); }, fsegue(ctx) { F?.acoes.fsegue(ctx); },
+    retro(ctx) { const car = arruma(ctx.guarda.ler('miragem-carreira')); import('../miragem/replay.js?v=6a2f96e8').then((m) => m.retro(car, pat.titulo(car), ctx)).catch(() => ctx.avisar('Não consegui montar a retrospectiva agora.')); }, replay(ctx) { const v = visto; if (v) import('../miragem/replay.js?v=6a2f96e8').then((m) => m.abre(v, ctx)).catch(() => ctx.avisar('Não consegui montar o filme agora.')); }, raioV(ctx, x) { Z.acoes.raioV(ctx, x); }, quadV(ctx, x) { Z.acoes.quadV(ctx, x); }, filme(ctx, x) { F?.acoes.filme(ctx, x); }, ffecha(ctx) { F?.acoes.ffecha(ctx); }, fsegue(ctx) { F?.acoes.fsegue(ctx); },
     lenA(ctx, x) { ctx.local.lenA = x; ctx.local.pag = 0; ctx.redesenhar(); },
     cine(ctx, x) { let b; try { b = JSON.parse(decodeURIComponent(x)); } catch { return; } const car = arruma(ctx.guarda.ler('miragem-carreira')); if (!car.telas[`${b.g}.${b.k}`]) { F.cine.guarda(car, [b]); ganhas = novas(car); car.medalhas = [...car.medalhas, ...ganhas]; ctx.guarda.por('miragem-carreira', car); } F.programa(ctx, [b]); },
     cineA(ctx, x) { ctx.local.cineA = x; ctx.local.pag = 0; ctx.redesenhar(); }, muralB(ctx, x) { ctx.local.muralB = x; ctx.local.muralT = false; ctx.redesenhar(); }, muralT(ctx) { ctx.local.muralT = !ctx.local.muralT; ctx.redesenhar(); }, fpausa(ctx) { F?.acoes.fpausa(ctx); }, fvai(ctx, x) { F?.acoes.fvai(ctx, x); },

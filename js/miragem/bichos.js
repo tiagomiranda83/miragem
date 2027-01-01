@@ -1,7 +1,7 @@
 // Quem mora em cada cidade e não presta depoimento: bichos, o gato que furta chapéus e, às vezes,
 // alguém ao fundo. Tudo de enfeite: tocar neles não gasta horas nem dá pista.
-import { sal } from './falas.js?v=814ad8f3';
-import { NOVAS } from '../dados/novas.js?v=814ad8f3';
+import { sal } from './falas.js?v=6a2f96e8';
+import { NOVAS } from '../dados/novas.js?v=6a2f96e8';
 const p = (d, c, x = '') => `<path d="${d}" fill="${c}" ${x}/>`, o = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`, e = (x, y, a, b, c, g = 0) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" ${g ? `transform="rotate(${g} ${x} ${y})"` : ''}/>`, l = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, olho = (x, y, r = 1.5) => o(x, y, r, '#241d30'), pes = (xs, h, c, w = 5) => l(xs.map((x) => `M${x} ${-h}V-1`).join(''), c, w);
 // [nome, desenho com os pés em y = 0, o que acontece ao tocar]
 export const BICHO = {

@@ -1,8 +1,8 @@
 // Regiões de cada temporada e jeitos de viajar entre as cidades.
-import { km } from '../dados/mapa.js?v=814ad8f3';
-import { CIDADES } from '../dados/cidades.js?v=814ad8f3';
-import { LUGAR } from './imaginario.js?v=814ad8f3';
-import { MARAVILHAS } from '../dados/novas.js?v=814ad8f3';
+import { km } from '../dados/mapa.js?v=6a2f96e8';
+import { CIDADES } from '../dados/cidades.js?v=6a2f96e8';
+import { LUGAR } from './imaginario.js?v=6a2f96e8';
+import { MARAVILHAS } from '../dados/novas.js?v=6a2f96e8';
 
 const BR = CIDADES.filter((x) => x.uf).map((x) => x.id), SO_REGIAO = new Set(['saopaulo', 'brasilia', 'recife', 'ouropreto', 'belem', 'foz', 'portoalegre', 'fortaleza', 'natal', 'saoluis', 'florianopolis', 'curitiba', 'corumba', 'vitoria', 'riobranco', 'maceio', 'macapa', 'pirenopolis', 'cuiaba', 'joaopessoa', 'saoraimundo', 'portovelho', 'boavista', 'aracaju', 'jalapao']);
 const SUL = ['buenosaires', 'cusco', 'montevideu', 'santiago', 'lapaz', 'cartagena', 'quito', 'assuncao', 'caracas', 'pascoa', 'ushuaia', 'bogota', 'uyuni', 'chiloe', 'nazca', 'paramaribo', 'arequipa', 'valparaiso', 'kourou', 'galapagos', 'lima', 'georgetown'];
