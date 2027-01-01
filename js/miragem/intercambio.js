@@ -1,0 +1,60 @@
+// Intercâmbio: o segundo nível da Escola de Agentes. Depois da formatura, cada país oferece dois casos curtos com a turma
+// de lá. No primeiro, sem relógio, aprende-se a charada típica do lugar; no segundo, com prazo, ela volta junto com uma
+// coisa nova. A coisa nova não depende do país, e sim de quantos intercâmbios já foram feitos: cada viagem acrescenta uma só.
+// Os dois feitos, a escola vira parceira: quando um caso passar por aquele país, a turma ajuda.
+// O tutor é Mestre Anacleto, que ensinou a Íris. Cada país abre quando a história chega perto dele.
+import { REGRAS } from './campanha.js?v=dac7b84d';
+import { DO_PAIS, ESCOLA, PAIS, TURMA, aulasFeitas, naTurma } from './escola.js?v=dac7b84d';
+import { CHARADAS, nomeCh, sinalCh, verdade } from './charadas.js?v=dac7b84d';
+import { ELENCO } from './arte.js?v=dac7b84d';
+import { retrato } from '../cenario.js?v=dac7b84d';
+import { jm } from '../util.js?v=dac7b84d';
+
+// em que temporada (a primeira é 0) o país se abre
+export const ABRE = { mx: 0, us: 1, pt: 2, gb: 3, gr: 3, eg: 4, za: 4, au: 5, in: 6, cn: 6, jp: 6, ru: 8 };
+export const ORDEM = Object.keys(ABRE);
+// a escada: o que o segundo caso acrescenta no 1º, 2º, 3º… intercâmbio
+export const ESCADA = [[], ['cifra'], ['mentira'], ['cena'], ['omite'], ['anonimo'], ['persegue'], ['mentira', 'cifra'], ['protocolo'], ['apaga'], ['plantada', 'mentira'], ['blefe']];
+// [peça do 1º caso, chegada, fim do 1º | peça do 2º, prova de campo, despedida]
+const TXT = {
+  mx: ['a máscara do professor de luta', 'Guarde o crachá: aqui você é visita. Levaram a máscara do professor de educação física, e ele se recusa a dar aula de cara limpa.', 'O professor voltou a ser misterioso. Todo mundo sabe quem é, mas ninguém conta.', 'os sinos da escola', 'Hoje tem relógio. Os sinos sumiram, e sem sino ninguém sai para o recreio. Imagine a pressão.', 'O recreio durou duas horas, para compensar. Gostei desta turma.'],
+  us: ['o troféu de soletrar', 'No meu tempo, máquina era a de escrever. Aqui eles têm a Faísca, que lê o mundo inteiro e acredita em tudo. Sumiu o troféu de soletrar. Ela jura que foi um pinguim.', 'Não foi um pinguim. A Faísca pediu desculpas ao pinguim.', 'o ônibus amarelo da escola', 'Levaram o ônibus escolar. Com o prazo correndo, lembre: a Faísca responde rápido, e quem confere é você.', 'O ônibus voltou com o tanque cheio. A Faísca quer trabalhar com você nos próximos casos. Eu avisei que confiança se confere.'],
+  pt: ['o caderno de poemas da turma', 'Sente-se, que o café é bom e a cadeira range. Levaram o caderno de poemas. Nenhum rimava, mas eram deles.', 'O caderno voltou com um poema a mais, do ladrão. Também não rimava.', 'o leme do barco-escola', 'Sem o leme, o barco da escola só anda para a esquerda. Já deram onze voltas na baía. Depressa.', 'O barco seguiu reto. Alguns alunos sentiram falta das voltas.'],
+  gb: ['o bule do diretor', 'Chegue no horário, fale baixo e não toque no último bolinho. Sumiu o bule do diretor, e faz três horas que ninguém toma chá. O clima está péssimo.', 'O bule está no lugar. O diretor sorriu. Foi rápido, mas eu vi.', 'o apito da regata', 'Sem apito, a regata não começa nem termina. Há dois barcos remando desde terça.', 'O apito soou, e os remadores foram dormir. Você trabalhou com elegância.'],
+  gr: ['a coroa de louros da gincana', 'Aqui discutem antes, durante e depois. Levaram a coroa de louros da gincana, e a turma já tem nove teorias. Traga a décima, com provas.', 'A coroa voltou, meio murcha. Uma cabra foi vista por perto. Não perguntei.', 'a lira da professora de música', 'A lira sumiu. O coral ensaia com um garfo e dois copos. Está ficando bom, e isso me assusta.', 'A lira voltou, mas o coral ficou com os copos. A arte é assim.'],
+  eg: ['o escaravelho de estudo', 'Beba água, use chapéu e não empurre pirâmide. Levaram o escaravelho que a turma usava para aprender a ler hieróglifo.', 'O escaravelho voltou. Tinha um recado gravado: “desculpe”. Em hieróglifo, e com erro.', 'a maquete do farol', 'A maquete tinha um metro e meio, e saiu pela porta sem ninguém ver. Ou viram, e estão com vergonha.', 'O farol está aceso na janela da sala. Os navios ainda não repararam.'],
+  za: ['o tambor do pátio', 'Levaram o tambor que chama para a aula. Há três dias que todo mundo chega atrasado, com a consciência tranquila.', 'O tambor voltou. Os alunos agradeceram com uma cara…', 'o mapa de trilhas da turma', 'Sem o mapa, o passeio de domingo já dura uma semana. Eles mandam foto de girafa todo dia. Traga essa gente para casa.', 'Chegaram todos, queimados de sol e com apelido de bicho. O seu é Suricato. É elogio.'],
+  au: ['a caixa de correio da escola', 'Aqui a escola é tão longe de tudo que a aula já foi dada por rádio. Sumiu a caixa de correio. A carta mais próxima está a duzentos quilômetros.', 'A caixa voltou. Dentro havia um canguru pequeno, dormindo. Ninguém mexeu.', 'os remos do professor Bruce', 'Levaram os remos, e o professor está parado no meio do rio, dando tchau. Há crocodilo? Dizem que não. Não perguntei duas vezes.', 'Professor em terra, remos na parede. Ele contou a história já com três crocodilos a mais.'],
+  in: ['o tabuleiro gigante do pátio', 'Foi aqui que inventaram o jogo das escadas e das cobras. Levaram o tabuleiro do recreio, que tem o tamanho de um elefante. Como? É o que vamos descobrir.', 'Saiu enrolado, feito tapete. O elefante não tinha nada com isso e aceitou as desculpas.', 'as lanternas da festa da escola', 'A festa das luzes é hoje à noite, e as lanternas sumiram. Festa das luzes no escuro é só gente tropeçando.', 'Acenderam todas. Uma tem o seu nome. Não, não sei quanto gastam de pilha.'],
+  cn: ['o carimbo vermelho da diretora', 'Sem o carimbo, nenhum boletim vale, nem os bons. Os alunos estão divididos sobre a gravidade do caso.', 'O carimbo voltou, e metade da turma suspirou. Adivinhe qual.', 'o dragão do desfile', 'O dragão de papel tem trinta metros e vinte alunos dentro. Sumiu o dragão. Os alunos ficaram, todos em fila, sem saber aonde ir.', 'O dragão dançou na rua, e você foi no rabo. É o lugar de honra. Mais ou menos.'],
+  jp: ['o sino da meditação', 'Tire o sapato, sente direito e respire. Levaram o sino que marca o silêncio, e agora ninguém sabe quando parar de ficar quieto.', 'O sino tocou, e a turma respirou aliviada. Estavam quietos desde quinta.', 'o robô que apaga a lousa', 'O robô da lousa sumiu. Ele tem rodinhas, então pode ter sido fuga. Não conte à Faísca, que ela se emociona.', 'Foi roubo, e não fuga. O robô voltou e apagou a lousa com tanta força que furou.'],
+  ru: ['o samovar da sala dos professores', 'Deixei esta turma para o fim porque é a mais exigente. Levaram o samovar, e professor sem chá corrige prova de vermelho.', 'O samovar ferveu. As notas subiram. Coincidência, disseram.', 'a rainha branca do campeonato', 'É a final do campeonato de xadrez, e falta a rainha branca. Estão jogando com um saleiro. O saleiro está ganhando.', 'A rainha voltou, e o saleiro se aposentou invicto. Não tenho mais nada a ensinar. Mentira: tenho, sim. Confira sempre.'],
+};
+// o capítulo de mentira que o jogo usa para contar o caso
+export const capitulo = (iso, i) => { const t = TXT[iso], k = i ? 3 : 0; return { titulo: `Intercâmbio ${DO_PAIS[iso]}`, t: i ? 'Prova de campo' : 'Chegada', quem: 'anacleto', amigo: true, obj: 'prender', inter: iso, tesouro: t[k], abre: t[k + 1], fecha: t[k + 2] }; };
+export const par = (car, iso) => car?.inter?.[iso] || [0, 0];
+export const completo = (car, iso) => par(car, iso).every(Boolean);
+export const feitos = (car) => ORDEM.filter((x) => completo(car, x)).length;
+export const formado = (car) => aulasFeitas(car) >= ESCOLA.length;
+// quem se formou num país, ou fez intercâmbio nele, tem lá uma escola parceira
+export const parceiros = (car) => [...(formado(car) ? ['br'] : []), ...ORDEM.filter((x) => completo(car, x) || Object.values(naTurma(car, x)).filter(Boolean).length === ESCOLA.length)];
+export const aberto = (car, iso, ate, tudo) => formado(car) && (tudo || ABRE[iso] <= ate || par(car, iso)[0] > 0);
+export const abertos = (car, ate, tudo) => ORDEM.filter((x) => aberto(car, x, ate, tudo));
+// de qual degrau da escada é o próximo: repetir um intercâmbio feito não sobe
+export const degrau = (car, iso) => Math.min(ESCADA.length - 1, ORDEM.filter((x) => x !== iso && completo(car, x)).length);
+export function caso(car, iso, i) {
+  const C = capitulo(iso, i), reg = i ? ESCADA[degrau(car, iso)] : []; return { obj: 'prender', regiao: iso, passos: i ? 4 : 3, reg, folga: 2.15, nivel: i ? 1 : 0, tesouro: C.tesouro, semTudo: !i, ...(i === 0 && { semPrazo: true }), ...(reg.includes('mentira') && { sempre: true }) };
+}
+const estr = (n) => `<span class="estrelas" aria-label="${n} de 3 estrelas">${[0, 1, 2].map((i) => `<i class="${i < n ? 'tem' : ''}">★</i>`).join('')}</span>`;
+// ---------- a sala do intercâmbio, ao lado da escola ----------
+export function sala(car, joga, L, ate, tudo) {
+  const q = feitos(car), pronto = formado(car), sel = TXT[L.interP] && aberto(car, L.interP, ate, tudo) ? L.interP : ORDEM.find((x) => aberto(car, x, ate, tudo) && !completo(car, x)) || ORDEM.find((x) => aberto(car, x, ate, tudo)), nova = sel && ESCADA[degrau(car, sel)];
+  const cartao = (iso) => { const ab = aberto(car, iso, ate, tudo), p = par(car, iso), ok = completo(car, iso); return `<button data-k="i-${iso}" ${ab ? `data-a="interP" data-x="${iso}"` : 'aria-disabled="true"'} aria-pressed="${sel === iso}" class="${ok ? 'feitoI' : ''} ${ab ? '' : 'fechado'}"><img src="img/bandeiras/${iso}.svg" alt=""><b>${PAIS[iso]}</b><small>${ok ? 'parceria fechada' : ab ? (p[0] ? '1 de 2' : 'aberto') : !pronto ? 'depois da formatura' : `temporada ${ABRE[iso] + 1}`}</small></button>`; };
+  return `<section class="papel interQ" style="--cor:var(--t3)"><div class="balao">${retrato(ELENCO.anacleto)}<p><b>Mestre Anacleto</b>“${!pronto ? `Eu ensinei a Íris, e a Íris ensina você. Forme-se primeiro. Faltam ${ESCOLA.length - aulasFeitas(car)} lições. Eu espero: tenho 81 anos e nenhuma pressa.` : q >= ORDEM.length ? 'Doze países, e nenhuma mala perdida. Quem diria. Volte quando quiser: toda turma pergunta por você.' : q ? `${q} ${q > 1 ? 'países' : 'país'} no crachá. Cada viagem acrescenta uma coisa só. É assim que se aprende: uma por vez, e bem.` : 'Diploma é o começo. Agora você viaja, trabalha com a turma de cada país e aprende uma coisa por vez. Em troca, eles ajudam você para sempre.'}”</p></div>
+    <div class="paisesI">${ORDEM.map(cartao).join('')}</div>
+    ${sel ? `<article class="interF"><h3>Escola ${DO_PAIS[sel]}</h3><p><b>${TURMA[sel][0]}</b> recebe você. A charada de lá: ${sinalCh(sel)} <b>${nomeCh(sel).toLowerCase()}</b>.</p><div class="doisI">${[0, 1].map((i) => { const p = par(car, sel), pode = joga && (i === 0 || p[0]); return `<button data-k="ic${i}" ${pode ? `data-m="${jm({ inter: sel, n: i })}"` : 'disabled'}><i>${i + 1}</i><span><b>${capitulo(sel, i).t}</b><small>${i ? `com prazo${nova.length ? `, e uma coisa nova: ${nova.map((r) => (typeof REGRAS[r][1] === 'function' ? '' : REGRAS[r][1].toLowerCase())).filter(Boolean).join(' e ')}` : ''}` : 'sem relógio, para aprender a charada'}</small></span>${estr(p[i])}</button>`; }).join('')}</div>${completo(car, sel) ? `<p class="miudo">${verdade(sel)}</p>` : ''}</article>` : ''}
+    <p class="miudo">Os dois casos feitos, a escola vira parceira: quando uma investigação passar por aquele país, a turma de lá ajuda.</p></section>`;
+}
+// o que o jornal conta quando um caso de intercâmbio termina bem
+export const noJornal = (iso, i, fechou) => (fechou ? `<p class="insignia"><i>🤝</i><span><b>Parceria fechada com a Escola ${DO_PAIS[iso]}.</b> Quando um caso passar por lá, a turma ajuda. ${verdade(iso)}</span></p>` : i === 0 ? `<p class="insignia"><i>${sinalCh(iso)}</i><span>Você aprendeu: <b>${nomeCh(iso).toLowerCase()}</b>. Falta a prova de campo, e a parceria é sua.</span></p>` : '');
+export const temTodas = Object.keys(CHARADAS).every((k) => k === 'br' || TXT[k]);

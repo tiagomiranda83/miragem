@@ -1,28 +1,39 @@
 // O Museu da Agência: cada peça recuperada ganha um pedestal, uma luz e uma etiqueta. Quanto mais peças, mais visitantes.
 // `carreira.museu` guarda o id da cidade (ou `_id` do capítulo, quando a peça tem nome próprio); `carreira.caixas` são as
 // caixas fechadas dos casos resolvidos antes de o museu existir.
-import { guarda } from '../perfis.js?v=1abdb575';
-import { CAPITULOS, PEDIDOS } from './campanha.js?v=1abdb575';
-import { LUGAR, TODAS, noLugar } from './imaginario.js?v=1abdb575';
-import { REGIOES } from './mundo.js?v=1abdb575';
-import { sal } from './falas.js?v=1abdb575';
-import { boneco } from './praca.js?v=1abdb575';
+import { guarda } from '../perfis.js?v=dac7b84d';
+import { CAPITULOS, PEDIDOS } from './campanha.js?v=dac7b84d';
+import { LUGAR, TODAS, noLugar } from './imaginario.js?v=dac7b84d';
+import { REGIOES } from './mundo.js?v=dac7b84d';
+import { sal } from './falas.js?v=dac7b84d';
+import { boneco } from './praca.js?v=dac7b84d';
 
 const D = (d, c, x = '') => `<path d="${d}" fill="${c}" ${x}/>`, T = (d, c, w = 3) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, O = (x, y, r, c, e = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${e}/>`, Q = (x, y, a, b, c, e = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" ${e}/>`, B = (x, y, w, h, c, r = 0, e = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" ${e}/>`;
 const maiu = (s) => s[0].toUpperCase() + s.slice(1), rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 const OU = '#f2bd4b', OE = '#c98f2c', OC = '#ffe08a', PR = '#cfd6df', PE = '#97a3b3', MA = '#8a5a3c', ME = '#5f3b26', AZ = '#4b86b8', VE = '#4f9a7a', VM = '#d3543f', CR = '#fff6e0', ES = '#2b2338', PD = '#b9b4ae', PS = '#8d8880';
 // ---------- os desenhos: em volta de (0,0), base em y = 34, uns 70 de lado ----------
 const ARTE = [
-  [/sino|gongo|apito/, () => D('M-24 24q6-6 6-26Q-18-26 0-26T18-2q0 20 6 26z', OU) + D('M4-26Q18-24 18-2q0 20 6 26H8z', OE) + B(-28, 22, 56, 6, OC, 3) + O(0, 32, 5, OE) + B(-4, -33, 8, 8, OE, 3)],
+  [/novelo/, () => O(0, 4, 27, VM) + T('M-24-4Q0-24 22-12M-27 6Q-4-16 26 0M-24 18Q0-4 26 12M-14 28Q6 8 24 20', '#f08a78', 3) + T('M-12-18Q-22 6-8 28M4-22Q-8 4 6 31', '#a83a2f', 2.4) + T('M22 20q14 10 2 14-14 4-34 1', VM, 3.4)],
+  [/ovo de/, () => D('M0-34C20-34 27-4 27 8 27 24 15 30 0 30S-27 24-27 8C-27-4-20-34 0-34z', '#2f6b9c') + D('M0-34C20-34 27-4 27 8 27 24 15 30 0 30 16 14 14-16 0-34z', '#24527a') + T('M-26 4Q0 14 26 4M-22-12Q0-3 22-12M-22 20Q0 29 22 20', OU, 3) + rep(5, (i) => O(-18 + i * 9, [6, 9, 10, 9, 6][i], 3, OC)) + O(0, -34, 4, VM) + B(-14, 28, 28, 6, OE, 3)],
+  [/general|terracota/, () => D('M-20 34v-30q0-12 20-12t20 12v30z', '#b9835c') + D('M4-8q16 2 16 12v30H8z', '#94633f') + O(0, -18, 11, '#c9936c') + D('M-11-20q0-12 11-12t11 12z', '#7d5234') + B(-5, -40, 10, 9, '#7d5234', 3) + T('M-16 8h32M-16 16h32M-16 24h32M-8 2v28M0 2v28M8 2v28', '#7d5234', 1.6) + T('M-5-16h2M3-16h2M-4-11q4 2 8 0', ES, 2)],
+  [/bola de cristal/, () => O(0, -6, 26, '#cdeaf6') + O(0, -6, 26, 'none', `stroke="${PR}" stroke-width="2.4"`) + T('M-26-6h52M0-32v52M-18-24Q0-12 18-24M-18 12Q0 0 18 12M-12-29Q-22-6-12 17M12-29Q22-6 12 17', '#7fb6d0', 1.8) + Q(-10, -16, 7, 5, '#fff') + D('M-18 34l6-14h24l6 14z', OE)],
+  [/feijão/, () => D('M-34 20C-36-12-16-26 4-24 28-22 36-2 34 20 24 24 20 10 2 10S-22 26-34 20z', PR) + D('M-30 14C-28-8-14-18 2-18 18-17 26-8 29 4 12-6-14-4-30 14z', '#eef6fb') + T('M-16-6h6v-6h6v8h6v-12h6v10h8', '#8fb0c8', 2) + Q(0, 30, 34, 4, PD)],
+  [/coral/, () => T('M0 32V-6M0 14Q-20 10-20-10M0 4Q20 0 20-22M-20 0Q-32-4-31-18M20-8Q32-10 31-26M0-6Q-8-16-6-30M0-4Q8-12 7-24', '#3b74c9', 6) + rep(6, (i) => O([-20, 20, -31, 31, -6, 7][i], [-12, -24, -20, -28, -32, -26][i], 4.4, '#8fc4f2')) + D('M-26 34Q0 22 26 34z', PS)],
+  [/letras|letreiro/, () => rep(4, (i) => T(`M${-27 + i * 18} 34V${[2, -4, 0, -6][i]}`, ME, 3) + `<text x="${-27 + i * 18}" y="${[6, 0, 4, -2][i]}" font-size="27" font-weight="900" text-anchor="middle" fill="${CR}">${'LAND'[i]}</text>`) + D('M-40 34Q0 22 40 34z', VE)],
+  [/placa/, () => T('M0 34V-4', MA, 6) + B(-34, -30, 68, 30, VE, 5) + B(-31, -27, 62, 24, 'none', 4, `stroke="${CR}" stroke-width="2"`) + `<text x="0" y="-9" font-size="18" font-weight="800" text-anchor="middle" fill="${CR}">km</text>` + D('M-18 34Q0 26 18 34z', PS)],
+  [/nota de/, () => `<g transform="rotate(-8)">${B(-36, -18, 72, 38, OU, 4)}${B(-31, -13, 62, 28, 'none', 3, `stroke="${OE}" stroke-width="2.4"`)}${O(0, 1, 10, OC)}${T('M-4-4q4-5 8 0T-4 7h9', OE, 2.6)}${rep(4, (i) => O([-25, 25, -25, 25][i], [-7, -7, 9, 9][i], 2.6, CR))}</g>`],
+  [/bambu/, () => rep(3, (i) => B(-20 + i * 15, [-26, -36, -18][i], 9, [60, 70, 52][i], VE, 3) + rep(3, (k) => B(-21 + i * 15, [-10, -18, -4][i] + k * 15, 11, 3, '#2f6b57'))) + D('M-1-34q16-8 24 2-14 8-24-2zM-20-20q-14-6-16-16 14 2 16 16z', '#7fc4a0')],
+  [/robô/, () => B(-20, -22, 40, 32, PR, 8) + B(-14, -15, 28, 17, ES, 5) + O(-6, -7, 3.4, '#8ff0e0') + O(6, -7, 3.4, '#8ff0e0') + T('M0-22v-9', PS, 3) + O(0, -33, 3.6, VM) + B(-16, 12, 32, 16, AZ, 5) + O(-9, 31, 5, ES) + O(9, 31, 5, ES)],
+  [/\bsinos?\b|gongo|apito/, () => D('M-24 24q6-6 6-26Q-18-26 0-26T18-2q0 20 6 26z', OU) + D('M4-26Q18-24 18-2q0 20 6 26H8z', OE) + B(-28, 22, 56, 6, OC, 3) + O(0, 32, 5, OE) + B(-4, -33, 8, 8, OE, 3)],
   [/chave/, () => `<g transform="rotate(38)"><circle cx="0" cy="-18" r="14" fill="none" stroke="${OU}" stroke-width="7"/>${B(-3.5, -5, 7, 40, OU, 2)}${B(3, 18, 11, 6, OE)}${B(3, 27, 8, 6, OE)}${O(-5, -26, 2.5, OC)}</g>`],
   [/máscara|sorriso|nariz/, () => D('M-28-22Q0-34 28-22 30 8 0 32-30 8-28-22z', OU) + D('M0-29Q16-28 28-22 30 8 0 32z', OE) + D('M-20-8q8-8 15 0-7 7-15 0zM5-8q8-8 15 0-8 7-15 0z', ES) + T('M-11 12q11 9 22 0', ES, 3) + D('M-3-4h6l3 11h-12z', OC) + O(0, -20, 4, VM) + D('M-28-22q-9-3-10-12 9 0 14 6zM28-22q9-3 10-12-9 0-14 6z', VM)],
   [/coroa|broche|trevo|medalh|estrela/, () => D('M-30 24L-34-14-15 4 0-26 15 4 34-14 30 24z', OU) + D('M0-26L15 4 34-14 30 24H6z', OE) + B(-30, 20, 60, 8, OC, 2) + O(0, 10, 5, VM) + O(-17, 13, 3.6, AZ) + O(17, 13, 3.6, VE) + O(0, -28, 4, OC) + O(-34, -16, 3.4, OC) + O(34, -16, 3.4, OC)],
-  [/receita|página|mapa|manuscrito|partitura|livro|pasta|original|carta|provas|atlas/, () => D('M-24-28h42l8 8v52h-50z', '#f3e2ba') + D('M18-28v8h8z', '#d3b883') + T('M-16-14h26M-16-5h32M-16 4h32M-16 13h22', '#a5895c', 2.6) + O(14, 22, 7, VM) + D('M9 26l2 9 4-4 4 4 0-9z', '#a83a2f') + T('M-14 24q6-8 12 0', AZ, 2.4)],
-  [/violão|berimbau|kora|harpa|sanfona|tambor|trompete|melodia|disco|reggae/, () => T('M-22 26L22-26', MA, 6) + Q(-14, 16, 17, 15, OU) + Q(1, -1, 11, 10, OU) + Q(-14, 16, 6, 5.4, ME) + T('M-18 20L20-24M-15 22L22-22', CR, 1.1) + B(17, -33, 11, 11, ME, 2, 'transform="rotate(40 22 -27)"')],
+  [/receita|página|mapa|caderno|manual|\bata\b|Constituição|manuscrito|partitura|livro|pasta|original|carta|provas|atlas/, () => D('M-24-28h42l8 8v52h-50z', '#f3e2ba') + D('M18-28v8h8z', '#d3b883') + T('M-16-14h26M-16-5h32M-16 4h32M-16 13h22', '#a5895c', 2.6) + O(14, 22, 7, VM) + D('M9 26l2 9 4-4 4 4 0-9z', '#a83a2f') + T('M-14 24q6-8 12 0', AZ, 2.4)],
+  [/violão|violino|\blira\b|\bsom\b|berimbau|kora|harpa|sanfona|tambor|trompete|melodia|disco|reggae/, () => T('M-22 26L22-26', MA, 6) + Q(-14, 16, 17, 15, OU) + Q(1, -1, 11, 10, OU) + Q(-14, 16, 6, 5.4, ME) + T('M-18 20L20-24M-15 22L22-22', CR, 1.1) + B(17, -33, 11, 11, ME, 2, 'transform="rotate(40 22 -27)"')],
   [/vela|leme|remo|jangada|barco|proa/, () => D('M-30 12H32Q26 30 14 30H-14Q-26 28-30 12z', MA) + B(-30, 10, 62, 5, OU, 2) + T('M0 10V-38', ME, 4) + D('M4-36Q36-14 32 6H4z', CR) + D('M-4-32Q-26-14-24 6H-4z', '#e6dac0') + D('M0-38h15l-4 4 4 4H0z', VM)],
   [/tsuru/, () => D('M-34-14L0-2 32-30 14 14-8 28z', OU) + D('M0-2L32-30 14 14z', OE) + D('M-34-14l-6 12 14-3z', OC) + D('M-8 28L0-2 14 14z', OC) + T('M2 26l-4 8M10 22l2 12', OE, 2)],
   [/dedão/, () => D('M-15 34V-10q0-22 15-22t15 22V34z', OU) + D('M4-31q11 3 11 21V34H4z', OE) + D('M-8-14q0-12 8-12t8 12-3 9-8 9-8-1-8-9z', OC) + T('M-13 10q13 6 26 0M-13 17q13 6 26 0', OE, 2) + D('M-19 34l6-7 26 2 7 5z', PS)],
-  [/cabine|bondinho|teleférico|Cadillac|carrinho|carruagem|patinete/, () => T('M-30-26H30M0-26v9', PE, 3) + B(-25, -17, 50, 38, VM, 8) + B(-25, 4, 50, 5, CR) + rep(3, (i) => B(-20 + i * 14, -11, 11, 12, '#bfe0ea', 2)) + B(-27, 19, 54, 6, '#a83a2f', 3) + O(0, -26, 4, PE)],
+  [/cabine|bonde|bondinho|ônibus|teleférico|Cadillac|carrinho|carruagem|patinete/, () => T('M-30-26H30M0-26v9', PE, 3) + B(-25, -17, 50, 38, VM, 8) + B(-25, 4, 50, 5, CR) + rep(3, (i) => B(-20 + i * 14, -11, 11, 12, '#bfe0ea', 2)) + B(-27, 19, 54, 6, '#a83a2f', 3) + O(0, -26, 4, PE)],
   [/cúpula|coluna|arco|torre|elevador|viga|antena|obelisco|ponta|andar|cabo da|degrau|janela|porta|portal|muro|lâmpada da ponte/i, () => B(-26, 24, 52, 10, '#e6dac0', 2) + B(-19, -14, 38, 38, '#f2e8d2') + rep(4, (i) => B(-16 + i * 9, -12, 5, 36, '#d3c4a4')) + D('M-24-14Q0-46 24-14z', AZ) + D('M0-31Q16-28 24-14H4z', '#2f5d87') + T('M0-31v-7', OU, 3) + O(0, -39, 3, OU)],
   [/tapete|toalha|tecido|bandeira|estandarte|faixa|capa|lenço/, () => D('M-30-22h60v44h-60z', VM) + D('M-24-16h48v32h-48z', OU) + D('M-18-10h36v20h-36z', '#8f2f4a') + D('M0-8l12 8-12 8-12-8z', OC) + rep(8, (i) => T(`M${-28 + i * 8} 22v8M${-28 + i * 8}-22v-6`, OE, 2))],
   [/pote|vaso|panela|urna|baú|cuia|marmita|caixa|cofre|concha/, () => D('M-12-28h24l-3 9q19 7 19 27 0 24-28 24T-28 8q0-20 19-27z', VM) + D('M4-28h8l-3 9q19 7 19 27 0 24-24 24 12-30-4-54z', '#a83a2f') + T('M-26 4q26 9 52 0M-26 11q26 9 52 0', OC, 2.6) + rep(5, (i) => D(`M${-19 + i * 9} -4l4-6 4 6z`, CR)) + Q(0, -28, 13, 3.6, ME)],
@@ -35,10 +46,10 @@ const ARTE = [
   [/lâmpada|lanterna|farol|lamparina|tocha|lente|espelho|chama/, () => O(0, -8, 26, 'rgba(255,220,120,.35)') + D('M-15 20l4-34h22l4 34z', OU) + B(-10, -12, 20, 28, '#fff3c4', 4) + D('M0-10q7 9 4 16h-8q-3-7 4-16z', '#f2933c') + B(-19, 18, 38, 8, OE, 3) + D('M-13-14L0-28 13-14z', OE) + `<circle cx="0" cy="-32" r="5" fill="none" stroke="${OE}" stroke-width="3"/>`],
   [/dragão|serpente|leão|juba|lagarto|polvo|coruja|boi |coelho|tartaruga|carranca/, () => D('M-28 28q2-30 16-38-6-14 6-20l4 8q10-6 18 0l5-8q9 10 1 21 12 10 8 37z', OU) + D('M8-22q8 0 8-1l5-7q9 10 1 21 12 10 8 37H12q6-26-4-50z', OE) + O(-3, -9, 3, ES) + O(11, -9, 3, ES) + T('M-3 2q7 6 14 0', ES, 2.6) + rep(3, (i) => T(`M${-12 + i * 10} 14q5 5 10 0`, OE, 2.2))],
   [/anjo|cruz|estátua|formatura|coruja/, () => B(-7, -6, 14, 32, CR, 3) + O(0, -16, 9, CR) + D('M-7-4Q-34-26-34 6-22 12-7 14zM7-4Q34-26 34 6 22 12 7 14z', PR) + `<ellipse cx="0" cy="-30" rx="10" ry="3.4" fill="none" stroke="${OU}" stroke-width="3"/>` + B(-14, 25, 28, 8, PD, 2)],
-  [/tulipa|semente|caju|manga|tâmara|pimenta|biscoito|bolo|flor|bonsai|baobá|pastel|oliveira/, () => D('M-16 34l-5-22h42l-5 22z', VM) + B(-23, 8, 46, 6, '#a83a2f', 2) + T('M0 8Q-3-8 2-18', '#2f6b57', 4) + D('M0 0q-18 0-20-14 16-3 20 14zM1-6q16-2 17-16-15 0-17 16z', VE) + D('M2-18q-13-3-9-19l5 5 4-6 4 6 6-5q3 16-10 19z', '#c86fa0')],
+  [/tulipa|\brosas?\b|semente|caju|manga|tâmara|pimenta|biscoito|bolo|flor|bonsai|baobá|pastel|oliveira/, () => D('M-16 34l-5-22h42l-5 22z', VM) + B(-23, 8, 46, 6, '#a83a2f', 2) + T('M0 8Q-3-8 2-18', '#2f6b57', 4) + D('M0 0q-18 0-20-14 16-3 20 14zM1-6q16-2 17-16-15 0-17 16z', VE) + D('M2-18q-13-3-9-19l5 5 4-6 4 6 6-5q3 16-10 19z', '#c86fa0')],
   [/bola|taça|troféu|Copa|figurinha|ingresso/, () => D('M-18-30h36q0 28-18 34-18-6-18-34z', OU) + D('M4-30h14q0 28-18 34 8-12 4-34z', OE) + T('M-18-24q-14 0-10 12 4 8 14 8M18-24q14 0 10 12-4 8-14 8', OE, 4) + B(-4, 3, 8, 14, OE) + B(-16, 16, 32, 8, OU, 2) + B(-20, 24, 40, 9, ME, 2)],
-  [/claquete|gravador|lupa|bússola|balança/, () => O(-5, -7, 21, '#cfe6ee', `stroke="${OU}" stroke-width="7"`) + T('M11 9L28 28', MA, 8) + Q(-12, -15, 6, 4, '#fff') + T('M-13-1q8 6 15-2', AZ, 2.4)],
-  [/quadro|foto|retrato/, () => B(-28, -30, 56, 58, OU, 3) + B(-22, -24, 44, 46, '#bfe0ea') + D('M-22 22V8l12-12 10 10 8-6 14 14v8z', VE) + O(10, -12, 5, OC)],
+  [/claquete|gravador|lupa|grão|bússola|balança/, () => O(-5, -7, 21, '#cfe6ee', `stroke="${OU}" stroke-width="7"`) + T('M11 9L28 28', MA, 8) + Q(-12, -15, 6, 4, '#fff') + T('M-13-1q8 6 15-2', AZ, 2.4)],
+  [/quadro|foto|retrato|mural/, () => B(-28, -30, 56, 58, OU, 3) + B(-22, -24, 44, 46, '#bfe0ea') + D('M-22 22V8l12-12 10 10 8-6 14 14v8z', VE) + O(10, -12, 5, OC)],
 ];
 const caixa = () => B(-26, -8, 52, 40, AZ, 4) + B(-30, -16, 60, 11, '#6aa0cc', 3) + B(-5, -16, 10, 48, OU) + T('M0-16q-16-14-18-4 2 6 18 4 16 2 18-4-2-10-18 4', OU, 5);
 export const desenho = (t) => (ARTE.find(([re]) => new RegExp(re.source, 'i').test(t)) || [0, caixa])[1]();

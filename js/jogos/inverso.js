@@ -1,15 +1,15 @@
 // De trás para a frente: começa com a pessoa presa. A cada passo, o que há na mala conta de que cidade ela tinha vindo;
 // voltando até o começo, a equipe descobre como a peça viajou, quem ajudou e por quê. No fim, tudo passa na ordem certa.
-import { erro, inteiro, jm, seq } from '../util.js?v=1abdb575';
-import { GANGUE, dados, distinta } from '../miragem/caso.js?v=1abdb575';
-import { LUGAR, noLugar } from '../miragem/imaginario.js?v=1abdb575';
-import { MODO, bandeira, cidadesDe, transporte } from '../miragem/mundo.js?v=1abdb575';
-import { NIVEIS, estrelas, notaDe, novaPeca, premia, topo } from '../miragem/especial.js?v=1abdb575';
-import { B, G, T, figurao, gente, moeda } from '../miragem/luxo.js?v=1abdb575';
-import * as F from '../miragem/filmes.js?v=1abdb575';
-import { liga } from '../miragem/ajustes.js?v=1abdb575';
-import { ELENCO } from '../miragem/arte.js?v=1abdb575';
-import { retrato } from '../cenario.js?v=1abdb575';
+import { erro, inteiro, jm, seq } from '../util.js?v=dac7b84d';
+import { GANGUE, dados, distinta } from '../miragem/caso.js?v=dac7b84d';
+import { LUGAR, noLugar } from '../miragem/imaginario.js?v=dac7b84d';
+import { MODO, bandeira, cidadesDe, transporte } from '../miragem/mundo.js?v=dac7b84d';
+import { NIVEIS, estrelas, notaDe, novaPeca, premia, topo } from '../miragem/especial.js?v=dac7b84d';
+import { B, G, T, figurao, gente, moeda } from '../miragem/luxo.js?v=dac7b84d';
+import * as F from '../miragem/filmes.js?v=dac7b84d';
+import { liga } from '../miragem/ajustes.js?v=dac7b84d';
+import { ELENCO } from '../miragem/arte.js?v=dac7b84d';
+import { retrato } from '../cenario.js?v=dac7b84d';
 
 const maiu = (s) => s[0].toUpperCase() + s.slice(1);
 // o que sobra na mala de cada cidade: um achado para cada assunto do Almanaque

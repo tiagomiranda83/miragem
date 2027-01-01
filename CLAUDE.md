@@ -23,7 +23,7 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 ## Arquivos
 | Onde | O quê |
 | --- | --- |
-| `js/miragem/campanha.js` | onze temporadas (região, aperto, elenco, jeitos de descrever), 66 capítulos (`k(id, temporada, título, objetivo, tamanho, complicações, folga, abertura, fecho, extra)`), pedidos de amigos (`PEDIDOS`), detetives rivais (`RIVAIS`), textos das regras, casos avulsos |
+| `js/miragem/campanha.js` | doze temporadas (região, aperto, elenco, jeitos de descrever), 73 capítulos (`k(id, temporada, título, objetivo, tamanho, complicações, folga, abertura, fecho, extra)`), pedidos de amigos (`PEDIDOS`), detetives rivais (`RIVAIS`), textos das regras, casos avulsos |
 | `js/miragem/equipe.js` | a equipe: quem entra em que temporada, patentes, o que cada pessoa faz |
 | `js/miragem/quadrinhos.js` | páginas de quadrinhos por `id` de capítulo |
 | `js/miragem/objetos.js` | objetos da paisagem: `ESTRANHO` (fora do lugar) e `DOLUGAR` |
@@ -51,6 +51,11 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 | `js/miragem/imaginario.js` | os seis países inventados e suas leis |
 | `js/miragem/arte.js` | peças do leilão, elenco, ilhas |
 | `js/miragem/escola.js` | pré-temporada: as oito missões da Escola de Agentes e os conselhos da Íris (`conselho`) |
+| `js/miragem/intercambio.js` | segundo nível da escola: Mestre Anacleto, dois casos por país, em que temporada cada um abre (`ABRE`) e o que cada viagem acrescenta (`ESCADA`) |
+| `js/miragem/charadas.js` | as treze charadas típicas, uma por país com escola, em três níveis: `nova(iso, R, nivel)`, `mostra`, `certo`, `pagina` |
+| `js/miragem/parceria.js` | a escola parceira no meio do caso: dois suspeitos e uma charada por resolver (`c.parc`) |
+| `js/miragem/faisca.js` | Faísca, a inteligência artificial da Agência: pergunta, três fontes e a conferência |
+| `js/miragem/operacoes.js` | os objetivos longos: doze bases, seis cofres e o Quartel-General da Miragem (`carreira.ops`) |
 | `js/miragem/ajustes.js` | o jogo do jeito de cada um: tudo o que liga, desliga ou se dosa, os jeitos prontos e a página de ajustes |
 | `js/miragem/viagem.js` | garagem da Agência e imprevistos de viagem |
 | `js/miragem/desafios.js` | os quinze desafios curtos no meio do caso |
@@ -64,12 +69,13 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 | `js/nuvem.js`, `js/endereco.js` | progresso na nuvem. Desligado enquanto `ENDERECO` estiver vazio |
 | `js/perfis.js` | perfis deste aparelho, onde cada um guarda o progresso, link de levar para outro aparelho |
 | `js/jogos/rastro.js` | jogadas (`jogar`), o que cada um vê (`visao`), robô, todas as telas |
+| `js/monumentos3.js` | monumentos das 30 cidades que chegaram com as escolas novas |
 | `js/monumentos2.js` | monumentos das 36 cidades de janeiro de 2027 e, em `ERA`, as sete maravilhas antigas como contam que eram |
 | `js/monumentos.js` | monumentos das 36 cidades de dezembro e 14 antigos completados. Chega depois da abertura (`chegamMonumentos`): `completo()`, em `app.js`, só deixa uma partida começar com tudo aqui |
-| `js/cenario.js` | cenas das 131 cidades, retratos, chapéus (`ENFEITE`), o que os outros aprontam (`EVENTOS`), fugas e chegadas, viagens por terra e mar, em SVG |
+| `js/cenario.js` | cenas de todas as cidades, retratos, chapéus (`ENFEITE`), o que os outros aprontam (`EVENTOS`), fugas e chegadas, viagens por terra e mar, em SVG |
 | `js/cena.js` | motor das cenas em WebGL 2: céu, nuvens, luz, água, chuva, neve e o globo dos voos |
 | `js/trilha.js`, `js/oficina.js` | trilha composta na hora (99 estilos), sons do lugar e efeitos; a oficina sintetiza os instrumentos num Worker |
-| `js/dados/` | cidades (fatos reais), `novas.js` (36 cidades num formato só, com brio, história, gírias e as listas de `MARAVILHAS`), `paises.js` (estado, apelido e estandarte dos países da escola), `cultura.js` (gente famosa, esporte, obrigado ou gíria, orgulho local) e mapa |
+| `js/dados/` | cidades (fatos reais), `novas.js` (66 cidades num formato só, com brio, história, gírias e as listas de `MARAVILHAS`), `planos.js` (o programa de viagem de cada cidade, sem dizer o nome dela), `paises.js` (estado, apelido e estandarte dos países da escola), `cultura.js` (gente famosa, esporte, obrigado ou gíria, orgulho local) e mapa |
 | `js/app.js`, `js/sala.js` | entrada, sala, rede; quem cria a sala manda na partida |
 | `js/aparencia.js`, `css/estilo.css` | paletas e estilos (o CSS ainda traz regras de outros jogos do Quintal que podem ser limpas) |
 
@@ -183,9 +189,30 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 
 ## Mundo de janeiro de 2027
 - **Cidade nova é uma linha em `NOVAS`** (`js/dados/novas.js`): `irma` é a cidade do mesmo país de quem ela herda moeda, língua, bandeira, agradecimento, fuso e música. Falta só o desenho em `monumentos2.js`, uma frase em `DE_OUTRO_JEITO` e a região em `mundo.js`. Fatos, sempre de verdade.
-- `MARAVILHAS` tem quatro listas de sete (antigas, novas, natureza e as que faltaram). Região `maravilhas`, usada na temporada 11. Página no Caderno do mundo, com um filminho para cada uma já visitada (`CONTO` em `filmes.js`).
-- **Escola em seis países**: as mesmas oito lições (`licao(i, pais)`), em seis cidades de cada país. O estandarte (`bandEst`) é inventado pela Escola, e o texto diz isso; o resto é verdade. Estrelas em `carreira.turmas` (`mx0`…`jp7`); valem também para a escola do Brasil.
+- `MARAVILHAS` tem quatro listas de sete (antigas, novas, natureza e as que faltaram). Região `maravilhas`, usada na temporada 12. Página no Caderno do mundo, com um filminho para cada uma já visitada (`CONTO` em `filmes.js`).
+- **Escola em treze países** (`ESCOLAS`, em `mundo.js`): as mesmas oito lições (`licao(i, pais)`), em seis cidades ou mais de cada país. O estandarte (`bandEst`) é inventado pela Escola, e o texto diz isso; o resto é verdade. Estrelas em `carreira.turmas` (`mx0`…`jp7`); valem também para a escola do Brasil.
 - Ajuste `cidadesN` desligado: os casos usam só as cidades de antes (`daqui(cfg)` em `caso.js`).
+
+## Intercâmbio, escola parceira e charadas (pedido de 31/12/2026)
+- Formou-se, abre a aba **Intercâmbio** (`abaQG = -2`). Cada país abre quando a história chega perto dele; a chave `interTudo` abre todos. Dois casos: *Chegada* (sem relógio, só a charada) e *Prova de campo* (com prazo e **uma** coisa nova). A coisa nova depende de quantos intercâmbios já foram feitos, não do país. Estrelas em `carreira.inter[iso] = [a, b]`.
+- Quem fechou o intercâmbio, ou a escola daquele país, tem ali uma **parceira**. Em `semeia` (parceria.js) ela aparece numa cidade certa do meio do caminho: dois nomes, quase sempre um homem e uma mulher, um deles é a pessoa certa, e uma charada. `{char: resposta}`; 1 hora por tentativa; na terceira a turma resolve junto. Acertar mostra a próxima cidade e, sem ajuda, vale um fio das operações (`conta.fio`).
+- Charada nova: um item em `CHARADAS` com sorteio, desenho, resposta e três níveis, e um jeito de resolver em `testes/charadas.mjs`. **Resposta única, só com a tela.** O nível cresce com `carreira.char[iso]`, ou vem de `nivelCh`.
+
+## Faísca
+- É a era da IA dentro do jogo, com a ideia que o dono pediu: a máquina ajuda, e quem pensa é a pessoa. Uma pergunta por caso (`{fai: 'rumo' | 'quem'}`), três fontes na tela, e em metade das vezes uma delas fala de outra cidade. `{fok: i | 'tudo'}`.
+- Julgou certo, a resposta entra no caderno e é **sempre verdadeira**. Julgou errado, ela apaga a resposta. Nunca chega ao caderno uma resposta sem conferir. Da quarta temporada em diante, ou depois do intercâmbio nos Estados Unidos.
+- Fagulha, na temporada 11, é a máquina que só elogia.
+
+## Operações: objetivos além de prender
+- Um de cada vez, sem data nem punição: `agora(car)` diz qual. **Base** (uma por temporada): quatro fios, um por capítulo resolvido, levam a uma cidade só; depois, a porta tem uma charada. **Cofre** (a cada duas bases): senha por dedução; cada um dá 1 hora a mais nos casos da história (`regalia`). **Quartel-General** (o jogo inteiro): quatro portas e o fim da piada. Quem já jogou antes começa com os fios que merece.
+- Tudo sai da semente `carreira.ops.s`. Mudou o sorteio? Rode `testes/escolas.mjs`, que resolve tudo só com a tela.
+
+## Roubo em bando (temporada 11)
+- `bando` em `reg` e `{bando: 2 | 3 | 4}`. `e.etapas` guarda um caso por pessoa; `proximaEtapa` troca `e.caso` depois de cada prisão. Quem cai entrega o rumo e um assunto da ficha de quem falta. Sobra de horas vai junto. `cfg.fica` deixa a pessoa ficar no mesmo país uma vez por caso.
+- Ao mexer em `rastro.js`, use `doTime(e, T)`, nunca `e.caso` direto: cada time pode estar numa etapa. o que não combina com `bando` está em `BRIGA` e, para as duas equipes, em `TIRA`.
+
+## Pistas de programa
+- `plano`: o que a pessoa pretende fazer na próxima cidade (“tirar foto na sede da ONU”, “passear na antiga Cisplatina”). Uma linha por cidade em `planos.js`, de verdade e sem o nome da cidade. `fica`: “continua aqui pelo país”, só quando um destino só é do mesmo país.
 
 ## Minivídeos
 - `quadros(tipo, x, v)` devolve `{titulo, l: [{c, h, cam, frente, fundo, txt}]}`. Tipos: `mar` (maravilha), `luxo` (recado de quem esbanja) e `feito` (montado por quem chama). Sem som, com pausar, voltar e fechar; com pouco movimento, só andam no toque. Botão que funciona depois do fim da partida precisa de `data-livre="1"`.
@@ -193,7 +220,7 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 
 ## Vaga-Lume e quem esbanja
 - `esbanja` é uma fonte do plantão: uma verdade (`pd` ou `meio`) por caso.
-- **Vaga-Lume** (`c.vaga`, temporada 3 em diante): infiltrada na quadrilha. Em `acende(c, T, destino)`, se a pessoa embarca para a cidade errada e ela pode falar ali, a viagem não acontece, nada se perde e o destino fica riscado. Uma vez por caso. O recado “hoje não posso falar” sai igual em cidade certa e errada: o silêncio não é pista. A temporada 11 conta quem ela é.
+- **Vaga-Lume** (`c.vaga`, temporada 3 em diante): infiltrada na quadrilha. Em `acende(c, T, destino)`, se a pessoa embarca para a cidade errada e ela pode falar ali, a viagem não acontece, nada se perde e o destino fica riscado. Uma vez por caso. O recado “hoje não posso falar” sai igual em cidade certa e errada: o silêncio não é pista. A temporada 12 conta quem ela é.
 
 ## Casos especiais
 - **O dia que sumiu** (`lapso.js`): de quatro a seis coisas do bolso para pôr em ordem; a ordem é uma só (conferida por força bruta em `monta`). Depois, achar em que parada ficou a mala. Sem relógio.
@@ -230,7 +257,7 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 - Cada perfil escolhe em “Quem vai jogar?”. “Levar” passa a dar um link `#nuvem=`. Antes de mandar, `sincroniza` junta o melhor dos dois lados; caso pela metade, vale o mais novo. Ajustes não sobem: são de cada aparelho.
 
 ## Mundo e viagens
-- Cada temporada tem `regiao`, `aperto` (quanto o prazo encolhe) e `elenco` (quem pode ter sido, 14 ou mais): 1 América do Sul, 2 América do Norte e Central, 3 Brasil, 4 Europa, 5 África, 6 mares e países imaginários, 7 Ásia e Oceania, 8 Brasil de novo, 9 Rota da Seda, 10 mundo todo, 11 maravilhas do mundo. A escola é no Brasil e em mais cinco países. Casos sem fim e caso do dia usam o mundo todo.
+- Cada temporada tem `regiao`, `aperto` (quanto o prazo encolhe) e `elenco` (quem pode ter sido, 14 ou mais): 1 América do Sul, 2 América do Norte e Central, 3 Brasil, 4 Europa, 5 África, 6 mares e países imaginários, 7 Ásia e Oceania, 8 Brasil de novo, 9 Rota da Seda, 10 mundo todo, 11 só países com escola (“Em bando”), 12 maravilhas do mundo. A escola é no Brasil e em mais doze países. Casos sem fim e caso do dia usam o mundo todo.
 - `brio` em `cultura.js` tem duas frases: a que todo morador diz e a barbaridade que entrega quem mente (argentino elogiando Pelé). Pode ter graça, nunca ofender.
 - “no Rio de Janeiro”, “da Cidade do Panamá”: use `noLugar.em`, `.de`, `.para` e `.o` (`imaginario.js`), nunca `em ${nome}`.
 - Pista só vale se separar todos os destinos do mapa (`tresLugares` filtra os tipos). Dentro do Brasil valem `bandEst`, `apelido`, `festa`, `comida`, `marco` e `geo`.
@@ -286,7 +313,7 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 - Lugares, ícones das abas e rosto das testemunhas ficam em `js/miragem/arte.js`.
 
 ## Testar e publicar
-1. `node testes/regras.mjs 150`: joga todos os capítulos usando só a tela. Tem que dar 100% `ok`, inclusive na escola dos seis países (com rival, um ou outro caso em 1.000 pode falhar: o caminho vencedor existe, mas o jogador simulado escolhe mal); a coluna "errando 1 em 4" mostra a dificuldade (hoje entre 71% e 100%). A `folga` do capítulo ajusta o prazo.
+1. `node testes/regras.mjs 150`: joga todos os capítulos usando só a tela. Tem que dar 100% `ok`, inclusive na escola dos treze países (com rival, um ou outro caso em 1.000 pode falhar: o caminho vencedor existe, mas o jogador simulado escolhe mal); a coluna "errando 1 em 4" mostra a dificuldade (hoje entre 71% e 100%). A `folga` do capítulo ajusta o prazo.
 2. `node testes/telas.mjs`: desenha todas as telas de todos os casos, jogada a jogada, e acusa texto quebrado.
 3. `python3 testes/tela.py [caminho do peerjs]`: três navegadores jogando juntos. Leva de 10 a 25 minutos: deixe em segundo plano e espere o "tudo certo".
 4. `python3 testes/escola.py`: escola, perfis, sair e continuar, levar o perfil para outro aparelho.
@@ -296,16 +323,17 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 8. `node testes/plantao.mjs`: verdade e medida de cada recado, vestígios, custos e número de testemunhas.
 9. `node testes/cenas.mjs`: resolve as dez cenas só com a tela, custos e vazamentos. `node testes/ajustes.mjs`: combinações de ajustes ao acaso, garagem, imprevistos, desafios e códigos.
 10. `node testes/novidades.mjs`: conversa depois da prisão, conte de novo, história, gírias, roubos, peças à solta e o perfil que leva tudo. `node testes/medida.mjs`: toques por caso e frases repetidas, para comparar antes e depois.
-11. `node testes/especiais.mjs`: joga os quatro casos especiais só com a tela, confere que a resposta é uma só e que nada vaza; passa por filmes, museu e bandeiras. `python3 testes/especiais.py [peerjs]`: os mesmos no navegador, com dois aparelhos.
-12. `python3 testes/casa.py`, `node testes/criados.mjs` e `node testes/ladrao.mjs`: casos criados, links, torneio, passa e joga e o ladrão.
-13. `node testes/tamanho.mjs`: peso da primeira visita, só para saber. Modo que só alguns usam entra com `import()`.
-14. `python3 testes/semrede.py`: abre, joga e cria um caso com o servidor desligado.
-15. `python3 testes/nuvem.py`: dois aparelhos e um banco de mentira que segue as regras.
-16. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
+11. `node testes/charadas.mjs 40`: sorteia e resolve as treze charadas nos três níveis. `node testes/escolas.mjs 12`: joga intercâmbio, parceria, Faísca, bando e operações só com a tela (uns três minutos).
+12. `node testes/especiais.mjs`: joga os quatro casos especiais só com a tela, confere que a resposta é uma só e que nada vaza; passa por filmes, museu e bandeiras. `python3 testes/especiais.py [peerjs]`: os mesmos no navegador, com dois aparelhos.
+13. `python3 testes/casa.py`, `node testes/criados.mjs` e `node testes/ladrao.mjs`: casos criados, links, torneio, passa e joga e o ladrão.
+14. `node testes/tamanho.mjs`: peso da primeira visita, só para saber. Modo que só alguns usam entra com `import()`.
+15. `python3 testes/semrede.py`: abre, joga e cria um caso com o servidor desligado.
+16. `python3 testes/nuvem.py`: dois aparelhos e um banco de mentira que segue as regras.
+17. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
 
 ## Pedidos do dono, por fazer (atualizado em 31/12/2026)
 Sem complicar, aos poucos, e sem repetir a mesma novidade toda hora.
-1. **Chegar ao 10**: ele deu 9,7 em 30/12/2026. Ouvir o que achou do mundo novo, dos casos especiais e do museu antes de acrescentar mais.
+1. **Chegar ao 10**: ele deu 9,7 e mira 9,8 (31/12/2026). Ouvir o que achou do intercâmbio, das operações e dos bandos antes de acrescentar mais.
 2. **Do plano de 114 melhorias, ainda por fazer**: 53, 59, 61 e 71 (os maiores, deixados na reserva). Pela metade: 39 (a conversa entre duas pessoas é curta), 108 (arte por região ainda vem toda na primeira visita). Dependem dele: 60 (cidades que a família pedir) e 76 (dois aparelhos em redes diferentes).
 
 ## Outras ideias

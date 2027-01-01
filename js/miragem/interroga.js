@@ -1,8 +1,8 @@
 // Conversa de verdade: o interrogatório de quem foi preso e o “conte de novo”, que pega mentira pela contradição.
 // Tudo dentro da lei: a defensora está sempre ao lado, ninguém é obrigado a falar, e ouvir com atenção vale mais do
 // que apertar. Errar aqui não custa nada. Chega depois da abertura (`chegaResto`).
-import { retrato } from '../cenario.js?v=1abdb575';
-import { GANGUE } from './caso.js?v=1abdb575';
+import { retrato } from '../cenario.js?v=dac7b84d';
+import { GANGUE } from './caso.js?v=dac7b84d';
 const jm = (m) => JSON.stringify(m).replace(/"/g, '&quot;'), um = (l, n) => l[n % l.length];
 
 // ---------- jeitos de conversar: o que a pessoa diz mostra qual abre a porta ----------

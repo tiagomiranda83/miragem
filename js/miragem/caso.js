@@ -14,12 +14,12 @@
 //   caca      na terceira conversa na mesma cidade, a caçadora de recompensas alcança você
 //   comando   a recruta viaja e já chega conversando com duas pessoas
 //   anonimo   um bilhete ao contrário diz o caminho; em "armadilha", diz o caminho errado
-import { semAcento, seq } from '../util.js?v=1abdb575';
-import { IMAGINARIAS, LUGAR } from './imaginario.js?v=1abdb575';
-import { DIFICIL, REGIOES, cidadesDe, transporte } from './mundo.js?v=1abdb575';
-import { DOLUGAR, ESTRANHO } from './objetos.js?v=1abdb575';
-import { FATO, FRASE, ONDE } from './falas.js?v=1abdb575';
-import { OLHO, TRACOS } from './tracos.js?v=1abdb575';
+import { semAcento, seq } from '../util.js?v=dac7b84d';
+import { IMAGINARIAS, LUGAR } from './imaginario.js?v=dac7b84d';
+import { DIFICIL, REGIOES, cidadesDe, transporte } from './mundo.js?v=dac7b84d';
+import { DOLUGAR, ESTRANHO } from './objetos.js?v=dac7b84d';
+import { FATO, FRASE, ONDE } from './falas.js?v=dac7b84d';
+import { OLHO, TRACOS } from './tracos.js?v=dac7b84d';
 export { FATO, FRASE, ONDE, TRACOS };
 
 export const AT = Object.keys(TRACOS), AT4 = AT.slice(0, 4), VELHOS = 35, AT11 = AT.slice(0, 11); const VA = AT.map((k) => Object.keys(TRACOS[k].v));
@@ -176,7 +176,7 @@ export function gerar(cfg, R) { cansados = cfg.rec?.lug.length ? new Set(cfg.rec
 const daqui = (cfg) => { const l = cidadesDe(cfg.regiao), v = cfg.semNovas ? l.filter((x) => !x.irma) : l; return v.length > 13 ? v : l; };
 function gerarFuga(cfg, R) {
   const reg = Object.fromEntries((cfg.reg || []).map((k) => [k, true])), n = cfg.passos, c = { obj: cfg.obj, reg, voos: {}, lug: {}, gente: {}, sosia: {}, ...(cfg.vario && { vario: true }) };
-  const cidades = daqui(cfg), outra = regraDe(cfg.regiao), dentro = !!REGIOES[cfg.regiao || 'mundo'].dentro, comFato = reg.mentira || reg.blefe || reg.avesso, inicio = cfg.de && cidades.find((x) => x.id === cfg.de);
+  const cidades = ((l) => (cfg.longe ? l.filter((x) => x.id === cfg.de || !cfg.longe.includes(x.id)) : l))(daqui(cfg)), outra = regraDe(cfg.regiao), dentro = !!REGIOES[cfg.regiao || 'mundo'].dentro, comFato = reg.mentira || reg.blefe || reg.avesso, inicio = cfg.de && cidades.find((x) => x.id === cfg.de);
   c.at = cfg.at || AT.filter(((l) => (k) => k === 'cabelo' || l.includes(k))(R.mistura((cfg.semTracos ? AT11 : AT).slice(1).filter((k) => k !== 'bando' || (cfg.temp ?? (cfg.nivel ?? 0) * 3) > 2)).slice(0, 4))); // a cor do cabelo e mais quatro, sorteados a cada caso
   const quemHa = seq(cfg.semNovatos ? VELHOS : GANGUE.length); c.elenco = cfg.elenco?.filter((i) => quemHa.includes(i)) || (cfg.culpado === undefined || cfg.obj !== 'prender' ? R.mistura(quemHa).slice(0, 14) : [cfg.culpado, ...R.mistura(quemHa.filter((i) => i !== cfg.culpado && GANGUE[i].num === undefined)).slice(0, 13)]).sort((a, b) => a - b); if (cfg.rival) c.quemRival = cfg.rival; if (cfg.voz) c.voz = cfg.voz;
   const menos = cfg.domina?.length ? new Set(cfg.domina) : null, vezes = (x) => cfg.visitas?.[x.id] || 0, menosVista = (op) => { const a = R.um(op), b = R.um(op); return vezes(a) <= vezes(b) ? a : b; }; // cidades menos visitadas saem mais
@@ -185,7 +185,8 @@ function gerarFuga(cfg, R) {
   for (;;) {
     if (cfg.rota) { rota = cfg.rota.map((x) => LUGAR[x]); break; } // caso criado por alguém: o caminho já vem pronto
     rota = [inicio || menosVista(cidades)]; const imag = R.mistura(IMAGINARIAS), quer = reg.fora ? Math.min(n - 1, 4) : 0, onde = new Set(R.mistura(seq(n - 1).map((i) => i + 1)).slice(0, quer));
-    for (let i = 1; i < n; i++) { const op = (onde.has(i) ? imag : cidades).filter((x) => rota.every((y) => outra(x, y))); if (!op.length) break; rota.push(menosVista(op)); }
+    const dupla = cfg.fica && !dentro && !reg.parceiro && !reg.fora && n > 3 && R.n() < 0.6 ? 1 + R.ate(n - 2) : 0; // uma vez por caso, a pessoa pode ficar no mesmo país
+    for (let i = 1; i < n; i++) { const ali = rota[i - 1], op = (onde.has(i) ? imag : cidades).filter((x) => rota.every((y) => outra(x, y))), casa = i === dupla ? cidades.filter((x) => x.pais === ali.pais && !x.imag && x.id !== ali.id && (x.uf || x.id) !== (ali.uf || ali.id) && rota.every((y) => y === ali || outra(x, y))) : []; if (!op.length) break; rota.push(menosVista(casa.length ? casa : op)); }
     if (rota.length < n) continue;
     if (reg.fora && cfg.obj === 'prender') { // sempre há onde pedir o mandado depois de juntar as pistas
       const u = rota[n - 1], p = rota[n - 2]; if (!(u.imag && u.id !== 'ninhoalto') && !(p.imag && p.id !== 'ninhoalto')) continue;
@@ -241,6 +242,10 @@ function gerarFuga(cfg, R) {
       c.voos[s] = R.mistura([x.id, vai.id, ...R.mistura(base.filter((y) => !c.rota.includes(y.id) && y.id !== s && !c.sosia[y.id] && outra(y, vai) && outra(y, x))).slice(0, 2).map((y) => y.id)]); c.lug[s] = lugaresDe(R, s, dentro, [...new Set([...c.voos[s], ...c.rota])], null, quantas(R, c.vario));
     } else if (reg.blefe || reg.avesso) { const onde = R.mistura([...falsos, ...falsos]); outros.slice(0, 2).forEach((m, k) => { gente[m].mente = true; gente[m].para = onde[k]; }); if (!gente[dono].p) gente[dono].p = undefined; }
     else if (reg.mentira && (cfg.sempreMente || reg.plantada || R.n() < (cfg.mente ?? 0.8))) { const m = R.um(outros); gente[m].mente = true; gente[m].para = R.um(falsos); if (reg.plantada && cfg.obj === 'prender') { const a = R.um(c.at.filter((k) => GANGUE[c.alvo][k] !== GANGUE[c.culpado][k])); gente[m].p = { a, v: GANGUE[c.alvo][a] }; } }
+    if (cfg.passeio && !cfg.facil) { // às vezes, em vez da moeda ou da comida, a pessoa contou o programa da viagem; e, se vai ficar no país, alguém sabe disso
+      const S2 = dados(`${c.rota}${i}pl`), ops = c.voos[x.id], serve = ops.every((y) => LUGAR[y].plano) && !garfo.has(i), honesta = seq(Q).filter((k) => !gente[k].mente); if (serve && S2.n() < 0.5) gente[S2.ate(Q)].d = 'plano';
+      if (!dentro && vai.pais === x.pais && !vai.imag && !garfo.has(i) && ops.filter((y) => LUGAR[y].pais === x.pais).length === 1 && S2.n() < 0.9) gente[S2.um(honesta)].d = 'fica';
+    }
     // todos repararam na pessoa. Quem mente descreve errado; quem fala a verdade diz o mesmo que os outros
     if (p) { c.todos = true; gente.forEach((w) => { if (!w.mente) w.p = p; else if (!w.p) w.p = falsoTraco(cfg, reg, c, R, p); }); }
     if (p && !reg.comando && !cfg.semPergunta) { const rep = repara(c, x.id); gente.forEach((w, k) => { w.diz = Object.fromEntries(rep[k].map((a) => [a, resposta(a, i, w.mente)])); if (reg.peruca && i === 2 && !w.mente) w.peruca = c.peruca; }); }

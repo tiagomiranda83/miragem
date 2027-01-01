@@ -1,5 +1,5 @@
 // Quem foge esbanjando: o que aconteceu, quanto custou e o desenho. Usado pelo plantão (o recado) e pelos minivídeos.
-import { boneco } from './praca.js?v=1abdb575';
+import { boneco } from './praca.js?v=dac7b84d';
 
 export const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 export const D = (d, c, x = '') => `<path d="${d}" fill="${c}" ${x}/>`, T = (d, c, w = 3) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, O = (x, y, r, c, e = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${e}/>`, Q = (x, y, a, b, c, e = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" ${e}/>`, B = (x, y, w, h, c, r = 0, e = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" ${e}/>`;

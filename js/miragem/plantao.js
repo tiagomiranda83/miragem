@@ -2,15 +2,17 @@
 // flagrantes de esquina. E os vestígios: um lugar sem ninguém, com uma prova.
 // Duas regras valem para tudo daqui: **nunca mente** e **nunca resolve sozinho** (sempre sobram pelo menos duas saídas).
 // Chega depois da abertura, junto com as frases (`chegaResto`).
-import { semAcento } from '../util.js?v=1abdb575';
-import { ponto } from '../dados/mapa.js?v=1abdb575';
-import { LUGAR } from './imaginario.js?v=1abdb575';
-import { MODO, transporte } from './mundo.js?v=1abdb575';
-import { ESCALA, GANGUE, INICIO, LUGARES, PECA, TRACOS, assuntos, letras, quando } from './caso.js?v=1abdb575';
-import { sal } from './falas.js?v=1abdb575';
-import { noLugar } from './imaginario.js?v=1abdb575';
-import { LUXO, luxoDe } from './luxo.js?v=1abdb575';
-import { ROUBOS, contaRoubo, roubosDe } from './saber.js?v=1abdb575';
+import { semAcento } from '../util.js?v=dac7b84d';
+import { ponto } from '../dados/mapa.js?v=dac7b84d';
+import { LUGAR } from './imaginario.js?v=dac7b84d';
+import { MODO, transporte } from './mundo.js?v=dac7b84d';
+import { ESCALA, GANGUE, INICIO, LUGARES, PECA, TRACOS, assuntos, letras, quando } from './caso.js?v=dac7b84d';
+import { sal } from './falas.js?v=dac7b84d';
+import { noLugar } from './imaginario.js?v=dac7b84d';
+import { LUXO, luxoDe } from './luxo.js?v=dac7b84d';
+import { dizTraco } from './tracos.js?v=dac7b84d';
+import { fala as falaE, quemE } from './parceria.js?v=dac7b84d';
+import { ROUBOS, contaRoubo, roubosDe } from './saber.js?v=dac7b84d';
 
 export const FONTES = ['policia', 'agente', 'tv', 'ladrao', 'malandro', 'estudo', 'esbanja'];
 const maiu = (s) => s[0].toUpperCase() + s.slice(1), FICHA = (obj) => ({ prender: TRACOS, autenticar: PECA, traidor: ESCALA })[obj], valores = (F, a) => (Array.isArray(F[a].v) ? F[a].v : Object.keys(F[a].v));
@@ -149,14 +151,18 @@ const CENAS_M = [
 ];
 export const cenasM = CENAS_M.length;
 const um = (l, i) => l[i % l.length];
-export const quemFala = (n) => ({ policia: `Polícia, ${nome(n.cid)}`, agente: `Agente ${um(AGENTES, sal(n.cid, 'agente'))}`, tv: `TV ${nome(n.cid)}`, ladrao: n.t0 === 'zomba' ? 'Um postal' : 'Um bilhete sem assinatura', malandro: CENAS_M[(n.i || 0) % CENAS_M.length][0], estudo: 'Quem foge se distraiu', esbanja: luxoDe(n.i)[0], infiltra: 'Vaga-Lume, infiltrada' })[n.plan];
-export const aviso = (n) => ({ policia: '📻 Recado da polícia local', agente: '🕵️ Recado do agente local', tv: '📺 Plantão na TV', ladrao: '🎩 Um bilhete para você', malandro: '🕶️ Tem coisa estranha na esquina', estudo: '📚 Quem foge perdeu a hora lendo', esbanja: '🎞️ Filmaram quem foge gastando à toa', infiltra: n.t0 === 'mudo' ? '✨ Vaga-Lume não pode falar agora' : '✨ Vaga-Lume acendeu' })[n.plan];
-export const sinal = { policia: '📻', agente: '🕵️', tv: '📺', ladrao: '🎩', malandro: '🕶️', estudo: '📚', esbanja: '🎞️', infiltra: '✨' };
+export const quemFala = (n) => ({ policia: `Polícia, ${nome(n.cid)}`, agente: `Agente ${um(AGENTES, sal(n.cid, 'agente'))}`, tv: `TV ${nome(n.cid)}`, ladrao: n.t0 === 'zomba' ? 'Um postal' : 'Um bilhete sem assinatura', malandro: CENAS_M[(n.i || 0) % CENAS_M.length][0], estudo: 'Quem foge se distraiu', esbanja: luxoDe(n.i)[0], infiltra: 'Vaga-Lume, infiltrada', escola: n.iso && quemE(n), bando: GANGUE[n.q] && `${GANGUE[n.q].nome}, sob custódia` })[n.plan];
+export const aviso = (n) => ({ escola: '🎓 Recado da escola parceira', bando: '👥 Uma pessoa a menos no bando', policia: '📻 Recado da polícia local', agente: '🕵️ Recado do agente local', tv: '📺 Plantão na TV', ladrao: '🎩 Um bilhete para você', malandro: '🕶️ Tem coisa estranha na esquina', estudo: '📚 Quem foge perdeu a hora lendo', esbanja: '🎞️ Filmaram quem foge gastando à toa', infiltra: n.t0 === 'mudo' ? '✨ Vaga-Lume não pode falar agora' : '✨ Vaga-Lume acendeu' })[n.plan];
+export const sinal = { policia: '📻', agente: '🕵️', tv: '📺', ladrao: '🎩', malandro: '🕶️', estudo: '📚', esbanja: '🎞️', infiltra: '✨', escola: '🎓', bando: '👥' };
 const LENDO = ['Passou a tarde na biblioteca daqui. A página marcada:', 'Foi ao museu “só para olhar” e ficou horas diante desta história:', 'Comprou um livro usado, sentou num banco e esqueceu da fuga. O capítulo era este:', 'Entrou numa palestra sobre crimes famosos e ainda fez pergunta. O assunto:', 'Deixou aberto, na mesa do café, um recorte de jornal:'];
-export const historia = (n) => (n.plan === 'estudo' ? `${um(LENDO, n.j || 0)} “${ROUBOS[n.i][2]}” (${nome(ROUBOS[n.i][0][0])}, ${ROUBOS[n.i][1]}).` : n.plan === 'malandro' ? (n.feito ? CENAS_M[n.i % CENAS_M.length][3] : CENAS_M[n.i % CENAS_M.length][1]) : um(TXT[n.plan][n.t0], n.i)(n));
+const ENTREGA = ['“Se eu vou, a turma inteira vai. Anote aí.”', '“Cela sem companhia é muito chata. Vou ajudar você a resolver isso.”', '“Prometemos nunca entregar ninguém. Foi na segunda. Hoje já é outro dia.”', '“Eu só seguro a minha língua se me derem um suco. Não deram? Então lá vai.”', '“A ideia nem foi minha! Quer saber de quem foi? Eu conto.”', '“Ainda me devem o almoço. Pode ir atrás.”', '“Combinamos de nos encontrar. Agora vão encontrar você.”'];
+export const historia = (n) => (n.plan === 'escola' ? falaE(n) : n.plan === 'bando' ? um(ENTREGA, n.i || 0) : n.plan === 'estudo' ? `${um(LENDO, n.j || 0)} “${ROUBOS[n.i][2]}” (${nome(ROUBOS[n.i][0][0])}, ${ROUBOS[n.i][1]}).` : n.plan === 'malandro' ? (n.feito ? CENAS_M[n.i % CENAS_M.length][3] : CENAS_M[n.i % CENAS_M.length][1]) : um(TXT[n.plan][n.t0], n.i)(n));
 // o que se tira de cada recado, em uma linha
 export function apurado(n, obj) {
   const F = FICHA(obj), l = [];
+  if (n.so) l.push(`É <b>${GANGUE[n.so[0]].nome}</b> ou <b>${GANGUE[n.so[1]].nome}</b>.`);
+  if (n.plan === 'bando' && n.vai) l.push(`A próxima pessoa foi para <b>${nome(n.vai)}</b>.`);
+  if (n.plan === 'bando' && n.a) l.push(`E mais: ${dizTraco(n.a, n.v, n.i || 0)}.`);
   if (n.nao) l.push(`Risque <b>${nome(n.nao)}</b> do mapa.`);
   if (n.meio) l.push(`<b>${F[n.meio.a].nome}:</b> ${n.meio.v.join(' ou ')}.`);
   if (n.pd) l.push(`${dizPd(n.pd)}.`);
@@ -171,9 +177,9 @@ export function apurado(n, obj) {
   return l;
 }
 // o cartão do recado: na chegada, no lugar do “Você sabia?”; depois, aberto como mensagem
-export function cartaP(n, { obj, joga, aberta = false, bt = '', hora = '', filme = null }) {
+export function cartaP(n, { obj, joga, aberta = false, bt = '', hora = '', filme = null, extra = '' }) {
   const l = apurado(n, obj);
-  return `<div class="plantaoP pl-${n.plan} ${aberta ? 'abertaP' : ''}" data-novo="pl${n.cid}${n.t0}${n.feito ? 'f' : ''}">${ICONE[n.plan]}<div><small>${quemFala(n)}${n.plan === 'tv' ? ' <mark>ao vivo</mark>' : ''}${aberta && hora ? `<i>${hora}</i>` : ''}</small><p>${n.plan === 'estudo' ? um(LENDO, n.j || 0) : historia(n)}</p>${n.plan !== 'estudo' ? '' : aberta ? contaRoubo(n.i) : `<details class="rouboD"><summary><b>${ROUBOS[n.i][2]}</b> <small>${nome(ROUBOS[n.i][0][0])}, ${ROUBOS[n.i][1]}</small></summary>${contaRoubo(n.i)}</details>`}${l.length ? `<p class="apuradoP">${l.join(' ')}</p>` : ''}${n.plan === 'esbanja' && filme != null ? `<button class="bt claro filmeB" data-a="filme" data-x="luxo:${filme}" data-k="fl${filme}">▶ Ver o vídeo<small>sem som, com legenda</small></button>` : ''}${n.plan === 'malandro' && !n.feito && joga ? `<button class="bt" data-k="flagra" data-m="${bt}">${CENAS_M[n.i % CENAS_M.length][2]}<small>1 hora, e alguém fica devendo</small></button>` : ''}</div></div>`;
+  return `<div class="plantaoP pl-${n.plan} ${aberta ? 'abertaP' : ''}" data-novo="pl${n.cid}${n.t0}${n.feito ? 'f' : ''}">${ICONE[n.plan]}<div><small>${quemFala(n)}${n.plan === 'tv' ? ' <mark>ao vivo</mark>' : ''}${aberta && hora ? `<i>${hora}</i>` : ''}</small><p>${n.plan === 'estudo' ? um(LENDO, n.j || 0) : historia(n)}</p>${n.plan !== 'estudo' ? '' : aberta ? contaRoubo(n.i) : `<details class="rouboD"><summary><b>${ROUBOS[n.i][2]}</b> <small>${nome(ROUBOS[n.i][0][0])}, ${ROUBOS[n.i][1]}</small></summary>${contaRoubo(n.i)}</details>`}${l.length ? `<p class="apuradoP">${l.join(' ')}</p>` : ''}${n.plan === 'esbanja' && filme != null ? `<button class="bt claro filmeB" data-a="filme" data-x="luxo:${filme}" data-k="fl${filme}">▶ Ver o vídeo<small>sem som, com legenda</small></button>` : ''}${n.plan === 'malandro' && !n.feito && joga ? `<button class="bt" data-k="flagra" data-m="${bt}">${CENAS_M[n.i % CENAS_M.length][2]}<small>1 hora, e alguém fica devendo</small></button>` : ''}${extra}</div></div>`;
 }
 
 // ---------- vestígios ----------
@@ -226,6 +232,8 @@ const COISA = {
 const cenaV = (k) => `<svg class="cenaVe" viewBox="0 0 96 72" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-300" width="696" height="72" fill="#d8cfe6"/><path d="M-300 46h696v26h-696z" fill="#b9accf"/><ellipse cx="48" cy="60" rx="34" ry="6" fill="#2b2338" opacity=".16"/>${COISA[k]}<g transform="translate(14 56)">${p('M-7 8L-3-6h7l5 14z', '#f7c843')}<text y="6" x="1" text-anchor="middle" font-size="10" font-weight="700" fill="#2b2338">1</text></g><g transform="rotate(-7 48 8)"><path d="M-200 8h500" stroke="#f7c843" stroke-width="8"/><path d="M-200 8h500" stroke="#2b2338" stroke-width="8" stroke-dasharray="5 11"/></g></svg>`;
 const ic = (x) => `<svg class="iconeP" viewBox="0 0 80 72" aria-hidden="true">${x}</svg>`;
 const ICONE = {
+  escola: ic(p('M12 34L40 20l28 14v30H12z', '#f2dcae') + p('M8 35L40 18l32 17-3 5-29-15-29 15z', '#c8503f') + r(34, 46, 12, 18, '#8a5a3c', 1) + r(19, 42, 9, 9, '#8fcbe6', 1) + r(52, 42, 9, 9, '#8fcbe6', 1) + li('M40 18V4', '#8a5a3c', 2.4) + `<g class="mv tremula">${p('M40 4h17l-5 5 5 5H40z', '#3f8f5a')}</g>` + o(40, 33, 4.4, '#fffaf0')),
+  bando: ic([[22, '#8a4f5e', '#e2a877'], [58, '#4f8a6d', '#b97a4f'], [40, '#5a4790', '#e8b98a']].map(([x, c, q]) => p(`M${x - 15} 66q0-22 15-22t15 22z`, c) + o(x, 34, 9, q) + r(x - 10, 30, 20, 6, '#2b2338', 3) + p(`M${x - 8} 27q8-10 16 0z`, '#2b2338')).join('') + li('M18 62q8 6 16 0M46 62q8 6 16 0', '#cfd6ea', 3)),
   esbanja: ic(p('M10 22h60v40H10z', '#2b2338') + r(16, 28, 48, 28, '#ffe9b8', 2) + [0, 1, 2, 3, 4, 5, 6].map((i) => r(12 + i * 8.6, 23.5, 4, 3, '#fffaf0', 1) + r(12 + i * 8.6, 57.5, 4, 3, '#fffaf0', 1)).join('') + r(31, 24, 18, 14, '#2b2338', 1) + r(26, 37, 28, 3.4, '#2b2338', 1.6) + r(31, 33, 18, 3, '#d8433b') + o(40, 46, 7, '#e8b98a') + r(33, 43, 6, 4, '#14101f', 1) + r(41, 43, 6, 4, '#14101f', 1) + o(58, 34, 4, '#f2bd4b') + o(22, 48, 4, '#f2bd4b')),
   infiltra: ic(`<g class="mv brilho">${o(40, 50, 26, 'rgba(255, 230, 120, .35)')}</g>` + p('M32 34q8-6 16 0l3 20q-11 14-22 0z', '#ffe27a') + p('M31 24q9-10 18 0l2 14q-11 6-22 0z', '#3a3052') + o(40, 18, 8, '#2b2338') + li('M36 11l-6-7M44 11l6-7', '#2b2338', 2) + `<g class="mv respira">${p('M30 26Q8 14 10 34q8 10 21 4zM50 26q22-12 20 8-8 10-21 4z', '#cfe0fb', 'opacity=".85"')}</g>` + o(37, 18, 1.7, '#fff') + o(43, 18, 1.7, '#fff')),
   estudo: ic(r(14, 40, 52, 26, '#fffaf0', 2) + p('M12 38q14-6 28 2 14-8 28-2v28q-14-6-28 2-14-8-28-2z', '#fff6e0') + li('M40 40v28M18 45q9-3 17 1M18 52q9-3 17 1M18 59q9-3 17 1M45 46q9-4 17-1M45 53q9-4 17-1', '#b8a37a', 1.8) + o(40, 22, 13, '#e8b98a') + p('M26 20q14-6 28 0-1 8-7 8-5 0-7-4-2 4-7 4-6 0-7-8z', '#2b2338') + o(33, 21, 2, '#fff') + o(47, 21, 2, '#fff') + p('M27 14q3-10 13-10t13 10q-13-5-26 0z', '#4b3a56')),

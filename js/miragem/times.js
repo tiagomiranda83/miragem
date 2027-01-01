@@ -8,7 +8,7 @@ const PECAS = [
 ];
 export const CUSTO = 2, QUANTAS = 2;
 export const pecaDe = (n, k) => PECAS[(n * 3 + k) % PECAS.length];
-export const TIRA = new Set(['rival', 'parceiro', 'conflito', 'caca', 'sabota', 'comando']);
+export const TIRA = new Set(['bando', 'rival', 'parceiro', 'conflito', 'caca', 'sabota', 'comando']);
 export const historia = (t) => `Alguém por conta própria passou a perna nas duas quadrilhas e levou a peça que as duas queriam. Pela honra, a equipe <b>${TIMES[t].da}</b> quer achar primeiro. A Íris topou, com uma condição: quem achar devolve ao museu.`;
 const maiu = (s) => s[0].toUpperCase() + s.slice(1);
 export const faixa = (v, jm, joga) => { const t = TIMES[v.time.eu], o = TIMES[outro(v.time.eu)], k = v.time.usou; return `<p class="timeR" style="--ct:${t.cor}">${t.sinal} <b>${t.nome}</b><span>${o.sinal} ${o.nome}: ${v.time.outro}</span></p>${joga && k < QUANTAS && v.time.podePregar ? `<button class="chamaE pecaR" data-k="prega" data-m="${jm({ prega: 1 })}">🤡 ${pecaDe(v.n, k + (v.time.eu === 'avesso' ? 4 : 0))[0]}<u> (−${CUSTO} h para eles)</u></button>` : ''}${v.time.levou ? `<p class="alerta">🤡 ${v.time.levou} Lá se foram ${CUSTO} horas.</p>` : ''}`; };

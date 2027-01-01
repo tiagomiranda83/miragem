@@ -1,9 +1,9 @@
 // Gente que lembra e graça que se espalha: desculpas, postais, epílogos, o diário da Íris, medalhas,
 // classificados e companhia. Nada daqui muda um caso, a não ser os objetos guardados e o recado de
 // quem você poupou, que têm chave nos ajustes.
-import { MARAVILHAS } from '../dados/novas.js?v=1abdb575';
-import { CIDADES } from '../dados/cidades.js?v=1abdb575';
-import { sal } from './falas.js?v=1abdb575';
+import { MARAVILHAS } from '../dados/novas.js?v=dac7b84d';
+import { CIDADES } from '../dados/cidades.js?v=dac7b84d';
+import { sal } from './falas.js?v=dac7b84d';
 const um = (l, ...s) => l[sal(...s) % l.length];
 
 // ---------- quem é preso sempre tem uma desculpa (na ordem de GANGUE) ----------
@@ -60,6 +60,7 @@ export const EPILOGO = [
   ['Zeca Atalho ganhou um pedido de desculpas por escrito. Usou o verso para desenhar um atalho.', 'O circo rápido convidou você para a estreia. Já passou.', 'Valdo pediu uma carta de recomendação. A Agência respondeu, com educação, que ele nunca trabalhou lá.'],
   ['Hugo, Ingrid e Ramón brigaram pela conta do jantar. Você já tinha saído.', 'Avesso escolheu a cela pelo sol da manhã e pela distância exata até o portão.', 'O relógio do Téo acertou a hora ontem, uma vez. Fizeram bolo.'],
   ['Zeca abriu uma agência de turismo. Só vende atalhos.', 'A Miragem dá aulas de geografia às terças. A lista de espera dá a volta no mundo.', 'Íris deixou a lupa na sua mesa e saiu para tomar um café. Disse que volta. Disse que, se não voltar, você já sabe o caminho.'],
+  ['O Clube do Pode-Tudo pediu para reabrir, agora como clube de dominó. Foi autorizado.', 'A Fagulha arranjou emprego novo: elogia plantas numa floricultura. As plantas cresceram.', 'Mestre Anacleto e a Faísca fizeram as pazes. Ele a ensinou a duvidar. Ela o ensinou a mandar figurinha.'],
   ['O pudim da Dona Cremilda virou prato do dia na Agência. Todo dia.', 'Madame Miragem colou vinte e oito cartões-postais na parede da cela. Pediu mais fita.', 'O museu abriu a sala do atlas. Na primeira fila, uma menina de sete anos perguntou se podia desenhar na última página.'],
 ];
 // uma página por temporada, no diário da Íris
@@ -74,6 +75,7 @@ export const DIARIO = [
   'Prendemos um inocente, e a assinatura era sua. A minha primeira também era de um inocente. Você correu atrás de quatro ingressos de circo. Eu, na minha vez, fui para casa.',
   'Falei com ela ao telefone, uma hora. Combinamos a senha, reclamamos do Avesso, rimos do guarda-chuva. Trinta anos, e a voz não mudou. A minha, sim.',
   'A última página do atlas está em branco. Ela deixou para quem vier depois. Eu pensei em escrever alguma coisa, e então olhei para a sua mesa.',
+  'O Anacleto voltou de bicicleta. Oitenta e um anos, e a mesma frase de quando me ensinou: “confira”. A Faísca perguntou se ele era um modelo antigo. Ele disse que sim, e que ainda funciona sem tomada. Ri sozinha no corredor.',
   'Hoje uma menina me perguntou se o atlas existia mesmo. Mostrei a página. Ela tem sete anos. Eu disse que não era imaginação.',
 ];
 // ---------- objetos que se guardam e servem mais adiante ----------
@@ -106,6 +108,7 @@ export const conversaDe = (l) => (l.length < 2 ? null : l.includes('vitinho') ? 
 // ---------- medalhas ----------
 const soma = (o) => Object.values(o || {}).reduce((a, b) => a + b, 0);
 const foi = (c, k) => MARAVILHAS[k].l.every(([x]) => c.selos.includes(x));
+const viajou = (c) => Object.values(c.inter || {}).filter((l) => l[0] && l[1]).length;
 export const MEDALHAS = [
   ['primeira', '🕵️', 'Primeiro crachá', 'Resolva um caso', (c) => c.casos >= 1], ['dez', '🔟', 'Dez portas', 'Resolva dez casos', (c) => c.casos >= 10], ['cinquenta', '🏛️', 'Mobília da casa', 'Resolva cinquenta casos', (c) => c.casos >= 50],
   ['escola', '🎓', 'Diploma na parede', 'Complete a escola', (c) => Object.keys(c.escola).length >= 8], ['mundo', '🌍', 'Sola gasta', 'Visite quarenta cidades', (c) => c.selos.length >= 40], ['tudo', '🧭', 'O mundo inteiro', 'Visite todas as cidades', (c) => c.selos.length >= CIDADES.length], ['antigas', '🏺', 'Dois mil anos de atraso', 'Visite as sete maravilhas do mundo antigo', (c) => foi(c, 'antigas')], ['novasM', '🗿', 'As novas sete', 'Visite as novas sete maravilhas', (c) => foi(c, 'novas')], ['natureza', '🌋', 'Sem ninguém ter feito', 'Visite as sete maravilhas da natureza', (c) => foi(c, 'natureza')], ['museu', '🏛️', 'Doador do ano', 'Ponha trinta peças no museu', (c) => c.museu.length >= 30], ['vaga', '✨', 'Luz na cozinha', 'Receba três avisos da Vaga-Lume', (c) => (c.conta.vaga || 0) >= 3], ['galo', '🍌', 'Cabeça boa', 'Remonte três dias que sumiram', (c) => (c.conta.lapso || 0) >= 3], ['reves', '⏪', 'De ré', 'Resolva três casos de trás para a frente', (c) => (c.conta.inverso || 0) >= 3], ['dupla', '👀', 'Quatro olhos', 'Complete duas praças em dupla', (c) => (c.conta.dupla || 0) >= 2], ['turmas', '🎒', 'Intercâmbio', 'Faça a formatura em outro país', (c) => Object.keys(c.turmas || {}).some((k) => k.endsWith('7'))],
@@ -117,7 +120,10 @@ export const MEDALHAS = [
   ['dia', '📅', 'Sete dias', 'Resolva sete casos do dia', (c) => Object.keys(c.dias).length >= 7], ['raiz', '🌱', 'Raiz', 'Resolva um caso no modo raiz', (c) => c.conta.raiz > 0], ['memoria', '🧠', 'De cabeça', 'Resolva um caso sem Almanaque', (c) => c.conta.semalm > 0], ['gato', '🐈', 'Amigo do gato', 'Recupere três chapéus', (c) => (c.conta.gato || 0) >= 3],
   ['bicho', '🐾', 'Conversa de bicho', 'Cumprimente dez bichos', (c) => (c.conta.bicho || 0) >= 10], ['vulto', '👀', 'Eu vi!', 'Encontre a Miragem ao fundo de uma cidade', (c) => c.conta.vulto > 0], ['perdao', '🕊️', 'Segunda chance', 'Peça pena leve para alguém', (c) => c.poupou.length > 0], ['chefe', '🐟', 'Peixe grande', 'Siga até o chefe e volte com os dois', (c) => c.conta.chefe > 0],
   ['resgate', '🏺', 'Nada se perde', 'Recupere cinco peças que tinham escapado', (c) => c.acervo.length >= 5], ['conversa', '🎙️', 'Bom ouvido', 'Faça três pessoas presas contarem tudo', (c) => (c.conta.confissao || 0) >= 3], ['girias', '💬', 'Já é de casa', 'Ouça quarenta expressões de lugares diferentes', (c) => c.girias.length >= 40],
-  ['roubos', '📚', 'Rato de arquivo', 'Leia vinte histórias de roubos famosos', (c) => c.roubos.length >= 20], ['album', '📷', 'Bem na foto', 'Guarde cinco flagrantes no álbum', (c) => c.fotos.length >= 5], ['caderno', '📓', 'Caderno em dia', 'Acerte vinte respostas na prova da Íris', (c) => (c.conta.prova || 0) >= 20],
+  ['roubos', '📚', 'Rato de arquivo', 'Leia vinte histórias de roubos famosos', (c) => c.roubos.length >= 20], ['albumF', '📷', 'Bem na foto', 'Guarde cinco flagrantes no álbum', (c) => c.fotos.length >= 5], ['caderno', '📓', 'Caderno em dia', 'Acerte vinte respostas na prova da Íris', (c) => (c.conta.prova || 0) >= 20],
+  ['mala', '🧳', 'Mala pronta', 'Complete o primeiro intercâmbio', (c) => viajou(c) >= 1], ['bolsista', '🎒', 'Bolsista do mundo', 'Complete seis intercâmbios', (c) => viajou(c) >= 6], ['doutor', '🎓', 'Cidadão de doze países', 'Complete os doze intercâmbios', (c) => viajou(c) >= 12],
+  ['charada', '🧩', 'Sem quebrar o giz', 'Resolva dez charadas dos países', (c) => soma(c.char) >= 10], ['faisca', '⚡', 'Quem confere é você', 'Julgue certo cinco respostas da Faísca', (c) => (c.conta.faisca || 0) >= 5], ['bando', '👥', 'Pague um, leve quatro', 'Prenda um quarteto inteiro num caso só', (c) => (c.conta.quarteto || 0) > 0],
+  ['base', '🗺️', 'Achou o esconderijo', 'Entre na primeira base da quadrilha', (c) => (c.ops?.bases || []).length >= 1], ['cofres', '🗝️', 'Chaveiro cheio', 'Abra os seis cofres', (c) => (c.ops?.cofres || []).length >= 6], ['elevador', '🛗', 'O botão a mais', 'Encontre o Quartel-General da Miragem', (c) => !!c.ops?.fim],
 ];
 // medalha escondida só mostra a dica: ninguém precisa correr atrás
 export const novas = (car) => MEDALHAS.filter(([id, , , , f]) => !car.medalhas.includes(id) && f(car)).map(([id]) => id);

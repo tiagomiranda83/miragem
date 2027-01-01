@@ -1,9 +1,9 @@
 // O que os casos especiais têm em comum: o alto da tela, as estrelas e o que cada um deixa na carreira.
-import { guarda } from '../perfis.js?v=1abdb575';
-import { arruma } from './campanha.js?v=1abdb575';
-import { LUGAR } from './imaginario.js?v=1abdb575';
-import { existe, nomeDe } from './museu.js?v=1abdb575';
-import { cena } from '../cenario.js?v=1abdb575';
+import { guarda } from '../perfis.js?v=dac7b84d';
+import { arruma } from './campanha.js?v=dac7b84d';
+import { LUGAR } from './imaginario.js?v=dac7b84d';
+import { existe, nomeDe } from './museu.js?v=dac7b84d';
+import { cena } from '../cenario.js?v=dac7b84d';
 
 export const NIVEIS = { id: 'nivel', nome: 'Dificuldade', padrao: 1, valores: [[0, 'Leve'], [1, 'Média'], [2, 'Puxada']] };
 export const notaDe = (erros) => (erros < 1 ? 3 : erros < 3 ? 2 : 1);

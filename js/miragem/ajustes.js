@@ -1,7 +1,7 @@
 // O jogo do jeito de cada um. Tudo o que pode ser ligado, desligado ou dosado mora aqui.
 // `regra`: muda o caso, e por isso vale o que está no aparelho de quem começou. O resto é só de quem olha.
 // O caso do dia ignora as regras daqui: ele é igual para todo mundo.
-import { guarda } from '../perfis.js?v=1abdb575';
+import { guarda } from '../perfis.js?v=dac7b84d';
 
 const L = (id, nome, dica, x = {}) => ({ id, nome, dica, padrao: true, ...x }), R = { regra: true };
 const N = (id, nome, dica, op, padrao, x = {}) => ({ id, nome, dica, op, padrao, ...x });
@@ -16,7 +16,7 @@ export const GRUPOS = [
   ] },
   { id: 'complica', sinal: '🧩', nome: 'Complicações', itens: [
     L('cifra', 'Bilhetes em código', '', R), L('cifras', 'Códigos novos', 'Teclado de telefone, código de luz e números, a partir da temporada 5.', R), L('peruca', 'Perucas', '', R), L('cena', 'Coisas fora do lugar na paisagem', '', R), L('rival', 'Detetives rivais', '', R), L('parceiro', 'Téo e trilhas divididas', '', R), L('pane', 'Sistema de mandados fora do ar', '', R),
-    L('mentora', 'Ligações, verdadeiras e falsas', '', R), L('tribunal', 'Fóruns dos países inventados', 'Cada um com seu horário e sua regra. Desligado, o mandado vale em qualquer lugar.', R), L('protocolo', 'Prazo legal do mandado', 'Pedido depois das 17h só começa a valer às 9h do dia seguinte.', R), L('caca', 'Jane Laço atrás de você', '', R), L('sabota', 'Valdo, o infiltrado, troca o mandado', '', R), L('apaga', 'Tinta que some', '', R), L('bilhetes', 'Bilhetes ao contrário', '', R), L('comando', 'Cacau viaja no seu lugar', '', R), L('persegue', 'Perseguição curta', 'O ladrão está logo ali, e cada conversa nova custa caro.', R),
+    L('mentora', 'Ligações, verdadeiras e falsas', '', R), L('tribunal', 'Fóruns dos países inventados', 'Cada um com seu horário e sua regra. Desligado, o mandado vale em qualquer lugar.', R), L('bando', 'Roubos em dupla, trio e quarteto', 'Prende-se uma pessoa por vez, e cada uma entrega a próxima. A partir da temporada 11 e nos casos sem fim.', R), L('protocolo', 'Prazo legal do mandado', 'Pedido depois das 17h só começa a valer às 9h do dia seguinte.', R), L('caca', 'Jane Laço atrás de você', '', R), L('sabota', 'Valdo, o infiltrado, troca o mandado', '', R), L('apaga', 'Tinta que some', '', R), L('bilhetes', 'Bilhetes ao contrário', '', R), L('comando', 'Cacau viaja no seu lugar', '', R), L('persegue', 'Perseguição curta', 'O ladrão está logo ali, e cada conversa nova custa caro.', R),
   ] },
   { id: 'viagem', sinal: '🚁', nome: 'Viagens e garagem', itens: [
     L('frota', 'Garagem da Agência', 'Carro ultrarrápido, lancha, helicóptero e jato, conforme você resolve casos.', R),
@@ -28,8 +28,14 @@ export const GRUPOS = [
     L('c_multidao', '👥 Na multidão', '', R), L('c_quarto', '🛏️ O quarto do hotel', '', R), L('c_ruas', '👣 A pé pelas ruas', '', R), L('c_malas', '🧳 Esteira de bagagens', '', R), L('c_escuta', '🗒️ Três recados', '', R), L('c_painel', '🛫 Painel de partidas', '', R), L('c_fotos', '📸 Duas fotos', '', R), L('c_praca', '🔎 Praça cheia', 'Ache três coisas na multidão e complete o bilhete.', R), L('c_gestos', '🙌 Só por gestos', 'A testemunha é uma criança que não fala: faz gestos, com a legenda embaixo.', R), L('c_flagra', '📷 Distraiu, dançou', 'Quem foge se distraiu no meio do povo. Ache e fotografe.', R),
   ] },
   { id: 'mundo', sinal: '🌍', nome: 'Mundo e casos especiais', itens: [
-    L('cidadesN', 'Cidades novas no mapa', 'As maravilhas do mundo e mais lugares no México, em Portugal, no Egito, na Índia e no Japão. Desligado, os casos usam só as cidades de antes.', R), L('paises', 'Escola em outros países', 'As mesmas lições no México, em Portugal, no Egito, na Índia e no Japão.'),
+    L('cidadesN', 'Cidades novas no mapa', 'As maravilhas do mundo e seis lugares em cada país que tem escola. Desligado, os casos usam só as cidades de antes.', R),
+    L('plano', 'Programa de viagem como pista', '“Disse que ia tirar uma foto na frente da sede da ONU.” O Almanaque explica todos.', R), L('fica', 'Quem foge às vezes fica no mesmo país', 'Aí a pista é essa: não vai passar por fronteira nenhuma.', R),
     L('e_lapso', '🍌 O dia que sumiu', 'Caso especial: um tombo bobo, a memória falhando e o próprio dia para remontar.'), L('e_inverso', '⏪ De trás para a frente', 'Caso especial: começa com a pessoa presa, e você descobre como tudo aconteceu.'), L('e_dupla', '👀 Praça em dupla', 'Caso especial: uma pessoa lê as charadas, a outra vê a multidão.'), L('e_times', '🎭 Miragem contra Avesso', 'Caso especial: duas equipes na mesma sala atrás da mesma peça.'),
+  ] },
+  { id: 'escolas', sinal: '🎓', nome: 'Escolas, intercâmbio e operações', itens: [
+    L('paises', 'Escola em outros países', 'As mesmas oito lições em doze países, além do Brasil.'), L('inter', 'Intercâmbio', 'Depois da formatura: dois casos curtos em cada país, um tutor novo e uma charada típica do lugar.'), L('interTudo', 'Todos os intercâmbios abertos', 'Desligado, cada país abre quando a história chega perto dele.', { padrao: false }),
+    N('parceria', 'Ajuda das escolas parceiras', 'No meio do caso, a turma do país já chegou a dois suspeitos e deixa uma charada para você.', QUANTO, 'pouco', R), N('nivelCh', 'Charadas dos países', '', [['leve', 'Leves'], ['cresce', 'Crescem com você'], ['dura', 'Puxadas']], 'cresce', R),
+    L('faisca', 'Faísca, a inteligência artificial', 'Responde a uma pergunta por caso. Você confere as fontes. A partir da temporada 4, ou do intercâmbio nos Estados Unidos.', R), L('ops', 'Operações', 'Bases da quadrilha para achar, cofres para abrir e, no fim de tudo, o Quartel-General da Miragem.'),
   ] },
   { id: 'plantao', sinal: '📻', nome: 'Plantão da cidade', itens: [
     N('plantao', 'Com que frequência aparece', 'Recados que chegam no meio do caso. Nunca mentem, mas também não contam tudo.', QUANTO, 'pouco', R),
@@ -86,7 +92,7 @@ export const comJeito = (id, a = ler()) => ({ ...a, ...Object.fromEntries(APAREN
 export const jeitoDe = (a = ler()) => JEITOS.find((j) => APARENCIA.every((k) => PADRAO[k] === undefined || a[k] === (j.a[k] ?? PADRAO[k])))?.id || null;
 
 // ---------- o que os ajustes fazem com um caso, antes do sorteio ----------
-const SAI = { cifra: ['cifra'], peruca: ['peruca'], cena: ['cena'], rival: ['rival'], parceiro: ['parceiro', 'conflito'], pane: ['pane'], mentora: ['mentora'], caca: ['caca'], sabota: ['sabota'], apaga: ['apaga'], bilhetes: ['anonimo', 'armadilha'], comando: ['comando'], persegue: ['persegue'], avesso: ['avesso'], plantada: ['plantada'], omite: ['omite'], protocolo: ['protocolo'] };
+const SAI = { cifra: ['cifra'], peruca: ['peruca'], cena: ['cena'], rival: ['rival'], parceiro: ['parceiro', 'conflito'], pane: ['pane'], mentora: ['mentora'], caca: ['caca'], sabota: ['sabota'], apaga: ['apaga'], bilhetes: ['anonimo', 'armadilha'], comando: ['comando'], persegue: ['persegue'], avesso: ['avesso'], plantada: ['plantada'], omite: ['omite'], protocolo: ['protocolo'], bando: ['bando'] };
 export function ajusta(cfg, a, { briga = [] } = {}) {
   let reg = [...(cfg.reg || [])]; const antes = [...reg], sem = (...k) => { reg = reg.filter((x) => !k.includes(x)); }, x = { ...cfg };
   for (const k in SAI) if (!a[k]) sem(...SAI[k]);

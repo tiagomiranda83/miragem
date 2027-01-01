@@ -1,9 +1,10 @@
 // Pré-temporada: a Escola de Agentes. Missões curtas; cada uma acrescenta uma coisa só.
 // Campos além dos de um capítulo: abas (as que já foram ensinadas), pronto (o mandado já vem
 // assinado), semPrazo (sem relógio) e facil (todas as pistas são bandeiras).
-import { LUGAR } from './imaginario.js?v=1abdb575';
-import { FATO, GANGUE, TRACOS } from './caso.js?v=1abdb575';
-import { todas } from './falas.js?v=1abdb575';
+import { LUGAR } from './imaginario.js?v=dac7b84d';
+import { ESCOLAS } from './mundo.js?v=dac7b84d';
+import { FATO, GANGUE, TRACOS } from './caso.js?v=dac7b84d';
+import { todas } from './falas.js?v=dac7b84d';
 
 const m = (curso, sinal, t, aprende, tam, abas, abre, fecha, extra = {}) => ({ curso, sinal, t, aprende, obj: 'prender', regiao: 'brasil', reg: [], at: ['cabelo', 'paixao', 'veiculo', 'gosto'], elenco: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], folga: 2.2, tesouro: 'a mala de treino', abas, abre, fecha, [extra.obj === 'reunir' ? 'pecas' : 'passos']: tam, ...extra });
 const A = ['cidade', 'mapa'], B = [...A, 'almanaque'], C = [...A, 'caderno', 'suspeitos', 'almanaque'];
@@ -17,7 +18,8 @@ export const ESCOLA = [
   m('Exploração', '🧩', 'Duas metades', 'Planejar a viagem', 2, C, 'Sem fuga desta vez: o mapa de treino foi partido em dois. As cartas dizem onde está cada metade.', 'Pensar antes de viajar poupa muita viagem.', { obj: 'reunir', folga: 2.4, tesouro: 'o mapa de treino' }),
   m('Formatura', '🎓', 'A prova final', 'Fazer tudo sem ajuda', 4, C, 'Agora é com você. Tem código, tem mentira e tem prazo. Se travar, peça ajuda, mas tente antes.', 'Parabéns, agente! Sua mesa no Quartel-General está pronta.', { reg: ['cifra', 'mentira'], folga: 1.9, sempre: true, calada: true }),
 ];
-export const PAISES = [['br', 'Brasil', true], ['mx', 'México', true], ['pt', 'Portugal', true], ['eg', 'Egito', true], ['in', 'Índia', true], ['jp', 'Japão', true]]; // onde treinar: as mesmas oito lições, em outras cidades
+export const PAISES = [['br', 'Brasil'], ...ESCOLAS.map(([iso, n]) => [iso, n])]; // onde treinar: as mesmas oito lições, em outras cidades
+export const DO_PAIS = { br: 'do Brasil', mx: 'do México', us: 'dos Estados Unidos', pt: 'de Portugal', gb: 'da Inglaterra', gr: 'da Grécia', ru: 'da Rússia', eg: 'do Egito', za: 'da África do Sul', in: 'da Índia', cn: 'da China', jp: 'do Japão', au: 'da Austrália' };
 // quem recebe a turma em cada país: [nome, o que diz na primeira lição, o que diz na formatura]
 export const TURMA = {
   mx: ['Dona Lupita', 'Bem-vindo à turma do México! Eu sou a Dona Lupita. A Escola pendurou um estandarte em cada cidade do treino. Um colega disfarçado fugiu com a mala: pergunte por ele e vá atrás.', '¡Órale! Formatura com mariachi e tudo. O chapéu é seu.'],
@@ -25,6 +27,13 @@ export const TURMA = {
   eg: ['Doutora Nadia', 'Ahlan! Sou a Doutora Nadia, da turma do Egito. A Escola pendurou um estandarte em cada cidade do treino. Um colega disfarçado fugiu com a mala: pergunte por ele e vá atrás.', 'Mabrouk! Seu nome entrou na parede da Escola. Em hieróglifo, para ficar chique.'],
   in: ['Professora Meera', 'Namastê! Sou a Professora Meera, da turma da Índia. Em cada cidade do treino há um estandarte da Escola. Um colega disfarçado fugiu com a mala: pergunte por ele e vá atrás.', 'Shabash! Isso quer dizer “muito bem”, e hoje é com você.'],
   jp: ['Professor Haru', 'Yōkoso! Sou o Professor Haru, da turma do Japão. A Escola pendurou um estandarte em cada cidade do treino. Um colega disfarçado fugiu com a mala: pergunte por ele e vá atrás.', 'Omedetō! O sino do templo tocou uma vez a mais por sua causa.'],
+  us: ['Professora Joyce', 'Howdy! Sou a Professora Joyce, da turma dos Estados Unidos. A Escola pendurou um estandarte em cada cidade do treino. Um colega disfarçado fugiu com a mala: pergunte por ele e vá atrás.', 'Yes! Diploma, chapéu para o alto e rosquinha para todo mundo.'],
+  gb: ['Sir Percival', 'Como vai? Sou Sir Percival, da turma da Inglaterra. A Escola pendurou um estandarte em cada cidade do treino. Um colega disfarçado fugiu com a mala: pergunte por ele e vá atrás.', 'Esplêndido. Eu diria até: nada mau. Vindo de mim, é muito.'],
+  gr: ['Mestra Calíope', 'Yassas! Sou a Mestra Calíope, da turma da Grécia. A Escola pendurou um estandarte em cada cidade do treino. Um colega disfarçado fugiu com a mala: pergunte por ele e vá atrás.', 'Bravo! Aqui medalha é de folha, mas a sua não vai murchar.'],
+  ru: ['Professora Galina', 'Privet! Sou a Professora Galina, da turma da Rússia. A Escola pendurou um estandarte em cada cidade do treino. Um colega disfarçado fugiu com a mala: pergunte por ele e vá atrás.', 'Molodets! Quer dizer “muito bem”. Eu só digo isso uma vez por ano.'],
+  za: ['Professor Sizwe', 'Sawubona! Sou o Professor Sizwe, da turma da África do Sul. A Escola pendurou um estandarte em cada cidade do treino. Um colega disfarçado fugiu com a mala: pergunte por ele e vá atrás.', 'Halala! Hoje a turma inteira dança, e você vai na frente.'],
+  cn: ['Mestra Lin', 'Ni hao! Sou a Mestra Lin, da turma da China. A Escola pendurou um estandarte em cada cidade do treino. Um colega disfarçado fugiu com a mala: pergunte por ele e vá atrás.', 'Hen hao! “Muito bom”, na minha língua. Ganhou um carimbo vermelho, dos grandes.'],
+  au: ['Professor Bruce', 'G’day! Sou o Professor Bruce, da turma da Austrália. A Escola pendurou um estandarte em cada cidade do treino. Um colega disfarçado fugiu com a mala: pergunte por ele e vá atrás.', 'Good on ya! O canguru da escola quer apertar a sua mão. Cuidado.'],
 };
 export const PAIS = Object.fromEntries(PAISES.map(([iso, n]) => [iso, n]));
 // a mesma lição em outro país: outras cidades, outra pessoa na porta da sala

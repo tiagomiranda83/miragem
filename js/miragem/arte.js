@@ -16,7 +16,7 @@ export function peca({ metal, pedra, borda, desenho }) {
 }
 const f = (nome, cabelo, pele, jeito, roupa, chapeu) => ({ nome, cabelo, pele, jeito, roupa, chapeu });
 export const ELENCO = {
-  iris: f('Íris Valença', 'preto', 5, 3, '#2f7d74'), teo: f('Téo Compasso', 'ruivo', 0, 1, '#3e6fb0'), cacau: f('Cacau Andrade', 'preto', 3, 0, '#e08a2e'),
+  anacleto: f('Mestre Anacleto', 'grisalho', 2, 1, '#6b5a3c', 'boina'), iris: f('Íris Valença', 'preto', 5, 3, '#2f7d74'), teo: f('Téo Compasso', 'ruivo', 0, 1, '#3e6fb0'), cacau: f('Cacau Andrade', 'preto', 3, 0, '#e08a2e'),
   // rivais e gente que disputa os casos
   hugo: f('Hugo Presságio', 'preto', 4, 1, '#8a3d3d'), ingrid: f('Ingrid Norte', 'loiro', 0, 2, '#5f8fb0', 'gorro'), ramon: f('Ramón Rapidez', 'preto', 2, 1, '#c9982f', 'boina'), jane: f('Jane Laço', 'ruivo', 4, 0, '#a8623a', 'vaqueiro'), valdo: f('Valdo Vantagem', 'loiro', 2, 1, '#4a4f63', 'gel'), brandao: f('Comissário Brandão', 'grisalho', 4, 1, '#38506b'),
   // a equipe

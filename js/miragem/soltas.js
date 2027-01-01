@@ -1,8 +1,8 @@
 // Peças à solta: perder um caso não é o fim. A peça fica com quem a levou, e há três jeitos de recuperá-la: resolver o
 // capítulo de novo, esbarrar na mesma pessoa em outro caso, ou sair em missão. Nada aqui tem data para acabar.
-import { retrato } from '../cenario.js?v=1abdb575';
-import { GANGUE, dados } from './caso.js?v=1abdb575';
-import { LUGAR, TODAS, noLugar } from './imaginario.js?v=1abdb575';
+import { retrato } from '../cenario.js?v=dac7b84d';
+import { GANGUE, dados } from './caso.js?v=dac7b84d';
+import { LUGAR, TODAS, noLugar } from './imaginario.js?v=dac7b84d';
 const jm = (m) => JSON.stringify(m).replace(/"/g, '&quot;'), maiu = (s) => s[0].toUpperCase() + s.slice(1), MAX = 12, primeiro = (i) => GANGUE[i].nome.split(' ')[0], lista = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} e ${l.at(-1)}`);
 
 // ---------- o que muda na carreira quando um caso acaba ----------
