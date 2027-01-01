@@ -3,12 +3,12 @@
 // coisa nova. A coisa nova não depende do país, e sim de quantos intercâmbios já foram feitos: cada viagem acrescenta uma só.
 // Os dois feitos, a escola vira parceira: quando um caso passar por aquele país, a turma ajuda.
 // O tutor é Mestre Anacleto, que ensinou a Íris. Cada país abre quando a história chega perto dele.
-import { REGRAS } from './campanha.js?v=0948fecd';
-import { DO_PAIS, ESCOLA, PAIS, TURMA, aulasFeitas, naTurma } from './escola.js?v=0948fecd';
-import { CHARADAS, nomeCh, sinalCh, verdade } from './charadas.js?v=0948fecd';
-import { ELENCO } from './arte.js?v=0948fecd';
-import { retrato } from '../cenario.js?v=0948fecd';
-import { jm } from '../util.js?v=0948fecd';
+import { REGRAS } from './campanha.js?v=d7ba46c3';
+import { DO_PAIS, ESCOLA, PAIS, TURMA, aulasFeitas, naTurma } from './escola.js?v=d7ba46c3';
+import { CHARADAS, nomeCh, sinalCh, verdade } from './charadas.js?v=d7ba46c3';
+import { ELENCO } from './arte.js?v=d7ba46c3';
+import { retrato } from '../cenario.js?v=d7ba46c3';
+import { jm } from '../util.js?v=d7ba46c3';
 
 // em que temporada (a primeira é 0) o país se abre
 export const ABRE = { mx: 0, us: 1, pt: 2, gb: 3, gr: 3, eg: 4, za: 4, au: 5, in: 6, cn: 6, jp: 6, ru: 8 };
@@ -43,7 +43,7 @@ export const abertos = (car, ate, tudo) => ORDEM.filter((x) => aberto(car, x, at
 // de qual degrau da escada é o próximo: repetir um intercâmbio feito não sobe
 export const degrau = (car, iso) => Math.min(ESCADA.length - 1, ORDEM.filter((x) => x !== iso && completo(car, x)).length);
 export function caso(car, iso, i) {
-  const C = capitulo(iso, i), reg = i ? ESCADA[degrau(car, iso)] : []; return { obj: 'prender', regiao: iso, passos: i ? 4 : 3, reg, folga: 2.15, nivel: i ? 1 : 0, tesouro: C.tesouro, semTudo: !i, ...(reg.includes('bando') && { bando: 2 }), ...(i === 0 && { semPrazo: true }), ...(reg.includes('mentira') && { sempre: true }) };
+  const C = capitulo(iso, i), reg = i ? ESCADA[degrau(car, iso)] : []; return { obj: 'prender', regiao: iso, passos: i ? 4 : 3, reg, folga: 2.15, nivel: i ? 1 : 0, tesouro: C.tesouro, semTudo: !i, ...(reg.includes('bando') && { bando: 2, jeito: 'junto' }), ...(i === 0 && { semPrazo: true }), ...(reg.includes('mentira') && { sempre: true }) };
 }
 const estr = (n) => `<span class="estrelas" aria-label="${n} de 3 estrelas">${[0, 1, 2].map((i) => `<i class="${i < n ? 'tem' : ''}">★</i>`).join('')}</span>`;
 // ---------- a sala do intercâmbio, ao lado da escola ----------

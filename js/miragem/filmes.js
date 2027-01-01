@@ -1,18 +1,19 @@
 // Minivídeos: três ou quatro quadros desenhados na hora, com a câmera andando e a legenda sempre escrita.
 // Não têm som e não prendem ninguém: dá para pausar, voltar, pular e fechar. Com pouco movimento, só andam no toque.
 // `quadros(tipo, x, v)` monta o filme; `tela(L, v)` desenha; `acoes` são os botões. Chega depois da abertura.
-import { LUGAR, noLugar } from './imaginario.js?v=0948fecd';
-import { MARAVILHAS, maravilhaDe } from '../dados/novas.js?v=0948fecd';
-import { ERA, cidade } from '../cenario.js?v=0948fecd';
-import { B, G, O, T, Q, figurao, luxoDe, moeda, rep } from './luxo.js?v=0948fecd';
-export { gente } from './luxo.js?v=0948fecd';
-import { apurado } from './plantao.js?v=0948fecd';
-import { liga } from './ajustes.js?v=0948fecd';
-import { ESTILOS, VERSO, claquete } from './estudio.js?v=0948fecd';
-import { roteiro } from './bilheteria.js?v=0948fecd';
-import { filme as lenda } from './lendas.js?v=0948fecd';
-export * as lendas from './lendas.js?v=0948fecd';
-export * as cine from './bilheteria.js?v=0948fecd';
+import { LUGAR, noLugar } from './imaginario.js?v=d7ba46c3';
+import { MARAVILHAS, maravilhaDe } from '../dados/novas.js?v=d7ba46c3';
+import { ERA, cidade } from '../cenario.js?v=d7ba46c3';
+import { B, G, O, T, Q, figurao, luxoDe, moeda, rep } from './luxo.js?v=d7ba46c3';
+export { gente } from './luxo.js?v=d7ba46c3';
+import { apurado } from './plantao.js?v=d7ba46c3';
+import { liga } from './ajustes.js?v=d7ba46c3';
+import { ESTILOS, VERSO, claquete } from './estudio.js?v=d7ba46c3';
+import { roteiro } from './bilheteria.js?v=d7ba46c3';
+import { filme as lenda } from './lendas.js?v=d7ba46c3';
+export * as lendas from './lendas.js?v=d7ba46c3';
+export * as temas from './temas.js?v=d7ba46c3';
+export * as cine from './bilheteria.js?v=d7ba46c3';
 
 // ---------- as maravilhas: três legendas para cada uma ----------
 export const CONTO = {
@@ -52,6 +53,7 @@ export const temFilme = (cid) => !!CONTO[cid];
 export function quadros(tipo, x, v) {
   if (tipo === 'mar') { const m = maravilhaDe(x), t = CONTO[x], antes = ERA[x]; return { titulo: m ? m.nome : LUGAR[x].nome, l: [{ ...(antes ? { fundo: epoca(x), velho: true } : { c: x, h: 6 }), cam: 'a', txt: t[0] }, { c: x, h: 12, cam: 'b', txt: t[1] }, { c: x, h: antes ? 17 : 20, cam: 'c', txt: t[2] }] }; }
   if (tipo === 'luxo') { const n = v.notas[x], [t, o, conta, f, h] = luxoDe(n.i), a = apurado(n, v.obj).map(semHtml).join(' '); return { titulo: t, l: [{ c: n.cid, h: 15, cam: 'a', txt: `Vídeo de um turista, ${noLugar.em(LUGAR[n.cid])}. A pessoa de cartola é quem você procura.` }, { c: n.cid, h: h || 13, cam: 'z', frente: f(), txt: o }, { c: n.cid, h: h || 18, cam: 'c', frente: G(400, 372, 2.7, figurao({ pose: 1 }), 'respira') + rep(6, (i) => moeda(280 + i * 46, 250 + (i % 3) * 30, i)), txt: conta }, { c: n.cid, h: h || 18, cam: 'z', frente: B(110, 60, 580, 220, '#fffaf0', 14) + B(110, 60, 580, 40, '#2b2338', 14) + `<text x="400" y="88" text-anchor="middle" font-size="22" font-weight="700" fill="#ffd873">O que o vídeo mostra</text>` + G(400, 200, 1.5, O(0, -10, 34, 'none', 'stroke="#8a5230" stroke-width="7"') + T('M24 14L48 38', '#8a5230', 10) + O(0, -10, 30, '#cfe6ee')) , txt: `Olhando com calma: ${a}` }] }; }
+  if (tipo === 'marca') { const n = v.notas[x]; return n?.v ? roteiro({ g: 'MARCA', k: `${n.a}.${n.v}`, cid: n.cid, h: 16, s: n.i }) : null; }
   if (tipo === 'cine') return roteiro(x); if (tipo === 'lenda') return lenda(x);
   return typeof x === 'object' && x.l ? x : null; // filme montado por quem chama (memória, de trás para a frente)
 }
@@ -77,7 +79,7 @@ export const poe = (ctx, bs) => { const [x, ...fila] = bs; if (!x) return; ctx.l
 export const programa = (ctx, bs) => { poe(ctx, bs); ctx.redesenhar(); };
 export const acoes = {
   fsegue(ctx) { const f = ctx.local.filme; ctx.local.filme = null; if (f?.fila?.length) poe(ctx, f.fila); ctx.redesenhar(); },
-  filme(ctx, x) { const [t, y] = x.split(':'); abre(ctx, t, t === 'luxo' ? +y : y); },
+  filme(ctx, x) { const [t, y] = x.split(':'); abre(ctx, t, t === 'luxo' || t === 'marca' ? +y : y); },
   ffecha(ctx) { ctx.local.filme = null; ctx.redesenhar(); },
   fpausa(ctx) { const f = ctx.local.filme; if (!f) return; f.pausa = !f.pausa; agenda(ctx); ctx.redesenhar(); },
   fvai(ctx, x) { const f = ctx.local.filme; if (!f) return; const F = quadros(f.tipo, f.x, atual); f.q = Math.max(0, Math.min(F.l.length - 1, f.q + +x)); agenda(ctx); ctx.redesenhar(); },

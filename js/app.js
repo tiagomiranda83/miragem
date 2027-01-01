@@ -1,20 +1,20 @@
-import { JOGOS, MODOS, carregaJogo } from './jogos/lista.js?v=0948fecd';
-import { Convidado, Dono, MAX_GENTE } from './sala.js?v=0948fecd';
-import { desenho } from './desenhos.js?v=0948fecd';
-import { monta } from './monta.js?v=0948fecd';
-import { carrega, muda, painel, visual } from './aparencia.js?v=0948fecd';
-import { LUZES, cena as cenaCidade, temMonumento, usaMotor } from './cenario.js?v=0948fecd';
-import { podeGL } from './cena.js?v=0948fecd';
-import * as trilha from './trilha.js?v=0948fecd';
-import { chegaResto, musica, nivelPatente, nomeDoCaso, ondeParou, rosto, proximoCap, resumoCarreira } from './jogos/rastro.js?v=0948fecd';
-import { ESCOLA, aulasFeitas, proximaAula } from './miragem/escola.js?v=0948fecd';
-import { NUVEM } from './endereco.js?v=0948fecd';
-import { aoGuardar, apagar, carreiraDe, chave, comecar, criar, desempacota, editar, empacota, guarda, perfilAtual, perfis, recebe, usar } from './perfis.js?v=0948fecd';
-import { ZULMIRA } from './miragem/memoria.js?v=0948fecd';
-import * as ajustes from './miragem/ajustes.js?v=0948fecd';
-import { LUGAR } from './miragem/imaginario.js?v=0948fecd';
-import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=0948fecd';
-import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=0948fecd';
+import { JOGOS, MODOS, carregaJogo } from './jogos/lista.js?v=d7ba46c3';
+import { Convidado, Dono, MAX_GENTE } from './sala.js?v=d7ba46c3';
+import { desenho } from './desenhos.js?v=d7ba46c3';
+import { monta } from './monta.js?v=d7ba46c3';
+import { carrega, muda, painel, visual } from './aparencia.js?v=d7ba46c3';
+import { LUZES, cena as cenaCidade, temMonumento, usaMotor } from './cenario.js?v=d7ba46c3';
+import { podeGL } from './cena.js?v=d7ba46c3';
+import * as trilha from './trilha.js?v=d7ba46c3';
+import { chegaResto, musica, emblemaDe, nomeDoCaso, ondeParou, rosto, proximoCap, resumoCarreira } from './jogos/rastro.js?v=d7ba46c3';
+import { ESCOLA, aulasFeitas, proximaAula } from './miragem/escola.js?v=d7ba46c3';
+import { NUVEM } from './endereco.js?v=d7ba46c3';
+import { aoGuardar, apagar, carreiraDe, chave, comecar, criar, desempacota, editar, empacota, guarda, perfilAtual, perfis, recebe, usar } from './perfis.js?v=d7ba46c3';
+import { ZULMIRA } from './miragem/memoria.js?v=d7ba46c3';
+import * as ajustes from './miragem/ajustes.js?v=d7ba46c3';
+import { LUGAR } from './miragem/imaginario.js?v=d7ba46c3';
+import { CAPITULOS, TEMPORADAS } from './miragem/campanha.js?v=d7ba46c3';
+import { AVATARES, REACOES, acaso, esc, lista } from './util.js?v=d7ba46c3';
 
 // Quem já jogava dentro do Quintal (mesmo endereço) traz o apelido e a carreira
 try { for (const k of ['perfil', 'carreira', 'anotacoes', 'som']) if (!localStorage.getItem('miragem-' + k) && localStorage.getItem('quintal-' + k)) localStorage.setItem('miragem-' + k, localStorage.getItem('quintal-' + k)); } catch { /* navegação privada */ }
@@ -114,7 +114,7 @@ function guardaCaso() {
   guarda.por('miragem-salvo', s);
 }
 // ---------- nuvem: só existe com um endereço em endereco.js, e só para o perfil que a pessoa ligar ----------
-let N$, nuvemT, nuvemE = ''; const nuvem$ = async () => (N$ ||= await import('./nuvem.js?v=0948fecd')), naNuvem = (id) => NUVEM && perfis().find((p) => p.id === id)?.nuvem;
+let N$, nuvemT, nuvemE = ''; const nuvem$ = async () => (N$ ||= await import('./nuvem.js?v=d7ba46c3')), naNuvem = (id) => NUVEM && perfis().find((p) => p.id === id)?.nuvem;
 async function sobe(id = perfilAtual()?.id) { clearTimeout(nuvemT); nuvemT = null; if (!naNuvem(id)) return; try { const chegou = await (await nuvem$()).sincroniza(id); nuvemE = ''; if (chegou && !sala && $('.entradaM')) desenhaCasa(); } catch { nuvemE = 'Sem contato com a nuvem agora. O progresso está guardado aqui e sobe depois.'; } if ($('.perfisT')) desenhaPerfis(); }
 if (NUVEM) { aoGuardar((id) => { if (naNuvem(id)) { clearTimeout(nuvemT); nuvemT = setTimeout(sobe, 4000, id); } }); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' || nuvemT) sobe(); }); addEventListener('online', () => sobe()); }
 function esqueceCaso(k) { const s = salvos(); delete s[k]; guarda.por('miragem-salvo', s); }
@@ -225,7 +225,7 @@ function desenhaCasa() {
   const cod = $('#cod'), letras = cod?.value, nele = cod && cod === document.activeElement; // o resto do jogo chega enquanto a pessoa digita o código: as letras ficam
   app.innerHTML = `<main class="entradaM"><div class="fundoM">${temMonumento(TEMPORADAS[C.temp].heroi) ? cenaCidade(LUGAR[TEMPORADAS[C.temp].heroi], new Date().getHours() + new Date().getMinutes() / 60, { tempo: 'sol' }) : ''}</div>
     <header><h1>Rastro da Miragem</h1><p>Siga pistas pelo mundo, desconfie de testemunhas e descubra quem é ela.</p></header>
-    ${perfil ? `<button class="eu" data-g="perfis"><span class="aro${nivelPatente(car?.casos || 0)}">${esc(perfil.avatar)}</span><b>${esc(perfil.nome)}<small>${esc(resumoCarreira(car))}</small></b><u>Perfis</u></button>` : ''}
+    ${perfil ? `<button class="eu" data-g="perfis"><span class="comEmb">${esc(perfil.avatar)}<i>${emblemaDe(car)}</i></span><b>${esc(perfil.nome)}<small>${esc(resumoCarreira(car))}</small></b><u>Perfis</u></button>` : ''}
     <div class="modosM">${novato ? escola('principalM') + historia('') : historia('principalM') + escola('')}
       ${bt('dia', 'Caso do dia', 'Igual para todo mundo')}${bt('livre', 'Casos sem fim', 'Tudo misturado')}</div>
     ${novato ? '' : `<div class="tempoM"><span>Quanto tempo você tem?</span>${[['3', '3 min'], ['10', '10 min'], ['30', 'Meia hora']].map(([k, n]) => `<button data-g="tempo" data-x="${k}">${n}</button>`).join('')}</div>`}
@@ -366,7 +366,7 @@ const AJ = {
 };
 // ---------- em casa e por link: criar um caso, torneio, passa e joga ----------
 let C$ = null, rasc = null, listaAberta = false, roda = [{ n: '', k: false }, { n: '', k: false }], chegouCaso = null, telaC = null;
-const casa$ = async () => (C$ ||= await import('./caseiro.js?v=0948fecd'));
+const casa$ = async () => (C$ ||= await import('./caseiro.js?v=d7ba46c3'));
 const desenhaC = () => { if (sala) return; monta(app, telaC === 'editor' ? C$.editor(rasc, listaAberta) : telaC === 'passa' ? C$.passa(roda) : C$.torneio(guarda.ler('miragem-torneio'), perfil.nome)); };
 async function abreC(t) { if (!perfil && !(await pedePerfil())) return; await casa$(); telaC = t; if (t === 'editor') rasc ||= { ...C$.vazio(), ...(guarda.ler('miragem-rascunho') || {}) }; if (t === 'passa') while (roda.length < 3) roda.push({ n: '', k: false }); app.innerHTML = ''; desenhaC(); scrollTo(0, 0); }
 async function envia(titulo, texto, url) { if (navigator.share) { try { await navigator.share({ title: titulo, text: texto, url }); return; } catch (e) { if (e.name === 'AbortError') return; } } try { await navigator.clipboard.writeText(`${texto} ${url}`); avisar('Link copiado. É só colar na conversa.'); } catch { prompt('Copie o link:', url); } }

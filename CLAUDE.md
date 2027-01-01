@@ -24,7 +24,7 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 ## Arquivos
 | Onde | O quê |
 | --- | --- |
-| `js/miragem/campanha.js` | doze temporadas (região, aperto, elenco, jeitos de descrever), 77 capítulos (`k(id, temporada, título, objetivo, tamanho, complicações, folga, abertura, fecho, extra)`), pedidos de amigos (`PEDIDOS`), detetives rivais (`RIVAIS`), textos das regras, casos avulsos |
+| `js/miragem/campanha.js` | doze temporadas (região, aperto, elenco, jeitos de descrever), 83 capítulos (`k(id, temporada, título, objetivo, tamanho, complicações, folga, abertura, fecho, extra)`), pedidos de amigos (`PEDIDOS`), detetives rivais (`RIVAIS`), textos das regras, casos avulsos |
 | `js/miragem/equipe.js` | a equipe: quem entra em que temporada, patentes, o que cada pessoa faz |
 | `js/miragem/quadrinhos.js` | páginas de quadrinhos por `id` de capítulo |
 | `js/miragem/objetos.js` | objetos da paisagem: `ESTRANHO` (fora do lugar) e `DOLUGAR` |
@@ -71,12 +71,21 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 | `js/perfis.js` | perfis deste aparelho, onde cada um guarda o progresso, link de levar para outro aparelho |
 | `js/jogos/rastro.js` | jogadas (`jogar`), o que cada um vê (`visao`), robô, todas as telas |
 | `js/miragem/bandos.js` | as 52 pessoas que entraram em janeiro de 2027 e os sete bandos do mundo (`BANDOS`, `bandoDe`) |
+| `js/miragem/bandos2.js` | mais 47 pessoas e três bandos: Olimpo de Araque, Nuvem Pirata e Confraria da Meia-Noite. Mesmo formato de `bandos.js`, que junta tudo em `NOVOS` |
+| `js/miragem/rede.js` | bandos em turma e em trilhas: rótulos, papéis, a conta das horas e as telas |
+| `js/miragem/alianca.js` | bandos que se juntam e gente que muda de lado (`carreira.ali`) |
+| `js/miragem/patentes.js` | as patentes de quem joga: famílias, graus, objetivos, diplomas e emblemas |
+| `js/miragem/detalhes.js` | o detalhe de cada característica, da quinta temporada em diante |
+| `js/miragem/cenas2.js`, `js/dados/contos.js`, `js/dados/deuses.js` | onze minigames, o banco de 32 histórias e a galeria de 63 deuses |
+| `js/miragem/cinema3.js` | filmes de separação, união, traição, formatura e marcas de quem foge |
+| `js/miragem/temas.js`, `js/dados/temas.js` | as quinze grandes trilhas da humanidade: 106 cartas, álbum e um filme por trilha |
+| `js/dados/novas3.js`, `js/monumentos5.js` | as 50 cidades da terceira leva e os monumentos delas |
 | `js/miragem/cadeia.js` | quem está preso sai da lista de suspeitos; os portões abrem no fim da temporada 9; mural de procurados |
 | `js/miragem/ultima.js` | a última tentativa: seis enigmas de um lance para impedir a fuga de quem foi preso |
 | `js/miragem/estudio.js` | atores, objetos de cena e os vinte estilos dos filmes (cinema mudo, cordel, sombra, telejornal…) |
 | `js/miragem/cinema.js`, `js/miragem/cinema2.js` | os roteiros: captura, fuga, resgate, devolução, bando, marco, abertura e fecho de temporada, intercâmbio, Quartel-General |
 | `js/miragem/bilheteria.js` | que filme passa quando, com que elenco e em que estilo, sem repetir; a Cinemateca |
-| `js/dados/lendas.js`, `js/miragem/lendas.js`, `js/miragem/mitos.js` | a lenda, o símbolo e a pessoa da história de cada um dos 200 lugares; o encontro na paisagem, o filminho e o álbum; os desenhos |
+| `js/dados/lendas.js`, `js/miragem/lendas.js`, `js/miragem/mitos.js` | a lenda, o símbolo e a pessoa da história de cada um dos 250 lugares; o encontro na paisagem, o filminho e o álbum; os desenhos |
 | `js/dados/novas2.js`, `js/monumentos4.js` | as 45 cidades do segundo pacote de janeiro de 2027 (o Brasil inteiro e 24 países a mais) e os monumentos delas |
 | `js/monumentos3.js` | monumentos das 30 cidades que chegaram com as escolas novas |
 | `js/monumentos2.js` | monumentos das 36 cidades de janeiro de 2027 e, em `ERA`, as sete maravilhas antigas como contam que eram |
@@ -167,6 +176,7 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 - Só em cidades certas do meio do caminho, sem sósia, cifra, mentora nem objeto na paisagem. Onde há cena não há desafio, vestígio nem plantão. Não há em `reunir`, em `comando` nem na escola.
 - Acertar custa o mesmo que uma conversa e rende destino e um assunto da ficha, sempre verdadeiros. Errar, 1 hora. Três erros: alguém da equipe resolve. “Prefiro ouvir as pessoas” abre as testemunhas de sempre.
 - **Resposta única, só com o que está na tela**: `testes/cenas.mjs` resolve cada tipo como uma pessoa faria. `certa` nunca vai para a visão.
+- A segunda fornada (`cenas2.js`) tem retrato falado, teatro de bonecos, dragão de rua, drone, zoom, tecidos, mar e vento, foguete, carro elétrico, galeria dos deuses e xadrez em um lance. `tenta` próprio, quando a resposta não é um número; `min` diz a partir de que nível aparece. O rosto do retrato falado é o **do motorista**, nunca o de quem foge: o rosto inteiro resolveria o caso sozinho. Os mates foram conferidos com programa.
 - Cena nova: um item em `CENAS`, uma chave `c_...` em Ajustes, um jeito de resolver no teste. No CSS a classe é `.atoC` (`.cenaC` é da paisagem).
 
 ## Praça cheia (cenas `praca` e `flagra`)
@@ -250,6 +260,25 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 - **A fuga não é sorteio.** `T.fuga` abre um enigma de um lance (`ultima.js`), resposta única e na tela, `{lance: i}`. Acertou: filme da recaptura. Errou: a pessoa escapa, continua na lista, mas a peça está salva, e o caso vale o mesmo, com as mesmas estrelas. Poucas fugas são da história (`foge: true`, hoje só `numeroquatro`, pelo mar). A escapada é sempre no meio da rua; **ninguém da Justiça falha**.
 - Chaves: `cadeia` e `ultima` (nunca, às vezes, muito). Mexeu aqui? `node testes/cadeia.mjs`.
 
+## Bandos juntos, separados ou em fila (pedido de 01/01/2027)
+- `{bando: n, jeito}` no capítulo. Sem `jeito`: fila, como antes (`e.etapas`, um depois do outro; hoje só `quarteto`). `'junto'`: uma trilha só, `c.turma = [pessoas]`, cada pista traz um valor por pessoa (`n.vs`), e **um mandado por pessoa** (`{mand: i, de: p}`, `T.mands`). `'separa'`: uma trilha curta até o ponto de encontro e depois **uma trilha por pessoa ao mesmo tempo** (`T.rede`, `{trilha: k}`).
+- Em `separa`, `rede.arma` marca a hora em que cada pessoa some do mapa. **Sempre existe uma ordem que pega todas, com folga**, e de preferência nem toda ordem serve: a graça é a conta. A tela mostra quanto resta e quanto leva. Trocar de trilha no meio guarda tudo o que se sabia.
+- Uma pessoa leva a peça (`papel: 'peca'`). Se ela some, o caso conta, com menos estrelas, e a peça vai para as soltas com ela. Quem some volta para a lista (`cadeia.foge`). Ninguém fica sem destino.
+- Os nomes não aparecem antes da hora: a pessoa é “quem leva o guarda-chuva” (`ROT`). `visao()` só manda rótulos.
+- Temporadas 2 e 3 e intercâmbio: juntos. Da 4 em diante: também se separam. Chave `separa`; no modo sem relógio, vira `junto`.
+- **Alianças**: três na cadeia e o bando mais encolhido se junta a outro; de vez em quando alguém troca de lado. No máximo uma a cada quatro casos, sempre com notícia e filme. `alianca.aplica(mapa)` muda `GANGUE[i].bando`; use `alianca.base(i)` para o bando de origem. Cada caso leva o mapa em `e.bd`. Tudo zera na grande fuga. Chave `aliancas`.
+
+## Patentes (`patentes.js`)
+- Uma família por temporada (Pegada, Lanterna, Bússola, Lupa, Farol, Astrolábio, Sextante, Luneta, Cometa, Constelação, Aurora, Horizonte), antes delas Aprendiz e depois Estrela Polar. Três graus: **Andante, Intermezzo, Avanti**, a zero, um e dois terços dos casos da temporada. Pedidos de amigos contam para o grau.
+- Formatura: todos os capítulos e **um** objetivo entre três (estrelas, base da quadrilha e um próprio de cada temporada). Sem data, e a história nunca para por isso. Tudo é conta feita da carreira; `carreira.dipl` só guarda os diplomas entregues. Três diplomas dão uma ajuda a mais da equipe por caso; oito, outra.
+
+## Grandes trilhas da humanidade
+- `TRILHAS` tem quinze assuntos. Ao fim de cada caso chegam até duas cartas das cidades por onde a pessoa já passou: **não é preciso ir a lugar nenhum de propósito**. `carreira.temas` guarda `trilha.número`. Carta nova: só no fim da trilha, e mude `TAM_T` em `memoria.js`.
+- Tudo é verdade; fé é contada como fé, com respeito, e acidente ou guerra, sem nada que assuste.
+
+## Marcas de quem foge
+- Fonte `marca` do plantão: conta da paixão ou do gosto da pessoa (o violão no palco, o tabuleiro montado, a salada de frutas paga), com filme em `MARCA`. No máximo uma por caso, e sempre sobram pelo menos duas pessoas com aquilo. No filme, o disfarce (`DISFARCE`, capuz roxo) esconde o resto.
+
 ## Estúdio e Cinemateca
 - Um filme é um bilhete pequeno guardado na carreira (`cine`, os últimos 40): `{g, k, e, q, cid, t, s, h, todos}`. `roteiro(b)` monta os quadros na hora. Prateleiras: `PEGO`, `FOGE`, `RESGATE`, `VOLTA`, `BANDO`, `MARCO`, `FECHO`, e ainda `ABRE` (temporadas) e `INTER` (intercâmbio).
 - `sorteia` foge dos últimos roteiros e dos últimos estilos: o mesmo tombo nunca passa duas vezes igual. O que é raro é raro de propósito: resgate só em capítulo marcado (`DO_CAPITULO`) ou de vez em quando, depois da temporada 2.
@@ -273,7 +302,7 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 - Tudo continua resolvível: `FORMA=3 node testes/regras.mjs 150` e `FORMA=-3`. Errando 1 em 4, a média vai de 98% (−3) a 93% (3).
 
 ## Suspeitos
-- São 104 em `GANGUE`: 52 em `caso.js` e 52 em `bandos.js`, em sete grupos: Miragem, Avesso, Trupe do Picadeiro, Piratas da Maré Mansa, Clube do Crochê, autônomos e lobos solitários (que nunca entram em dupla). A ficha é um número por assunto, na ordem de `TRACOS` (dezesseis); opção e pessoa nova, só no fim. Pessoa nova precisa de uma linha em `DESCULPA` e em `VIDA`, e de entrar no `elenco` de alguma temporada. Cada caso sorteia cinco assuntos (`c.at`): a cor do cabelo e mais quatro. `bando` (para quem a pessoa trabalha) só da quarta temporada em diante. A escola usa sempre os quatro primeiros.
+- São 151 em `GANGUE`: 52 em `caso.js`, 52 em `bandos.js` e 47 em `bandos2.js`, em dez grupos: Miragem, Avesso, Trupe do Picadeiro, Piratas da Maré Mansa, Clube do Crochê, Olimpo de Araque, Nuvem Pirata, Confraria da Meia-Noite, autônomos e lobos solitários (que nunca entram em dupla). A ficha é um número por assunto, na ordem de `TRACOS` (vinte e um; rosto, olhos, nariz, boca e cabeça, quando faltam, saem do nome); opção e pessoa nova, só no fim. Pessoa nova precisa de uma linha em `DESCULPA` e em `VIDA`, e de entrar no `elenco` de alguma temporada. Cada caso sorteia de quatro a oito assuntos (`TAMANHO`, cresce com a temporada): a cor do cabelo e os outros; paixão ou gosto aparecem mais, porque rendem marca e filme. Da quinta temporada em diante, cada característica traz um **detalhe** que muda a cada três temporadas (`c.det`). `bando` (para quem a pessoa trabalha) só da quarta temporada em diante. A escola usa sempre os quatro primeiros.
 - Frases de `ditos.js`: com humor, sem dizer se é homem ou mulher, sem zombar de corpo ou sotaque, e todas as de uma opção querem dizer a mesma coisa. O retrato mostra o cabelo e a marca do rosto que estão na ficha.
 - Aba Suspeitos: um botão por assunto, que abre as opções; quem combina primeiro, com o que bateu em verde; quem não combina vira uma fila de rostos.
 - **Mandado emitido aparece em quatro lugares**: botão verde, faixa no alto da aba, selo na aba e na paisagem da cidade.
@@ -354,14 +383,15 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 12. `node testes/especiais.mjs`: joga os quatro casos especiais só com a tela, confere que a resposta é uma só e que nada vaza; passa por filmes, museu e bandeiras. `python3 testes/especiais.py [peerjs]`: os mesmos no navegador, com dois aparelhos.
 13. `python3 testes/casa.py`, `node testes/criados.mjs` e `node testes/ladrao.mjs`: casos criados, links, torneio, passa e joga e o ladrão.
 14. `node testes/cadeia.mjs 9`: joga a história errando o último lance, confere cadeia, fugas, migração e desenha todos os filmes. `node testes/lendas.mjs 6`: as 200 lendas, o álbum e a pista.
-15. `node testes/tamanho.mjs`: peso da primeira visita, só para saber. Modo que só alguns usam entra com `import()`.
-16. `python3 testes/semrede.py`: abre, joga e cria um caso com o servidor desligado.
-17. `python3 testes/nuvem.py`: dois aparelhos e um banco de mentira que segue as regras.
-18. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
+15. `node testes/temas.mjs`: trilhas, patentes, alianças, bandeiras, nomes, contos e cidades da terceira leva. `CAPS=pirataseco,nuvem node testes/regras.mjs 30` joga só alguns capítulos; `2/3` quer dizer que pegou duas de três pessoas.
+16. `node testes/tamanho.mjs`: peso da primeira visita, só para saber. Modo que só alguns usam entra com `import()`.
+17. `python3 testes/semrede.py`: abre, joga e cria um caso com o servidor desligado.
+18. `python3 testes/nuvem.py`: dois aparelhos e um banco de mentira que segue as regras.
+19. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
 
 ## Pedidos do dono, por fazer (atualizado em 01/01/2027)
 Sem complicar, aos poucos, e sem repetir a mesma novidade toda hora.
-1. **Chegar ao 10**: ele deu 9,7 e mira 9,9 (01/01/2027). Ouvir o que achou da cadeia, dos filmes, das lendas e dos bandos antes de acrescentar mais.
+1. **Chegar ao 10**: ele deu 9,7 e mira o 10 (01/01/2027). Ouvir o que achou dos bandos que se separam, das patentes, dos minigames novos e das trilhas antes de acrescentar mais.
 2. **Do plano de 114 melhorias, ainda por fazer**: 53, 59, 61 e 71 (os maiores, deixados na reserva). Pela metade: 39 (a conversa entre duas pessoas é curta), 108 (arte por região ainda vem toda na primeira visita). Dependem dele: 60 (cidades que a família pedir) e 76 (dois aparelhos em redes diferentes).
 
 ## Outras ideias

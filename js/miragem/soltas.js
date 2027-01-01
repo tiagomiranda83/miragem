@@ -1,9 +1,9 @@
 // Peças à solta: perder um caso não é o fim. A peça fica com quem a levou, e há três jeitos de recuperá-la: resolver o
 // capítulo de novo, esbarrar na mesma pessoa em outro caso, ou sair em missão. Nada aqui tem data para acabar.
-import { retrato } from '../cenario.js?v=0948fecd';
-import { GANGUE, dados } from './caso.js?v=0948fecd';
-import { LUGAR, TODAS, noLugar } from './imaginario.js?v=0948fecd';
-const jm = (m) => JSON.stringify(m).replace(/"/g, '&quot;'), maiu = (s) => s[0].toUpperCase() + s.slice(1), MAX = 12, primeiro = (i) => GANGUE[i].nome.split(' ')[0], lista = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} e ${l.at(-1)}`);
+import { retrato } from '../cenario.js?v=d7ba46c3';
+import { GANGUE, dados, primeiro as curtoN } from './caso.js?v=d7ba46c3';
+import { LUGAR, TODAS, noLugar } from './imaginario.js?v=d7ba46c3';
+const jm = (m) => JSON.stringify(m).replace(/"/g, '&quot;'), maiu = (s) => s[0].toUpperCase() + s.slice(1), MAX = 12, primeiro = (i) => curtoN(GANGUE[i]), lista = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} e ${l.at(-1)}`);
 
 // ---------- o que muda na carreira quando um caso acaba ----------
 export const conta = (v) => v.aula == null && !v.time && ['campanha', 'livre'].includes(v.tipo) && ['prender', 'autenticar', 'reunir'].includes(v.obj) && !!v.tesouro;
@@ -15,8 +15,15 @@ export function fecha(c, v, id, dia, liga) {
     const { modo, l } = v.resgate; if (modo === 'todas') out.voltaram = volta(c, (v.achadas || []).map((i) => l[i]).filter(Boolean), dia); else if (v.meu === 'ok') out.voltaram = volta(c, [...l, ...c.soltas.filter((x) => x.q === l[0].q)], dia);
     if (v.meu === 'ok' && v.confessou && modo === 'uma') out.voltaram.push(...delata(c, dia)); return { ...out, voltaram: [...new Set(out.voltaram)] };
   }
+  // o bando se separou e quem levava a peça sumiu: o caso conta, mas a peça fica à solta com essa pessoa
+  const leva = v.bando?.jeito && v.bando.peca != null && !v.bando.presos.includes(v.bando.peca) ? v.bando.peca : null;
+  if (leva !== null && conta(v)) {
+    out.voltaram = volta(c, c.soltas.filter((x) => x.t !== v.tesouro && v.bando.presos.includes(x.q)), dia);
+    if (liga && !c.soltas.some((x) => x.t === v.tesouro)) { out.fugiu = { t: v.tesouro, q: leva, cid: v.cid, d: dia, ...(id && { id }) }; c.soltas = [...c.soltas, out.fugiu].slice(-MAX); c.acervo = c.acervo.filter((x) => x.t !== v.tesouro); }
+    return out;
+  }
   if (v.meu === 'ok') {
-    out.voltaram = volta(c, c.soltas.filter((x) => x.t === v.tesouro || (id && x.id === id) || (v.obj === 'prender' && x.q === v.culpado)), dia); if (v.confessou) out.voltaram.push(...delata(c, dia));
+    out.voltaram = volta(c, c.soltas.filter((x) => x.t === v.tesouro || (id && x.id === id) || (v.obj === 'prender' && (v.bando?.jeito ? v.bando.presos.includes(x.q) : x.q === v.culpado))), dia); if (v.confessou) out.voltaram.push(...delata(c, dia));
   } else if (liga && conta(v) && ['errado', 'prazo'].includes(v.meu) && !c.soltas.some((x) => x.t === v.tesouro)) {
     out.fugiu = { t: v.tesouro, q: v.obj === 'prender' ? v.culpado : -1, cid: v.rota.at(-1), d: dia, ...(id && { id }) }; c.soltas = [...c.soltas, out.fugiu].slice(-MAX); c.acervo = c.acervo.filter((x) => x.t !== v.tesouro);
   }

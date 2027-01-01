@@ -1,9 +1,9 @@
 // O caderno do mundo: o que aconteceu em cada cidade, como se fala por lá e os roubos famosos de cada canto.
 // Tudo de verdade (menos os seis países inventados): quem joga aprende sem perceber. Chega depois da abertura.
-import { semSom } from './ajustes.js?v=0948fecd';
-import { NOVAS } from '../dados/novas.js?v=0948fecd';
-import { sal } from './falas.js?v=0948fecd';
-import { LUGAR, noLugar } from './imaginario.js?v=0948fecd';
+import { semSom } from './ajustes.js?v=d7ba46c3';
+import { NOVAS } from '../dados/novas.js?v=d7ba46c3';
+import { sal } from './falas.js?v=d7ba46c3';
+import { LUGAR, noLugar } from './imaginario.js?v=d7ba46c3';
 
 // ---------- história: [quando, o que houve]. Nunca cita o nome da cidade, porque também serve para pegar mentira ----------
 export const HIST = {
@@ -282,19 +282,19 @@ espalha(LUGAR);
 function ano(q) { const n = +(q.match(/\d+/)?.[0] || 0); return /a\.C\./.test(q) ? -n : n; }
 
 // ---------- o caderno do mundo: o que a pessoa já ouviu, visitou e leu ----------
-const ABAS = [['lendas', 'Lendas'], ['maravilhas', 'Maravilhas'], ['girias', 'Gírias'], ['historia', 'História'], ['roubos', 'Roubos'], ['prova', 'Prova da Íris']];
+const ABAS = [['trilhas', 'Grandes trilhas'], ['lendas', 'Lendas'], ['maravilhas', 'Maravilhas'], ['girias', 'Gírias'], ['historia', 'História'], ['roubos', 'Roubos'], ['prova', 'Prova da Íris']];
 const TOTAL_G = Object.values(GIRIAS).flat().length, seq = (n) => [...Array(n).keys()], jx = (x) => String(x).replace(/"/g, '&quot;');
 const fatos = (selos) => selos.flatMap((id) => (HIST[id] || []).map(([q, f]) => ({ id, q, f }))).sort((a, b) => ano(a.q) - ano(b.q));
-export function caderno(car, L, folhas, maravilhas, lendas) {
-  const k = L.cad && (L.cad !== 'lendas' || lendas) ? L.cad : lendas ? 'lendas' : car.girias.length ? 'girias' : 'maravilhas', gs = [...new Set(car.girias)].map((x) => ({ x, ...giria(x) })).filter((g) => g.e), H = fatos(car.selos.filter((id) => LUGAR[id])), Rb = car.roubos.filter((i) => ROUBOS[i]), porC = [...new Set(gs.map((g) => g.cid))].sort((a, b) => LUGAR[a].nome.localeCompare(LUGAR[b].nome));
+export function caderno(car, L, folhas, maravilhas, lendas, trilhas) {
+  const k = L.cad && (L.cad !== 'lendas' || lendas) && (L.cad !== 'trilhas' || trilhas) ? L.cad : trilhas ? 'trilhas' : lendas ? 'lendas' : car.girias.length ? 'girias' : 'maravilhas', gs = [...new Set(car.girias)].map((x) => ({ x, ...giria(x) })).filter((g) => g.e), H = fatos(car.selos.filter((id) => LUGAR[id])), Rb = car.roubos.filter((i) => ROUBOS[i]), porC = [...new Set(gs.map((g) => g.cid))].sort((a, b) => LUGAR[a].nome.localeCompare(LUGAR[b].nome));
   const corpo = {
-    lendas: () => lendas?.() || '', maravilhas: () => maravilhas?.() || '',
+    trilhas: () => trilhas?.() || '', lendas: () => lendas?.() || '', maravilhas: () => maravilhas?.() || '',
     girias: () => (gs.length ? `<p>${gs.length} de ${TOTAL_G} expressões colhidas por aí, com o que cada uma quer dizer.${semSom() ? '' : ' O alto-falante lê na língua de lá, se você quiser.'}</p>${folhas(porC, 6, (l) => l.map((c) => `<section class="giriasC"><h4>${LUGAR[c].nome}</h4><dl>${gs.filter((g) => g.cid === c).map((g) => `<div><dt><button data-a="ouve" data-x="${g.x}" data-k="ov${g.x}"><span class="altoS">🔊 </span>${g.e}</button></dt><dd>${g.s}</dd></div>`).join('')}</dl></section>`).join(''))}` : '<p>As expressões que as testemunhas soltarem aparecem aqui, com o que querem dizer.</p>'),
     historia: () => (H.length ? `<p>${H.length} acontecimentos, nas cidades por onde você passou, do mais antigo ao mais novo.</p>${folhas(H, 9, (l) => `<ol class="linhaH">${l.map((h) => `<li><b>${h.q}</b><p><small>${LUGAR[h.id].nome}${LUGAR[h.id].imag ? ', país imaginário' : ''}</small>${maiu(h.f)}.</p></li>`).join('')}</ol>`)}` : '<p>Cada cidade visitada acrescenta páginas a esta linha do tempo.</p>'),
     roubos: () => (Rb.length ? `<p>${Rb.length} de ${ROUBOS.length} histórias que distraíram quem fugia. Todas aconteceram.</p>${folhas([...Rb].reverse(), 3, (l) => l.map((i) => contaRoubo(i)).join(''))}` : '<p>De vez em quando, quem foge perde a hora lendo sobre roubos famosos. O que a pessoa leu fica guardado aqui.</p>'),
     prova: () => paginaProva(car, L, gs, H),
   }[k]();
-  return `<nav class="cadN" role="tablist" aria-label="Caderno do mundo">${ABAS.filter(([id]) => id !== 'lendas' || lendas).map(([id, n]) => `<button role="tab" data-k="cad${id}" data-a="cad" data-x="${id}" aria-selected="${k === id}">${n}</button>`).join('')}</nav>${corpo}`;
+  return `<nav class="cadN" role="tablist" aria-label="Caderno do mundo">${ABAS.filter(([id]) => (id !== 'lendas' || lendas) && (id !== 'trilhas' || trilhas)).map(([id, n]) => `<button role="tab" data-k="cad${id}" data-a="cad" data-x="${id}" aria-selected="${k === id}">${n}</button>`).join('')}</nav>${corpo}`;
 }
 export const contaRoubo = (i) => { const [c, q, t, h, f] = ROUBOS[i]; return `<article class="rouboR"><header><b>${t}</b><small>${LUGAR[c[0]].nome}, ${q}</small></header><p>${h}</p><p class="margemR">“${f}”</p></article>`; };
 

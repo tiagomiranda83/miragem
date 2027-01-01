@@ -1,7 +1,8 @@
 // Quem entrou em janeiro de 2027, e os bandos do mundo. Cada linha: nome, apelido, ficha (um número por assunto, na ordem
 // de TRACOS), pele, jeito, roupa, jeito de fugir, extras, a desculpa de quem é preso e a história de vida.
 // Vêm depois dos 52 primeiros em GANGUE (`caso.js`): pessoa nova, só no fim da lista.
-export const NOVOS = [
+import { NOVOS2 } from './bandos2.js?v=d7ba46c3';
+const NOVOS1 = [
   ['Amélia Álibi', 'sempre estava em outro lugar', '4702154230401000', 1, 2, '#7a4f8a', 'recado', { chapeu: 'fedora' }, 'Naquela hora eu estava no dentista. E no cinema. E em Campinas.', 'Inventava onde estava porque ninguém perguntava. Agora liga para a mãe e conta a verdade.'],
   ['Tarcísio Tapume', 'esconde o roubo atrás de uma obra', '5527340101602134', 3, 1, '#c07a2c', 'alto', { ele: true, chapeu: 'capacete' }, 'Não mexam no tapume! Ainda não terminei de não fazer nada.', 'Montava tapume para ninguém ver a horta que fazia escondido. A horta ganhou prêmio.'],
   ['Greta Gaveta', 'guarda tudo e nunca acha nada', '1067232525000402', 4, 3, '#4f7f6a', 'noite', {}, 'Eu ia devolver. Está em alguma gaveta. São duzentas.', 'Guardava coisas dos outros porque não sabia guardar saudade. Está esvaziando gaveta por gaveta.'],
@@ -55,6 +56,7 @@ export const NOVOS = [
   ['Bruno Bico', 'faz bico de ladrão no fim de semana', '2644550620324012', 1, 1, '#7a8a3c', 'agua', { ele: true, chapeu: 'palha' }, 'De segunda a sexta eu sou padeiro. Pergunte ao pão.', 'Tinha sete bicos e nenhum sono. Ficou com a padaria. O pão é ótimo.'],
   ['Tábata Temporária', 'está só cobrindo as férias de outro ladrão', '6166123310623201', 4, 0, '#5f9f7f', 'alto', { chapeu: 'gorro' }, 'Eu nem sou daqui. O titular volta na segunda.', 'Viveu de contrato em contrato. Ganhou uma mesa com o nome dela. De metal, parafusado.'],
 ];
+export const NOVOS = [...NOVOS1, ...NOVOS2];
 // os bandos, na ordem das opções do assunto “bando” da ficha
 export const BANDOS = [
   { id: 'Miragem', nome: 'Bando da Miragem', sinal: '👁️', cor: '#7a5aa0', lema: 'Juntam o que o mundo tem de mais bonito. Sem avisar o mundo.' },
@@ -64,5 +66,8 @@ export const BANDOS = [
   { id: 'Maré Mansa', nome: 'Piratas da Maré Mansa', sinal: '🏴‍☠️', cor: '#2f7fa0', lema: 'Piratas de verdade, desde que o mar esteja calmo.' },
   { id: 'Crochê', nome: 'Clube do Crochê', sinal: '🧶', cor: '#b0607a', lema: 'Bolo às quatro, roubo às cinco, cama às oito.' },
   { id: 'lobo', nome: 'Lobos solitários', sinal: '🌒', cor: '#4a5578', lema: 'Não dividem nada com ninguém. Nem a culpa.' },
+  { id: 'Olimpo', nome: 'Olimpo de Araque', sinal: '⚡', cor: '#b8862c', lema: 'Todos se acham deuses. Nenhum paga a conta de luz.' },
+  { id: 'Nuvem', nome: 'Nuvem Pirata', sinal: '☁️', cor: '#4f86b8', lema: 'Roubam pelo celular e esquecem a senha.' },
+  { id: 'Meia-Noite', nome: 'Confraria da Meia-Noite', sinal: '🕛', cor: '#5a3f6a', lema: 'Jantam, agradecem e roubam entre a sobremesa e o café.' },
 ];
 export const bandoDe = (s) => BANDOS.find((b) => b.id === s.bando) || BANDOS[2];

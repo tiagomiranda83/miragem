@@ -1,12 +1,12 @@
 // O Museu da Agência: cada peça recuperada ganha um pedestal, uma luz e uma etiqueta. Quanto mais peças, mais visitantes.
 // `carreira.museu` guarda o id da cidade (ou `_id` do capítulo, quando a peça tem nome próprio); `carreira.caixas` são as
 // caixas fechadas dos casos resolvidos antes de o museu existir.
-import { guarda } from '../perfis.js?v=0948fecd';
-import { CAPITULOS, PEDIDOS } from './campanha.js?v=0948fecd';
-import { LUGAR, TODAS, noLugar } from './imaginario.js?v=0948fecd';
-import { REGIOES } from './mundo.js?v=0948fecd';
-import { sal } from './falas.js?v=0948fecd';
-import { boneco } from './praca.js?v=0948fecd';
+import { guarda } from '../perfis.js?v=d7ba46c3';
+import { CAPITULOS, PEDIDOS } from './campanha.js?v=d7ba46c3';
+import { LUGAR, TODAS, noLugar } from './imaginario.js?v=d7ba46c3';
+import { REGIOES } from './mundo.js?v=d7ba46c3';
+import { sal } from './falas.js?v=d7ba46c3';
+import { boneco } from './praca.js?v=d7ba46c3';
 
 const D = (d, c, x = '') => `<path d="${d}" fill="${c}" ${x}/>`, T = (d, c, w = 3) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, O = (x, y, r, c, e = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${e}/>`, Q = (x, y, a, b, c, e = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" ${e}/>`, B = (x, y, w, h, c, r = 0, e = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" ${e}/>`;
 const maiu = (s) => s[0].toUpperCase() + s.slice(1), rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');

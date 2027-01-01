@@ -2,15 +2,16 @@
 // multidão, revistar um quarto, seguir passos pelo mapa, reconhecer uma mala, escolher a ligação certa, ler o painel de
 // partidas, comparar duas fotos. Cada cena tem **uma resposta só, com tudo na tela**, e quem erra três vezes recebe ajuda:
 // ninguém fica preso. Quem preferir pode ouvir as pessoas da cidade, como sempre. Chega depois da abertura.
-import * as GE from './gestos.js?v=0948fecd';
-import { retrato } from '../cenario.js?v=0948fecd';
-import { MODO, transporte } from './mundo.js?v=0948fecd';
-import { LUGAR, TODAS, noLugar } from './imaginario.js?v=0948fecd';
-import { ESCALA, GANGUE, LUGARES, MAIS, PECA, assuntos, tipoDe } from './caso.js?v=0948fecd';
-import { DOLUGAR, OBJETOS } from './objetos.js?v=0948fecd';
-import { casa } from './arte.js?v=0948fecd';
-import { sal } from './falas.js?v=0948fecd';
-import { DIZ as VE, FAZENDO, VINHETAS, cenaPraca, codigo, distraido, dizAlguem, dizVin, lupa, monta as montaPraca } from './praca.js?v=0948fecd';
+import { CENAS2 } from './cenas2.js?v=d7ba46c3';
+import * as GE from './gestos.js?v=d7ba46c3';
+import { retrato } from '../cenario.js?v=d7ba46c3';
+import { MODO, transporte } from './mundo.js?v=d7ba46c3';
+import { LUGAR, TODAS, noLugar } from './imaginario.js?v=d7ba46c3';
+import { ESCALA, GANGUE, LUGARES, MAIS, PECA, assuntos, tipoDe } from './caso.js?v=d7ba46c3';
+import { DOLUGAR, OBJETOS } from './objetos.js?v=d7ba46c3';
+import { casa } from './arte.js?v=d7ba46c3';
+import { sal } from './falas.js?v=d7ba46c3';
+import { DIZ as VE, FAZENDO, VINHETAS, cenaPraca, codigo, distraido, dizAlguem, dizVin, lupa, monta as montaPraca } from './praca.js?v=d7ba46c3';
 
 const jm = (m) => JSON.stringify(m).replace(/"/g, '&quot;'), um = (l, n) => l[n % l.length], seq = (n) => [...Array(n).keys()], maiu = (s) => s[0].toUpperCase() + s.slice(1);
 const B = (x, y, w, h, c, q = 0, e = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${c}" ${e}/>`, D = (d, c, e = '') => `<path d="${d}" fill="${c}" ${e}/>`, T = (d, c, w = 2) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, O = (x, y, q, c, e = '') => `<circle cx="${x}" cy="${y}" r="${q}" fill="${c}" ${e}/>`, E = '#2b2338';
@@ -144,6 +145,7 @@ export const CENAS = {
     dicas: (d) => d.ds, corpo: (d, S, o) => PALCO_P(d, S, o, (v, i) => (v[0] === 'v' ? null : S.nao.includes(i) ? null : { a: i, nome: 'Uma pessoa' }), true),
     erro: (r) => dizAlguem(+r || 0), fim: (d) => { const f = FAZENDO[+(d.clic || '0000001')[6]]; return [`Clique! A pessoa estava ${f} e nem viu você. Quando chegou perto, só restava um bilhete no chão.`, `Clique! Lá estava, ${f}. Correu tanto que deixou cair a passagem.`, `Clique! Quem é que foge ${f}? Pelo jeito, essa pessoa. A pressa espalhou papéis.`]; } },
 };
+Object.assign(CENAS, CENAS2);
 // são quase três mil traços: se a praça já está na tela e nada nela mudou, vai só o lugar dela (veja monta.js)
 const jaTem = (k) => { const s = globalThis.document?.querySelector?.('.pracaS'); return !!s?.firstChild && s.dataset.fixo === k; };
 // a multidão com rolagem e lupa. `em` diz o que acontece ao tocar em cada um
@@ -166,6 +168,7 @@ export function semeia(c, R, aj, nivel, { cidades, recentes = [], tesouro }) {
   serve.forEach(([cid, i], j) => {
     if (j !== certo && R.n() > chance) return; const X = { cid, vai: c.rota[i + 1], ant: c.rota[i - 1], i, rota: c.rota, voos: c.voos[cid].filter((y) => !c.sosia[y]), dentro: c.dentro, nivel, cidades: cidades.filter((y) => y.id !== cid), tesouro };
     for (const k of fila) {
+      if ((CENAS[k].min || 0) > nivel) continue;
       const d = CENAS[k].faz(R, X); if (!d) continue; const G = c.gente[cid], bom = [...G.keys()].filter((q) => !G[q].mente), a = as[j % as.length], p = c.obj === 'traidor' ? G[bom[0]].p : { a, v: S[a] };
       out[cid] = { k, ...d, d: tipoDe(c.lug[cid][R.um(bom)], c.dentro), p, q: R.ate(60) }; if (d.q) out[cid].qs = d.q; fila = [...fila.filter((y) => y !== k), k]; break;
     }
@@ -176,6 +179,7 @@ export function semeia(c, R, aj, nivel, { cidades, recentes = [], tesouro }) {
 export function mostra(d, S) { const { certa, d: _d, p: _p, q: _q, qs, ...v } = d, x = CENAS[d.k].mostra ? { ...CENAS[d.k].mostra({ ...d, q: qs }, S) } : {}; delete x.certa; delete x.q; return { ...v, ...x, S: { nao: S?.nao || [], achou: S?.achou || [], quais: S?.quais || [], fala: S?.fala ?? null }, ok: !!S?.ok }; }
 // uma tentativa: 'certo', 'meio' (achou uma de duas) ou 'erro'
 export function tenta(d, S, r) {
+  if (CENAS[d.k].tenta) return CENAS[d.k].tenta(d, S, r);
   if (d.k === 'quarto') { if (!COISAS[r] || S.nao.includes(r) || S.achou.includes(r)) return null; const i = d.certa.indexOf(r); if (i < 0) return 'erro'; S.achou.push(r); (S.quais ||= []).push(i); return S.achou.length > 1 ? 'certo' : 'meio'; }
   if (d.k === 'praca') {
     if (r === 'dica') { if (S.luz != null) return null; S.luz = [0, 1, 2].find((i) => !(S.quais || []).includes(i)); return 'dica'; }
@@ -187,13 +191,14 @@ export function tenta(d, S, r) {
 }
 // quantas horas custa: no que é só olhar em volta, nada; o preço da conversa vem no fim
 export const horasC = (k, x, conversa) => (x === 'nada' || (x === 'meio' && CENAS[k].livre) ? 0 : x === 'certo' && (!CENAS[k].passo || CENAS[k].livre) ? conversa : MAIS);
+export const chaveErro = (d, S, r) => (CENAS[d.k].chaveErro ? CENAS[d.k].chaveErro(S) : r);
 export const porPasso = (k) => !!CENAS[k].passo, leva = (k) => !!CENAS[k].leva, LIMITE = 3;
-const textoErro = (d, S) => { const r = S.nao.at(-1), e = CENAS[d.k].erro; return r === undefined ? '' : typeof e === 'function' ? e(r) : um(e, S.nao.length + sal(d.k, String(d.op?.length || 0))); };
+const textoErro = (d, S) => { const r = S.nao.at(-1), e = CENAS[d.k].erro; if (d.k === 'falado') return e(r, S); return r === undefined ? '' : typeof e === 'function' ? e(r) : um(e, S.nao.length + sal(d.k, String(d.op?.length || 0))); };
 export const desfecho = (n) => { const f = CENAS[n.cena].fim; return um(typeof f === 'function' ? f({ certa: n.que, clic: n.clic }) : f, n.i || 0); };
 export const sinalC = (k) => CENAS[k].sinal, nomeC = (k) => CENAS[k].nome;
 export function pagina(d, { joga, h, semPrazo, custa, cid, L }) {
   const C = CENAS[d.k], S = d.S, dicas = C.dicas(d, S), resta = LIMITE - S.nao.length;
   return `<div class="atoC c-${d.k}" data-novo="cena${d.k}"><header><i>${C.sinal}</i><p><b>${C.nome}</b>${C.pede(d)}</p></header>${dicas.length ? `<ul class="dicasC">${dicas.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}${C.corpo(d, S, { joga, h, cid, L })}${S.nao.length ? `<p class="erroC" data-novo="er${S.nao.length}">${textoErro(d, S)}${resta === 1 ? ' <b>Se errar de novo, alguém da equipe ajuda.</b>' : ''}</p>` : ''}<p class="saiC"><small>${semPrazo ? 'Sem pressa: não há relógio.' : C.livre ? `Procurar é de graça. No fim, ${custa} horas.` : C.passo ? `Cada olhada leva ${MAIS} hora.` : `${custa} horas. Errou, mais ${MAIS}.`}</small>${C.livre && joga && d.luz == null ? `<button class="discreto" data-k="dicaP" data-m="${jm({ cena: 'dica' })}">Uma luz${semPrazo ? '' : ` (${MAIS} hora)`}</button>` : ''}<button class="discreto" data-a="semcena" data-k="semcena">Prefiro ouvir as pessoas</button></p></div>`;
 }
-export { polaroide } from './praca.js?v=0948fecd';
+export { polaroide } from './praca.js?v=d7ba46c3';
 export const fazendo = (cod) => FAZENDO[+cod[6]] || 'de passagem';

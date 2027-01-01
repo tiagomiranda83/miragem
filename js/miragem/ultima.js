@@ -2,12 +2,12 @@
 // A resposta é uma só e está na tela. Acertou, o filme é da recaptura. Errou, a pessoa escapa, mas a peça já está a
 // salvo, o caso continua resolvido, com as mesmas estrelas, e o nome volta para a lista de suspeitos.
 // Ninguém da Justiça falha aqui: a escapada é sempre no meio da rua, com fumaça, tinta branca ou três malas iguais.
-import { GANGUE, TRACOS } from './caso.js?v=0948fecd';
-import { ficha } from './tracos.js?v=0948fecd';
-import { retrato } from '../cenario.js?v=0948fecd';
-import { jm, seq } from '../util.js?v=0948fecd';
-import { B, C, D, O, Q, T, ator, claquete, poe, povo } from './estudio.js?v=0948fecd';
-import { primeiro } from './bilheteria.js?v=0948fecd';
+import { GANGUE, TRACOS } from './caso.js?v=d7ba46c3';
+import { ficha } from './tracos.js?v=d7ba46c3';
+import { retrato } from '../cenario.js?v=d7ba46c3';
+import { jm, seq } from '../util.js?v=d7ba46c3';
+import { B, C, D, O, Q, T, ator, claquete, poe, povo } from './estudio.js?v=d7ba46c3';
+import { primeiro } from './bilheteria.js?v=d7ba46c3';
 
 const X = '#2b2338', P = '#fffaf0', CZ = '#d8d3c8', CE = '#b4aea2';
 const svg = (s, vb = '0 0 120 150') => `<svg viewBox="${vb}" aria-hidden="true">${s}</svg>`;

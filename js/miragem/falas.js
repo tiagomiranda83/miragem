@@ -1,5 +1,5 @@
 // Tudo o que se diz no jogo de mais de um jeito. O conteúdo é o mesmo; a forma muda a cada conversa
-import { DE_OUTRO_JEITO } from '../dados/novas.js?v=0948fecd';
+import { DE_OUTRO_JEITO } from '../dados/novas.js?v=d7ba46c3';
 // e a cada visita. Nada aqui decide coisa alguma: quem quiser conferir uma pista usa `todas`.
 const varia = (...fs) => { const f = (x, q = 0) => fs[q % fs.length](x); f.n = fs.length; return f; };
 export const todas = (f, x) => Array.from({ length: f.n }, (_, q) => f(x, q));

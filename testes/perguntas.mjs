@@ -4,10 +4,10 @@ const op = { tipo: 'campanha', modo: 'juntos', ordem: 'todos', memo: 'eu', nivel
 await chegaResto(); const nega = (f, re) => assert.throws(f, (x) => re.test(x.message), String(re)), novo = (cap) => { const e = R.criar(['A'], op); R.jogar(e, 'A', { cap }); return e; };
 for (let q = 0; q < Q; q++) for (let cap = 0; cap < CAPITULOS.length; cap++) {
   const e = novo(cap), c = e.caso, T = e.times.todos, v0 = R.visao(e, 'A'); if (c.obj === 'reunir' || c.reg.comando) { assert(!v0.perg && !v0.foto && !v0.frente); continue; }
-  assert(v0.perg); assert.equal(v0.foto, CAPITULOS[cap].temp > 0 && c.obj !== 'autenticar'); assert.equal(v0.frente, CAPITULOS[cap].temp > 1 && !!(c.reg.mentira || c.reg.blefe || c.reg.avesso));
+  assert(v0.perg); if (c.turma) { assert(!v0.foto); continue; } assert.equal(v0.foto, CAPITULOS[cap].temp > 0 && c.obj !== 'autenticar'); assert.equal(v0.frente, CAPITULOS[cap].temp > 1 && !!(c.reg.mentira || c.reg.blefe || c.reg.avesso));
   const G = c.gente[T.cid], fichas = c.obj === 'prender' ? GANGUE : c.cat, s = fichas[c.culpado], certo = (n) => (s[n.a] === n.v) !== !!n.nega || (c.reg.peruca && n.a === 'cabelo' && n.v === c.peruca), at = assuntos(c);
   // de duas a quatro testemunhas, que juntas reparam em tudo, e isso não muda nem denuncia quem mente
-  for (const x of c.rota) { const r = repara(c, x); assert.deepEqual(r, repara({ ...c, gente: null }, x)); assert.equal(new Set(r.flat()).size, at.length); assert(r.every((l) => l.length === (at.length > 4 ? 3 : 2) && new Set(l).size === l.length)); } assert.deepEqual(v0.rep, repara(c, T.cid));
+  for (const x of c.rota) { const r = repara(c, x); assert.deepEqual(r, repara({ ...c, gente: null }, x)); assert.equal(new Set(r.flat()).size, at.length); assert(r.every((l) => l.length === (at.length > 6 ? 4 : at.length > 4 ? 3 : 2) && new Set(l).size === l.length)); } assert.deepEqual(v0.rep, repara(c, T.cid));
   assert(v0.lug.length > 1 && v0.lug.length < 5 && v0.rep.length === v0.lug.length); conta[`com${v0.lug.length}`] = (conta[`com${v0.lug.length}`] || 0) + 1;
   v0.lug.forEach((_, i) => {
     let t = T.t; R.jogar(e, 'A', { inv: i }); if (T.fim) return; const n = T.notas.findLast((x) => x.k === c.lug[T.cid][i]); if (!c.reg.caca || i !== 2) assert.equal(T.t, dorme(t + conversa(T.cid)));

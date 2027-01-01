@@ -2,8 +2,8 @@
 // fundo, gente que se mexe de verdade e a legenda. O palco tem 800 por 450, com o chão em y = 400.
 // `ator` monta uma pessoa com o rosto da ficha; `vai` faz qualquer coisa andar por um caminho; `ESTILOS` muda a cara do
 // filme inteiro: cinema mudo, cordel, sombra, telejornal… Tudo tem uma pose parada, para quem pediu menos movimento.
-import { retrato } from '../cenario.js?v=0948fecd';
-import { B, D, G, O, Q, T, rep } from './luxo.js?v=0948fecd';
+import { retrato } from '../cenario.js?v=d7ba46c3';
+import { B, D, G, O, Q, T, rep } from './luxo.js?v=d7ba46c3';
 export { B, D, G, O, Q, T, rep };
 
 const PELE = ['#f1c9a5', '#8d5a3c', '#d79a6b', '#5f3b2a', '#e8b48c', '#b97a50'], E = '#2b2338', P2 = '#fffaf0';

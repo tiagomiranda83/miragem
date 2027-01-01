@@ -16,7 +16,7 @@ export const embaralha = (lista) => {
   return a;
 };
 export const seq = (n) => Array.from({ length: n }, (_, i) => i);
-export const semAcento = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+export const semAcento = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/-/g, ' ').toUpperCase();
 export const inteiro = (x, max) => Number.isInteger(x) && x >= 0 && x < max;
 export const proximo = (js, pid) => js[(js.indexOf(pid) + 1) % js.length];
 export const lista = (nomes) => nomes.length < 2 ? (nomes[0] || '') : nomes.slice(0, -1).join(', ') + ' e ' + nomes.at(-1);

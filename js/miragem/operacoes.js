@@ -4,16 +4,16 @@
 //   o jogo inteiro    com os seis cofres abertos, o Quartel-General da Miragem
 // Só aparece um objetivo por vez. Não há data nem perda: errar custa uma estrela daquela etapa, e nunca a última.
 // Mora só na carreira de quem joga (`carreira.ops`), fora das partidas. Ajuste: `ops`.
-import { CAPITULOS, TEMPORADAS, arruma } from './campanha.js?v=0948fecd';
-import { REGIOES, cidadesDe } from './mundo.js?v=0948fecd';
-import { LUGAR, noLugar } from './imaginario.js?v=0948fecd';
-import { dados } from './caso.js?v=0948fecd';
-import { FRONTEIRAS, TERRA, ponto } from '../dados/mapa.js?v=0948fecd';
-import { MEDALHAS, novas } from './memoria.js?v=0948fecd';
-import { ELENCO } from './arte.js?v=0948fecd';
-import { retrato } from '../cenario.js?v=0948fecd';
-import { seq } from '../util.js?v=0948fecd';
-import * as C from './charadas.js?v=0948fecd';
+import { CAPITULOS, TEMPORADAS, arruma } from './campanha.js?v=d7ba46c3';
+import { REGIOES, cidadesDe } from './mundo.js?v=d7ba46c3';
+import { LUGAR, noLugar } from './imaginario.js?v=d7ba46c3';
+import { dados } from './caso.js?v=d7ba46c3';
+import { FRONTEIRAS, TERRA, ponto } from '../dados/mapa.js?v=d7ba46c3';
+import { MEDALHAS, novas } from './memoria.js?v=d7ba46c3';
+import { ELENCO } from './arte.js?v=d7ba46c3';
+import { retrato } from '../cenario.js?v=d7ba46c3';
+import { seq } from '../util.js?v=d7ba46c3';
+import * as C from './charadas.js?v=d7ba46c3';
 
 export const FIOS = 4, BASES = [ // [esconderijo, o que havia dentro, o que isso conta, desenho, cor, charada da porta]
   ['numa fábrica de empanadas que nunca vendeu uma', 'trezentas perucas penteadas e um secador', 'Cada peruca tem etiqueta: “lavar em casa”. Casa, pelo jeito, é outro lugar.', '💇', '#8a5fa8', 'br'],
@@ -57,7 +57,7 @@ const FIO = { // [texto, serve?], x é a resposta e l as seis cidades
   norte: (x, l, R) => { const y = R.um(l.filter((z) => z !== x && Math.abs(z.c[1] - x.c[1]) > 2.5)); return y && [`Fica mais ao ${x.c[1] > y.c[1] ? 'norte' : 'sul'} do que ${y.nome}.`, (z) => z !== y && (z.c[1] > y.c[1]) === (x.c[1] > y.c[1])]; },
   leste: (x, l, R) => { const y = R.um(l.filter((z) => z !== x && Math.abs(DIR(z.c, x.c)) > 3.5)); return y && [`Fica mais para o ${x.c[0] > y.c[0] ? 'leste' : 'oeste'} do que ${y.nome}.`, (z) => z !== y && (z.c[0] > y.c[0]) === (x.c[0] > y.c[0])]; },
   hemis: (x) => [`Fica ${sul(x) ? 'abaixo' : 'acima'} da linha do equador.`, (z) => sul(z) === sul(x)],
-  letras: (x, l, R) => { const n = (z) => z.nome.replace(/ /g, '').length, k = n(x) + R.um([-1, 1]); return n(x) > k ? [`O nome tem mais de ${k} letras.`, (z) => n(z) > k] : [`O nome tem menos de ${k} letras.`, (z) => n(z) < k]; },
+  letras: (x, l, R) => { const n = (z) => z.nome.replace(/[ -]/g, '').length, k = n(x) + R.um([-1, 1]); return n(x) > k ? [`O nome tem mais de ${k} letras.`, (z) => n(z) > k] : [`O nome tem menos de ${k} letras.`, (z) => n(z) < k]; },
   vogal: (x) => { const v = (z) => /^[aeiou]/i.test(z.nome.normalize('NFD')); return [`O nome começa com ${v(x) ? 'vogal' : 'consoante'}.`, (z) => v(z) === v(x)]; },
   fim: (x) => { const f = (z) => z.nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').at(-1).toLowerCase(); return [`A última letra do nome é ${f(x).toUpperCase()}.`, (z) => f(z) === f(x)]; },
   moeda: (x, l, R) => { const y = R.um(l.filter((z) => z.moeda !== x.moeda)); return y && [`O recibo do aluguel não está em ${y.moeda}.`, (z) => z.moeda !== y.moeda]; },

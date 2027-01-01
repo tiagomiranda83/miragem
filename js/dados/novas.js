@@ -1,7 +1,8 @@
 // Cidades que chegaram em janeiro de 2027: as maravilhas do mundo antigo, as novas, as da natureza, e o que faltava
 // para a escola funcionar em mais doze países. Tudo de verdade. `irma` é a cidade do mesmo país (ou da mesma família)
 // de quem se herda moeda, língua, bandeira, agradecimento, fuso e música.
-import { DE_OUTRO_JEITO2, mais } from './novas2.js?v=0948fecd';
+import { DE_OUTRO_JEITO2, mais } from './novas2.js?v=d7ba46c3';
+import { DE_OUTRO_JEITO3, mais3 } from './novas3.js?v=d7ba46c3';
 const V = '?'; // campo vazio
 const n = (id, nome, irma, lon, lat, fundo, t, brio, hist, falas, mais = {}) => { const [comida, marco, geo, sabia, tesouro, apelido, festa, famoso, esporte] = t.split('|').map((x) => (x === V ? undefined : x)); return { id, nome, irma, c: [lon, lat], fundo, comida, marco, geo, sabia, tesouro, apelido, festa, famoso, esporte, brio, hist, falas, ...mais }; };
 export const NOVAS = [
@@ -85,7 +86,7 @@ export const NOVAS = [
   n('oxford', 'Oxford', 'londres', -1.26, 51.75, 'serra', 'geleia de laranja amarga na torrada|uma biblioteca redonda, com cúpula|à universidade mais antiga de língua inglesa|Já havia aulas aqui em 1096, antes de existir o Império Asteca.|o relógio atrasado do Coelho Branco|cidade das torres sonhadoras|o coral que canta no alto da torre em Primeiro de Maio|Lewis Carroll, que escreveu Alice|a corrida de barcos contra Cambridge', ['Aqui até o bar da esquina tem setecentos anos', 'Universidade? Abriu uma no mês passado'], [['1096', 'já havia gente dando aula na cidade'], ['1865', 'um professor de matemática daqui publicou Alice no País das Maravilhas'], ['1954', 'Roger Bannister correu uma milha em menos de quatro minutos']], ['Blimey|“puxa vida!”|e', 'mate|“amigo”|a', 'Keep calm|“fique calmo”|d'], { bicho: 'pombo' }),
   n('stratford', 'Stratford', 'londres', -1.7, 52.19, 'serra', 'pudim de pão com manteiga|uma casa de madeira e barro onde nasceu um escritor|a uma cidadezinha à beira do rio Avon|O túmulo mais famoso daqui traz escrita uma praga para quem mexer nos ossos.|a pena de ganso do poeta|terra do Bardo|o desfile de aniversário do poeta, em abril|William Shakespeare|?', ['Ser ou não ser daqui: eis a questão', 'Teatro? Ninguém daqui liga para isso'], [['1564', 'batizaram aqui um menino chamado William Shakespeare'], ['1616', 'ele morreu, e pediu por escrito que ninguém mexesse nos ossos'], ['1769', 'um ator fez aqui a primeira grande festa em homenagem ao poeta. Choveu tanto que o rio invadiu a festa']], ['Blimey|“puxa vida!”|e', 'love|“meu bem”|a', 'Keep calm|“fique calmo”|d'], { bicho: 'ovelha' }),
   n('bath', 'Bath', 'londres', -2.36, 51.38, 'serra', 'Sally Lunn, um pão doce bem fofo|uma piscina verde cercada de colunas romanas|às águas quentes do sul da Inglaterra|A água sai da terra a uns 46 graus, como no tempo dos romanos.|a moeda do fundo da piscina romana|Aquae Sulis|o festival em que todo mundo se veste como nos livros de Jane Austen|Jane Austen, a escritora|um jogo de rúgbi à beira do rio', ['Os romanos tomavam banho aqui, e a água ainda é quente', 'Os romanos? Nunca chegaram perto daqui'], [['70', 'mais ou menos, os romanos fizeram aqui uma casa de banhos'], ['1781', 'William Herschel descobriu o planeta Urano do quintal de casa'], ['1987', 'a cidade inteira entrou na lista do patrimônio mundial']], ['Blimey|“puxa vida!”|e', 'love|“meu bem”|a', 'Lovely|“que beleza!”|e'], { bicho: 'ovelha' }),
-  ...mais(n),
+  ...mais(n), ...mais3(n),
 ];
 // ---------- as listas de maravilhas: [cidade, nome da maravilha] ----------
 export const MARAVILHAS = {
@@ -97,7 +98,7 @@ export const MARAVILHAS = {
 export const maravilhaDe = (cid) => { for (const [k, g] of Object.entries(MARAVILHAS)) for (const [c, m] of g.l) if (c === cid) return { lista: k, nome: m, cid }; return null; };
 // o mesmo fato do cartão, contado de outro jeito, para quem volta
 export const DE_OUTRO_JEITO = {
-  ...DE_OUTRO_JEITO2,
+  ...DE_OUTRO_JEITO2, ...DE_OUTRO_JEITO3,
   alexandria: 'Um prédio aceso à noite, há mais de dois mil anos: era o farol de Alexandria.', luxor: 'Cada porta no Vale dos Reis já foi de um rei. Um deles tinha uns dezenove anos.', assua: 'O obelisco de Assuã nunca ficou de pé. Rachou deitado, e ali mesmo ficou.', siwa: 'Entre no lago de sal de Siwa e tente afundar. Ninguém consegue.', sinai: 'Quinze séculos de portas abertas: é o que diz o mosteiro ao pé da montanha.',
   chichen: 'Março e setembro: é quando a serpente de sombra visita Chichén Itzá.', guadalajara: 'Violão, trompete e chapéu grande: o mariachi é filho desta região.', oaxaca: 'A árvore de Tule é tão gorda que, para abraçá-la, só com trinta amigos.', guanajuato: 'Em Guanajuato existe um beco onde duas varandas quase se beijam.', veracruz: 'Dance a bamba sem errar, e a fita no chão vira um laço.',
   porto: 'No Porto, há fila para subir uma escada. É a da livraria.', coimbra: 'Quem cuida dos livros antigos de Coimbra trabalha à noite e dorme de cabeça para baixo.', evora: 'Em Évora há gente que mora dentro de um aqueduto. Com porta, janela e campainha.', funchal: 'No Funchal, o freio do carrinho é a sola do sapato do condutor.', sintra: 'Sintra tem uma torre ao contrário: em vez de subir, desce.',

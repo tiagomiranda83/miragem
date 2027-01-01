@@ -1,11 +1,11 @@
 // Gente que lembra e graça que se espalha: desculpas, postais, epílogos, o diário da Íris, medalhas,
 // classificados e companhia. Nada daqui muda um caso, a não ser os objetos guardados e o recado de
 // quem você poupou, que têm chave nos ajustes.
-import { BANDOS, NOVOS, bandoDe } from './bandos.js?v=0948fecd';
-import { GANGUE } from './caso.js?v=0948fecd';
-import { MARAVILHAS } from '../dados/novas.js?v=0948fecd';
-import { CIDADES } from '../dados/cidades.js?v=0948fecd';
-import { sal } from './falas.js?v=0948fecd';
+import { BANDOS, NOVOS, bandoDe } from './bandos.js?v=d7ba46c3';
+import { GANGUE } from './caso.js?v=d7ba46c3';
+import { MARAVILHAS } from '../dados/novas.js?v=d7ba46c3';
+import { CIDADES } from '../dados/cidades.js?v=d7ba46c3';
+import { sal } from './falas.js?v=d7ba46c3';
 const um = (l, ...s) => l[sal(...s) % l.length];
 
 // ---------- quem é preso sempre tem uma desculpa (na ordem de GANGUE) ----------
@@ -112,6 +112,7 @@ export const conversaDe = (l) => (l.length < 2 ? null : l.includes('vitinho') ? 
 const soma = (o) => Object.values(o || {}).reduce((a, b) => a + b, 0);
 const foi = (c, k) => MARAVILHAS[k].l.every(([x]) => c.selos.includes(x));
 const viajou = (c) => Object.values(c.inter || {}).filter((l) => l[0] && l[1]).length;
+const TAM_T = [7, 6, 7, 7, 8, 7, 7, 7, 7, 7, 7, 8, 8, 6, 7], trilhasCheias = (c) => { const n = {}; for (const x of c.temas || []) { const k = x.split('.')[0]; n[k] = (n[k] || 0) + 1; } return Object.entries(n).filter(([k, q]) => q >= TAM_T[['deuses', 'orixas', 'imperios', 'navegar', 'fe', 'cuidar', 'pensar', 'reinar', 'espaco', 'invento', 'clima', 'terra', 'maos', 'crises', 'ciencia'].indexOf(k)]).length; }; // quantas cartas tem cada trilha; testes/temas.mjs confere
 export const MEDALHAS = [
   ['primeira', '🕵️', 'Primeiro crachá', 'Resolva um caso', (c) => c.casos >= 1], ['dez', '🔟', 'Dez portas', 'Resolva dez casos', (c) => c.casos >= 10], ['cinquenta', '🏛️', 'Mobília da casa', 'Resolva cinquenta casos', (c) => c.casos >= 50],
   ['escola', '🎓', 'Diploma na parede', 'Complete a escola', (c) => Object.keys(c.escola).length >= 8], ['mundo', '🌍', 'Sola gasta', 'Visite quarenta cidades', (c) => c.selos.length >= 40], ['tudo', '🧭', 'O mundo inteiro', 'Visite todas as cidades', (c) => c.selos.length >= CIDADES.length], ['antigas', '🏺', 'Dois mil anos de atraso', 'Visite as sete maravilhas do mundo antigo', (c) => foi(c, 'antigas')], ['novasM', '🗿', 'As novas sete', 'Visite as novas sete maravilhas', (c) => foi(c, 'novas')], ['natureza', '🌋', 'Sem ninguém ter feito', 'Visite as sete maravilhas da natureza', (c) => foi(c, 'natureza')], ['museu', '🏛️', 'Doador do ano', 'Ponha trinta peças no museu', (c) => c.museu.length >= 30], ['vaga', '✨', 'Luz na cozinha', 'Receba três avisos da Vaga-Lume', (c) => (c.conta.vaga || 0) >= 3], ['galo', '🍌', 'Cabeça boa', 'Remonte três dias que sumiram', (c) => (c.conta.lapso || 0) >= 3], ['reves', '⏪', 'De ré', 'Resolva três casos de trás para a frente', (c) => (c.conta.inverso || 0) >= 3], ['dupla', '👀', 'Quatro olhos', 'Complete duas praças em dupla', (c) => (c.conta.dupla || 0) >= 2], ['turmas', '🎒', 'Intercâmbio', 'Faça a formatura em outro país', (c) => Object.keys(c.turmas || {}).some((k) => k.endsWith('7'))],
@@ -128,6 +129,8 @@ export const MEDALHAS = [
   ['charada', '🧩', 'Sem quebrar o giz', 'Resolva dez charadas dos países', (c) => soma(c.char) >= 10], ['faisca', '⚡', 'Quem confere é você', 'Julgue certo cinco respostas da Faísca', (c) => (c.conta.faisca || 0) >= 5], ['bando', '👥', 'Pague um, leve quatro', 'Prenda um quarteto inteiro num caso só', (c) => (c.conta.quarteto || 0) > 0],
   ['revanche', '🔁', 'Revanche', 'Prenda alguém que já tinha escapado de você', (c) => (c.conta.revanche || 0) >= 1], ['lance', '🎯', 'Nem pense nisso', 'Impeça três fugas no último lance', (c) => (c.conta.impediu || 0) >= 3], ['bandoP', '🧶', 'Álbum completo', 'Ponha um bando inteiro na cadeia', (c) => BANDOS.some((b) => GANGUE.every((s, i) => bandoDe(s) !== b || i === 7 || c.cad?.l.includes(i)))], ['cinefilo', '🍿', 'Cinéfilo', 'Veja trinta filmes diferentes', (c) => Object.keys(c.telas || {}).length >= 30],
   ['conta', '🧚', 'Conta outra!', 'Encontre vinte lendas', (c) => c.lendas.length >= 20], ['folclore', '📖', 'Doutor em folclore', 'Encontre cem lendas', (c) => c.lendas.length >= 100],
+  ['turma', '🧑‍🤝‍🧑', 'Todo mundo junto', 'Prenda uma dupla ou um trio inteiro na mesma cidade', (c) => (c.conta.turma || 0) >= 1], ['trilhas', '🕸️', 'Um relógio, três caminhos', 'Pegue todo mundo de um bando que se separou', (c) => (c.conta.trilhas || 0) >= 1], ['diploma', '📜', 'Canudo na mão', 'Forme-se na primeira patente', (c) => (c.dipl || []).length >= 1], ['polar', '⭐', 'Estrela Polar', 'Forme-se nas doze patentes', (c) => (c.dipl || []).length >= 12],
+  ['trilha1', '🌍', 'Bagagem de mão', 'Complete uma das grandes trilhas da humanidade', (c) => trilhasCheias(c) >= 1], ['trilhaT', '🧠', 'Cidadã ou cidadão do mundo', 'Complete as quinze trilhas', (c) => trilhasCheias(c) >= 15],
   ['base', '🗺️', 'Achou o esconderijo', 'Entre na primeira base da quadrilha', (c) => (c.ops?.bases || []).length >= 1], ['cofres', '🗝️', 'Chaveiro cheio', 'Abra os seis cofres', (c) => (c.ops?.cofres || []).length >= 6], ['elevador', '🛗', 'O botão a mais', 'Encontre o Quartel-General da Miragem', (c) => !!c.ops?.fim],
 ];
 // medalha escondida só mostra a dica: ninguém precisa correr atrás

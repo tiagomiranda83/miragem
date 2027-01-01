@@ -1,10 +1,10 @@
 // Praça em dupla: uma pessoa lê as charadas, a outra vê a multidão. No meio do caminho, trocam de lugar. Serve para conversar
 // na sala de casa, para jogar longe (a charada vai por escrito) e para um aparelho só, passando de mão em mão.
-import { erro, inteiro, jm, seq } from '../util.js?v=0948fecd';
-import { dados } from '../miragem/caso.js?v=0948fecd';
-import { LUGAR, TODAS, noLugar } from '../miragem/imaginario.js?v=0948fecd';
-import { LARG, VINHETAS, cenaPraca, dizAlguem, dizVin, lupa, monta } from '../miragem/praca.js?v=0948fecd';
-import { estrelas, notaDe, novaPeca, premia } from '../miragem/especial.js?v=0948fecd';
+import { erro, inteiro, jm, seq } from '../util.js?v=d7ba46c3';
+import { dados } from '../miragem/caso.js?v=d7ba46c3';
+import { LUGAR, TODAS, noLugar } from '../miragem/imaginario.js?v=d7ba46c3';
+import { LARG, VINHETAS, cenaPraca, dizAlguem, dizVin, lupa, monta } from '../miragem/praca.js?v=d7ba46c3';
+import { estrelas, notaDe, novaPeca, premia } from '../miragem/especial.js?v=d7ba46c3';
 
 const N = 6, METADE = 3, FUNDO = ['bem lá no fundo', 'bem lá no fundo', 'do meio para o fundo', 'do meio para o fundo', 'do meio para a frente', 'do meio para a frente', 'bem na frente', 'bem na frente'];
 const alvoDe = (e) => e.alvos[e.ja.length], lugarDe = (e) => { const v = e.vagas.find((x) => x[0] === 'v' && x[3] === alvoDe(e)); return [`Está ${v[2] < LARG / 3 ? 'do lado esquerdo' : v[2] > (LARG * 2) / 3 ? 'do lado direito' : 'pelo meio'} da praça.`, `Está ${FUNDO[v[1]]}.`]; };
