@@ -1,7 +1,7 @@
 // Cinema, quarta bobina: as prisões na virada, os casos que ficam em aberto, os entreatos ("enquanto isso…") que passam
 // entre um caso e outro, o trailer do jogo e os créditos finais. Mesma gramática das outras bobinas.
-import { B, C, CHAO, D, O, POLICIA, Q, T, ator, chao, confete, fundo, mar, mexe, nuvem, poe, povo, rep, some, vai } from './estudio.js?v=6a2f96e8';
-import { HEROI } from './cinema2.js?v=6a2f96e8';
+import { B, C, CHAO, D, O, POLICIA, Q, T, ator, chao, confete, fundo, mar, mexe, nuvem, poe, povo, rep, some, vai } from './estudio.js?v=e0476f1b';
+import { HEROI } from './cinema2.js?v=e0476f1b';
 
 const E = 1.25, Y = CHAO, P2 = '#fffaf0', X = '#2b2338';
 const em = (svg, x, e = E, vira = false, y = Y) => poe(svg, x, y, e, 0, vira);
@@ -21,7 +21,7 @@ const quadro = (x, y, s) => B(x - 62, y - 44, 124, 88, '#8a5230', 4) + B(x - 54,
 const esconde = () => fundo('#4a4160', rep(5, (i) => B(40 + i * 160, 60 + (i % 2) * 26, 110, 10, '#5d5378', 4)) + B(0, 372, 800, 78, '#332c47') + B(0, 368, 800, 8, '#2a2440') + B(330, 40, 140, 8, '#2a2440') + D('M360 48h80l26 30H334z', '#f2c65a') + D('M334 78h132l120 294H214z', 'rgba(255,230,150,.10)'));
 const cafeteira = (ferve) => B(-46, -110, 92, 110, '#9aa6ba', 10) + B(-34, -98, 68, 26, X, 5) + O(-18, -85, 5, '#e4433b') + O(0, -85, 5, '#f2c65a') + O(18, -85, 5, '#6fdcc0') + B(-26, -58, 52, 46, '#5d6a80', 5) + B(-13, -30, 26, 18, P2, 3) + (ferve ? mexe(T('M-20-116q-10-16 0-30M0-116q10-18 0-34M20-116q-10-16 0-30', '#fff', 6), 'flutua') : '');
 const notebook = (c = '#cfe6ee') => D('M-44-52h88l6 48h-100z', X) + D('M-38-47h76l5 38h-86z', c) + B(-56, -5, 112, 7, '#9aa6ba', 3);
-const gatoE = (ch) => Q(0, -18, 26, 18, '#3a3148') + O(22, -42, 14, '#3a3148') + D('M12-52l2-14 9 8zM32-52l0-14-9 8z', '#3a3148') + O(17, -43, 2.6, '#ffd54a') + O(28, -43, 2.6, '#ffd54a') + `<g transform="translate(-22 -18)"><g class="mx x-abana">${T('M0 0q-18-4-16-30', '#3a3148', 7)}</g></g>` + (ch ? `<g transform="translate(23 -56)">${ch}</g>` : '');
+export const gatoE = (ch) => Q(0, -18, 26, 18, '#3a3148') + O(22, -42, 14, '#3a3148') + D('M12-52l2-14 9 8zM32-52l0-14-9 8z', '#3a3148') + O(17, -43, 2.6, '#ffd54a') + O(28, -43, 2.6, '#ffd54a') + `<g transform="translate(-22 -18)"><g class="mx x-abana">${T('M0 0q-18-4-16-30', '#3a3148', 7)}</g></g>` + (ch ? `<g transform="translate(23 -56)">${ch}</g>` : '');
 const cartola = (c = X) => B(-20, -4, 40, 6, c, 2) + B(-13, -26, 26, 23, c, 2) + B(-13, -10, 26, 5, '#c8403c'), coco = (c = '#8a5a2c') => Q(0, 0, 22, 5, c) + D('M-14 0q0-20 14-20t14 20z', c), palha = () => Q(0, 0, 24, 5, '#e6c27a') + D('M-12 0q0-15 12-15t12 15z', '#e6c27a') + B(-12, -5, 24, 4, '#c8403c');
 const impressora = () => B(-60, -62, 120, 48, '#cfd6df', 8) + B(-42, -84, 84, 26, P2, 2) + B(-46, -30, 92, 8, X, 3) + O(44, -48, 4, '#6fdcc0');
 const planta = (k = 1) => B(-20, -30, 40, 30, '#b8663c', 4) + rep(5, (i) => T(`M0-30Q${(i - 2) * 16} ${-60 * k} ${(i - 2) * 26} ${-84 * k + Math.abs(i - 2) * 12}`, '#3f7f4f', 7) + Q((i - 2) * 26, -84 * k + Math.abs(i - 2) * 12, 9, 16, '#4f9a5f'));

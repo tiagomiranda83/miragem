@@ -15,6 +15,8 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 - **Sem estrelas** (01/01/2027): “se ganho, ok, se não, próximo desafio, não gosto das métricas de estrela”. Nada de nota por caso, em tela nenhuma.
 - **Ninguém resolve o caso no lugar de quem joga** (01/01/2027): “se perder, não quero outro resolvendo o caso”. Nem outra agência, nem rival, nem a polícia sozinha. Perdeu, vem a virada pelo celular; se ela falhar, o caso fica em aberto.
 - **Duas pessoas no mesmo capítulo têm casos diferentes**: peça, viagem e suspeito. Quem garante é `variantes.js`; quem mede é `testes/sorteio.mjs`.
+- **Nenhuma missão sai igual duas vezes, nem as mais específicas** (01/01/2027, à noite): “se eu jogar duas vezes vou ver missões igualzinhas, não quero isso. Coloca isso no motor, de modo suíço”. Vale para história, chefões, escola, intercâmbio, pedidos, caso do dia, torneio e caso criado. Quem garante é `relojoeiro.js`; quem cobra é `testes/suico.mjs`.
+- **Voltar a uma cidade mostra outra imagem, não só outro texto** (`vistas.js`, `segundos.js`).
 - **O que pesa é a repetição e a dificuldade, não o tamanho** (dez/2026). Não há teto de KB. Antes de acrescentar regra, veja se a novidade tira toques ou frases repetidas (`testes/medida.mjs`).
 
 ## Princípios
@@ -28,6 +30,13 @@ Nasceu dentro do site de jogos Quintal (`tiagomiranda83/quintal`) e virou projet
 | Onde | O quê |
 | --- | --- |
 | `js/miragem/campanha.js` | doze temporadas (região, aperto, elenco, jeitos de descrever), 83 capítulos (`k(id, temporada, título, objetivo, tamanho, complicações, folga, abertura, fecho, extra)`), pedidos de amigos (`PEDIDOS`), detetives rivais (`RIVAIS`), textos das regras, casos avulsos |
+| `js/miragem/relojoeiro.js` | o motor: monta até nove casos, compara com os que a pessoa já jogou e entrega o mais diferente; decide a edição e o jeito do caso |
+| `js/dados/edicoes.js` | mais duas edições de cada capítulo e uma de cada pedido (título, conversa, peças, dublê), mais conversas da escola e a segunda visita do intercâmbio |
+| `js/miragem/complica.js` | as seis complicações pequenas: meia palavra, só com a cabeça, pela duração, hora do expresso, troca de turno e frente fria |
+| `js/vistas.js` | doze lugares de onde se vê cada cidade (mirante, janela, rua, feira, telhados, jardim, orla, arco, estrada, muro pintado, perto, balão) e qual aparece em cada volta |
+| `js/segundos.js` | o segundo cartão-postal de 107 cidades, de verdade, desenhado por vinte e tantos moldes |
+| `js/miragem/umdia.js` | o filme “Um dia em…”, montado só com fatos da cidade |
+| `js/miragem/cinema5.js` | quinta bobina: 12 prisões, 8 fugas, 8 devoluções e 12 entreatos |
 | `js/miragem/equipe.js` | a equipe: quem entra em que temporada, patentes, o que cada pessoa faz |
 | `js/miragem/quadrinhos.js` | páginas de quadrinhos por `id` de capítulo |
 | `js/miragem/objetos.js` | objetos da paisagem: `ESTRANHO` (fora do lugar) e `DOLUGAR` |
@@ -132,8 +141,26 @@ Sem compilação: módulos ES puros. Dados do jogador ficam em `localStorage` co
 ## Cada pessoa com o seu caso (`variantes.js`)
 - `capitulo(C, i)` aplica uma variação: outra peça (`VARIA`, com textos que continuam certos), uma cidade a mais ou a menos, e em 62% das vezes uma complicação **já ensinada** e compatível (`BRIGA`). Nos capítulos de peça da história, some também um tesouro da primeira cidade (`e.tambem`).
 - O briefing e o jornal mostram a pasta (`e.pasta`): “Sorteada agora, só para você”. Chave `sortido`.
-- Continuam iguais para todos, de propósito: caso do dia, torneio, caso criado e escola. Culpado fixo só onde a história manda (doze capítulos).
+- Caso do dia, torneio e caso criado têm **a mesma medida** para todos (objetivo, complicações, tamanho, prazo), e cada pessoa recebe outras cidades e outra gente. No caso criado, a viagem é a que a pessoa desenhou. Por isso duelo e torneio comparam a parte do prazo que cada um usou (`p62` no link), e não as horas.
+- Culpado fixo só onde a história manda (doze capítulos), e só na primeira edição: nas outras, quem corre é um **dublê**, e prender o dublê entrega o chefão (`e.chefao`).
 - Peça nova de variação vira peça do museu: id `_capítulo` mais uma letra.
+
+## O relojoeiro (`relojoeiro.js`)
+- `comeca` (rastro.js) chama `escolhe(e, missão, monta)`: nove sorteios (cinco bastam num aparelho lento; até vinte e sete se o melhor ainda bater com um dos últimos). Cada caso vira uma **marca** (cidades, pessoas, peça, complicações), comparada com as últimas 14 marcas da pessoa e as 3 últimas da mesma missão. Igual soma 200 e nunca passa; viagem parecida perde pontos aos poucos, porque a escola de alguns países só tem seis cidades.
+- A memória é `miragem-relogio`, de cada perfil. `s` é a semente da pessoa: muda a ordem das edições e das paisagens.
+- **Edições**: `edicao(mem, k, n)` percorre todas antes de repetir. Capítulo novo precisa de duas em `EDICOES`; o título que vem é anunciado por `queVem(C)`.
+- **Jeito do caso** (`MOVIMENTOS`, chave `jeitoCaso`): oito. Cada caso destaca um tipo de surpresa e cala os outros: fica diferente sem ficar mais complicado. Aparece numa linha do briefing.
+- **Complicações pequenas** (`complica.js`): explicam-se na própria tela e no máximo duas entram num caso. O prazo já conta as horas a mais (`semeia` devolve quantas). `metade`, `acena` e `duracao` só saem de quem fala a verdade, ou, no caso da duração, mentem direito.
+- Mexeu? `node testes/suico.mjs 6` e `node testes/complica.mjs 60`.
+
+## Paisagens novas (`vistas.js`, `segundos.js`)
+- Uma vista é `{ m: [x, y, escala] do monumento, meio, frente(noite), agua, quem }`. O miolo (x de 220 a 580, y até 358) fica livre: ali passam bichos, lenda e quem foge. Casas, telhados e toldos seguem a parte do mundo (`POVOS`, `ESTILO`).
+- `#fe01fe` brilha de noite; `#fe01fd` é luz baixa (janela de casa). `dentro` protege da chuva e `teto` estica a moldura em tela alta.
+- `daVez(cidade, visita, pessoa)`: percorre todas antes de repetir; o segundo cartão-postal vem na segunda ou terceira visita. Com objeto para achar na paisagem, só as de `LIVRES`.
+- **Cada vista tem de combinar com o lugar** (`ERMO`, `TEM_AGUA`, `SEM`): sem barco a vela no deserto, sem estrada em Veneza, sem balão em lugar em guerra.
+- Segundo cartão-postal: só entra o que existe, com o nome certo. O desenho é de estilo; detalhe que entrega mentira (relógio numa torre que não tem) se corrige no molde.
+- Tudo passa por `partes()` (iluminado) e por `cidade()` (leve): mudou uma, confira a outra. `aqueceVista` deixa pronta a próxima.
+- Chaves: `vistas` e `umdia`. Teste: `node testes/vistas.mjs`.
 
 ## Objetivos e complicações
 Objetivos: `prender`, `autenticar`, `reunir`, `traidor`. Complicações (`reg`): `mentira`, `cifra`, `peruca`, `rival`, `parceiro`, `conflito`, `pane`, `fora`, `mentora`, `blefe` (duas mentem), `cena` (olhar a paisagem), `comando` (a recruta viaja), `caca` (Jane Laço), `sabota` (Valdo troca o mandado), `apaga` (a descrição some), `plantada` (descrevem um inocente; precisa de `mentira`), `avesso` (quem acerta o fato mente), `protocolo` (mandado pedido depois das 17h só vale às 9h do dia seguinte), `anonimo` e `armadilha` (bilhete ao contrário, certo ou errado). As que não combinam estão em `BRIGA`. `prender` com `fora` liga os fóruns (`c.tribunal`); em Ninho Alto o pedido abre três balcões (`{balcao: i}`), e só um é do fórum. `conflito` precisa de `parceiro`; `peruca` precisa de 5 cidades ou mais.
@@ -143,7 +170,7 @@ Para criar uma complicação: sorteio em `caso.js`, efeito em `rastro.js` (`joga
 ## Ajustes: tudo se liga e se desliga
 - **Toda novidade ganha uma chave em `GRUPOS`** (`ajustes.js`), com o padrão de quem nunca abriu a tela. `miragem-ajustes` guarda só o que foge do padrão, por perfil.
 - `regra: true` muda o caso: vale o que está no aparelho de quem começou e fica gravado em `e.aj`. O resto é lido na hora com `ajustes.liga('chave')`.
-- `ajusta(cfg, aj)` mexe no caso antes do sorteio: tira ou troca complicações, dosa mentiras, ritmo. **Escola e caso do dia ignoram as regras** (iguais para todos).
+- `ajusta(cfg, aj)` mexe no caso antes do sorteio: tira ou troca complicações, dosa mentiras, ritmo. **Escola e caso do dia ignoram as regras** (a medida é a mesma para todos).
 - `JEITOS` são os prontos: Como veio, Mochila, Poltrona, Lupa na mão. A janela fica em Ajustes (`#visual`), com duas abas, e abre de qualquer tela.
 - No briefing entram no máximo duas novidades por vez (`ineditas`).
 
@@ -155,7 +182,7 @@ Para criar uma complicação: sorteio em `caso.js`, efeito em `rastro.js` (`joga
 - Teclado: 1 a 9 escolhem, setas trocam de aba, Esc volta.
 
 ## Com mais gente e por link
-- **Criar um caso**: `#caso=` leva o caso inteiro no link. Tudo o que chega passa por `confere` (textos sem `<>&"`, cidades que combinam, complicações que não brigam). O sorteio usa a semente do link: o caso é o mesmo para todos. `e.cria` traz os textos; `cfg.rota` fixa o caminho.
+- **Criar um caso**: `#caso=` leva o caso inteiro no link. Tudo o que chega passa por `confere` (textos sem `<>&"`, cidades que combinam, complicações que não brigam). A viagem é a mesma para todos; testemunhas, pistas e mentiras são de cada pessoa. `e.cria` traz os textos; `cfg.rota` fixa o caminho.
 - **Torneio**: cinco casos com semente (`op.semente`), sem ajustes. O placar viaja em `#torneio=`; `juntaTorneio` une os placares do mesmo torneio.
 - **Duelo do dia**: `#dia=data.resolvido.horas.nome` guarda o resultado de quem mandou e mostra no jornal.
 - **Passa e joga** (`e.roda`): só muda quem a tela chama; a cada cidade os papéis andam. Quem tem "mais ajuda" recebe a pista traduzida na própria vez.
@@ -340,7 +367,7 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 ## Contra a repetição
 - `carreira.rec` lembra o que já passou: `cena` (últimas 14), `cul` (últimos 9 culpados), `lug` (últimos 11 lugares), `giro` (em que jeito parou cada tipo de pista) e `gente` (quem já conversou com a pessoa, `cidade.lugar`). Não vai no link de levar o perfil.
 - `gerar` usa `cfg.rec` para fugir dos culpados e lugares recentes. `vez(e, tipo, n, s)` gira os jeitos de dizer uma pista; `n.z` (número geral da conversa) gira tudo o que é enfeite: saudação, pergunta, palpite, `VI`.
-- **Só vale em casos livres.** Caso do dia, criado, torneio e escola continuam iguais para todos.
+- `cfg.rec` só vale em casos livres; quem cuida do resto é o relojoeiro.
 - Moradores: `nome(cidade, k)` é sempre o mesmo, para dar gosto de reencontrar. Cada lista tem 14 homens e 17 mulheres, para não repetir nome na mesma cidade. País novo precisa de uma lista (ou de uma linha em `USA`).
 - `agora` aparece numa visita em cada três, fora da escola, e não cita nenhum destino do mapa.
 - Medida em 60 capítulos seguidos: 52% de frases já vistas antes, 32% depois.
@@ -392,7 +419,7 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 - Se mudar a estrutura do caso (`gerar`), lembre que há casos guardados no aparelho das pessoas.
 
 ## Classes do CSS
-- O CSS é um arquivo só, sem escopo. **Antes de criar uma classe, procure o nome** (`grep -n "\.nome\b" css/estilo.css`): em 01/01/2027, `fotoV`, `okV` e `opsV`, criadas para a virada, já existiam, e quebraram as miniaturas dos lugares e dois minijogos. Nenhum teste acusa: só a foto da tela mostra.
+- O CSS é um arquivo só, sem escopo. **Antes de criar uma classe, procure o nome** (`grep -n "\.nome\b" css/estilo.css`): em 01/01/2027, `fotoV`, `okV` e `opsV`, criadas para a virada, já existiam, e quebraram as miniaturas dos lugares e dois minijogos; e `fundoM`, da cena da multidão, escondeu a cidade da tela de abertura por dias. Nenhum teste acusa: só a foto da tela mostra.
 
 ## Cenas iluminadas
 - `cena(cidade, hora, {tempo, parada})` devolve um `.cenaV` com `data-vivo`: o `monta()` só atualiza os `data-*`, e `cena.js` cuida do resto. Sem WebGL 2, ou com Ajustes > Cenários > Leves, `cena()` devolve o SVG de `cidade()`. Aparelho que não acompanha cai sozinho para as leves.
@@ -434,7 +461,7 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 12. `node testes/especiais.mjs`: joga os quatro casos especiais só com a tela, confere que a resposta é uma só e que nada vaza; passa por filmes, museu e bandeiras. `python3 testes/especiais.py [peerjs]`: os mesmos no navegador, com dois aparelhos.
 13. `python3 testes/casa.py`, `node testes/criados.mjs` e `node testes/ladrao.mjs`: casos criados, links, torneio, passa e joga e o ladrão.
 14. `node testes/virada.mjs 3000`: gera caçadas pelo celular e resolve cada etapa só com a tela, desenha os filmes novos e confere o replay de todos os capítulos. Os testes que medem o caso em si importam `testes/larga.mjs`, que larga o celular na hora em que a pessoa perde. `node testes/cadeia.mjs 9`: joga a história errando o último lance, confere cadeia, fugas, migração e desenha todos os filmes. `node testes/lendas.mjs 6`: as 325 lendas, o álbum e a pista. `node testes/costumes.mjs`: boas maneiras, jeito do lugar e testemunhas. `node testes/sorteio.mjs 60`: quão diferente é o mesmo capítulo para duas pessoas.
-15. `node testes/temas.mjs`: trilhas, patentes, alianças, bandeiras, nomes, contos e cidades da terceira leva. `CAPS=pirataseco,nuvem node testes/regras.mjs 30` joga só alguns capítulos; `2/3` quer dizer que pegou duas de três pessoas.
+15. `node testes/suico.mjs 6`: joga tudo várias vezes e acusa qualquer missão igual. `node testes/complica.mjs 60`: as complicações pequenas, sozinhas e juntas. `node testes/vistas.mjs`: todas as paisagens e o filme de um dia. `node testes/temas.mjs`: trilhas, patentes, alianças, bandeiras, nomes, contos e cidades da terceira leva. `CAPS=pirataseco,nuvem node testes/regras.mjs 30` joga só alguns capítulos; `2/3` quer dizer que pegou duas de três pessoas.
 16. `node testes/tamanho.mjs`: peso da primeira visita, só para saber. Modo que só alguns usam entra com `import()`.
 17. `python3 testes/semrede.py`: abre, joga e cria um caso com o servidor desligado.
 18. `python3 testes/nuvem.py`: dois aparelhos e um banco de mentira que segue as regras.

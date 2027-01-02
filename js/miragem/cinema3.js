@@ -1,8 +1,8 @@
 // Cinema, terceira bobina: o bando que se separa, os bandos que se juntam ou se traem, a formatura de cada patente e as
 // marcas de quem foge (o xadrez, a salada de frutas, o palco). Mesma gramática das outras bobinas.
-import { B, C, CHAO, D, O, POLICIA, Q, T, algema, ator, chao, confete, fundo, mar, mexe, nuvem, poe, povo, rep, some, vai } from './estudio.js?v=6a2f96e8';
-import { HEROI } from './cinema2.js?v=6a2f96e8';
-import { emblema, FAMILIAS } from './patentes.js?v=6a2f96e8';
+import { B, C, CHAO, D, O, POLICIA, Q, T, algema, ator, chao, confete, fundo, mar, mexe, nuvem, poe, povo, rep, some, vai } from './estudio.js?v=e0476f1b';
+import { HEROI } from './cinema2.js?v=e0476f1b';
+import { emblema, FAMILIAS } from './patentes.js?v=e0476f1b';
 
 const E = 1.25, Y = CHAO, P2 = '#fffaf0', X = '#2b2338';
 const em = (svg, x, e = E, vira = false, y = Y) => poe(svg, x, y, e, 0, vira);

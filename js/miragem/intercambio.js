@@ -3,12 +3,13 @@
 // coisa nova. A coisa nova não depende do país, e sim de quantos intercâmbios já foram feitos: cada viagem acrescenta uma só.
 // Os dois feitos, a escola vira parceira: quando um caso passar por aquele país, a turma ajuda.
 // O tutor é Mestre Anacleto, que ensinou a Íris. Cada país abre quando a história chega perto dele.
-import { REGRAS } from './campanha.js?v=6a2f96e8';
-import { DO_PAIS, ESCOLA, PAIS, TURMA, aulasFeitas, naTurma } from './escola.js?v=6a2f96e8';
-import { CHARADAS, nomeCh, sinalCh, verdade } from './charadas.js?v=6a2f96e8';
-import { ELENCO } from './arte.js?v=6a2f96e8';
-import { retrato } from '../cenario.js?v=6a2f96e8';
-import { jm } from '../util.js?v=6a2f96e8';
+import { REGRAS } from './campanha.js?v=e0476f1b';
+import { DO_PAIS, ESCOLA, PAIS, TURMA, aulasFeitas, naTurma } from './escola.js?v=e0476f1b';
+import { CHARADAS, nomeCh, sinalCh, verdade } from './charadas.js?v=e0476f1b';
+import { ELENCO } from './arte.js?v=e0476f1b';
+import { retrato } from '../cenario.js?v=e0476f1b';
+import { jm } from '../util.js?v=e0476f1b';
+import { VISITAS } from '../dados/edicoes.js?v=e0476f1b';
 
 // em que temporada (a primeira é 0) o país se abre
 export const ABRE = { mx: 0, us: 1, pt: 2, gb: 3, gr: 3, eg: 4, za: 4, au: 5, in: 6, cn: 6, jp: 6, ru: 8 };
@@ -31,7 +32,7 @@ const TXT = {
   ru: ['o samovar da sala dos professores', 'Deixei esta turma para o fim porque é a mais exigente. Levaram o samovar, e professor sem chá corrige prova de vermelho.', 'O samovar ferveu. As notas subiram. Coincidência, disseram.', 'a rainha branca do campeonato', 'É a final do campeonato de xadrez, e falta a rainha branca. Estão jogando com um saleiro. O saleiro está ganhando.', 'A rainha voltou, e o saleiro se aposentou invicto. Não tenho mais nada a ensinar. Mentira: tenho, sim. Confira sempre.'],
 };
 // o capítulo de mentira que o jogo usa para contar o caso
-export const capitulo = (iso, i) => { const t = TXT[iso], k = i ? 3 : 0; return { titulo: `Intercâmbio ${DO_PAIS[iso]}`, t: i ? 'Prova de campo' : 'Chegada', quem: 'anacleto', amigo: true, obj: 'prender', inter: iso, tesouro: t[k], abre: t[k + 1], fecha: t[k + 2] }; };
+export const capitulo = (iso, i, ed) => { const t = ed?.i ? VISITAS[iso] : TXT[iso], k = i ? 3 : 0; return { titulo: `Intercâmbio ${DO_PAIS[iso]}`, t: i ? 'Prova de campo' : 'Chegada', quem: 'anacleto', amigo: true, obj: 'prender', inter: iso, tesouro: t[k], abre: t[k + 1], fecha: t[k + 2] }; };
 export const par = (car, iso) => car?.inter?.[iso] || [0, 0];
 export const completo = (car, iso) => par(car, iso).every(Boolean);
 export const feitos = (car) => ORDEM.filter((x) => completo(car, x)).length;
@@ -42,8 +43,8 @@ export const aberto = (car, iso, ate, tudo) => formado(car) && (tudo || ABRE[iso
 export const abertos = (car, ate, tudo) => ORDEM.filter((x) => aberto(car, x, ate, tudo));
 // de qual degrau da escada é o próximo: repetir um intercâmbio feito não sobe
 export const degrau = (car, iso) => Math.min(ESCADA.length - 1, ORDEM.filter((x) => x !== iso && completo(car, x)).length);
-export function caso(car, iso, i) {
-  const C = capitulo(iso, i), reg = i ? ESCADA[degrau(car, iso)] : []; return { obj: 'prender', regiao: iso, passos: i ? 4 : 3, reg, folga: 2.15, nivel: i ? 1 : 0, tesouro: C.tesouro, semTudo: !i, ...(reg.includes('bando') && { bando: 2, jeito: 'junto' }), ...(i === 0 && { semPrazo: true }), ...(reg.includes('mentira') && { sempre: true }) };
+export function caso(car, iso, i, ed) {
+  const C = capitulo(iso, i, ed), reg = i ? ESCADA[degrau(car, iso)] : []; return { obj: 'prender', regiao: iso, passos: i ? 4 : 3, reg, folga: 2.15, nivel: i ? 1 : 0, tesouro: C.tesouro, semTudo: !i, ...(reg.includes('bando') && { bando: 2, jeito: 'junto' }), ...(i === 0 && { semPrazo: true }), ...(reg.includes('mentira') && { sempre: true }) };
 }
 // ---------- a sala do intercâmbio, ao lado da escola ----------
 export function sala(car, joga, L, ate, tudo) {

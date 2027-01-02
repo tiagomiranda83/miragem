@@ -91,7 +91,7 @@ try:
         assert A.locator('.jornal').count(),'nao acabou'; return A.inner_text('.final h2')
     cap(0,B); foto(B,'203-briefing-cel'); larg(B,'briefing'); foto(A,'204-briefing'); print(ate_o_fim({1:(B,'205-cidade'),4:(B,'206-segunda')})); foto(A,'207-jornal'); foto(B,'208-jornal-cel'); larg(B,'jornal')
     assert B.evaluate("JSON.parse(localStorage.getItem('miragem-carreira@'+sessionStorage.getItem('miragem-atual'))).est['primeiro']")>0; print('estrela guardada')
-    A.click('[data-g=iniciar]'); A.wait_for_selector('.qg'); foto(A,'209-qg2'); assert A.inner_text('.heroiQ h2')=='O cartão do olho'
+    A.click('[data-g=iniciar]'); A.wait_for_selector('.qg'); foto(A,'209-qg2'); assert A.inner_text('.heroiQ h2') in ('O cartão do olho','Outra vez o olho','Assinado: um olho')
     cap(4); vai(A); vai(B)
     c=quadro()['caso']; ci=[(x,j) for x in c['rota'][:-1] for j in range(len(c['gente'][x])) if c['gente'][x][j].get('cif')]
     print(ate_o_fim({9:(B,'210-cap5')})); A.click('[data-g=iniciar]'); A.wait_for_selector('.qg')

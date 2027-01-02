@@ -1,6 +1,6 @@
 // A praça cheia: uma multidão desenhada na hora, com cenas miúdas espalhadas. Serve a duas investigações: achar três
 // coisas para completar um bilhete, e achar quem foge, distraído e disfarçado, para tirar uma foto. Tudo original.
-import { cidade } from '../cenario.js?v=6a2f96e8';
+import { cidade } from '../cenario.js?v=e0476f1b';
 const seq = (n) => [...Array(n).keys()], um = (l, n) => l[n % l.length], n1 = (x) => +x.toFixed(1);
 const B = (x, y, w, h, c, q = 0, e = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${c}" ${e}/>`, D = (d, c, e = '') => `<path d="${d}" fill="${c}" ${e}/>`, O = (x, y, q, c, e = '') => `<circle cx="${x}" cy="${y}" r="${q}" fill="${c}" ${e}/>`, Q = (x, y, a, b, c, e = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" ${e}/>`, T = (d, c, w = 2, e = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${e}/>`, G = (x, y, s, d) => `<g transform="translate(${x} ${y})${s === 1 ? '' : ` scale(${s})`}">${d}</g>`;
 

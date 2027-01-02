@@ -1,23 +1,23 @@
 // Ajudas que a pessoa conquista: o jogo só faz por ela o que ela já provou que sabe fazer.
 // Também moram aqui a dica da Íris em três degraus, o glossário e a leitura em voz alta.
-import { semSom } from './ajustes.js?v=6a2f96e8';
-import { semAcento } from '../util.js?v=6a2f96e8';
-import { LUGAR } from './imaginario.js?v=6a2f96e8';
-import { FRASE, todas } from './falas.js?v=6a2f96e8';
-import { decifra } from './caso.js?v=6a2f96e8';
+import { semSom } from './ajustes.js?v=e0476f1b';
+import { semAcento } from '../util.js?v=e0476f1b';
+import { LUGAR } from './imaginario.js?v=e0476f1b';
+import { FRASE, todas } from './falas.js?v=e0476f1b';
+import { decifra, voo } from './caso.js?v=e0476f1b';
 
 export const SABE = { dominio: 8, cifra: 3, senha: 5 };
 // assunto de cada pista, com o que ela conta
-export const TEMA = { moeda: 'Moeda', lingua: 'Língua', comida: 'Comida', bandeira: 'Bandeira', bandEst: 'Bandeira do estado', apelido: 'Apelido', festa: 'Festa', marco: 'Para ver', geo: 'Onde fica', famoso: 'Gente famosa', esporte: 'Esporte', oi: 'Obrigado', giria: 'Jeito de falar', plano: 'Programa', mito: 'Lenda', fica: 'Mesmo país' };
-const OLHE = { moeda: 'a moeda de cada destino', lingua: 'a língua de cada destino', comida: 'a comida de cada destino', bandeira: 'a bandeira de cada destino', bandEst: 'a bandeira do estado de cada destino', apelido: 'o apelido de cada destino', festa: 'a festa de cada destino', marco: 'o que há para ver em cada destino', geo: 'onde fica cada destino', famoso: 'a gente famosa de cada destino', esporte: 'o esporte de cada destino', oi: 'como se agradece em cada destino', giria: 'o jeito de falar de cada destino', plano: 'o programa de quem vai a cada destino', mito: 'a lenda de cada destino', fica: 'o país de cada destino com o país em que você está' };
+export const TEMA = { moeda: 'Moeda', lingua: 'Língua', comida: 'Comida', bandeira: 'Bandeira', bandEst: 'Bandeira do estado', apelido: 'Apelido', festa: 'Festa', marco: 'Para ver', geo: 'Onde fica', famoso: 'Gente famosa', esporte: 'Esporte', oi: 'Obrigado', giria: 'Jeito de falar', plano: 'Programa', mito: 'Lenda', fica: 'Mesmo país', horas: 'Horas de viagem' };
+const OLHE = { moeda: 'a moeda de cada destino', lingua: 'a língua de cada destino', comida: 'a comida de cada destino', bandeira: 'a bandeira de cada destino', bandEst: 'a bandeira do estado de cada destino', apelido: 'o apelido de cada destino', festa: 'a festa de cada destino', marco: 'o que há para ver em cada destino', geo: 'onde fica cada destino', famoso: 'a gente famosa de cada destino', esporte: 'o esporte de cada destino', oi: 'como se agradece em cada destino', giria: 'o jeito de falar de cada destino', plano: 'o programa de quem vai a cada destino', mito: 'a lenda de cada destino', fica: 'o país de cada destino com o país em que você está', horas: 'as horas de viagem de cada destino, na aba Viajar' };
 // para qual destes destinos a pista aponta. Só compara textos: não sabe se alguém mentiu
-export const aponta = (n, ops) => { if (n.vai) return n.vai; const l = ops.filter((x) => (n.cif ? decifra(n.cif, ops) === semAcento(LUGAR[x].nome) : n.d === 'fica' ? LUGAR[x].pais === LUGAR[n.cid]?.pais : n.d && todas(FRASE[n.d], LUGAR[x]).includes(n.dest))); return l.length === 1 ? l[0] : null; };
+export const aponta = (n, ops) => { if (n.vai) return n.vai; const l = ops.filter((x) => (n.cif ? decifra(n.cif, ops) === semAcento(LUGAR[x].nome) : n.d === 'horas' ? voo(n.cid, x) === n.h : n.d === 'fica' ? LUGAR[x].pais === LUGAR[n.cid]?.pais : n.d && todas(FRASE[n.d], LUGAR[x]).includes(n.dest))); return l.length === 1 ? l[0] : null; };
 export const domina = (car, d) => (car.dom?.[d] || 0) >= SABE.dominio;
 export const abreSo = (car, t) => (car.cifras?.[t] || 0) >= SABE.cifra;
 // o que um caso resolvido ensinou: tipos de pista e de código que levaram à cidade certa
 export function aprendeu(v) {
   const r = { dom: {}, cifras: {} }, vistos = new Set(); if (!v.rota || v.obj === 'reunir') return r;
-  v.idas.forEach((cid, i) => { const k = v.rota.indexOf(cid); if (k < 0 || v.idas[i + 1] !== v.rota[k + 1] || v.idas[i + 1] === undefined || vistos.has(cid)) return; vistos.add(cid); const ds = new Set(), cs = new Set(); for (const n of v.notas) if (n.cid === cid && !n.claro) { if (n.cif) cs.add(n.cif.t); else if (n.d && aponta(n, [v.idas[i + 1]])) ds.add(n.d); } ds.forEach((d) => { r.dom[d] = 1 + (r.dom[d] || 0); }); cs.forEach((t) => { r.cifras[t] = 1 + (r.cifras[t] || 0); }); });
+  v.idas.forEach((cid, i) => { const k = v.rota.indexOf(cid); if (k < 0 || v.idas[i + 1] !== v.rota[k + 1] || v.idas[i + 1] === undefined || vistos.has(cid)) return; vistos.add(cid); const ds = new Set(), cs = new Set(); for (const n of v.notas) if (n.cid === cid && !n.claro) { if (n.cif) cs.add(n.cif.t); else if (n.d && n.d !== 'horas' && aponta(n, [v.idas[i + 1]])) ds.add(n.d); } ds.forEach((d) => { r.dom[d] = 1 + (r.dom[d] || 0); }); cs.forEach((t) => { r.cifras[t] = 1 + (r.cifras[t] || 0); }); });
   return r;
 }
 
@@ -35,7 +35,7 @@ export function dica(c, T, ops, grau, quem) {
   if (i < 0) { const x = c.rota[T.achou + 1]; return [['Ninguém daqui viu nada: a cidade está errada. As pistas da cidade anterior continuam valendo.'], [`Volte ao caderno e releia o que disseram em ${nome(c.rota[T.achou])}.`], [ops.includes(x) ? `Vá a ${nome(x)}.` : `Volte a ${nome(ops[0])}.`]][grau]; }
   const vai = c.rota[i + 1], fora = ops.find((x) => x !== vai && !T.idas.includes(x) && !T.riscos?.includes(x)) || ops.find((x) => x !== vai), n = aqui.find((y) => (y.d || y.cif) && y.selo !== false), mentiu = G?.some((w) => w.mente) && aqui.some((y) => y.fato && G.some((w) => w.mente && w.fato === y.fato));
   return [
-    [!aqui.length ? 'Comece perguntando para onde a pessoa foi. Uma testemunha costuma bastar.' : mentiu ? 'Alguém aqui tropeçou num fato sobre a própria cidade. Confira no Almanaque.' : n?.cif ? 'O bilhete em código traz o nome da próxima cidade. A regra está escrita embaixo dele.' : n ? `Compare ${OLHE[n.d]}. O Almanaque tem tudo.` : aqui.some((y) => y.dois) ? 'Alguém viu duas pessoas. Pergunte nos outros lugares e mande Téo a um dos lados.' : 'Falta saber para onde a pessoa foi. Pergunte isso a alguém.'],
+    [!aqui.length ? 'Comece perguntando para onde a pessoa foi. Uma testemunha costuma bastar.' : mentiu ? 'Alguém aqui tropeçou num fato sobre a própria cidade. Confira no Almanaque.' : n?.ou ? 'Aqui cada pessoa dá duas opções. Ouça duas pessoas: a cidade que se repete é a certa.' : aqui.some((y) => y.acena && !y.vai) ? 'Esta pessoa responde com a cabeça. Aponte uma cidade e veja se é sim ou não.' : n?.cif ? 'O bilhete em código traz o nome da próxima cidade. A regra está escrita embaixo dele.' : n ? `Compare ${OLHE[n.d]}. O Almanaque tem tudo.` : aqui.some((y) => y.dois) ? 'Alguém viu duas pessoas. Pergunte nos outros lugares e mande Téo a um dos lados.' : 'Falta saber para onde a pessoa foi. Pergunte isso a alguém.'],
     [fora ? `Pode riscar ${nome(fora)}: não é por ali.` : 'Só sobrou um caminho.', fora], [`É ${nome(vai)}.`],
   ][grau];
 }

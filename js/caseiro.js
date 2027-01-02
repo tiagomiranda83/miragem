@@ -1,11 +1,11 @@
 // Em casa e por link: criar um caso, torneio de cinco casos e o passa e joga. Só é baixado quando alguém abre.
 // Tudo o que chega por link passa por `limpo` e `confere`: só entra o que tem a forma certa.
-import { esc } from './util.js?v=6a2f96e8';
-import { LUGAR } from './miragem/imaginario.js?v=6a2f96e8';
-import { REGIOES, cidadesDe } from './miragem/mundo.js?v=6a2f96e8';
-import { GANGUE, dados, distinta } from './miragem/caso.js?v=6a2f96e8';
-import { BRIGA, REGRAS } from './miragem/campanha.js?v=6a2f96e8';
-import { retrato } from './cenario.js?v=6a2f96e8';
+import { esc } from './util.js?v=e0476f1b';
+import { LUGAR } from './miragem/imaginario.js?v=e0476f1b';
+import { REGIOES, cidadesDe } from './miragem/mundo.js?v=e0476f1b';
+import { GANGUE, dados, distinta } from './miragem/caso.js?v=e0476f1b';
+import { BRIGA, REGRAS } from './miragem/campanha.js?v=e0476f1b';
+import { retrato } from './cenario.js?v=e0476f1b';
 
 const limpo = (t, n) => String(t ?? '').replace(/[<>&"`\u0000-\u001f]/g, '').trim().slice(0, n);
 const codigo = (o) => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -59,6 +59,9 @@ export const EDITA = {
 };
 
 // ---------- torneio de cinco casos ----------
+// Os cinco têm a mesma medida para todos (tipo, tamanho, complicações), mas cidades, pessoa e peça são de cada um. Por isso a
+// comparação é a parte do prazo que cada pessoa usou, e não as horas.
+const media = (x) => (x[2] ? Math.round(x[1] / x[2]) : 0);
 const NIVEIS = [['recruta', 'Recruta'], ['agente', 'Agente'], ['lenda', 'Lenda']];
 export const novoTorneio = (nivel, nome) => ({ id: semente(), nivel, nome: limpo(nome, 24) || 'Torneio da família', feitos: [null, null, null, null, null], mesa: {} });
 export const sementeDe = (t, i) => `torneio${t.id}${i}`;
@@ -71,10 +74,10 @@ export function leTorneio(c) {
 export const juntaTorneio = (meu, novo) => (meu?.id !== novo.id ? novo : { ...meu, mesa: Object.fromEntries([...new Set([...Object.keys(meu.mesa), ...Object.keys(novo.mesa)])].map((n) => [n, [meu.mesa[n], novo.mesa[n]].filter(Boolean).sort((a, b) => b[2] - a[2] || b[0] - a[0])[0]])) });
 export const linkTorneio = (t, eu) => `${location.origin}${location.pathname}#torneio=${codigo({ v: 1, id: t.id, nivel: t.nivel, nome: t.nome, mesa: Object.entries({ ...t.mesa, [eu]: soma(t) }).map(([n, x]) => [n, ...x]) })}`;
 export function torneio(t, eu) {
-  if (!t) return `<main class="caseiro"><header><h1>Torneio por link</h1><p>Cinco casos iguais para todo mundo. Cada um joga quando puder e manda o placar pelo mesmo link.</p></header><section class="papel">${campo('torneio', 'Nome do torneio', '', 24, 'Copa dos primos')}<div class="linha">${NIVEIS.map(([k, n]) => `<button class="bt" data-c="criaTorneio" data-x="${k}" data-k="ct${k}">${n}</button>`).join('')}</div></section><p class="linha"><button class="discreto" data-g="casa">Voltar</button></p></main>`;
-  const mesa = Object.entries({ ...t.mesa, [eu]: soma(t) }).sort((a, b) => b[1][0] - a[1][0] || a[1][1] - b[1][1]);
-  return `<main class="caseiro"><header><h1>${t.nome}</h1><p>Cinco casos de nível ${t.nivel}. Vale quem resolver mais casos; no empate, menos horas.</p></header><section class="papel"><h2>Seus casos</h2><div class="cincoT">${t.feitos.map((x, i) => `<button data-c="jogaTorneio" data-x="${i}" data-k="jt${i}" ${x ? 'disabled' : ''}><b>Caso ${i + 1}</b><small>${x ? `${x[0] ? 'resolvido' : 'escapou'}, ${x[1]} h` : 'jogar'}</small></button>`).join('')}</div><p class="miudo">Cada caso vale uma tentativa.</p></section>
-    <section class="papel quadro"><h2>Placar</h2><table><tbody>${mesa.map(([n, x], i) => `<tr><td>${i + 1}</td><th scope="row">${esc(n)}</th><td>${x[0]} ${x[0] === 1 ? 'resolvido' : 'resolvidos'}, ${x[1]} h</td><td>jogou ${x[2]} de 5</td></tr>`).join('')}</tbody></table></section>
+  if (!t) return `<main class="caseiro"><header><h1>Torneio por link</h1><p>Cinco casos com a mesma medida para todo mundo, e cada pessoa com as próprias cidades e os próprios suspeitos. Cada um joga quando puder e manda o placar pelo mesmo link.</p></header><section class="papel">${campo('torneio', 'Nome do torneio', '', 24, 'Copa dos primos')}<div class="linha">${NIVEIS.map(([k, n]) => `<button class="bt" data-c="criaTorneio" data-x="${k}" data-k="ct${k}">${n}</button>`).join('')}</div></section><p class="linha"><button class="discreto" data-g="casa">Voltar</button></p></main>`;
+  const mesa = Object.entries({ ...t.mesa, [eu]: soma(t) }).sort((a, b) => b[1][0] - a[1][0] || media(a[1]) - media(b[1]));
+  return `<main class="caseiro"><header><h1>${t.nome}</h1><p>Cinco casos de nível ${t.nivel}. Vale quem resolver mais casos; no empate, quem usou menos do prazo.</p></header><section class="papel"><h2>Seus casos</h2><div class="cincoT">${t.feitos.map((x, i) => `<button data-c="jogaTorneio" data-x="${i}" data-k="jt${i}" ${x ? 'disabled' : ''}><b>Caso ${i + 1}</b><small>${x ? `${x[0] ? 'resolvido' : 'escapou'}, ${x[1]}% do prazo` : 'jogar'}</small></button>`).join('')}</div><p class="miudo">Cada caso vale uma tentativa.</p></section>
+    <section class="papel quadro"><h2>Placar</h2><table><tbody>${mesa.map(([n, x], i) => `<tr><td>${i + 1}</td><th scope="row">${esc(n)}</th><td class="quebraT">${x[0]} ${x[0] === 1 ? 'resolvido' : 'resolvidos'} em ${x[2]} de 5</td><td class="quebraT">${media(x)}% do prazo</td></tr>`).join('')}</tbody></table></section>
     <div class="linha"><button class="bt grande" data-c="mandaTorneio" data-k="mt">Mandar o placar</button><button class="discreto" data-c="esqueceTorneio" data-k="et">Encerrar este torneio</button><button class="discreto" data-g="casa">Voltar</button></div></main>`;
 }
 

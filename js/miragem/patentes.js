@@ -2,8 +2,8 @@
 // Andante, Intermezzo e Avanti. No fim da temporada vem a formatura, com UM objetivo entre três, à escolha de quem joga.
 // Tudo é conta feita a partir da carreira: nada aqui tranca a história, vence ou se perde. `car.dipl` só guarda os
 // diplomas já entregues, para o jornal e o filme saberem o que é novo.
-import { CAPITULOS, jogado, PEDIDOS, TEMPORADAS } from './campanha.js?v=6a2f96e8';
-import { REGIOES } from './mundo.js?v=6a2f96e8';
+import { CAPITULOS, jogado, PEDIDOS, TEMPORADAS } from './campanha.js?v=e0476f1b';
+import { REGIOES } from './mundo.js?v=e0476f1b';
 
 export const GRAUS = ['Andante', 'Intermezzo', 'Avanti'];
 const p = (d, c, x = '') => `<path d="${d}" fill="${c}"${x}/>`, t = (d, c, w = 4) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, o = (x, y, r, c, e = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"${e}/>`;

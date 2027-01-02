@@ -14,14 +14,15 @@
 //   caca      na terceira conversa na mesma cidade, a caçadora de recompensas alcança você
 //   comando   a recruta viaja e já chega conversando com duas pessoas
 //   anonimo   um bilhete ao contrário diz o caminho; em "armadilha", diz o caminho errado
-import { deltaDe, guiado } from './costumes.js?v=6a2f96e8';
-import { semAcento, seq } from '../util.js?v=6a2f96e8';
-import { IMAGINARIAS, LUGAR } from './imaginario.js?v=6a2f96e8';
-import { DIFICIL, REGIOES, cidadesDe, transporte } from './mundo.js?v=6a2f96e8';
-import { DOLUGAR, ESTRANHO } from './objetos.js?v=6a2f96e8';
-import { FATO, FRASE, ONDE } from './falas.js?v=6a2f96e8';
-import { OLHO, TRACOS } from './tracos.js?v=6a2f96e8';
-import { NOVOS } from './bandos.js?v=6a2f96e8';
+import * as comp from './complica.js?v=e0476f1b';
+import { deltaDe, guiado } from './costumes.js?v=e0476f1b';
+import { semAcento, seq } from '../util.js?v=e0476f1b';
+import { IMAGINARIAS, LUGAR } from './imaginario.js?v=e0476f1b';
+import { DIFICIL, REGIOES, cidadesDe, transporte } from './mundo.js?v=e0476f1b';
+import { DOLUGAR, ESTRANHO } from './objetos.js?v=e0476f1b';
+import { FATO, FRASE, ONDE } from './falas.js?v=e0476f1b';
+import { OLHO, TRACOS } from './tracos.js?v=e0476f1b';
+import { NOVOS } from './bandos.js?v=e0476f1b';
 export { FATO, FRASE, ONDE, TRACOS };
 
 export const AT = Object.keys(TRACOS), AT4 = AT.slice(0, 4), VELHOS = 35, AT11 = AT.slice(0, 11); const VA = AT.map((k) => Object.keys(TRACOS[k].v));
@@ -121,7 +122,7 @@ export const direto = (v) => !v.perg || v.notas.some((n) => n.cid === v.cid && (
 export const parecido = (at, a, b) => at.filter((k) => a[k] === b[k]).length >= 2;
 // na perseguição, puxar conversa com alguém novo custa caro
 // o frio encurta a conversa, o sol do deserto estica: com a hora na mão, o jeito do lugar também conta
-export const custo = (c, cid, t) => Math.max(1, conversa(cid) + (c.reg?.persegue ? 2 : 0) - (c.plan?.[cid]?.curta ? 1 : 0) + (t === undefined || !c.jl ? 0 : deltaDe(cid, t, c.jl))); // com festa na cidade, ninguém quer conversa longa
+export const custo = (c, cid, t) => Math.max(1, conversa(cid) + (c.reg?.persegue ? 2 : 0) - (c.plan?.[cid]?.curta ? 1 : 0) + (t === undefined || !c.jl ? 0 : deltaDe(cid, t, c.jl)) + (t !== undefined && c.frio && comp.chove(c.frio, cid, t) ? 1 : 0)); // com festa na cidade, ninguém quer conversa longa
 // como se chama alguém sem o sobrenome: “Dona Ninguém” não vira “Dona”. (sem \b: o ó e o ê não contam como letra para ele)
 const HONRA = /^(Seu|Dona|Dom|Tia|Vovó|Madame|Coronel|Capitã|Marquesa|Barão|Conde|Baronesa|Maître) /;
 export const primeiro = (s) => { const l = s.nome.split(' '); return HONRA.test(s.nome) ? l.slice(0, /^(de|da|do)$/.test(l[1]) ? 3 : 2).join(' ') : l[0]; };
@@ -198,7 +199,7 @@ function gerarFuga(cfg, R) {
   let rota;
   for (;;) {
     if (cfg.rota) { rota = cfg.rota.map((x) => LUGAR[x]); break; } // caso criado por alguém: o caminho já vem pronto
-    rota = [inicio || menosVista(cidades)]; const imag = R.mistura(IMAGINARIAS), quer = reg.fora ? Math.min(n - 1, 4) : 0, onde = new Set(R.mistura(seq(n - 1).map((i) => i + 1)).slice(0, quer));
+    rota = [inicio || menosVista(cidades)]; const imag = R.mistura(IMAGINARIAS), quer = reg.fora ? Math.min(n - 1, 2 + R.ate(2)) : 0, onde = new Set(R.mistura(seq(n - 1).map((i) => i + 1)).slice(0, quer));
     const dupla = cfg.fica && !dentro && !reg.parceiro && !reg.fora && n > 3 && R.n() < 0.6 ? 1 + R.ate(n - 2) : 0; // uma vez por caso, a pessoa pode ficar no mesmo país
     for (let i = 1; i < n; i++) { const ali = rota[i - 1], op = (onde.has(i) ? imag : cidades).filter((x) => rota.every((y) => outra(x, y))), casa = i === dupla ? cidades.filter((x) => x.pais === ali.pais && !x.imag && x.id !== ali.id && (x.uf || x.id) !== (ali.uf || ali.id) && rota.every((y) => y === ali || outra(x, y))) : []; if (!op.length) break; rota.push(menosVista(casa.length ? casa : op)); }
     if (rota.length < n) continue;
@@ -274,6 +275,8 @@ function gerarFuga(cfg, R) {
     if ((reg.anonimo || reg.armadilha) && (garfo.has(i) || R.n() < 0.75)) (c.anon ||= {})[x.id] = [...semAcento(reg.armadilha ? R.um(falsos.map((y) => LUGAR[y].nome)) : vai.nome)].reverse().join('');
     c.gente[x.id] = gente;
   });
+  // as complicações de relojoeiro entram por último: só mudam o jeito de contar, a hora e o tempo, nunca o caminho
+  const aMais = comp.LEVES.some((k) => reg[k]) ? comp.semeia(c, dados(`${c.rota}${c.prazo}${R.n()}`), garfo, voo) : 0;
   // mesmo quem perguntou mal no começo tem saída: a gente honesta da penúltima cidade, sozinha, leva a um nome só
   if (c.todos && !reg.comando && !cfg.semPergunta) {
     const F = cfg.obj === 'prender' ? c.elenco.map((i) => GANGUE[i]) : c.cat, d = c.gente[c.rota[n - 2]].filter((w) => !w.mente && w.diz).flatMap((w) => Object.entries(w.diz)).filter(([a]) => !(reg.peruca && a === 'cabelo'));
@@ -288,6 +291,7 @@ function gerarFuga(cfg, R) {
   for (let i = 0; i < n; i++) { for (let k = 0; k < (i === n - 1 ? Math.max(2, c.lug[c.rota[i]].length - 1) : garfo.has(i) ? c.lug[c.rota[i]].length : fala); k++) t = dorme(t + custo(c, c.rota[i], t)); if (garfo.has(i)) t += 4; else if (i < n - 1 && !cfg.pronto) t = dorme(t + (mais + (reg.omite ? 1 : 0)) * MAIS); if (reg.caca && comFato && i < n - 1) t += 1; if (i < n - 1) { t = chega(t, c.rota[i], c.rota[i + 1]); marca.push(t); } }
   if (c.todos && !reg.comando && !cfg.semPergunta) t += 2 * MAIS; // duas perguntas a mais, para quem escolheu o assunto errado
   if (reg.fora && cfg.obj === 'prender') t = dorme(t + 8);
+  t = dorme(t + aMais);
   c.conta = c.rota.reduce((a, _, i) => a + (i === n - 1 ? c.lug[c.rota[i]].length : muita || garfo.has(i) ? 3 : comFato || reg.omite ? 2 : 1), 0) + 1; // conversas que bastam para quem escolhe bem
   c.ideal = t - INICIO; c.prazo = INICIO + Math.ceil(c.ideal * cfg.folga);
   if (reg.rival) { const f = (cfg.folga - 0.12); c.rival = marca.map((x) => INICIO + Math.round((x - INICIO) * f)); c.rival[0] = INICIO + 1; c.rivalFim = Math.min(c.prazo - 1, INICIO + Math.round(c.ideal * f)); }
@@ -337,6 +341,7 @@ export function destinos(c, T) {
 export const pego = (c, T, x) => c.hugo?.find(([y, t]) => y === x && t <= T.t && !T.itens.includes(x));
 export const doRival = (c, T) => (c.hugo || []).filter(([x]) => pego(c, T, x)).length;
 export const fechado = (c, T, i) => { // o rival já interrogou alguém aqui (nunca quem tem a pista da pessoa)
+  if (c.turno?.[T.cid]?.[i] && !comp.aberto(c.turno[T.cid][i], T.t)) return true;
   if (!c.rival) return false; const k = c.rota.indexOf(T.cid); if (k < 1 || k === c.rota.length - 1 || c.rival[k] > T.entrou) return false;
   if (c.gente[T.cid].some((w) => w.dois)) return false;
   const G = c.gente[T.cid], alvo = [...G.keys()].reverse().find((q) => (c.todos || !G[q].p) && !G[q].mente && !G[q].cif && !G[q].dois && G.filter((w, z) => z !== q && !w.mente && !w.dois && !w.cif).length); return alvo === i;

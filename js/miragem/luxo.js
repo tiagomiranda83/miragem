@@ -1,8 +1,8 @@
 // Quem foge esbanjando: o que aconteceu, quanto custou e o desenho. Usado pelo plantão (o recado) e pelos minivídeos.
-import { boneco } from './praca.js?v=6a2f96e8';
+import { boneco } from './praca.js?v=e0476f1b';
 
 export const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
-export const D = (d, c, x = '') => `<path d="${d}" fill="${c}" ${x}/>`, T = (d, c, w = 3) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, O = (x, y, r, c, e = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${e}/>`, Q = (x, y, a, b, c, e = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" ${e}/>`, B = (x, y, w, h, c, r = 0, e = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" ${e}/>`;
+export const D = (d, c, x = '') => `<path d="${d.replaceAll('--', ' ')}" fill="${c}" ${x}/>`, T = (d, c, w = 3) => `<path d="${d.replaceAll('--', ' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, O = (x, y, r, c, e = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${e}/>`, Q = (x, y, a, b, c, e = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" ${e}/>`, B = (x, y, w, h, c, r = 0, e = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" ${e}/>`;
 export const G = (x, y, k, s, cl = '') => `<g transform="translate(${x} ${y}) scale(${k})">${cl ? `<g class="mv ${cl}">${s}</g>` : s}</g>`;
 export const gente = (o) => boneco({ pele: 1, fio: 0, corte: 0, chap: 0, cor: 2, pano: 0, leva: 0, pose: 0, calca: 0, vira: 0, ...o });
 // quem foge, sempre disfarçado de pessoa rica: cartola, óculos escuros e cachecol. O disfarce não conta nada da ficha

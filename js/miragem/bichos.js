@@ -1,8 +1,8 @@
 // Quem mora em cada cidade e não presta depoimento: bichos, o gato que furta chapéus e, às vezes,
 // alguém ao fundo. Tudo de enfeite: tocar neles não gasta horas nem dá pista.
-import { sal } from './falas.js?v=6a2f96e8';
-import { NOVAS } from '../dados/novas.js?v=6a2f96e8';
-const p = (d, c, x = '') => `<path d="${d}" fill="${c}" ${x}/>`, o = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`, e = (x, y, a, b, c, g = 0) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" ${g ? `transform="rotate(${g} ${x} ${y})"` : ''}/>`, l = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, olho = (x, y, r = 1.5) => o(x, y, r, '#241d30'), pes = (xs, h, c, w = 5) => l(xs.map((x) => `M${x} ${-h}V-1`).join(''), c, w);
+import { sal } from './falas.js?v=e0476f1b';
+import { NOVAS } from '../dados/novas.js?v=e0476f1b';
+const p = (d, c, x = '') => `<path d="${d.replaceAll('--', ' ')}" fill="${c}" ${x}/>`, o = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`, e = (x, y, a, b, c, g = 0) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" ${g ? `transform="rotate(${g} ${x} ${y})"` : ''}/>`, l = (d, c, w) => `<path d="${d.replaceAll('--', ' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, olho = (x, y, r = 1.5) => o(x, y, r, '#241d30'), pes = (xs, h, c, w = 5) => l(xs.map((x) => `M${x} ${-h}V-1`).join(''), c, w);
 // [nome, desenho com os pés em y = 0, o que acontece ao tocar]
 export const BICHO = {
   pombo: ['um pombo', pes([-2, 4], 9, '#e0785a', 2) + e(0, -16, 15, 9, '#9aa7bd', -14) + p('M-12-14l-14 5 12 3z', '#7d8aa3') + e(-1, -16, 10, 5, '#7d8aa3', -14) + o(12, -25, 6.5, '#7f8fb3') + p('M18-26l7 2-7 2z', '#f0b33f') + olho(13, -26), ['O pombo sabe quem foi. Quer migalhas.', 'O pombo anotou tudo. No capô do carro.', 'Você espantou o pombo. Ele voltou com três amigos.']],

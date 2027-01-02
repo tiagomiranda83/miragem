@@ -1,8 +1,8 @@
 // Perfis: cada pessoa que usa este aparelho tem a própria carreira, as próprias anotações
 // e os próprios casos guardados. Cada aba do navegador lembra quem está jogando nela.
-import { AVATARES } from './util.js?v=6a2f96e8';
+import { AVATARES } from './util.js?v=e0476f1b';
 
-const DE_CADA_UM = ['miragem-carreira', 'miragem-anotacoes', 'miragem-salvo', 'miragem-ajustes', 'miragem-familia', 'miragem-torneio'];
+const DE_CADA_UM = ['miragem-relogio', 'miragem-carreira', 'miragem-anotacoes', 'miragem-salvo', 'miragem-ajustes', 'miragem-familia', 'miragem-torneio'];
 let atual = null, avisa = null;
 export const aoGuardar = (f) => { avisa = f; }; // a nuvem quer saber quando o progresso muda
 export const chave = (k) => (atual && DE_CADA_UM.includes(k) ? `${k}@${atual}` : k);

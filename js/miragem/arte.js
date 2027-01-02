@@ -1,5 +1,5 @@
 // Desenhos do Rastro da Miragem que não são cidades: peças do leilão, elenco e ilhas.
-import { veste } from './gentes.js?v=6a2f96e8';
+import { veste } from './gentes.js?v=e0476f1b';
 const METAL = { ouro: ['#f0be4a', '#b9832a'], prata: ['#dfe4ea', '#98a3b0'], cobre: ['#dd8a5c', '#9c5230'], 'aço azul': ['#7fa0c9', '#456690'] };
 const PEDRA = { vermelha: '#d63a4a', verde: '#2f9d66', azul: '#2f62d0', amarela: '#ffe14d' };
 const volta = (n, f) => Array.from({ length: n }, (_, i) => f((i / n) * 360, i)).join('');

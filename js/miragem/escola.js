@@ -1,10 +1,11 @@
 // Pré-temporada: a Escola de Agentes. Missões curtas; cada uma acrescenta uma coisa só.
 // Campos além dos de um capítulo: abas (as que já foram ensinadas), pronto (o mandado já vem
 // assinado), semPrazo (sem relógio) e facil (todas as pistas são bandeiras).
-import { LUGAR } from './imaginario.js?v=6a2f96e8';
-import { ESCOLAS } from './mundo.js?v=6a2f96e8';
-import { FATO, GANGUE, TRACOS } from './caso.js?v=6a2f96e8';
-import { todas } from './falas.js?v=6a2f96e8';
+import { LUGAR } from './imaginario.js?v=e0476f1b';
+import { ESCOLAS } from './mundo.js?v=e0476f1b';
+import { FATO, GANGUE, TRACOS } from './caso.js?v=e0476f1b';
+import { todas } from './falas.js?v=e0476f1b';
+import { LICOES } from '../dados/edicoes.js?v=e0476f1b';
 
 const m = (curso, sinal, t, aprende, tam, abas, abre, fecha, extra = {}) => ({ curso, sinal, t, aprende, obj: 'prender', regiao: 'brasil', reg: [], at: ['cabelo', 'paixao', 'veiculo', 'gosto'], elenco: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], folga: 2.2, tesouro: 'a mala de treino', abas, abre, fecha, [extra.obj === 'reunir' ? 'pecas' : 'passos']: tam, ...extra });
 const A = ['cidade', 'mapa'], B = [...A, 'almanaque'], C = [...A, 'caderno', 'suspeitos', 'almanaque'];
@@ -37,7 +38,14 @@ export const TURMA = {
 };
 export const PAIS = Object.fromEntries(PAISES.map(([iso, n]) => [iso, n]));
 // a mesma lição em outro país: outras cidades, outra pessoa na porta da sala
-export const licao = (i, pais) => (TURMA[pais] ? { ...ESCOLA[i], regiao: pais, pais, mestre: TURMA[pais][0], ...(i === 0 && { abre: TURMA[pais][1] }), ...(i === ESCOLA.length - 1 && { fecha: TURMA[pais][2] }) } : ESCOLA[i]);
+// `ed`: qual das três conversas daquela lição (relojoeiro.js); a apresentação de quem recebe a turma continua
+const naLicao = (i, pais) => (TURMA[pais] ? { ...ESCOLA[i], regiao: pais, pais, mestre: TURMA[pais][0], ...(i === 0 && { abre: TURMA[pais][1] }), ...(i === ESCOLA.length - 1 && { fecha: TURMA[pais][2] }) } : ESCOLA[i]);
+export const QUANTAS_L = 3;
+export function licao(i, pais, ed) {
+  const E = naLicao(i, pais), x = ed?.i ? LICOES[i]?.[ed.i - 1] : null; if (!x) return E;
+  const oi = i === 0 ? (TURMA[pais] ? TURMA[pais][1].split(/ (?:A Escola pendurou|Em cada cidade do treino)/)[0] : 'Bem-vindo à Escola de Agentes!') + ' ' : '';
+  return { ...E, tesouro: x[0], abre: oi + x[1], ...(!(TURMA[pais] && i === ESCOLA.length - 1) && { fecha: x[2] }) };
+}
 export const naTurma = (car, pais) => (pais && pais !== 'br' ? Object.fromEntries(ESCOLA.map((_, i) => [i, car?.turmas?.[pais + i] || 0])) : car?.escola || {});
 export const proximaAula = (car) => ESCOLA.findIndex((_, i) => !car?.escola?.[i]); // -1: já se formou
 export const aulasFeitas = (car) => ESCOLA.filter((_, i) => car?.escola?.[i]).length;

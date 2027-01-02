@@ -2,8 +2,8 @@
 // a pessoa prendeu, nunca do nada, e é sempre contado: notícia no jornal, filme e uma linha no mural.
 // `car.ali` = { d: { pessoa: bando novo }, h: [o que já aconteceu], u: em que caso foi o último }. A ficha passa a dizer o bando
 // novo. Um caso começado leva o mapa consigo (`e.bd`), para todo mundo na sala ver a mesma coisa. Na grande fuga, tudo zera.
-import { GANGUE, dados } from './caso.js?v=6a2f96e8';
-import { BANDOS } from './bandos.js?v=6a2f96e8';
+import { GANGUE, dados } from './caso.js?v=e0476f1b';
+import { BANDOS } from './bandos.js?v=e0476f1b';
 
 const BASE = GANGUE.map((s) => s.bando), FIXOS = ['Miragem', 'Avesso'], SOLTOS = ['por conta', 'lobo'];
 export const base = (i) => BASE[i];

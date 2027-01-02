@@ -1,19 +1,20 @@
 // Minivídeos: três ou quatro quadros desenhados na hora, com a câmera andando e a legenda sempre escrita.
 // Não têm som e não prendem ninguém: dá para pausar, voltar, pular e fechar. Com pouco movimento, só andam no toque.
 // `quadros(tipo, x, v)` monta o filme; `tela(L, v)` desenha; `acoes` são os botões. Chega depois da abertura.
-import { LUGAR, noLugar } from './imaginario.js?v=6a2f96e8';
-import { MARAVILHAS, maravilhaDe } from '../dados/novas.js?v=6a2f96e8';
-import { ERA, cidade } from '../cenario.js?v=6a2f96e8';
-import { B, G, O, T, Q, figurao, luxoDe, moeda, rep } from './luxo.js?v=6a2f96e8';
-export { gente } from './luxo.js?v=6a2f96e8';
-import { apurado } from './plantao.js?v=6a2f96e8';
-import { liga } from './ajustes.js?v=6a2f96e8';
-import { ESTILOS, VERSO, claquete } from './estudio.js?v=6a2f96e8';
-import { roteiro } from './bilheteria.js?v=6a2f96e8';
-import { filme as lenda } from './lendas.js?v=6a2f96e8';
-export * as lendas from './lendas.js?v=6a2f96e8';
-export * as temas from './temas.js?v=6a2f96e8';
-export * as cine from './bilheteria.js?v=6a2f96e8';
+import { LUGAR, noLugar } from './imaginario.js?v=e0476f1b';
+import { MARAVILHAS, maravilhaDe } from '../dados/novas.js?v=e0476f1b';
+import { ERA, aqueceVista, cena, cidade, vista } from '../cenario.js?v=e0476f1b';
+import { B, G, O, T, Q, figurao, luxoDe, moeda, rep } from './luxo.js?v=e0476f1b';
+export { gente } from './luxo.js?v=e0476f1b';
+import { apurado } from './plantao.js?v=e0476f1b';
+import { liga } from './ajustes.js?v=e0476f1b';
+import { ESTILOS, VERSO, claquete } from './estudio.js?v=e0476f1b';
+import { roteiro } from './bilheteria.js?v=e0476f1b';
+import { filme as umDia } from './umdia.js?v=e0476f1b';
+import { filme as lenda } from './lendas.js?v=e0476f1b';
+export * as lendas from './lendas.js?v=e0476f1b';
+export * as temas from './temas.js?v=e0476f1b';
+export * as cine from './bilheteria.js?v=e0476f1b';
 
 // ---------- as maravilhas: três legendas para cada uma ----------
 export const CONTO = {
@@ -46,6 +47,8 @@ export const CONTO = {
   lalibela: ['São onze igrejas talhadas na rocha, de cima para baixo, há uns 800 anos.', 'A mais famosa tem forma de cruz, e o teto dela fica na altura do chão.', 'Contam que os anjos trabalhavam no turno da noite.'],
   quioto: ['O santuário é de Inari, que protege o arroz. As raposas levam os recados.', 'Cada portal foi presente de alguém: o nome e a data estão escritos nele.', 'O caminho sobe a montanha por uns quatro quilômetros.'],
 };
+// a cidade ao fundo dos filmes também muda de paisagem; só não entram as que têm moldura, porque tapariam os atores
+const FUNDO = (id, s) => { const q = liga('vistas') ? vista(id, Math.abs(Math.trunc(+s || 0)) % 16, 'filme') : ''; return /janela|arco|rua|balao|estrada/.test(q) ? '' : q; };
 const maiu = (s) => s[0].toUpperCase() + s.slice(1), semHtml = (s) => s.replace(/<[^>]*>/g, '');
 const epoca = (id) => `<rect width="800" height="400" fill="#8fc9e8"/><rect y="250" width="800" height="80" fill="#cfe6ee"/>${O(640, 86, 40, '#ffe9a8')}${Q(170, 90, 74, 16, '#fff', 'opacity=".7"')}${Q(240, 78, 50, 13, '#fff', 'opacity=".7"')}<rect y="316" width="800" height="84" fill="${{ cairo: '#e6bb80', babilonia: '#e2b878', rodes: '#5fa3c4', alexandria: '#4f94b8', bodrum: '#8fae6f', efeso: '#8fae6f', olimpia: '#6b4a3c' }[id]}"/><g transform="translate(400 330) scale(1.3)">${ERA[id]('#ffd873')}</g>`;
 export const temFilme = (cid) => !!CONTO[cid];
@@ -54,7 +57,7 @@ export function quadros(tipo, x, v) {
   if (tipo === 'mar') { const m = maravilhaDe(x), t = CONTO[x], antes = ERA[x]; return { titulo: m ? m.nome : LUGAR[x].nome, l: [{ ...(antes ? { fundo: epoca(x), velho: true } : { c: x, h: 6 }), cam: 'a', txt: t[0] }, { c: x, h: 12, cam: 'b', txt: t[1] }, { c: x, h: antes ? 17 : 20, cam: 'c', txt: t[2] }] }; }
   if (tipo === 'luxo') { const n = v.notas[x], [t, o, conta, f, h] = luxoDe(n.i), a = apurado(n, v.obj).map(semHtml).join(' '); return { titulo: t, l: [{ c: n.cid, h: 15, cam: 'a', txt: `Vídeo de um turista, ${noLugar.em(LUGAR[n.cid])}. A pessoa de cartola é quem você procura.` }, { c: n.cid, h: h || 13, cam: 'z', frente: f(), txt: o }, { c: n.cid, h: h || 18, cam: 'c', frente: G(400, 372, 2.7, figurao({ pose: 1 }), 'respira') + rep(6, (i) => moeda(280 + i * 46, 250 + (i % 3) * 30, i)), txt: conta }, { c: n.cid, h: h || 18, cam: 'z', frente: B(110, 60, 580, 220, '#fffaf0', 14) + B(110, 60, 580, 40, '#2b2338', 14) + `<text x="400" y="88" text-anchor="middle" font-size="22" font-weight="700" fill="#ffd873">O que o vídeo mostra</text>` + G(400, 200, 1.5, O(0, -10, 34, 'none', 'stroke="#8a5230" stroke-width="7"') + T('M24 14L48 38', '#8a5230', 10) + O(0, -10, 30, '#cfe6ee')) , txt: `Olhando com calma: ${a}` }] }; }
   if (tipo === 'marca') { const n = v.notas[x]; return n?.v ? roteiro({ g: 'MARCA', k: `${n.a}.${n.v}`, cid: n.cid, h: 16, s: n.i }) : null; }
-  if (tipo === 'cine') return roteiro(x); if (tipo === 'lenda') return lenda(x);
+  if (tipo === 'dia') return umDia(x); if (tipo === 'cine') return roteiro(x); if (tipo === 'lenda') return lenda(x);
   return typeof x === 'object' && x.l ? x : null; // filme montado por quem chama (memória, de trás para a frente)
 }
 const dura = (t) => Math.max(4800, 1900 + t.length * 66), parado = () => liga('calmo') || !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -62,13 +65,18 @@ let atual = null; // o que a pessoa está vendo agora, para o filme do recado
 // um quadro do estúdio: cidade ou fundo do estilo, gente que se mexe e a moldura por cima
 function quadroE(F, k, q) {
   const S = ESTILOS[k.e] || ESTILOS.normal, m = { ...F.m, q }; claquete(q, parado(), F.m.s); const ato = k.faz();
-  return `<div class="telaF telaE est-${k.e}" data-novo="fe${F.id}${q}">${S.cidade && F.m.cid ? `<div class="fundoE">${cidade(LUGAR[F.m.cid], k.h ?? F.m.h, `f${q}`)}</div>` : ''}<svg class="palcoE" viewBox="0 0 800 450" aria-hidden="true">${S.fundo ? S.fundo() : ''}<g class="atoE">${ato}</g>${S.sobre ? S.sobre(m) : ''}</svg></div>`;
+  return `<div class="telaF telaE est-${k.e}" data-novo="fe${F.id}${q}">${S.cidade && F.m.cid ? `<div class="fundoE">${cidade(LUGAR[F.m.cid], k.h ?? F.m.h, `f${q}`, FUNDO(F.m.cid, F.m.s))}</div>` : ''}<svg class="palcoE" viewBox="0 0 800 450" aria-hidden="true">${S.fundo ? S.fundo() : ''}<g class="atoE">${ato}</g>${S.sobre ? S.sobre(m) : ''}</svg></div>`;
+}
+// um quadro de “Um dia em…”: a cena de verdade, com a luz da hora, gente passando e o relógio do dia
+function diaria(F, k, q) {
+  claquete(q, parado(), 1); const a = (k.h / 24) * 360 - 90, prox = F.l[q + 1]; if (prox) aqueceVista(prox.c, prox.vista);
+  return `<div class="telaF diaF" data-novo="di${k.c}${q}"><div class="fundoF cam-${parado() ? 'n' : k.cam}">${cena(LUGAR[k.c], k.h, { tempo: k.tempo, tag: `f${q}`, vista: k.vista, parada: parado() })}<svg class="genteD" viewBox="44.5 0 711 400" aria-hidden="true">${k.gente()}</svg></div><span class="horaD" aria-hidden="true"><svg viewBox="-20 -20 40 40"><circle r="18" fill="#16214d"/><path d="M-18 0a18 18 0 0 1 36 0z" fill="#8fd0f2"/><g transform="rotate(${a.toFixed(0)})"><path d="M0 0H12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" r="4" fill="#ffd54a"/></g></svg>${Math.floor(k.h)}h${k.h % 1 ? String(Math.round((k.h % 1) * 60)).padStart(2, '0') : ''}</span>${q ? '' : `<b class="nomeD">${F.titulo}</b>`}</div>`;
 }
 const vozE = (F, k, q) => { const S = ESTILOS[k.e]; return S?.verso && F.giro ? `<span class="versoF">${VERSO[F.m.s % VERSO.length][q % 3]}</span>` : S?.voz && F.giro ? `<span class="vozF">${S.voz[q % S.voz.length]}</span>` : ''; };
 export function tela(L, v) {
   atual = v; const f = L.filme; if (!f) return ''; const F = quadros(f.tipo, f.x, v); if (!F) return ''; const q = Math.min(f.q, F.l.length - 1), k = F.l[q], fim = q === F.l.length - 1;
   return `<div class="filmeF ${f.pausa ? 'pausaF' : ''}" role="dialog" aria-modal="true" aria-label="${F.titulo}" data-novo="filme${f.tipo}"><div class="caixaF"><header><b>🎞️ ${F.titulo}</b><button data-a="ffecha" data-livre="1" data-k="ffecha" aria-label="Fechar o filme">✕</button></header>
-    ${k.faz ? quadroE(F, k, q) : `<div class="telaF ${k.velho ? 'velhoF' : ''}" data-novo="ff${q}"><div class="fundoF cam-${parado() ? 'n' : k.cam || 'n'}">${k.fundo ? `<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${k.fundo}</svg>` : cidade(LUGAR[k.c], k.h ?? 12, `f${q}`)}</div>${k.frente ? `<svg class="frenteF" viewBox="0 0 800 400" aria-hidden="true">${k.frente}</svg>` : ''}</div>`}
+    ${k.vivo ? diaria(F, k, q) : k.faz ? quadroE(F, k, q) : `<div class="telaF ${k.velho ? 'velhoF' : ''}" data-novo="ff${q}"><div class="fundoF cam-${parado() ? 'n' : k.cam || 'n'}">${k.fundo ? `<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${k.fundo}</svg>` : cidade(LUGAR[k.c], k.h ?? 12, `f${q}`)}</div>${k.frente ? `<svg class="frenteF" viewBox="0 0 800 400" aria-hidden="true">${k.frente}</svg>` : ''}</div>`}
     <p class="legF" aria-live="polite">${k.faz ? vozE(F, k, q) : ''}<span class="dizF">${maiu(k.txt)}</span></p><p class="pontosF" aria-label="Quadro ${q + 1} de ${F.l.length}">${F.l.map((_, i) => `<i class="${i < q ? 'foi' : i === q ? 'e' : ''}"></i>`).join('')}</p>
     <nav><button data-a="fvai" data-livre="1" data-x="-1" data-k="fant" ${q ? '' : 'disabled'}>Voltar</button>${parado() ? '' : `<button data-a="fpausa" data-livre="1" data-k="fpausa" aria-pressed="${!!f.pausa}">${f.pausa ? 'Continuar' : 'Pausar'}</button>`}<button class="bt" data-a="${fim ? 'fsegue' : 'fvai'}" data-livre="1" data-x="1" data-k="fprox">${fim ? (f.fila?.length ? 'Próximo filme' : 'Fechar') : 'Próximo'}</button></nav></div></div>`;
 }

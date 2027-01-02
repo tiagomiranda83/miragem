@@ -1,7 +1,7 @@
 // Cinema: os roteiros. Cada roteiro é uma função que recebe o elenco do caso e devolve três quadros [desenho, legenda].
 // O estilo (cinema mudo, cordel, sombra…) vem por cima e é escolhido à parte: o mesmo tombo nunca passa duas vezes igual.
 // Ninguém se machuca: aqui todo mundo cai em coisa macia. E quem foge nunca engana a Justiça, só o próprio guarda-chuva.
-import { C, CHAO, D, G, O, POLICIA, Q, T, ator, algema, chao, confete, fundo, mar, mexe, nuvem, poe, povo, rep, some, vai, B } from './estudio.js?v=6a2f96e8';
+import { C, CHAO, D, G, O, POLICIA, Q, T, ator, algema, chao, confete, fundo, mar, mexe, nuvem, poe, povo, rep, some, vai, B } from './estudio.js?v=e0476f1b';
 
 const E = 1.25, Y = CHAO, P2 = '#fffaf0', X = '#2b2338';
 const em = (svg, x, e = E, vira = false, y = Y) => poe(svg, x, y, e, 0, vira);
@@ -166,7 +166,7 @@ export const VOLTA = {
   guindaste: (z) => [
     [() => chao('#b5a894') + em(C.guindaste(), 250, 1) + em(C.pedestal(), 560, 1.2) + vai(poe(T('M0-60V-16', '#4a4f63', 3) + poe(z.peca, 0, 18, 1.5), 0, 0), [[402, 120], [470, 110, 5], [560, 250, -3]], { dur: 4 }), `${z.T} volta para casa de guindaste. O operador estava de óculos novos.`],
     [() => chao('#b5a894') + em(C.pedestal(), 400, 1.4) + poe(z.peca, 400, 236, 1.9, 180) + em(ator(povo(3), { acao: 'aponta' }), 210) + em(ator(povo(0), { acao: 'rende' }), 600, E, true) + em(balao(0, 0, 'Está virado!'), 210, 1.05, false, 150), 'Ficou perfeito. De cabeça para baixo, mas perfeito.'],
-    [() => chao('#b5a894') + em(C.pedestal(), 400, 1.4) + vai(poe(z.peca, 0, 0, 1.9), [[400, 236, 180], [400, 180, 90], [400, 236, 0]], { dur: 1.6, foto: 2 }) + em(ator(povo(3), { acao: 'rende' }), 210) + em(ator(povo(0), { acao: 'rende' }), 600, E, true) + confete(20), `Agora, sim. Em ${z.cidade}, aplaudiram a peça, o guindaste e o oculista.`]],
+    [() => chao('#b5a894') + em(C.pedestal(), 400, 1.4) + vai(poe(z.peca, 0, 0, 1.9), [[400, 236, 180], [400, 180, 90], [400, 236, 0]], { dur: 1.6, foto: 2 }) + em(ator(povo(3), { acao: 'rende' }), 210) + em(ator(povo(0), { acao: 'rende' }), 600, E, true) + confete(20), `Agora, sim. ${z.Em}, aplaudiram a peça, o guindaste e o oculista.`]],
   pano: (z) => [
     [() => chao('#b5a894') + em(C.pedestal(), 400, 1.4) + D('M320 292Q330 130 400 128t80 164z', '#b8303c') + em(ator(povo(1), { acao: 'aponta' }), 230) + rep(3, (i) => em(ator(povo(i + 3)), 560 + i * 90, 1)), 'Cerimônia marcada, banda afinada, pano em cima. Ao sinal, puxa-se o pano.'],
     [() => chao('#b5a894') + em(C.pedestal(), 400, 1.4) + em(ator({ ...povo(3), roupa: '#4a5a6a', chapeu: 'quepe' }, { acao: 'senta' }), 390, 1, false, 300) + em(C.zzz(), 470, 1, false, 170) + em(ator(povo(1), { acao: 'treme' }), 210) + rep(3, (i) => em(ator(povo(i + 3), { acao: 'rende' }), 560 + i * 90, 1)), 'Embaixo do pano estava o vigia, dormindo. A peça tinha ficado no armário.'],
@@ -174,7 +174,7 @@ export const VOLTA = {
   correio: (z) => [
     [() => chao() + em(C.caixa(), 400, 2.6) + em(ator(povo(2), { acao: 'aponta' }), 190) + em(balao(0, 0, 'Frágil. Muito.'), 620, 1.1, false, 180), `${z.T} voltou pelo correio, registrada, com três metros de plástico-bolha.`],
     [() => chao() + rep(40, (i) => O(150 + (i % 14) * 40, 388 - Math.floor(i / 14) * 30 - (i % 3) * 8, 17, 'rgba(210,235,245,.75)', 'stroke="#9fc3d4" stroke-width="2"')) + em(ator(povo(2), { acao: 'danca' }), 330, 1.1, false, 370) + em(ator(povo(5), { acao: 'danca' }), 500, 1.1, true, 370) + pum('PLOC!', 200, 150, 0.3, 0.8) + pum('PLOC!', 620, 130, 1.2, 0.8) + pum('PLOC!', 420, 110, 2, 0.8), 'O museu inteiro parou para estourar as bolhas. Durou a tarde.'],
-    [() => chao('#b5a894') + em(C.pedestal(), 400, 1.4) + poe(z.peca, 400, 236, 1.9) + em(ator(povo(2), { acao: 'acena' }), 220) + em(ator(povo(5), { acao: 'acena' }), 590, E, true), `A peça está no lugar, em ${z.cidade}. O plástico-bolha ganhou uma vitrine própria.`]],
+    [() => chao('#b5a894') + em(C.pedestal(), 400, 1.4) + poe(z.peca, 400, 236, 1.9) + em(ator(povo(2), { acao: 'acena' }), 220) + em(ator(povo(5), { acao: 'acena' }), 590, E, true), `A peça está no lugar, ${z.em}. O plástico-bolha ganhou uma vitrine própria.`]],
   tesoura: (z) => [
     [() => chao('#b5a894') + em(C.pedestal(), 400, 1.3) + poe(z.peca, 400, 250, 1.7) + em(C.fita(), 400, 1.4, false, 402) + em(ator({ ...povo(0), roupa: '#2b3a66' }, { acao: 'aponta', leva: poe(C.tesoura(), 0, 20, 0.6) }), 190), `${z.cidade} preparou a fita, o discurso e a tesoura. A tesoura era de papelão.`],
     [() => chao('#b5a894') + em(C.pedestal(), 400, 1.3) + poe(z.peca, 400, 250, 1.7) + em(C.fita(), 400, 1.4, false, 402) + em(ator({ ...povo(0), roupa: '#2b3a66' }, { acao: 'treme' }), 190) + rep(3, (i) => em(ator(povo(i + 2), { acao: 'aponta' }), 560 + i * 90, 1, true)) + em(balao(0, 0, 'Alguém tem um alicate?'), 560, 1.2, false, 130), 'Tentaram com chave, com alicate e com jeitinho. A fita, firme.'],
@@ -196,7 +196,7 @@ export const VOLTA = {
     [() => chao() + vai(poe(C.drone(), 0, 0, 1.5) + poe(z.peca, 0, 66, 1.3), [[400, 150], [430, 120, 8], [380, 140, -8]], { dur: 2, volta: true }) + em(ator(povo(3), { acao: 'bate', leva: T('M0 0V-60', '#8a5230', 5) + D('M-16-60h32l6-22h-44z', '#f2c65a') }), 250) + em(C.galinha(), 600, 1.5), 'Dona Nair achou que era uma abelha enorme e buscou a vassoura. A galinha achou que era parente.'],
     [() => chao('#b5a894') + em(C.pedestal(), 400, 1.4) + poe(z.peca, 400, 236, 1.9) + em(ator(povo(3), { acao: 'acena' }), 230) + em(C.galinha(), 570, 1.5) + em(C.drone(), 690, 0.8, false, 396), 'Tudo no lugar. O drone pediu para voltar de ônibus.']],
   lenda: (z) => { const f = z.lenda, k = 1.9 * f.alto; return [
-    [() => chao('#b5a894') + em(C.pedestal(), 440, 1.4) + vai(poe(z.peca, 0, 0, 1.9), [[800, 236], [440, 236]], { dur: 2 }) + em(ator(povo(2), { acao: 'acena' }), 210), `${z.T} voltou para ${z.cidade}. Alguém muito antigo estava esperando.`],
+    [() => chao('#b5a894') + em(C.pedestal(), 440, 1.4) + vai(poe(z.peca, 0, 0, 1.9), [[800, 236], [440, 236]], { dur: 2 }) + em(ator(povo(2), { acao: 'acena' }), 210), `${z.T} voltou ${z.para}. Alguém muito antigo estava esperando.`],
     [() => chao('#b5a894') + em(C.pedestal(), 480, 1.4) + poe(z.peca, 480, 236, 1.9) + vai(poe(f.svg, 0, 0, k), [[-160, 386], [230, 386]], { dur: 2.2 }) + em(ator(povo(2), { acao: 'treme' }), 680, E, true), `Era ${f.mito}, com um cachecol e uma lista de reclamações.`],
     [() => chao('#b5a894') + em(C.pedestal(), 480, 1.4) + poe(z.peca, 480, 236, 1.9) + poe(mexe(f.svg, 'respira'), 230, 386, k) + em(ator(povo(2), { acao: 'acena' }), 680, E, true) + confete(20), 'Conferiu a peça, tirou uma foto e foi embora sem passar pela catraca. Lenda não paga meia: não paga nada.']]; },
   abraco: (z) => [

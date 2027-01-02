@@ -1,8 +1,10 @@
-// Cada pessoa com o seu caso: o capítulo é o mesmo, mas a peça roubada, o tamanho da viagem e uma complicação a mais
-// saem de um sorteio. Os chefões e o que é da história (o atlas, o guarda-chuva) não mudam: nesses, a surpresa é a
-// segunda peça, que a quadrilha levou de passagem na primeira cidade.
-import { dados } from './caso.js?v=6a2f96e8';
-import { BRIGA, CAPITULOS, POOL } from './campanha.js?v=6a2f96e8';
+// Cada pessoa com o seu caso: a edição da missão (título, conversa e peças, em dados/edicoes.js), a peça roubada, o tamanho
+// da viagem e uma complicação a mais saem de um sorteio. O que é da história (o atlas, o guarda-chuva) não muda de nome: nesses,
+// a surpresa é a segunda peça, que a quadrilha levou de passagem na primeira cidade.
+import { AGENCIA, GANGUE, dados } from './caso.js?v=e0476f1b';
+import { DESDE, LEVES } from './complica.js?v=e0476f1b';
+import { EDICOES } from '../dados/edicoes.js?v=e0476f1b';
+import { BRIGA, CAPITULOS, POOL } from './campanha.js?v=e0476f1b';
 
 // capítulo: [o que trocar na abertura, [[como fica na abertura, nome da peça, fecho (se muda)], ...]]
 // o jeito original é sempre o primeiro sorteio possível, e não precisa estar aqui
@@ -35,9 +37,21 @@ export const VARIA = {
 };
 const LETRA = 'bcdefgh';
 // toda variação é uma peça do museu, com pedestal próprio: [id, capítulo, nome]
-export const pecas = () => Object.entries(VARIA).flatMap(([id, [, l]]) => l.map((x, i) => [`_${id}${LETRA[i]}`, id, x[1]]));
+export const pecas = () => [...Object.entries(VARIA).flatMap(([id, [, l]]) => l.map((x, i) => [`_${id}${LETRA[i]}`, id, x[1]])), ...Object.entries(EDICOES).flatMap(([id, l]) => l.flatMap((E, k) => (E[3] || []).map((t, i) => [`_${id}x${LETRA[k]}${LETRA[i]}`, id, t])))];
+
+// ---------- edições ----------
+export const quantasEd = (C) => 1 + (EDICOES[C?.id]?.length || 0);
+// a missão na edição `ed` = { i: qual, p: que peça }. O que não muda continua o do capítulo
+export function edita(C, ed) {
+  const E = ed?.i ? EDICOES[C?.id]?.[ed.i - 1] : null; if (!E) return C; const [t, abre, fecha, l, mais] = E, { duble, ...x } = mais || {}, tesouro = l ? l[ed.p % l.length] : C.tesouro;
+  const poe = (s) => (tesouro ? s.replaceAll('{peca}', tesouro) : s), nova = { ...C, t, abre: poe(abre), fecha: poe(fecha), ...(tesouro && { tesouro }), ...x };
+  if (duble) { nova.chefao = C.culpado; nova.fogeC = duble === 'foge'; delete nova.culpado; delete nova.foge; } return nova;
+}
+// quem foi preso entra na última fala
+const nomeia = (C, v) => (/\{quem\}/.test(C.fecha) ? { ...C, fecha: C.fecha.replaceAll('{quem}', ((C.obj === 'traidor' ? AGENCIA : GANGUE)[v.culpado] || { nome: 'quem fugia' }).nome) } : C);
 
 // o texto do capítulo com a peça desta pessoa
+export const contada = (C, v) => nomeia(v.ed?.i ? edita(C, v.ed) : capitulo(C, v.vari), v);
 export function capitulo(C, i) {
   const V = VARIA[C?.id], x = V?.[1][i - 1]; if (!x) return C;
   return { ...C, tesouro: x[1], abre: V[0] ? C.abre.replace(V[0], x[0]) : C.abre, fecha: V[2] && x[2] ? C.fecha.replace(V[2], x[2]) : C.fecha };
@@ -45,18 +59,21 @@ export function capitulo(C, i) {
 
 // em que capítulo cada complicação é ensinada: a surpresa só usa o que a pessoa já viu na história
 const ENSINA = {}; CAPITULOS.forEach((c, i) => { for (const r of c.novo || []) ENSINA[r] ??= i; }); ENSINA.persegue ??= ENSINA.omite;
-const SERVE = ['cena', 'omite', 'persegue', 'anonimo', 'cifra', 'mentira', 'caca', 'protocolo', 'mentora'];
+for (const r in DESDE) ENSINA[r] = CAPITULOS.findIndex((c) => c.temp === DESDE[r]); // estas se explicam sozinhas, na primeira vez
+const SERVE = ['cena', 'omite', 'persegue', 'anonimo', 'cifra', 'mentira', 'caca', 'protocolo', 'mentora', ...LEVES];
 const combina = (x, tem) => !tem.includes(x) && !BRIGA.some((b) => b.includes(x) && tem.some((y) => b.includes(y)));
 
 // cfg do capítulo → { cfg, i, extra, tambem }
-export function sorteia(cfg, semente, pos) {
-  const R = dados(`${semente}v`), V = VARIA[cfg.id], i = V ? R.ate(V[1].length + 1) : 0, tem = cfg.reg || []; let novo = i ? { ...cfg, tesouro: V[1][i - 1][1] } : { ...cfg }, extra = null;
+export function sorteia(cfg, semente, pos, ed) {
+  const R = dados(`${semente}v`), V = ed?.i ? null : VARIA[cfg.id], i = V ? R.ate(V[1].length + 1) : 0, tem = cfg.reg || []; let novo = i ? { ...cfg, tesouro: V[1][i - 1][1] } : { ...cfg }, extra = null;
   // a viagem pode ter uma cidade a mais ou a menos. Nos primeiros casos e nos bandos, o tamanho é o da história
   const solto = cfg.temp > 0 && ['prender', 'autenticar'].includes(cfg.obj) && !tem.includes('bando') && !cfg.novo;
   if (solto && cfg.passos > 4) { const n = cfg.passos + R.um([-1, 0, 0, 1]); novo.passos = Math.min(8, Math.max(tem.some((x) => ['peruca', 'conflito'].includes(x)) ? 5 : 4, n)); }
   // e uma complicação conhecida que não está na história deste capítulo
-  if (solto && tem.length < 4 && R.n() < 0.62) { const l = SERVE.filter((x) => POOL[cfg.obj].includes(x) && ENSINA[x] < pos && combina(x, tem) && !(x === 'mentora' && (cfg.voz || tem.includes('anonimo') || tem.includes('armadilha'))) && !(x === 'mentira' && cfg.sempre)); if (l.length) { extra = R.um(l); novo.reg = [...tem, extra]; novo.folga = cfg.folga + 0.05; } }
-  return { cfg: novo, i, extra, tambem: !!cfg.tesouro && !V && cfg.obj === 'prender' };
+  if (solto && tem.length < 4 && R.n() < 0.8) { const l = SERVE.filter((x) => POOL[cfg.obj].includes(x) && ENSINA[x] < pos && combina(x, tem) && !(x === 'mentora' && (cfg.voz || tem.includes('anonimo') || tem.includes('armadilha'))) && !(x === 'mentira' && cfg.sempre)); if (l.length) { extra = R.um(l); novo.reg = [...tem, extra]; novo.folga = cfg.folga + 0.05;
+    // da quinta temporada em diante, às vezes entra mais uma, das pequenas
+    const l2 = LEVES.filter((x) => x !== extra && POOL[cfg.obj].includes(x) && ENSINA[x] < pos && combina(x, novo.reg)); if (cfg.temp > 3 && novo.reg.length < 5 && l2.length && R.n() < 0.3) novo.reg = [...novo.reg, R.um(l2)]; } }
+  return { cfg: novo, i, extra, tambem: !!cfg.tesouro && !V && !EDICOES[cfg.id]?.[(ed?.i || 0) - 1]?.[3] && cfg.obj === 'prender' };
 }
 // o número na capa da pasta: duas pessoas no mesmo capítulo veem números diferentes
 export const pasta = (semente) => { const n = 1000 + dados(`${semente}pasta`).ate(899000); return n.toLocaleString('pt-BR').replace(/,/g, '.'); };

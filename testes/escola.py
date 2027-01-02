@@ -39,7 +39,7 @@ try:
         raise AssertionError('não acabou')
     # quem já jogava antes dos perfis não perde nada
     v=b.new_context(viewport={'width':390,'height':844}); v.add_init_script("if(!localStorage.getItem('miragem-perfis')){localStorage.setItem('miragem-perfil',JSON.stringify({nome:'Antiga',avatar:'🐼'}));localStorage.setItem('miragem-carreira',JSON.stringify({casos:7,selos:['paris'],presos:[1],est:{0:3,1:2,2:3},leis:[]}));localStorage.setItem('miragem-anotacoes',JSON.stringify('lembrar'))}")
-    g=aba(v); assert 'Antiga' in g.inner_text('.eu') and 'capítulo 4' in g.inner_text('.eu'), g.inner_text('.eu'); assert g.inner_text('.principalM b')=='A noite dos sinos'; foto(g,'300-casa-antiga'); print('perfil antigo mantido')
+    g=aba(v); assert 'Antiga' in g.inner_text('.eu') and 'capítulo 4' in g.inner_text('.eu'), g.inner_text('.eu'); assert g.inner_text('.principalM b') in ('A noite dos sinos','O roubo das três da manhã','Cinco cidades e um bocejo'); foto(g,'300-casa-antiga'); print('perfil antigo mantido')
     # pessoa nova: a escola vem primeiro
     c=b.new_context(viewport={'width':390,'height':844}); c.grant_permissions(['clipboard-read','clipboard-write']); g=aba(c); foto(g,'301-casa-nova'); g.click('.principalM'); perfil(g,'Bia')
     for n in range(8):

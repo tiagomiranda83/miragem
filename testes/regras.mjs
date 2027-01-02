@@ -13,7 +13,10 @@ const abre = (c, ops) => { const r = c.t === 'cesar' ? gira(c.txt, -conta(c.cont
 // só com o que o Almanaque mostra: a fonte furada é a que não bate com a cidade
 const julgaF = (v) => { const i = v.fai.fr.findIndex(([, t]) => !['moeda', 'lingua', 'comida', 'bandeira', 'bandEst', 'apelido', 'festa'].some((d) => LUGAR[v.cid][d] && todas(FATO[d], LUGAR[v.cid]).includes(t))); return i < 0 ? 'tudo' : i; };
 // para qual destes destinos aponta uma frase
-const bate = (n, x) => (n.d === 'fica' ? LUGAR[x].pais === LUGAR[n.cid].pais : Object.entries(FRASE).some(([k, f]) => k !== 'fica' && todas(f, LUGAR[x]).includes(n.dest)));
+const diz = (t, x) => Object.entries(FRASE).some(([k, f]) => k !== 'fica' && todas(f, LUGAR[x]).includes(t));
+// quem dá duas opções: só junto com outra pessoa resolve
+const cruza = (l, ops) => { const o = l.filter((n) => n.ou); if (!o.length) return []; const r = ops.filter((x) => o.every((n) => n.ou.some((t) => diz(t, x)))); return r.length === 1 ? r : []; };
+const bate = (n, x) => (n.d === 'horas' ? voo(n.cid, x) === n.h : n.d === 'fica' ? LUGAR[x].pais === LUGAR[n.cid].pais : Object.entries(FRASE).some(([k, f]) => k !== 'fica' && todas(f, LUGAR[x]).includes(n.dest)));
 const perm = (l) => (l.length < 2 ? [l] : l.flatMap((x, i) => perm([...l.slice(0, i), ...l.slice(i + 1)]).map((r) => [x, ...r])));
 export function joga(e, novato, erra = 0) {
   const mem = { leis: novato ? {} : { portobruma: 1, santelmo: 1 }, plano: null, erra, tr: {} }; let k = 0;
@@ -62,14 +65,15 @@ function decide1(v, mem) {
   if (perto || (v.sinal && !v.visto.length && v.idas.length >= v.total - 1 && 0)) { if (v.mandado === null && v.obj !== 'autenticar') return v.pane || (v.tribunal && LUGAR[v.cid].imag && cand.length === 1) ? { espera: 1 } : { inv: livres[0] }; return { inv: livres[0] }; }
   if (v.idas.length >= v.total && !v.visto.length && v.sinal && v.mandado === null && v.obj === 'prender' && v.pane) return { espera: 1 };
   const acha = (n) => (n.cif ? abre(n.cif, ops) : (() => { const l = ops.filter((x) => bate(n, x)); assert(l.length === 1, 'pista ambígua ' + n.dest + ' ' + ops + ' em ' + v.cid + ' achou ' + l); return l[0]; })());
-  const dest = new Set([...aqui.filter((n) => n.dest || n.cif).map(acha), ...v.notas.filter((n) => n.cid === v.cid && n.vai).map((n) => n.vai)]), dois = aqui.some((n) => n.dois); if (v.ligou && v.ligou.senha === letras(v.cid)) dest.add(v.ligou.para); if (v.anon && v.reg.includes('anonimo')) dest.add(ops.find((x) => semAcento(LUGAR[x].nome) === [...v.anon].reverse().join('')) ?? assert.fail('bilhete sem destino'));
+  const dest = new Set([...aqui.filter((n) => (n.dest || n.cif) && !n.ou).map(acha), ...cruza(aqui, ops), ...v.notas.filter((n) => n.cid === v.cid && n.vai).map((n) => n.vai)]), dois = aqui.some((n) => n.dois); if (v.ligou && v.ligou.senha === letras(v.cid)) dest.add(v.ligou.para); if (v.anon && v.reg.includes('anonimo')) dest.add(ops.find((x) => semAcento(LUGAR[x].nome) === [...v.anon].reverse().join('')) ?? assert.fail('bilhete sem destino'));
   const temTraco = notas.some((n) => n.cid === v.cid && n.a), nada = aqui.some((n) => n.nada);
   if (nada) { // errou: as pistas da última cidade boa continuam valendo
-    if (ops.length === 1) return { voa: 0 }; const boa = v.idas.findLast((x) => x !== v.cid && v.notas.some((n) => n.cid === x && (n.dest || n.cif))); const l = notas.filter((n) => n.cid === boa && !n.par && !n.sosia && (n.dest || n.cif)).map((n) => (n.cif ? (() => { try { return abre(n.cif, ops); } catch { return null; } })() : ops.find((x) => bate(n, x)))).filter((x) => x && x !== boa); if (l.length) return { voa: ops.indexOf(l[0]) }; }
+    if (ops.length === 1) return { voa: 0 }; const boa = v.idas.findLast((x) => x !== v.cid && v.notas.some((n) => n.cid === x && (n.dest || n.cif || n.acena))); const l = notas.filter((n) => n.cid === boa && !n.par && !n.sosia && !n.ou && (n.dest || n.cif)).map((n) => (n.cif ? (() => { try { return abre(n.cif, ops); } catch { return null; } })() : ops.find((x) => bate(n, x)))).filter((x) => x && x !== boa); if (l.length) return { voa: ops.indexOf(l[0]) }; const l3 = cruza(notas.filter((n) => n.cid === boa), ops), l4 = ops.filter((x) => notas.some((n) => n.cid === boa && n.vai === x)); if (l3.length || l4.length) return { voa: ops.indexOf([...l3, ...l4][0]) }; }
   if (nada) return { voa: ops.indexOf(v.idas.findLast((x) => x !== v.cid && ops.includes(x) && v.notas.some((n) => n.cid === x && (n.dest || n.cif))) ?? v.idas.at(-2)) };
   if (v.perg) { // escolhe o assunto que mais separa quem ainda pode ter sido, com quem já falou a verdade; senão, com alguém novo
-    const onde = (n) => v.lug.indexOf(n.k), todos = lidas.filter((n) => n.cid === v.cid && n.k !== undefined && !n.par && !n.sobre), mau = todos.find((n) => n.fato && !hon(n)), bom = todos.find((n) => n.fato && hon(n)), provas = new Set(notas.filter((n) => n.a).map((n) => n.a)).size, fala = todos.filter((n) => hon(n) && !n.sosia && (n.dest || n.cif || n.dois));
+    const onde = (n) => v.lug.indexOf(n.k), todos = lidas.filter((n) => n.cid === v.cid && n.k !== undefined && !n.par && !n.sobre), mau = todos.find((n) => n.fato && !hon(n)), bom = todos.find((n) => n.fato && hon(n)), provas = new Set(notas.filter((n) => n.a).map((n) => n.a)).size, fala = todos.filter((n) => hon(n) && !n.sosia && (n.dest || n.cif || n.dois || n.acena));
     const calado = todos.find((n) => n.cala); if (calado) return { inv: onde(calado), q: 'onde' };
+    const acena = !dest.size && todos.find((n) => n.acena && !n.vai); if (acena) { const i = ops.findIndex((x) => !acena.acena.some(([y]) => y === x) && !v.riscos.includes(x)); return { inv: onde(acena), sim: i < 0 ? ops.findIndex((x) => !acena.acena.some(([y]) => y === x)) : i }; }
     if (v.frente && mau && bom && cand.length > 1 && temTraco) return { frente: [onde(mau), onde(bom)] };
     if (v.foto && cand.length > 1 && cand.length < 4 && temTraco) { const w = fala.find((n) => !n.foto), x = cand.find((i) => cand.some((j) => j !== i && !parecido(at, fichas[i], fichas[j]))); if (w && x !== undefined) return { inv: onde(w), foto: x }; }
     const caminho = !dest.size || (dois && dest.size < 2), ultima = new Set(v.idas).size >= v.total - 1, aquiT = new Set(aqui.filter((n) => n.sobre).map((n) => n.a)).size, quer = !caminho && ((cand.length > 1 && (!temTraco || ultima || (aquiT < 2 && (v.reg.includes('blefe') || v.reg.includes('avesso'))))) || (v.tribunal && provas < 3 && !temTraco));
@@ -81,6 +85,7 @@ function decide1(v, mem) {
     if (!v.reg.includes('mentira') && !dois) return { voa: ops.indexOf(d[0]) }; return { voa: ops.indexOf(d[0]) };
   }
   if (livres.length) return { inv: livres[0] };
+  if (!dest.size && v.turno?.some((T, i) => T && v.fechado.includes(i))) return { espera: 'turno' };
   if (!dest.size) return { voa: 0 }; return { voa: ops.indexOf([...dest][0]) };
 }
 const op = { tipo: 'campanha', modo: 'juntos', ordem: 'todos', memo: 'eu', nivel: 'medio' };
@@ -104,6 +109,6 @@ for (let p = 0; p < PEDIDOS.length; p++) { const w = {}; let nv = 0; for (let q 
 { // quem já tinha estrelas pela ordem antiga continua com elas
   const c = arruma({ est: { 0: 3, 10: 2, 11: 1 } }); assert.deepEqual(c.est, { primeiro: 3, completo: 2, teo: 1 }); assert.deepEqual(arruma(c).est, c.est); assert.equal(CAPITULOS[abertoAte(c)].id, 'cofres'); assert.equal(proximoCap(c), 1); }
 for (const n of ['recruta', 'agente', 'lenda']) { const w = {}; for (let q = 0; q < Q * 3; q++) { const e = R.criar(['A'], { ...op, tipo: 'livre', nivel2: n }, q); const f = joga(e).fim; w[f] = (w[f] || 0) + 1; } console.log('sem fim', n, JSON.stringify(w)); }
-const a = R.criar(['A'], { ...op, tipo: 'dia' }, 1.8e12), b = R.criar(['B', 'C'], { ...op, tipo: 'dia', modo: 'corrida' }, 1.8e12); assert.equal(JSON.stringify(a.caso), JSON.stringify(b.caso)); let ok = 0; for (let d = 0; d < 200; d++) if (joga(R.criar(['A'], { ...op, tipo: 'dia' }, 1.8e12 + d * 864e5)).fim === 'ok') ok++; console.log('caso do dia igual para todos; 200 dias:', ok, 'resolvidos');
+const a = R.criar(['A'], { ...op, tipo: 'dia' }, 1.8e12), b = R.criar(['B', 'C'], { ...op, tipo: 'dia', modo: 'corrida' }, 1.8e12); assert.equal(a.nomeDia, b.nomeDia); assert.deepEqual([a.caso.obj, Object.keys(a.caso.reg).sort(), a.caso.rota.length], [b.caso.obj, Object.keys(b.caso.reg).sort(), b.caso.rota.length]); assert.notEqual(a.caso.rota.join(), b.caso.rota.join()); let ok = 0; for (let d = 0; d < 200; d++) if (joga(R.criar(['A'], { ...op, tipo: 'dia' }, 1.8e12 + d * 864e5)).fim === 'ok') ok++; console.log('caso do dia com a mesma medida e cidades de cada um; 200 dias:', ok, 'resolvidos');
 for (const nivel of ['facil', 'medio', 'dificil']) { const w = {}; for (let q = 0; q < 280; q++) { const e = R.criar(['A', 'B', 'C'], { ...op, modo: 'corrida', nivel }); R.jogar(e, 'A', { cap: q % CAPITULOS.length }); let k = 0; while (!e.fim && ++k < 900) { const z = R.vez(e), p = z[k % z.length]; R.jogar(e, p, R.bot(e, p, nivel)); } assert(e.fim); w[e.fim.venceu.length] = (w[e.fim.venceu.length] || 0) + 1; } console.log('robôs', nivel, JSON.stringify(w)); }
 console.log('maior mensagem', maior); void quando; void AGENCIA; void dados; void avulso; }

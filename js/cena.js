@@ -1,8 +1,8 @@
 // Motor das cenas: ilumina em WebGL os mesmos desenhos de cenario.js. O céu, as nuvens, a água, a chuva
 // e o globo dos voos são calculados aqui. Quem não tem WebGL 2 (ou escolhe "Leves") vê a cena em SVG.
-import { clima, ehNoite, partes } from './cenario.js?v=6a2f96e8';
-import { LUGAR } from './miragem/imaginario.js?v=6a2f96e8';
-import { TERRA, absoluto, volta } from './dados/mapa.js?v=6a2f96e8';
+import { clima, ehNoite, partes, vistaDe } from './cenario.js?v=e0476f1b';
+import { LUGAR } from './miragem/imaginario.js?v=e0476f1b';
+import { TERRA, absoluto, volta } from './dados/mapa.js?v=e0476f1b';
 
 const menosMov = matchMedia('(prefers-reduced-motion: reduce)'), calmo = { get matches() { return menosMov.matches || document.documentElement.classList.contains('calmo'); } };
 let gl = null, tela = null, prog = {}, ruido = null, mundo = null, escala = 1, lentos = 0, ultimo = 0, quebrou = false, sofre = 0, semDesistir = false;
@@ -17,7 +17,7 @@ float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n2(p);p=mat2(1.6,1.2
 float fb3(vec2 p){float s=0.,a=.57;for(int i=0;i<3;i++){s+=a*n2(p);p=mat2(1.6,1.2,-1.2,1.6)*p+.17;a*=.5;}return s;}
 `;
 const CENA = COMUM + `
-uniform sampler2D L,M,F,E;uniform vec4 V;uniform vec2 par,sol,lua;uniform vec3 cz,cm,ch,cs,ca,solo;uniform float forca,noite,nub,chuva,neve,nevoa,agua,poeira,aurora,rua,baixo,nit;
+uniform sampler2D L,M,F,E;uniform vec4 V;uniform vec2 par,sol,lua;uniform vec3 cz,cm,ch,cs,ca,solo;uniform float forca,noite,nub,chuva,neve,nevoa,agua,poeira,aurora,rua,baixo,nit,dentro,topo,acesa;
 vec4 tx(sampler2D s,vec2 p,float l){if(p.y<0.)return vec4(0.);return textureLod(s,clamp(p/vec2(800.,400.),.0008,.9992),max(l,nit));}
 vec2 nuv(vec2 p){float z=1./(max(.0,292.-p.y)*.0042+.16);return vec2((p.x-400.)*.0011*z,z*.30)+vec2(T*.0011,T*.0004);}
 float dens(vec2 u){float d=fbm(u+.09*vec2(n2(u*1.7),n2(u*1.3+.4)));return smoothstep(.62-nub*.30,.86-nub*.22,d);}
@@ -70,15 +70,15 @@ void main(){
     float esp=smoothstep(.09,0.,d+.05*(a2-.5))*.55;c=mix(c,vec3(.95,.98,1.)*(ca+cs*forca*.4),esp*(.35+.65*step(.45,a1)));
   }else c=cena(p,false);
   // primeiro plano
-  vec2 pf=p+par*16.;vec4 f=tx(F,pf,0.);if(f.a>.003){vec3 l=luz(F,f,pf,.8);float mo=clamp(chuva+noite*.35*rua,0.,1.)*rua;
+  vec2 pf=p+par*mix(16.,9.,dentro);if(topo>.5)pf.y=max(pf.y,7.);vec4 f=tx(F,pf,0.);float fora=1.-f.a*dentro;if(f.a>.003){vec3 l=luz(F,f,pf,.8);float mo=clamp(chuva+noite*.35*rua,0.,1.)*rua;
     if(mo>.01&&p.y>353.){float o=(n2(vec2(p.x*.01,p.y*.05))-.5)*10.;vec3 rf=cena(vec2(p.x+o,350.-(p.y-353.)*3.1),true);l=mix(l,rf,mo*(.34+.22*n2(p*.006))*f.a);}
-    l+=f.rgb*noite*vec3(.95,.62,.34)*.22*rua;c=c*(1.-f.a)+l;}
+    l+=f.rgb*noite*vec3(.95,.62,.34)*(.22*rua+(.34+.5*dentro)*acesa);c=c*(1.-f.a)+l;}
   {vec4 e=tx(E,pf+vec2(0.),0.);float ac=smoothstep(.25,.8,noite+baixo*.55);c=mix(c,vec3(1.,.88,.6)*1.3,e.g*ac);c+=vec3(1.,.72,.38)*(tx(E,pf,3.5).g*.7+tx(E,pf,5.).g*1.6+tx(E,pf,6.5).g*1.5)*ac;}
   // raios de sol passando pelo monumento
   if(baixo>.02&&noite<.9){vec2 d=(sol-p)/11.;float s=0.;vec2 r=p+d*h1(p+T*.01);for(int i=0;i<10;i++){s+=1.-max(tx(M,r+par*6.,2.).a,tx(L,r,2.).a*.7);r+=d;}s/=10.;c+=cs*baixo*(1.-noite)*pow(s,2.2)*exp(-length(sol-p)*.0052)*.42*(1.-nub*.45);}
   if(poeira>.01){float z=fb3(p*vec2(.0018,.007)+vec2(-T*.012,T*.001));c=mix(c,vec3(.95,.76,.52)*(ca*.6+cs*forca*.5),poeira*smoothstep(.38,.8,z)*smoothstep(90.,330.,p.y)*.55);}
-  if(chuva>.01){float s=0.;for(int i=0;i<3;i++){float k=float(i);float z=1.+k*.75;vec2 u=vec2((p.x+p.y*.16)*.11*z,p.y*.0065*z-T*(2.3+k*.3));float r=h1(vec2(floor(u.x),k));u.y+=r*13.;float g=h1(vec2(floor(u.x),floor(u.y)));s+=step(.52,g)*smoothstep(.10,.0,abs(fract(u.x)-.5))*smoothstep(.0,.5,fract(u.y))*smoothstep(1.,.92,fract(u.y))*(.42-.1*k);}c=mix(c,mix(ch,vec3(.8,.87,.95),.5)*(.45+.6*(1.-noite)),s*chuva*.62);}
-  if(neve>.01){float s=0.;for(int i=0;i<4;i++){float k=float(i);float z=(.020+k*.012);vec2 u=p*z+vec2(T*(.10+.03*k)+sin(T*.6+p.y*.02+k)*.12+k*3.7,-T*(.42-.05*k));vec2 id=floor(u);float r=h1(id+k*9.);vec2 o=vec2(r,fract(r*37.))*.6+.2;s+=step(.45,r)*smoothstep(.13,.03,length(fract(u)-o))*(.95-.17*k);}c=mix(c,vec3(1.)*(ca*.6+cs*forca*.6+.12),min(1.,s)*neve);}
+  if(chuva>.01){float s=0.;for(int i=0;i<3;i++){float k=float(i);float z=1.+k*.75;vec2 u=vec2((p.x+p.y*.16)*.11*z,p.y*.0065*z-T*(2.3+k*.3));float r=h1(vec2(floor(u.x),k));u.y+=r*13.;float g=h1(vec2(floor(u.x),floor(u.y)));s+=step(.52,g)*smoothstep(.10,.0,abs(fract(u.x)-.5))*smoothstep(.0,.5,fract(u.y))*smoothstep(1.,.92,fract(u.y))*(.42-.1*k);}c=mix(c,mix(ch,vec3(.8,.87,.95),.5)*(.45+.6*(1.-noite)),s*chuva*.62*fora);}
+  if(neve>.01){float s=0.;for(int i=0;i<4;i++){float k=float(i);float z=(.020+k*.012);vec2 u=p*z+vec2(T*(.10+.03*k)+sin(T*.6+p.y*.02+k)*.12+k*3.7,-T*(.42-.05*k));vec2 id=floor(u);float r=h1(id+k*9.);vec2 o=vec2(r,fract(r*37.))*.6+.2;s+=step(.45,r)*smoothstep(.13,.03,length(fract(u)-o))*(.95-.17*k);}c=mix(c,vec3(1.)*(ca*.6+cs*forca*.6+.12),min(1.,s)*neve*fora);}
   c=max(c,0.);c=mix(c,1.-.28*exp(-(c-.72)/.28),step(.72,c));c=mix(c,c*c*(3.-2.*c),.25);vec2 v=q-.5;c*=1.-dot(v,v)*.42;c+=(h1(q*913.+fract(T))-.5)*.014;cor=vec4(c,1.);}`;
 const GLOBO = COMUM + `
 uniform sampler2D W;uniform vec3 olho,dir,cima,lado,solD;uniform float asp,foco;
@@ -125,14 +125,16 @@ const imagem = (svg) => new Promise((ok, no) => { const i = new Image(); i.onloa
 const LARG = Math.min(2048, Math.max(1200, Math.round(Math.max(screen.width, screen.height) * Math.min(2, devicePixelRatio)))) || 1600;
 const embrulha = (x) => `<svg xmlns="http://www.w3.org/2000/svg" width="${LARG}" height="${LARG / 2}" viewBox="0 0 800 400">${x}</svg>`;
 const cidades = new Map();
-function texturas(id, fundo) {
-  let c = cidades.get(id); if (c) { cidades.delete(id); cidades.set(id, c); return c; }
-  c = { pronta: false }; cidades.set(id, c);
+function texturas(id, fundo, vista = '') {
+  const ch = id + vista; let c = cidades.get(ch); if (c) { cidades.delete(ch); cidades.set(ch, c); return c; }
+  c = { pronta: false }; cidades.set(ch, c);
   if (cidades.size > 4) { const [k, v] = cidades.entries().next().value; cidades.delete(k); v.t?.forEach((t) => gl.deleteTexture(t)); v.fora = true; }
-  const x = partes({ id, fundo });
+  const x = partes({ id, fundo }, false, vista);
   Promise.all([x.longe, x.monumento, x.frente, x.brilho].map((s) => imagem(embrulha(s)))).then((im) => { if (!c.fora) { c.t = im.map((i) => textura(i)); c.pronta = true; } }).catch((e) => { console.error('cena', id, e); quebrou = true; });
   return c;
 }
+
+export const aquece = (id, vista) => { if (gl && !quebrou && LUGAR[id]) texturas(id, LUGAR[id].fundo, vista); };
 
 // ---------- cor e luz de cada hora ----------
 const hex = (s) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16) / 255);
@@ -150,26 +152,27 @@ addEventListener('deviceorientation', (e) => { if (e.gamma != null) { mx = Math.
 function usa(P, w, h) { if (tela.width !== w || tela.height !== h) { tela.width = w; tela.height = h; } gl.viewport(0, 0, w, h); gl.useProgram(P.p); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, ruido); gl.uniform1i(P.u.N, 4); }
 const janela = (a) => { let w = a >= 2 ? 780 : Math.max(a < 0.75 ? 400 : 500, 400 * a), h = w / a; if (a < 2 && w > 780) { w = 780; h = w / a; } return [400 - w / 2, 400 - h, w, h]; };
 function desenhaCena(el, m, agora, dt) {
-  const [id, fundo, hora, cl, parada] = el.dataset.cena.split('|'), alvo = +hora, parado = parada === '1' || calmo.matches;
-  if (m.id !== id) { m.id = id; m.h = alvo; m.vivo = null; m.feito = ''; }
-  const c = texturas(id, fundo); if (!c.pronta) return false;
+  const [cid, fundo, hora, cl, parada, vista = ''] = el.dataset.cena.split('|'), id = cid + vista, alvo = +hora, parado = parada === '1' || calmo.matches;
+  if (m.id !== id) { m.id = id; m.W = vista ? vistaDe(cid, fundo, vista) : null; m.h = alvo; m.vivo = null; m.feito = ''; }
+  const c = texturas(cid, fundo, vista); if (!c.pronta) return false;
   let falta = (alvo - m.h + 48) % 24; if (falta > 20) falta -= 24; // o tempo só anda para a frente, como um filme acelerado
   m.h = parado || Math.abs(falta) < 0.02 ? alvo : m.h + falta * Math.min(1, dt * 1.7); m.corre = (m.corre || 0) + dt * (1 + Math.min(14, Math.abs(falta) * 5));
   const r = el.getBoundingClientRect(); if (!r.width || r.bottom < -40 || r.top > innerHeight + 40) return false;
   const marca = `${id}${alvo}${cl}${Math.round(r.width)}${Math.round(r.height)}`; if (parado && m.feito === marca) return false;
   const dpr = Math.min(devicePixelRatio || 1, 2), teto = Math.sqrt(1.5e6 / (r.width * r.height * dpr * dpr)), q = dpr * Math.min(1, teto) * (parado ? 1 : escala), w = Math.max(2, Math.round(r.width * q)), h = Math.max(2, Math.round(r.height * q));
-  const V = janela(r.width / r.height), [cz, cm, ch, cs, ca, forca, noite, baixo] = paleta(m.h), K = clima.de(cl), P = prog.cena, U = P.u, f = Math.max(K.nub - 0.62, 0) * 2.2;
+  const V = janela(r.width / r.height), [cz, cm, ch, cs, ca, forca, noite, baixo] = paleta(m.h), K = clima.de(cl), W = m.W, P = prog.cena, U = P.u, f = Math.max(K.nub - 0.62, 0) * 2.2;
+  if (W?.cx && V[2] < 700) V[0] = Math.max(0, Math.min(800 - V[2], W.cx - V[2] / 2)); // em tela alta, o recorte procura o que há de novo
   const lug = (a) => [400 - 330 * Math.cos(a), 236 - 186 * Math.sin(a)], sol = lug(Math.PI * Math.max(-0.12, Math.min(1.12, (m.h - 5) / 14.2))), lua = lug(Math.PI * Math.max(0.1, Math.min(0.9, ((m.h + 5) % 24) / 11)));
   if (V[1] < -60) { sol[1] += V[1] * 0.42 * Math.max(0, 1 - sol[1] / 236); lua[1] += V[1] * 0.42 * Math.max(0, 1 - lua[1] / 236); }
   m.px = (m.px || 0) + ((parado ? 0 : mx * 1.5 + Math.sin(m.corre * 0.11) * 0.55) - (m.px || 0)) * Math.min(1, dt * 2.4);
   usa(P, w, h); c.t.forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); }); ['L', 'M', 'F', 'E'].forEach((n, i) => gl.uniform1i(U[n], i));
   gl.uniform1f(U.T, parado ? 40 : 40 + m.corre); gl.uniform4f(U.V, ...V); gl.uniform2f(U.par, m.px, 0); gl.uniform2f(U.sol, ...sol); gl.uniform2f(U.lua, ...lua);
   const g = K.chuva * 0.55 + f * 0.4; gl.uniform3f(U.cz, ...cinza(cz, g)); gl.uniform3f(U.cm, ...cinza(cm, g)); gl.uniform3f(U.ch, ...cinza(ch, g * 0.8)); gl.uniform3f(U.cs, ...cinza(cs, g * 0.5)); gl.uniform3f(U.ca, ...ca.map((x) => x * (1 + g * 0.12))); gl.uniform3f(U.solo, ...hex(SOLO[fundo]));
-  const n1 = { forca: forca * (1 - g * 0.55), noite, baixo: baixo * (1 - g), nub: K.nub, chuva: K.chuva, neve: K.neve, nevoa: K.nevoa, poeira: K.poeira, aurora: ['reykjavik', 'selene'].includes(id) ? 1 : 0, agua: { mar: 352, floresta: 356 }[fundo] || 999, rua: fundo === 'cidade' ? 1 : 0, nit: Math.max(0, Math.log2(LARG * V[2] / 800 / w) - 0.35) }; for (const k in n1) gl.uniform1f(U[k], n1[k]);
+  const n1 = { forca: forca * (1 - g * 0.55), noite, baixo: baixo * (1 - g), nub: K.nub, chuva: K.chuva, neve: K.neve, nevoa: K.nevoa, poeira: K.poeira, aurora: ['reykjavik', 'selene'].includes(cid) ? 1 : 0, agua: W ? W.agua || (W.solo ? 999 : { mar: 352, floresta: 356 }[fundo] || 999) : { mar: 352, floresta: 356 }[fundo] || 999, rua: fundo === 'cidade' && !W?.frente ? 1 : 0, dentro: W?.dentro ? 1 : 0, topo: W?.teto ? 1 : 0, acesa: W?.frente ? 1 : 0, nit: Math.max(0, Math.log2(LARG * V[2] / 800 / w) - 0.35) }; for (const k in n1) gl.uniform1f(U[k], n1[k]);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
   if (m.cv.width !== w || m.cv.height !== h) { m.cv.width = w; m.cv.height = h; } m.cx.drawImage(tela, 0, 0);
   // o que anda por cima: carros, barcos, gente, bondinho, moinho
-  const nt = ehNoite(m.h), chv = `${id}${nt}`; if (m.vivo !== chv && parada !== '1') { m.vivo = chv; const x = partes({ id, fundo }, nt); m.sv.innerHTML = x.vivo; m.sb.innerHTML = x.aceso; }
+  const nt = ehNoite(m.h), chv = `${id}${nt}`; if (m.vivo !== chv && parada !== '1') { m.vivo = chv; const x = partes({ id: cid, fundo }, nt, vista); m.sv.innerHTML = x.vivo; m.sb.innerHTML = x.aceso; }
   const vb = V.map((x) => x.toFixed(1)).join(' '); if (m.vb !== vb) { m.vb = vb; m.sv.setAttribute('viewBox', vb); m.sb.setAttribute('viewBox', vb); }
   m.sv.style.filter = `brightness(${(1 - noite * 0.52 - g * 0.12).toFixed(2)}) saturate(${(1 - noite * 0.25).toFixed(2)})`; el.style.setProperty('--px', (-m.px).toFixed(2)); m.feito = marca; return true;
 }

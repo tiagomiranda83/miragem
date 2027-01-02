@@ -1,5 +1,6 @@
 // Plantão, vestígios e número de testemunhas: todo recado diz a verdade, nenhum resolve sozinho, e nada escapa antes da hora
-import assert from 'node:assert/strict'; let car = {}, aju = {};
+import assert from 'node:assert/strict'; const SEM = { metade: false, acena: false, duracao: false, expresso: false, turno: false, tempestade: false, jeitoCaso: false }; // as complicações pequenas têm teste próprio: complica.mjs
+let car = {}, aju = { ...SEM };
 globalThis.localStorage = { getItem: (k) => (/carreira/.test(k) ? JSON.stringify(car) : /ajustes/.test(k) ? JSON.stringify(aju) : null), setItem() {}, removeItem() {} };
 const { default: R, GANGUE, chegaResto } = await import('../js/jogos/rastro.js'); await chegaResto(); const { CAPITULOS, PEDIDOS } = await import('../js/miragem/campanha.js'), { ESCOLA } = await import('../js/miragem/escola.js'), P = await import('../js/miragem/plantao.js'), F = await import('../js/miragem/filmes.js'), { TRACOS } = await import('../js/miragem/tracos.js'), { conversa, custo, dorme, MAIS } = await import('../js/miragem/caso.js');
 await import('./larga.mjs');
@@ -7,7 +8,7 @@ const Q = +process.argv[2] || 12, op = { tipo: 'campanha', modo: 'juntos', ordem
 const CHEIA = { casos: 30, est: Object.fromEntries(CAPITULOS.slice(0, -1).map((c) => [c.id, 2])) }, novo = (m) => { const e = R.criar(['A'], op); R.jogar(e, 'A', m); return e; }, um = (l) => l[Math.floor(Math.random() * l.length)];
 // cada opção da ficha tem a sua prova, e nenhuma prova serve a duas opções
 for (const a in TRACOS) { const l = Object.keys(TRACOS[a].v).map((v) => { assert(P.temV(a, v), `${a}: ${v}`); return P.dizV({ a, v }, 'prender'); }); assert.equal(new Set(l).size, l.length); }
-car = CHEIA; aju = { plantao: 'muito', impr: 'nunca', desafio: 'nunca' };
+car = CHEIA; aju = { ...SEM, plantao: 'muito', impr: 'nunca', desafio: 'nunca' };
 for (let q = 0; q < Q; q++) for (let cap = 0; cap < CAPITULOS.length + PEDIDOS.length; cap++) {
   const e = novo(cap < CAPITULOS.length ? { cap } : { pedido: cap - CAPITULOS.length }), c = e.caso, S = c.obj === 'reunir' ? null : c.obj === 'prender' ? GANGUE[c.culpado] : c.cat[c.culpado], fichas = c.obj === 'prender' ? c.elenco.map((i) => GANGUE[i]) : c.cat || []; soma('casos');
   if (c.reg.comando) { assert(!c.plan && !c.vest); continue; }
@@ -37,7 +38,7 @@ for (let q = 0; q < Q; q++) for (let cap = 0; cap < CAPITULOS.length + PEDIDOS.l
     R.jogar(e, 'A', { voa: v.voos.findIndex(([y]) => y === c.rota[k + 1]) });
   }
 }
-// cada chave dos ajustes desliga o que promete; a escola fica de fora; o caso do dia é igual para todos
-for (let q = 0; q < Q * 40; q++) { aju = { plantao: um(['nunca', 'pouco', 'muito']), lugares: Math.random() < 0.5, vestigio: Math.random() < 0.5 }; for (const f of P.FONTES) if (Math.random() < 0.4) aju[`p_${f}`] = false; const c = novo({ cap: q % CAPITULOS.length }).caso, l = Object.values(c.plan || {}); if (aju.plantao === 'nunca') assert(!l.length); assert(l.every((p) => aju[`p_${p.q}`] !== false)); if (aju.p_ladrao === false) assert.equal(c.zomba, undefined); if (!aju.vestigio) assert(!c.vest); if (!aju.lugares) assert(Object.values(c.lug).every((x) => x.length === 3)); const s = novo({ aula: q % ESCOLA.length }).caso; assert(!s.plan && !s.vest && Object.values(s.lug).every((x) => x.length === 3)); }
-aju = {}; car = CHEIA; const d1 = R.criar(['A'], { ...op, tipo: 'dia' }, 1.8e12); aju = { plantao: 'nunca', lugares: false }; car = { casos: 0 }; const d2 = R.criar(['A'], { ...op, tipo: 'dia' }, 1.8e12); assert.equal(JSON.stringify(d1.caso), JSON.stringify(d2.caso));
+// cada chave dos ajustes desliga o que promete; a escola fica de fora; o caso do dia tem a mesma medida para todos
+for (let q = 0; q < Q * 40; q++) { aju = { ...SEM, plantao: um(['nunca', 'pouco', 'muito']), lugares: Math.random() < 0.5, vestigio: Math.random() < 0.5 }; for (const f of P.FONTES) if (Math.random() < 0.4) aju[`p_${f}`] = false; const c = novo({ cap: q % CAPITULOS.length }).caso, l = Object.values(c.plan || {}); if (aju.plantao === 'nunca') assert(!l.length); assert(l.every((p) => aju[`p_${p.q}`] !== false)); if (aju.p_ladrao === false) assert.equal(c.zomba, undefined); if (!aju.vestigio) assert(!c.vest); if (!aju.lugares) assert(Object.values(c.lug).every((x) => x.length === 3)); const s = novo({ aula: q % ESCOLA.length }).caso; assert(!s.plan && !s.vest && Object.values(s.lug).every((x) => x.length === 3)); }
+aju = {}; car = CHEIA; const d1 = R.criar(['A'], { ...op, tipo: 'dia' }, 1.8e12); aju = { ...SEM, plantao: 'nunca', lugares: false }; car = { casos: 0 }; const d2 = R.criar(['A'], { ...op, tipo: 'dia' }, 1.8e12); assert.deepEqual([d1.caso.obj, d1.caso.reg, d1.caso.regiao], [d2.caso.obj, d2.caso.reg, d2.caso.regiao]);
 console.log('plantão ok:', JSON.stringify(conta));
