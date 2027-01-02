@@ -1,7 +1,7 @@
 // Quem entrou em janeiro de 2027, e os bandos do mundo. Cada linha: nome, apelido, ficha (um número por assunto, na ordem
 // de TRACOS), pele, jeito, roupa, jeito de fugir, extras, a desculpa de quem é preso e a história de vida.
 // Vêm depois dos 52 primeiros em GANGUE (`caso.js`): pessoa nova, só no fim da lista.
-import { NOVOS2 } from './bandos2.js?v=e0476f1b';
+import { NOVOS2 } from './bandos2.js?v=9b893730';
 const NOVOS1 = [
   ['Amélia Álibi', 'sempre estava em outro lugar', '4702154230401000', 1, 2, '#7a4f8a', 'recado', { chapeu: 'fedora' }, 'Naquela hora eu estava no dentista. E no cinema. E em Campinas.', 'Inventava onde estava porque ninguém perguntava. Agora liga para a mãe e conta a verdade.'],
   ['Tarcísio Tapume', 'esconde o roubo atrás de uma obra', '5527340101602134', 3, 1, '#c07a2c', 'alto', { ele: true, chapeu: 'capacete' }, 'Não mexam no tapume! Ainda não terminei de não fazer nada.', 'Montava tapume para ninguém ver a horta que fazia escondido. A horta ganhou prêmio.'],

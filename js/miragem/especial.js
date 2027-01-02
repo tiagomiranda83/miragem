@@ -1,9 +1,9 @@
 // O que os casos especiais têm em comum: o alto da tela e o que cada um deixa na carreira.
-import { guarda } from '../perfis.js?v=e0476f1b';
-import { arruma } from './campanha.js?v=e0476f1b';
-import { LUGAR } from './imaginario.js?v=e0476f1b';
-import { existe, nomeDe } from './museu.js?v=e0476f1b';
-import { cena } from '../cenario.js?v=e0476f1b';
+import { guarda } from '../perfis.js?v=9b893730';
+import { arruma } from './campanha.js?v=9b893730';
+import { LUGAR } from './imaginario.js?v=9b893730';
+import { existe, nomeDe } from './museu.js?v=9b893730';
+import { cena } from '../cenario.js?v=9b893730';
 
 export const NIVEIS = { id: 'nivel', nome: 'Dificuldade', padrao: 1, valores: [[0, 'Leve'], [1, 'Média'], [2, 'Puxada']] };
 export const topo = (cid, h, titulo, txt, extra = '') => `<div class="quadroC topoE">${cena(LUGAR[cid], h, { tempo: 'sol' })}<div class="placaC"><div><b>${titulo}</b><small>${txt}</small></div></div>${extra}</div>`;

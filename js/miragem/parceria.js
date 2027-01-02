@@ -1,12 +1,12 @@
 // A escola parceira no meio do caso. Quem se formou ou fez intercâmbio num país encontra a turma de lá quando um caso
 // passa por ele: metade do trabalho já está feita (dois suspeitos, quase sempre um homem e uma mulher), e sobra uma
 // charada que só a pessoa resolve. Nada do que a turma diz é mentira. Resolver mostra a próxima cidade.
-import { LUGAR } from './imaginario.js?v=e0476f1b';
-import { GANGUE } from './caso.js?v=e0476f1b';
-import { nova } from './charadas.js?v=e0476f1b';
-import { DO_PAIS, TURMA } from './escola.js?v=e0476f1b';
-import { retrato } from '../cenario.js?v=e0476f1b';
-import { jm } from '../util.js?v=e0476f1b';
+import { LUGAR } from './imaginario.js?v=9b893730';
+import { GANGUE } from './caso.js?v=9b893730';
+import { nova } from './charadas.js?v=9b893730';
+import { DO_PAIS, TURMA } from './escola.js?v=9b893730';
+import { retrato } from '../cenario.js?v=9b893730';
+import { jm } from '../util.js?v=9b893730';
 
 export const mestreDe = (iso) => (iso === 'br' ? 'Professora Jacira' : TURMA[iso]?.[0]);
 const um = (l, n) => l[n % l.length];

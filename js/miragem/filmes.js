@@ -1,20 +1,20 @@
 // Minivídeos: três ou quatro quadros desenhados na hora, com a câmera andando e a legenda sempre escrita.
 // Não têm som e não prendem ninguém: dá para pausar, voltar, pular e fechar. Com pouco movimento, só andam no toque.
 // `quadros(tipo, x, v)` monta o filme; `tela(L, v)` desenha; `acoes` são os botões. Chega depois da abertura.
-import { LUGAR, noLugar } from './imaginario.js?v=e0476f1b';
-import { MARAVILHAS, maravilhaDe } from '../dados/novas.js?v=e0476f1b';
-import { ERA, aqueceVista, cena, cidade, vista } from '../cenario.js?v=e0476f1b';
-import { B, G, O, T, Q, figurao, luxoDe, moeda, rep } from './luxo.js?v=e0476f1b';
-export { gente } from './luxo.js?v=e0476f1b';
-import { apurado } from './plantao.js?v=e0476f1b';
-import { liga } from './ajustes.js?v=e0476f1b';
-import { ESTILOS, VERSO, claquete } from './estudio.js?v=e0476f1b';
-import { roteiro } from './bilheteria.js?v=e0476f1b';
-import { filme as umDia } from './umdia.js?v=e0476f1b';
-import { filme as lenda } from './lendas.js?v=e0476f1b';
-export * as lendas from './lendas.js?v=e0476f1b';
-export * as temas from './temas.js?v=e0476f1b';
-export * as cine from './bilheteria.js?v=e0476f1b';
+import { LUGAR, noLugar } from './imaginario.js?v=9b893730';
+import { MARAVILHAS, maravilhaDe } from '../dados/novas.js?v=9b893730';
+import { ERA, aqueceVista, cena, cidade, vista } from '../cenario.js?v=9b893730';
+import { B, G, O, T, Q, figurao, luxoDe, moeda, rep } from './luxo.js?v=9b893730';
+export { gente } from './luxo.js?v=9b893730';
+import { apurado } from './plantao.js?v=9b893730';
+import { liga } from './ajustes.js?v=9b893730';
+import { ESTILOS, VERSO, claquete } from './estudio.js?v=9b893730';
+import { roteiro } from './bilheteria.js?v=9b893730';
+import { filme as umDia } from './umdia.js?v=9b893730';
+import { filme as lenda } from './lendas.js?v=9b893730';
+export * as lendas from './lendas.js?v=9b893730';
+export * as temas from './temas.js?v=9b893730';
+export * as cine from './bilheteria.js?v=9b893730';
 
 // ---------- as maravilhas: três legendas para cada uma ----------
 export const CONTO = {

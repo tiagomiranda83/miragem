@@ -2,15 +2,15 @@
 // posta. Em três etapas, sem relógio, só com o que é público, quem joga descobre o perfil, a cidade e o lugar exato.
 // Resolveu, o caso é de quem joga. Acabou a bateria, o caso fica em aberto: ninguém mais termina por você.
 // Cada enigma tem uma resposta só, e tudo o que é preciso está na tela. `certa` nunca vai para a visão.
-import { GANGUE, TRACOS, dados, distinta, primeiro } from './caso.js?v=e0476f1b';
-import { LUGAR, TODAS, noLugar } from './imaginario.js?v=e0476f1b';
-import { ELENCO } from './arte.js?v=e0476f1b';
-import { RIVAIS } from './campanha.js?v=e0476f1b';
-import { relogio } from './agora.js?v=e0476f1b';
-import { cidade, retrato } from '../cenario.js?v=e0476f1b';
-import { B, D, G, O, Q, T, figurao, rep } from './luxo.js?v=e0476f1b';
-import { erro, inteiro, jm, seq } from '../util.js?v=e0476f1b';
-export { ABERTO, ENTREGA } from '../dados/abertos.js?v=e0476f1b';
+import { GANGUE, TRACOS, dados, distinta, primeiro } from './caso.js?v=9b893730';
+import { LUGAR, TODAS, noLugar } from './imaginario.js?v=9b893730';
+import { ELENCO } from './arte.js?v=9b893730';
+import { RIVAIS } from './campanha.js?v=9b893730';
+import { relogio } from './agora.js?v=9b893730';
+import { cidade, retrato } from '../cenario.js?v=9b893730';
+import { B, D, G, O, Q, T, figurao, rep } from './luxo.js?v=9b893730';
+import { erro, inteiro, jm, seq } from '../util.js?v=9b893730';
+export { ABERTO, ENTREGA } from '../dados/abertos.js?v=9b893730';
 
 const X = '#2b2338', P2 = '#fffaf0', maiu = (s) => s[0].toUpperCase() + s.slice(1);
 const txt = (t, x, y, n, c = X, p = 800, a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="${n}" font-weight="${p}" fill="${c}">${t}</text>`;

@@ -1,7 +1,7 @@
 // O detalhe de cada característica. A partir da quinta temporada, a mesma pessoa aparece com um detalhe a mais, e ele muda
 // a cada três temporadas: o cabelo ruivo agora está de trança, a moto ganhou um adesivo. Quem fala a verdade acerta o
 // detalhe; a ficha mostra. Serve para desempatar duas pessoas parecidas antes de acabarem as perguntas.
-import { GANGUE } from './caso.js?v=e0476f1b';
+import { GANGUE } from './caso.js?v=9b893730';
 const D = (t) => t.split('|');
 export const DETALHE = {
   cabelo: { ruivo: D('de trança|curtinho|com franja torta|preso num coque'), preto: D('liso até o ombro|cacheado|raspado dos lados|de rabo de cavalo'), loiro: D('em duas tranças|arrepiado|penteado para trás|com uma mecha rosa'), grisalho: D('repartido no meio|despenteado|num topete|amarrado com elástico'), castanho: D('ondulado|com risca de lado|em dreads|com presilha de borboleta'), careca: D('e bem lustrosa|com marca de óculos de sol|com um curativo de estrelinha|protegida com filtro solar'), colorido: D('azul nas pontas|verde na raiz|metade de cada cor|em mechas de arco-íris') },

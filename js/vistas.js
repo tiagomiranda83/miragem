@@ -2,10 +2,10 @@
 // posição e o tamanho do monumento, o meio do caminho e o primeiro plano, no estilo das casas daquela parte do mundo. Hora, tempo
 // e estação continuam por conta do motor de luz. Regra de desenho: o miolo (x de 220 a 580, y até 358) fica livre, porque ali
 // passam bichos, a lenda e quem foge. Nada daqui é pista.
-import { LUGAR } from './miragem/imaginario.js?v=e0476f1b';
-import { PECAS } from './cenario.js?v=e0476f1b';
-import { segundo } from './segundos.js?v=e0476f1b';
-import { figura } from './miragem/mitos.js?v=e0476f1b';
+import { LUGAR } from './miragem/imaginario.js?v=9b893730';
+import { PECAS } from './cenario.js?v=9b893730';
+import { segundo } from './segundos.js?v=9b893730';
+import { figura } from './miragem/mitos.js?v=9b893730';
 
 const { r, p, li, o, rep, copa, palmeira, pinheiro, tom, FRIO, PELADO } = PECAS, MARCA = '#fe01fe', MEIA = '#fe01fd', VIDRO = '#5b7288', ESC = '#2f2b3a';
 const conta = (t) => { let h = 2166136261; for (const x of String(t)) h = Math.imul(h ^ x.charCodeAt(0), 16777619); h ^= h >>> 13; return (h >>> 0); };

@@ -2,7 +2,7 @@
 // da mesma cidade. Nada daqui é pista, e ninguém vira piada pela roupa, pela fé ou pelo jeito de ser.
 // Os desenhos estão em `trajes.js`. Nas cidades grandes há de tudo: tribos urbanas, cabelo de toda cor, gente que não cabe
 // em “ele” ou “ela” (nesses casos, o nome serve para todo mundo e o texto diz “do banco”, “da livraria”).
-import { sal } from './falas.js?v=e0476f1b';
+import { sal } from './falas.js?v=9b893730';
 
 const HOMEM = new Set([1, 4, 5, 7, 8, 11, 14, 16, 17, 20, 23, 24, 27, 29]); // a mesma ordem de LUGARES em caso.js
 const l = (t) => t.split(' ');

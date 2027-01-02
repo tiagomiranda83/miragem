@@ -5,10 +5,10 @@
 // Quando se separam, a ordem é com quem joga. Sempre existe uma ordem que pega todo mundo, e a conta está na tela: quanto
 // falta para cada pessoa sumir, quanto tempo leva ir atrás dela e quem está com a peça. Quem some volta para a lista de
 // suspeitos; se levava a peça, ela vai para a sala Resgate. Nada fica solto.
-import { GANGUE, MAIS, chega, custo, dorme, quando, voo } from './caso.js?v=e0476f1b';
-import { LUGAR, noLugar } from './imaginario.js?v=e0476f1b';
-import { ficha } from './tracos.js?v=e0476f1b';
-import { retrato } from '../cenario.js?v=e0476f1b';
+import { GANGUE, MAIS, chega, custo, dorme, quando, voo } from './caso.js?v=9b893730';
+import { LUGAR, noLugar } from './imaginario.js?v=9b893730';
+import { ficha } from './tracos.js?v=9b893730';
+import { retrato } from '../cenario.js?v=9b893730';
 const jm = (m) => JSON.stringify(m).replace(/"/g, '&quot;'), seq = (n) => [...Array(n).keys()], um = (l, n) => l[n % l.length], maiu = (s) => s[0].toUpperCase() + s.slice(1);
 
 // enquanto ninguém sabe o nome, cada pessoa é o que ela carrega. Nenhum destes objetos é assunto da ficha

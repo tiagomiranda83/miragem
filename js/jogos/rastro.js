@@ -1,49 +1,49 @@
-import { NIVEL, acaso, erro, esc, inteiro, jm, seq, sorteia } from '../util.js?v=e0476f1b';
-import { FRONTEIRAS, TERRA, ponto } from '../dados/mapa.js?v=e0476f1b';
-import { chegamMonumentos, CALMAS, ESTILO_FUGA, EVENTOS, FUGAS, cena as cenaCidade, clima, legendaVista, vista as vistaDe, retrato, trajeto, voo as globo } from '../cenario.js?v=e0476f1b';
-import { IMAGINARIAS, LUGAR, TODAS, noLugar } from '../miragem/imaginario.js?v=e0476f1b';
-import { AGENCIA, AT4, ESCALA, FRASE, GANGUE, INICIO, LUGARES, MAIS, MANIAS, MORSE, PECA, TECLAS, TRACOS, andar, assuntos, chega, conversa, custo, dados, destinos, direto, doRival, dorme, fechado, gerar, gira, horaDe, letras, novoTime, parecido, pego, perdido, quando, repara, tipoDe, voo } from '../miragem/caso.js?v=e0476f1b';
-import { DIFICIL, MODO, REGIOES, bandeira, cidadesDe, terraDe, transporte } from '../miragem/mundo.js?v=e0476f1b';
-import { BRIGA, POOL, CAPITULOS, EM_BREVE, HISTORIA, jogado, OBJ, PEDIDOS, REGRAS, RIVAIS, TEMPORADAS, abertoAte, arruma, avulso, doDia, idDe, posicao, proximoCap } from '../miragem/campanha.js?v=e0476f1b';
-import { DO_PAIS, ESCOLA, PAISES, QUANTAS_L, TURMA, aulasFeitas, conselho, licao, naTurma, proximaAula } from '../miragem/escola.js?v=e0476f1b';
-import { EQUIPE, RECRUTA_EM, chamadas, cresce, liberados, membro, patenteDe, proximaPatente } from '../miragem/equipe.js?v=e0476f1b';
-import { HQ, NA_HQ } from '../miragem/quadrinhos.js?v=e0476f1b';
-import { DOLUGAR, ESTRANHO, OBJETOS, camada } from '../miragem/objetos.js?v=e0476f1b';
-import { resmunga } from '../trilha.js?v=e0476f1b';
-import { guarda as cofre } from '../perfis.js?v=e0476f1b';
-import { ELENCO, casa, iconeAba, ilha, peca, testemunha } from '../miragem/arte.js?v=e0476f1b';
-import { FATO, VI, abre, cartao, dito as jeito, faz, sal, todas } from '../miragem/falas.js?v=e0476f1b';
-import { agora } from '../miragem/agora.js?v=e0476f1b';
-import { ESTAVA, balcoes, motivo, paginaBalcao } from '../miragem/forum.js?v=e0476f1b';
-import { nome as morador, oficio, revi } from '../miragem/moradores.js?v=e0476f1b';
-import { chegamDitos, dizTraco, ficha } from '../miragem/tracos.js?v=e0476f1b';
-import * as ajustes from '../miragem/ajustes.js?v=e0476f1b';
-import { GARAGEM, garagemDe, horasCom, imprevisto, paginaImprevisto, veiculo } from '../miragem/viagem.js?v=e0476f1b';
-import * as M from '../miragem/costumes.js?v=e0476f1b';
-import { HORAS, TIPOS, acertou, pagina as paginaDesafio, quantos, semeia } from '../miragem/desafios.js?v=e0476f1b';
-import * as det from '../miragem/detalhes.js?v=e0476f1b';
-import * as pat from '../miragem/patentes.js?v=e0476f1b';
-import * as alianca from '../miragem/alianca.js?v=e0476f1b';
-import * as gentes from '../miragem/gentes.js?v=e0476f1b';
-import * as variantes from '../miragem/variantes.js?v=e0476f1b';
-import * as comp from '../miragem/complica.js?v=e0476f1b';
-import * as relojoeiro from '../miragem/relojoeiro.js?v=e0476f1b';
-import * as rede from '../miragem/rede.js?v=e0476f1b';
-import * as cadeia from '../miragem/cadeia.js?v=e0476f1b';
-import * as soltas from '../miragem/soltas.js?v=e0476f1b';
-import { CARINHO, CENAS, DESCULPA, DIARIO, DICIONARIO, EPILOGO, GUARDADOS, MEDALHAS, REENCONTRO, conversaDe, etiqueta, livro, miudezas, novas, numeros, postal, subtitulo, trunfoDe } from '../miragem/memoria.js?v=e0476f1b';
-import { dizEstacao, enfeite, festaDe, tempoReal } from '../miragem/calendario.js?v=e0476f1b';
-import { km } from '../dados/mapa.js?v=e0476f1b';
-import * as times from '../miragem/times.js?v=e0476f1b';
-import * as museu from '../miragem/museu.js?v=e0476f1b';
-import { maravilhaDe } from '../dados/novas.js?v=e0476f1b';
-import * as C13 from '../miragem/charadas.js?v=e0476f1b';
-import * as parc from '../miragem/parceria.js?v=e0476f1b';
-import * as faisca from '../miragem/faisca.js?v=e0476f1b';
-import * as inter from '../miragem/intercambio.js?v=e0476f1b';
-import * as ops from '../miragem/operacoes.js?v=e0476f1b';
-import { SABE, TEMA, abreSo, aponta, aprendeu, dica, domina, explica, leia, significado } from '../miragem/ajudas.js?v=e0476f1b';
-import { formatoDe, frenteAFrente, mensagens, palco, vitrine } from '../miragem/conversa.js?v=e0476f1b';
+import { NIVEL, acaso, erro, esc, inteiro, jm, seq, sorteia } from '../util.js?v=9b893730';
+import { FRONTEIRAS, TERRA, ponto } from '../dados/mapa.js?v=9b893730';
+import { chegamMonumentos, CALMAS, ESTILO_FUGA, EVENTOS, FUGAS, cena as cenaCidade, clima, legendaVista, vista as vistaDe, retrato, trajeto, voo as globo } from '../cenario.js?v=9b893730';
+import { IMAGINARIAS, LUGAR, TODAS, noLugar } from '../miragem/imaginario.js?v=9b893730';
+import { AGENCIA, AT4, ESCALA, FRASE, GANGUE, INICIO, LUGARES, MAIS, MANIAS, MORSE, PECA, TECLAS, TRACOS, andar, assuntos, chega, conversa, custo, dados, destinos, direto, doRival, dorme, fechado, gerar, gira, horaDe, letras, novoTime, parecido, pego, perdido, quando, repara, tipoDe, voo } from '../miragem/caso.js?v=9b893730';
+import { DIFICIL, MODO, REGIOES, bandeira, cidadesDe, terraDe, transporte } from '../miragem/mundo.js?v=9b893730';
+import { BRIGA, POOL, CAPITULOS, EM_BREVE, HISTORIA, jogado, OBJ, PEDIDOS, REGRAS, RIVAIS, TEMPORADAS, abertoAte, arruma, avulso, doDia, idDe, posicao, proximoCap } from '../miragem/campanha.js?v=9b893730';
+import { DO_PAIS, ESCOLA, PAISES, QUANTAS_L, TURMA, aulasFeitas, conselho, licao, naTurma, proximaAula } from '../miragem/escola.js?v=9b893730';
+import { EQUIPE, RECRUTA_EM, chamadas, cresce, liberados, membro, patenteDe, proximaPatente } from '../miragem/equipe.js?v=9b893730';
+import { HQ, NA_HQ } from '../miragem/quadrinhos.js?v=9b893730';
+import { DOLUGAR, ESTRANHO, OBJETOS, camada } from '../miragem/objetos.js?v=9b893730';
+import { resmunga } from '../trilha.js?v=9b893730';
+import { guarda as cofre } from '../perfis.js?v=9b893730';
+import { ELENCO, casa, iconeAba, ilha, peca, testemunha } from '../miragem/arte.js?v=9b893730';
+import { FATO, VI, abre, cartao, dito as jeito, faz, sal, todas } from '../miragem/falas.js?v=9b893730';
+import { agora } from '../miragem/agora.js?v=9b893730';
+import { ESTAVA, balcoes, motivo, paginaBalcao } from '../miragem/forum.js?v=9b893730';
+import { nome as morador, oficio, revi } from '../miragem/moradores.js?v=9b893730';
+import { chegamDitos, dizTraco, ficha } from '../miragem/tracos.js?v=9b893730';
+import * as ajustes from '../miragem/ajustes.js?v=9b893730';
+import { GARAGEM, garagemDe, horasCom, imprevisto, paginaImprevisto, veiculo } from '../miragem/viagem.js?v=9b893730';
+import * as M from '../miragem/costumes.js?v=9b893730';
+import { HORAS, TIPOS, acertou, pagina as paginaDesafio, quantos, semeia } from '../miragem/desafios.js?v=9b893730';
+import * as det from '../miragem/detalhes.js?v=9b893730';
+import * as pat from '../miragem/patentes.js?v=9b893730';
+import * as alianca from '../miragem/alianca.js?v=9b893730';
+import * as gentes from '../miragem/gentes.js?v=9b893730';
+import * as variantes from '../miragem/variantes.js?v=9b893730';
+import * as comp from '../miragem/complica.js?v=9b893730';
+import * as relojoeiro from '../miragem/relojoeiro.js?v=9b893730';
+import * as rede from '../miragem/rede.js?v=9b893730';
+import * as cadeia from '../miragem/cadeia.js?v=9b893730';
+import * as soltas from '../miragem/soltas.js?v=9b893730';
+import { CARINHO, CENAS, DESCULPA, DIARIO, DICIONARIO, EPILOGO, GUARDADOS, MEDALHAS, REENCONTRO, conversaDe, etiqueta, livro, miudezas, novas, numeros, postal, subtitulo, trunfoDe } from '../miragem/memoria.js?v=9b893730';
+import { dizEstacao, enfeite, festaDe, tempoReal } from '../miragem/calendario.js?v=9b893730';
+import { km } from '../dados/mapa.js?v=9b893730';
+import * as times from '../miragem/times.js?v=9b893730';
+import * as museu from '../miragem/museu.js?v=9b893730';
+import { maravilhaDe } from '../dados/novas.js?v=9b893730';
+import * as C13 from '../miragem/charadas.js?v=9b893730';
+import * as parc from '../miragem/parceria.js?v=9b893730';
+import * as faisca from '../miragem/faisca.js?v=9b893730';
+import * as inter from '../miragem/intercambio.js?v=9b893730';
+import * as ops from '../miragem/operacoes.js?v=9b893730';
+import { SABE, TEMA, abreSo, aponta, aprendeu, dica, domina, explica, leia, significado } from '../miragem/ajudas.js?v=9b893730';
+import { formatoDe, frenteAFrente, mensagens, palco, vitrine } from '../miragem/conversa.js?v=9b893730';
 
 // Rastro da Miragem: campanha de detetive em temporadas, caso do dia e casos sem fim.
 // As regras dos casos ficam em miragem/caso.js; a história, em miragem/campanha.js.
@@ -51,7 +51,7 @@ export { GANGUE, TRACOS, proximoCap };
 // monumentos, frases, plantão e bichos chegam depois da primeira tela; nenhuma partida começa sem os três primeiros
 let passa = () => '', quemPassa = () => null, P = null, Q = null, W = null, I = null, F = null, U = null, Z = null;
 let vindo = null;
-export const chegaResto = () => (vindo ||= Promise.all([chegamMonumentos(), chegamDitos(), import('../miragem/plantao.js?v=e0476f1b').then((m) => { P = m; }), import('../miragem/cenas.js?v=e0476f1b').then((m) => { Q = m; }), import('../miragem/saber.js?v=e0476f1b').then((m) => { W = m; }), import('../miragem/interroga.js?v=e0476f1b').then((m) => { I = m; }), import('../miragem/filmes.js?v=e0476f1b').then((m) => { F = m; }), import('../miragem/ultima.js?v=e0476f1b').then((m) => { U = m; }), import('../miragem/virada.js?v=e0476f1b').then((m) => { Z = m; }), import('../miragem/bichos.js?v=e0476f1b').then((m) => { ({ passa, quemPassa } = m); }).catch(() => { /* enfeite: o jogo segue sem */ })]).catch((e) => { vindo = null; throw e; }));
+export const chegaResto = () => (vindo ||= Promise.all([chegamMonumentos(), chegamDitos(), import('../miragem/plantao.js?v=9b893730').then((m) => { P = m; }), import('../miragem/cenas.js?v=9b893730').then((m) => { Q = m; }), import('../miragem/saber.js?v=9b893730').then((m) => { W = m; }), import('../miragem/interroga.js?v=9b893730').then((m) => { I = m; }), import('../miragem/filmes.js?v=9b893730').then((m) => { F = m; }), import('../miragem/ultima.js?v=9b893730').then((m) => { U = m; }), import('../miragem/virada.js?v=9b893730').then((m) => { Z = m; }), import('../miragem/bichos.js?v=9b893730').then((m) => { ({ passa, quemPassa } = m); }).catch(() => { /* enfeite: o jogo segue sem */ })]).catch((e) => { vindo = null; throw e; }));
 const FICHAS = { prender: TRACOS, autenticar: PECA, traidor: ESCALA };
 const quem = (c) => (c.obj === 'prender' ? GANGUE : c.cat);
 const FIM = { ok: { prender: 'Caso resolvido!', autenticar: 'Peça recuperada!', reunir: 'Coleção completa!', traidor: 'Impostor desmascarado!' }, errado: 'Escolha errada: o caso escapou!', prazo: 'O prazo acabou!' };
@@ -662,7 +662,7 @@ export default {
   },  acoes: {
     ajuda(ctx) { ctx.local.ajuda = !ctx.local.ajuda; ctx.redesenhar(); },
     comeca(ctx) { ctx.local.viu = true; ctx.redesenhar(); },
-    retro(ctx) { const car = arruma(ctx.guarda.ler('miragem-carreira')); import('../miragem/replay.js?v=e0476f1b').then((m) => m.retro(car, pat.titulo(car), ctx)).catch(() => ctx.avisar('Não consegui montar a retrospectiva agora.')); }, replay(ctx) { const v = visto; if (v) import('../miragem/replay.js?v=e0476f1b').then((m) => m.abre(v, ctx)).catch(() => ctx.avisar('Não consegui montar o filme agora.')); }, raioV(ctx, x) { Z.acoes.raioV(ctx, x); }, quadV(ctx, x) { Z.acoes.quadV(ctx, x); }, filme(ctx, x) { F?.acoes.filme(ctx, x); }, ffecha(ctx) { F?.acoes.ffecha(ctx); }, fsegue(ctx) { F?.acoes.fsegue(ctx); },
+    retro(ctx) { const car = arruma(ctx.guarda.ler('miragem-carreira')); import('../miragem/replay.js?v=9b893730').then((m) => m.retro(car, pat.titulo(car), ctx)).catch(() => ctx.avisar('Não consegui montar a retrospectiva agora.')); }, replay(ctx) { const v = visto; if (v) import('../miragem/replay.js?v=9b893730').then((m) => m.abre(v, ctx)).catch(() => ctx.avisar('Não consegui montar o filme agora.')); }, raioV(ctx, x) { Z.acoes.raioV(ctx, x); }, quadV(ctx, x) { Z.acoes.quadV(ctx, x); }, filme(ctx, x) { F?.acoes.filme(ctx, x); }, ffecha(ctx) { F?.acoes.ffecha(ctx); }, fsegue(ctx) { F?.acoes.fsegue(ctx); },
     lenA(ctx, x) { ctx.local.lenA = x; ctx.local.pag = 0; ctx.redesenhar(); },
     cine(ctx, x) { let b; try { b = JSON.parse(decodeURIComponent(x)); } catch { return; } const car = arruma(ctx.guarda.ler('miragem-carreira')); if (!car.telas[`${b.g}.${b.k}`]) { F.cine.guarda(car, [b]); ganhas = novas(car); car.medalhas = [...car.medalhas, ...ganhas]; ctx.guarda.por('miragem-carreira', car); } F.programa(ctx, [b]); },
     cineA(ctx, x) { ctx.local.cineA = x; ctx.local.pag = 0; ctx.redesenhar(); }, muralB(ctx, x) { ctx.local.muralB = x; ctx.local.muralT = false; ctx.redesenhar(); }, muralT(ctx) { ctx.local.muralT = !ctx.local.muralT; ctx.redesenhar(); }, fpausa(ctx) { F?.acoes.fpausa(ctx); }, fvai(ctx, x) { F?.acoes.fvai(ctx, x); },
@@ -774,6 +774,8 @@ const fala = (p, txt) => `<div class="balao">${retrato(alguem(p))}<p><b>${alguem
 // “A senha: A senha” não diz nada a mais
 // o título com que o capítulo vai sair desta vez: a edição já está decidida no relojoeiro, então dá para anunciar
 export const queVem = (C) => { const i = C?.id ? relojoeiro.edicao(relojoeiro.memoria(), C.id, variantes.quantasEd(C)) : 0; return i ? variantes.edita(C, { i, p: 0 }).t : C.t; };
+// na lista: o capítulo por jogar traz o título que vem; o já jogado, o título com que saiu da última vez
+const naLista = (C, car) => { if (!car.est[C.id] && !car.pass.includes(C.id)) return queVem(C); const u = relojoeiro.memoria().u[C.id]?.at(-1)?.e; return u ? variantes.edita(C, { i: u, p: 0 }).t : C.t; };
 // de onde se vê a cidade desta vez: a cada volta, outra paisagem. Conta as visitas de antes e as deste caso
 const deOnde = (v, ctx, livre) => { if (!ajustes.liga('vistas')) return ''; const L = ctx.local, k = `${v.n}.${v.idas.length}.${v.cid}${livre ? 'o' : ''}`; if (L.vistaK !== k) { L.vistaK = k; L.vistaQ = vistaDe(v.cid, Math.max(0, jaEsteve(v, ctx)), relojoeiro.memoria().s, { livre }); } return L.vistaQ; };
 // e, onde não há visita (briefing, jornal, quadrinhos), uma paisagem sorteada que não muda enquanto a tela está aberta
@@ -788,7 +790,7 @@ function quartel(v, ctx) {
   return `<div class="rastro qg"><nav class="salasQ" role="tablist" aria-label="Salas do Quartel-General">${[['historia', 'História', 0], ['amigos', 'Amigos', pedidos.filter(([x]) => !car.est[x.id]).length], ['equipe', 'Equipe', 0], ...(ajustes.liga('soltas') && (car.soltas.length || car.acervo.length) ? [['resgate', 'Resgate', car.soltas.length]] : []), ...(ajustes.liga('ops') && ops.comecou(car) ? [['operacoes', 'Operações', ops.pronto(car) ? 1 : 0]] : []), ...(ajustes.liga('museu') ? [['museu', 'Museu', museu.caixas(car)]] : []), ['trofeus', 'Troféus', 0]].map(([k, n, q]) => `<button role="tab" data-k="sala${k}" data-a="sala" data-x="${k}" aria-selected="${sala === k}">${n}${q ? `<em>${q}</em>` : ''}</button>`).join('')}<button class="jeitoQ" data-g="visual" data-x="jogo" data-k="jeitoQ">Do seu jeito</button></nav>
     ${sala !== 'historia' ? '' : `<section class="heroiQ"><div class="quadroC">${cenaCidade(LUGAR[TEMPORADAS[P.temp].heroi], 19, { vista: paisagem(TEMPORADAS[P.temp].heroi, prox, car.casos) })}</div><div class="textoQ"><p>${tudo ? 'História completa. Escolha um capítulo para jogar de novo.' : `Temporada ${P.temp + 1}, capítulo ${CAPITULOS.filter((c, i) => c.temp === P.temp && i <= prox).length}`}</p><h2>${queVem(P)}</h2><p>${OBJ[P.obj][1]}</p>${joga ? `<button class="bt grande" data-k="cont" data-m="${jm({ cap: prox })}">${prox ? 'Continuar a história' : 'Começar a história'}</button>${!prox && feitas < ESCOLA.length ? `<button class="discreto" data-k="treina" data-m="${jm({ aula: proximaAula(car) })}">Primeira vez? Treine antes na Escola</button>` : ''}` : ''}</div></section>`}
     ${sala !== 'historia' ? '' : `<nav class="temporadas" role="tablist" aria-label="Temporadas"><button role="tab" data-k="tE" data-a="temp" data-x="-1" aria-selected="${aba === -1}" style="--cor:var(--sol)"><small>Pré-temporada</small><b>Escola de agentes</b><span>${feitas === ESCOLA.length ? '🎓 completa' : `${feitas} de ${ESCOLA.length}`}</span></button>${ajustes.liga('inter') ? `<button role="tab" data-k="tI" data-a="temp" data-x="-2" aria-selected="${aba === -2}" style="--cor:var(--t3)" class="${feitas === ESCOLA.length ? '' : 'fechada'}"><small>Depois da escola</small><b>Intercâmbio</b><span>${feitas === ESCOLA.length ? `${inter.feitos(car)} de ${inter.ORDEM.length}` : '🔒'}</span></button>` : ''}${TEMPORADAS.map((s, i) => { const ids = CAPITULOS.map((c, j) => [c, j]).filter(([c]) => c.temp === i), fechada = ids[0][1] > v.aberto, n = ids.filter(([c]) => car.est[c.id]).length; return `<button role="tab" data-k="t${i}" data-a="temp" data-x="${i}" aria-selected="${aba === i}" style="--cor:var(--${s.cor})" class="${fechada ? 'fechada' : ''}"><small>Temporada ${i + 1}</small><b>${fechada ? REGIOES[s.regiao].nome : s.nome}</b><span>${fechada ? '🔒' : `${n} de ${ids.length}`}</span></button>`; }).join('')}</nav>
-    ${aba === -2 ? inter.sala(car, joga, ctx.local, ate, ajustes.liga('interTudo')) : aba === -1 ? turmaEscola(car, joga, ctx.local) : `<section class="papel capitulos" style="--cor:var(--${S.cor})"><h3>${REGIOES[S.regiao].nome}. ${caps[0][1] > v.aberto ? 'Continue a história para abrir esta temporada.' : S.frase}</h3><ol>${caps.map(([c, i], n) => { const ab = i <= v.aberto; return `<li class="${ab ? '' : 'fechado'} ${i === prox ? 'agora' : ''}">${ab && joga ? `<button data-k="cap${i}" data-m="${jm({ cap: i })}">` : '<div>'}<i>${n + 1}</i><span><b>${ab ? c.t : 'Capítulo fechado'}</b><small>${ab ? OBJ[c.obj][0] : ''}${ab && c.novo ? ', com novidade' : ''}</small></span>${ab ? feito(car.est[c.id], car.pass.includes(c.id)) : '<em>🔒</em>'}${ab && joga ? '</button>' : '</div>'}</li>`; }).join('')}</ol></section>`}`}
+    ${aba === -2 ? inter.sala(car, joga, ctx.local, ate, ajustes.liga('interTudo')) : aba === -1 ? turmaEscola(car, joga, ctx.local) : `<section class="papel capitulos" style="--cor:var(--${S.cor})"><h3>${REGIOES[S.regiao].nome}. ${caps[0][1] > v.aberto ? 'Continue a história para abrir esta temporada.' : S.frase}</h3><ol>${caps.map(([c, i], n) => { const ab = i <= v.aberto; return `<li class="${ab ? '' : 'fechado'} ${i === prox ? 'agora' : ''}">${ab && joga ? `<button data-k="cap${i}" data-m="${jm({ cap: i })}">` : '<div>'}<i>${n + 1}</i><span><b>${ab ? naLista(c, car) : 'Capítulo fechado'}</b><small>${ab ? OBJ[c.obj][0] : ''}${ab && c.novo ? ', com novidade' : ''}</small></span>${ab ? feito(car.est[c.id], car.pass.includes(c.id)) : '<em>🔒</em>'}${ab && joga ? '</button>' : '</div>'}</li>`; }).join('')}</ol></section>`}`}
     ${sala === 'historia' && ajustes.liga('postais') && cadeia.de(car).l.length && car.casos > 3 && car.casos % 3 === 0 ? ((i) => `<aside class="postalQ"><div><small>Postal da prisão</small><p>${postal(i, GANGUE[i].nome, car.casos)}</p></div>${retrato(GANGUE[i])}</aside>`)(car.cad.l[(car.casos / 3) % car.cad.l.length]) : ''}
     ${sala === 'museu' && ajustes.liga('museu') ? museu.sala(car, ctx.local, joga, { historia: (id) => W?.contaUma?.(id) || '', etiqueta }) : ''}
     ${sala === 'historia' ? pat.faixa(car, opsL()) : ''}

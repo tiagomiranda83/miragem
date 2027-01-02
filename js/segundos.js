@@ -1,6 +1,6 @@
 // O segundo cartão-postal: quando a pessoa volta, a cidade pode mostrar outro lugar famoso dela (pedido de 01/01/2027).
 // Tudo o que tem nome aqui existe de verdade. O desenho é de estilo, não é planta. Base em (0, 0), de -190 a 190 e até uns 200 de altura.
-import { PECAS } from './cenario.js?v=e0476f1b';
+import { PECAS } from './cenario.js?v=9b893730';
 const { r, p, li, o, rep, copa, palmeira, pinheiro, tom } = PECAS;
 const mv = (c, x, e = '') => `<g class="mv ${c}" ${e}>${x}</g>`, g = (x, y, e, s, v) => `<g transform="translate(${x} ${y}) scale(${v ? -e : e} ${e})">${s}</g>`, ESC = '#3a3446', BR = '#fffaf0';
 const jan = (x, y, c, l, dx, dy, w, h, j, arco) => rep(l, (b) => rep(c, (a) => (arco ? p(`M${x + a * dx} ${y + b * dy + h}v-${h - w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0v${h - w / 2}z`, j) : r(x + a * dx, y + b * dy, w, h, j))));

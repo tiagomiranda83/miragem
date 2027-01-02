@@ -3,8 +3,8 @@
 //   metade: cada pessoa dá duas opções de destino; a que se repete é a certa      acena: só responde sim ou não, apontando no mapa
 //   duracao: a pista é quanto tempo a viagem leva                                 expresso: em certas horas, a viagem sai pela metade
 //   turno: cada lugar tem hora para abrir                                          tempestade: anda pelo mapa com hora marcada
-import { LUGAR } from './imaginario.js?v=e0476f1b';
-import { jm } from '../util.js?v=e0476f1b';
+import { LUGAR } from './imaginario.js?v=9b893730';
+import { jm } from '../util.js?v=9b893730';
 
 export const LEVES = ['metade', 'acena', 'duracao', 'expresso', 'turno', 'tempestade'];
 // a partir de que temporada (a primeira é 0) cada uma pode aparecer de surpresa

@@ -1,11 +1,11 @@
 // As grandes trilhas: cartas que se ganham viajando, o álbum no Caderno do mundo, a carta no jornal e um filme por trilha.
 // Regra simples: ao terminar um caso, vêm até duas cartas das cidades por onde a pessoa já passou, começando pelas de hoje.
 // Nunca é preciso ir a lugar nenhum de propósito. `car.temas` guarda 'trilha.número'.
-import { LUGAR, noLugar } from './imaginario.js?v=e0476f1b';
-import { TRILHAS } from '../dados/temas.js?v=e0476f1b';
-import { B, C, CHAO, D, O, Q, T, ator, chao, confete, fundo, mar, mexe, poe, povo, rep, vai } from './estudio.js?v=e0476f1b';
-import { figura } from './mitos.js?v=e0476f1b';
-import { HEROI } from './cinema2.js?v=e0476f1b';
+import { LUGAR, noLugar } from './imaginario.js?v=9b893730';
+import { TRILHAS } from '../dados/temas.js?v=9b893730';
+import { B, C, CHAO, D, O, Q, T, ator, chao, confete, fundo, mar, mexe, poe, povo, rep, vai } from './estudio.js?v=9b893730';
+import { figura } from './mitos.js?v=9b893730';
+import { HEROI } from './cinema2.js?v=9b893730';
 const maiu = (s) => s[0].toUpperCase() + s.slice(1);
 export { TRILHAS }; export const IDS = Object.keys(TRILHAS), TOTAL_C = IDS.reduce((a, k) => a + TRILHAS[k].l.length, 0);
 export const carta = (x) => { const [k, i] = x.split('.'); return TRILHAS[k]?.l[i] ? { k, i: +i, ...TRILHAS[k].l[i] } : null; };

@@ -3,13 +3,13 @@
 // coisa nova. A coisa nova não depende do país, e sim de quantos intercâmbios já foram feitos: cada viagem acrescenta uma só.
 // Os dois feitos, a escola vira parceira: quando um caso passar por aquele país, a turma ajuda.
 // O tutor é Mestre Anacleto, que ensinou a Íris. Cada país abre quando a história chega perto dele.
-import { REGRAS } from './campanha.js?v=e0476f1b';
-import { DO_PAIS, ESCOLA, PAIS, TURMA, aulasFeitas, naTurma } from './escola.js?v=e0476f1b';
-import { CHARADAS, nomeCh, sinalCh, verdade } from './charadas.js?v=e0476f1b';
-import { ELENCO } from './arte.js?v=e0476f1b';
-import { retrato } from '../cenario.js?v=e0476f1b';
-import { jm } from '../util.js?v=e0476f1b';
-import { VISITAS } from '../dados/edicoes.js?v=e0476f1b';
+import { REGRAS } from './campanha.js?v=9b893730';
+import { DO_PAIS, ESCOLA, PAIS, TURMA, aulasFeitas, naTurma } from './escola.js?v=9b893730';
+import { CHARADAS, nomeCh, sinalCh, verdade } from './charadas.js?v=9b893730';
+import { ELENCO } from './arte.js?v=9b893730';
+import { retrato } from '../cenario.js?v=9b893730';
+import { jm } from '../util.js?v=9b893730';
+import { VISITAS } from '../dados/edicoes.js?v=9b893730';
 
 // em que temporada (a primeira é 0) o país se abre
 export const ABRE = { mx: 0, us: 1, pt: 2, gb: 3, gr: 3, eg: 4, za: 4, au: 5, in: 6, cn: 6, jp: 6, ru: 8 };
