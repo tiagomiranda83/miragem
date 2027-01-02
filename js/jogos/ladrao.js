@@ -1,13 +1,13 @@
 // Você é o ladrão: uma pessoa foge, as outras caçam. Quem foge escolhe o destino e quais pistas deixa,
 // e pode plantar algumas. A equipe lê, desconfia, confere e vota. Robôs completam os grupos pequenos.
 // O ladrão vence se despistar a equipe duas vezes em seis viagens.
-import { NIVEL, acaso, erro, esc, inteiro, jm, seq, sorteia } from '../util.js?v=9b893730';
-import { LUGAR, noLugar } from '../miragem/imaginario.js?v=9b893730';
-import { FRASE } from '../miragem/falas.js?v=9b893730';
-import { TEMA } from '../miragem/ajudas.js?v=9b893730';
-import { REGIOES, bandeira, cidadesDe, terraDe } from '../miragem/mundo.js?v=9b893730';
-import { cena } from '../cenario.js?v=9b893730';
-import { mapa } from './rastro.js?v=9b893730';
+import { NIVEL, acaso, erro, esc, inteiro, jm, seq, sorteia } from '../util.js?v=0e29fbf5';
+import { LUGAR, noLugar } from '../miragem/imaginario.js?v=0e29fbf5';
+import { FRASE } from '../miragem/falas.js?v=0e29fbf5';
+import { TEMA } from '../miragem/ajudas.js?v=0e29fbf5';
+import { REGIOES, bandeira, cidadesDe, terraDe } from '../miragem/mundo.js?v=0e29fbf5';
+import { cena } from '../cenario.js?v=0e29fbf5';
+import { mapa } from './rastro.js?v=0e29fbf5';
 
 const TOTAL = 6, ESCAPA = 2, CONFERE = 2;
 const NOMES = ['a capa', 'o chapéu', 'a luva', 'o bigode', 'a bengala', 'o monóculo'];

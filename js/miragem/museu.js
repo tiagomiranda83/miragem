@@ -1,13 +1,13 @@
 // O Museu da Agência: cada peça recuperada ganha um pedestal, uma luz e uma etiqueta. Quanto mais peças, mais visitantes.
 // `carreira.museu` guarda o id da cidade (ou `_id` do capítulo, quando a peça tem nome próprio); `carreira.caixas` são as
 // caixas fechadas dos casos resolvidos antes de o museu existir.
-import { pecas } from './variantes.js?v=9b893730';
-import { guarda } from '../perfis.js?v=9b893730';
-import { CAPITULOS, PEDIDOS } from './campanha.js?v=9b893730';
-import { LUGAR, TODAS, noLugar } from './imaginario.js?v=9b893730';
-import { REGIOES } from './mundo.js?v=9b893730';
-import { sal } from './falas.js?v=9b893730';
-import { boneco } from './praca.js?v=9b893730';
+import { pecas } from './variantes.js?v=0e29fbf5';
+import { guarda } from '../perfis.js?v=0e29fbf5';
+import { CAPITULOS, PEDIDOS } from './campanha.js?v=0e29fbf5';
+import { LUGAR, TODAS, noLugar } from './imaginario.js?v=0e29fbf5';
+import { REGIOES } from './mundo.js?v=0e29fbf5';
+import { sal } from './falas.js?v=0e29fbf5';
+import { boneco } from './praca.js?v=0e29fbf5';
 
 const D = (d, c, x = '') => `<path d="${d}" fill="${c}" ${x}/>`, T = (d, c, w = 3) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, O = (x, y, r, c, e = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${e}/>`, Q = (x, y, a, b, c, e = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" ${e}/>`, B = (x, y, w, h, c, r = 0, e = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" ${e}/>`;
 const maiu = (s) => s[0].toUpperCase() + s.slice(1), rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
@@ -56,7 +56,7 @@ const caixa = () => B(-26, -8, 52, 40, AZ, 4) + B(-30, -16, 60, 11, '#6aa0cc', 3
 export const desenho = (t) => (ARTE.find(([re]) => new RegExp(re.source, 'i').test(t)) || [0, caixa])[1]();
 
 // ---------- o que está em casa ----------
-const CAPS = Object.fromEntries([...CAPITULOS, ...PEDIDOS].filter((c) => c.tesouro && c.obj !== 'traidor').map((c) => [`_${c.id}`, c])), VAR = Object.fromEntries(pecas().map(([k, id, t]) => [k, { ...CAPITULOS.find((c) => c.id === id), tesouro: t, k: id }])); Object.assign(CAPS, VAR); const DONA = Object.fromEntries(TODAS.map((c) => [c.tesouro, c.id])), POR_NOME = Object.fromEntries(Object.entries(CAPS).map(([k, c]) => [c.tesouro, k]));
+const CAPS = Object.fromEntries([...CAPITULOS, ...PEDIDOS].filter((c) => c.tesouro && c.obj !== 'traidor').map((c) => [`_${c.id}`, c])), VAR = Object.fromEntries(pecas().map(([k, id, t, titulo]) => { const c = [...CAPITULOS, ...PEDIDOS].find((x) => x.id === id); return [k, { ...c, t: titulo || c.t, tesouro: t, k: id }]; })); Object.assign(CAPS, VAR); const DONA = Object.fromEntries(TODAS.map((c) => [c.tesouro, c.id])), POR_NOME = Object.fromEntries(Object.entries(CAPS).map(([k, c]) => [c.tesouro, k]));
 export const idDaPeca = (t) => DONA[t] || POR_NOME[t] || null;
 export const existe = (id) => !!(LUGAR[id]?.tesouro || CAPS[id]);
 export const nomeDe = (id) => LUGAR[id]?.tesouro || CAPS[id]?.tesouro || '';

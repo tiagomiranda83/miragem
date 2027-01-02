@@ -86,5 +86,21 @@ export const ABERTO = {
   mausolo: 'A Miragem acertou tudo, e quem fugia correu mais. “Eu teria chegado”, ela disse, e desligou. Ligou de novo só para pedir um cartão-postal de cada lugar.',
   depois: 'A última porta estava aberta, e o atlas, em cima da mesa. Quem fugia leu a última página, pensou um pouco e foi embora sem ele. Embaixo do desenho, com a sua letra, já dá para ler: “Para quem vier depois.” A Íris jura que foi cisco no olho.',
 };
+// quando o bando se junta ou se separa e só uma parte é presa: o que a Íris diz no lugar do fecho, com o que a história precisa contar
+export const PARTE = {
+  chaparadois: 'Quem ficou pediu um bolinho e agulhas de tricô. Quem saiu, saiu pela cozinha. Um cachecol ficou pela metade, e isso eles não perdoam: voltam para terminar.',
+  junina: 'Quem ficou ainda dançava, agora sem par. Quem sumiu saiu de costas, no ritmo, e ninguém estranhou.',
+  doisrumos: 'Uma pessoa ficou, a outra ganhou o mundo. Anote aí: daqui para a frente, eles se separam.',
+  pirataseco: 'Quem ficou pediu um copo d’água e perguntou se a cela dava para o mar. O resto ainda está no deserto, de boia, remando na areia.',
+  motim: 'Quem ficou fez as pazes na delegacia. O resto foi embora no bote, em círculos. Não deve estar longe.',
+  nuvem: 'Quem ficou estava ao lado de uma tomada, carregando o celular. O resto se desfez no ar, atrás de um sinal melhor.',
+  respeitavel: 'Metade do número foi para a delegacia. A outra metade fez o desaparecimento, e foi aplaudida.',
+  caravanas: 'Quem ficou pagou o jantar de todo mundo, com gorjeta. Quem saiu sem pagar ainda deve a sobremesa.',
+  casamento: 'A festa acabou, e nem todo mundo saiu pela porta. Sobrou o bolo. O bolo foi o Kenji.',
+  podetudo: 'Uma pessoa ficou, a outra fugiu discutindo. No celular que caiu, uma mensagem: “Vocês são os melhores! Podem tudo! Assinado, Fagulha.” Quem é Fagulha?',
+  trio: 'Nem todo mundo caiu, mas quem ficou contou tudo, cantando: a tal Fagulha é uma inteligência artificial que só sabe dizer sim.',
+  reuniao: 'O Clube fechou por falta de sócio: uns na cela, outros na estrada. As treze escolas penduraram a mesma frase na entrada: “Pode tudo quem confere tudo.” Agora descanse. Ah, e o atlas? Deixei aberto na página em branco.',
+  quatroventos: 'Nem todo mundo caiu, mas, com o que você viu, a Amara desenhou o mapa inteiro. Falta um pedacinho, do tamanho de um polegar. Deve ser a página em branco de alguém.',
+};
 // dois chefões que a história precisa na cadeia: escapam de você e se entregam por vontade própria
 export const ENTREGA = new Set(['olhos', 'oavesso']);

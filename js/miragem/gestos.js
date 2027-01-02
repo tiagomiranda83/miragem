@@ -1,10 +1,10 @@
 // A criança que não fala, só faz gestos. Cada gesto diz uma verdade sobre a próxima cidade, e a legenda conta o que ela fez:
 // dá para resolver só lendo, ou só olhando. Usado pela cena `gestos` de cenas.js.
-import { ponto } from '../dados/mapa.js?v=9b893730';
-import { semAcento } from '../util.js?v=9b893730';
-import { LUGAR } from './imaginario.js?v=9b893730';
-import { transporte } from './mundo.js?v=9b893730';
-import { letras } from './caso.js?v=9b893730';
+import { ponto } from '../dados/mapa.js?v=0e29fbf5';
+import { semAcento } from '../util.js?v=0e29fbf5';
+import { LUGAR } from './imaginario.js?v=0e29fbf5';
+import { transporte } from './mundo.js?v=0e29fbf5';
+import { letras } from './caso.js?v=0e29fbf5';
 
 const D = (d, c, x = '') => `<path d="${d}" fill="${c}" ${x}/>`, T = (d, c, w = 3) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, O = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
 const lado = (de, x) => { const a = ponto(...LUGAR[de].c), b = ponto(...LUGAR[x].c); return [b[0] - a[0], b[1] - a[1]]; };

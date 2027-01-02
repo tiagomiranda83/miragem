@@ -1,3 +1,3 @@
 // Fabrica os sons da trilha longe da tela, para a animação não engasgar.
-import { fabrica } from './trilha.js?v=9b893730';
+import { fabrica } from './trilha.js?v=0e29fbf5';
 onmessage = ({ data }) => { for (const k of data) { const y = fabrica(k); postMessage({ k, y }, [y.buffer]); } };

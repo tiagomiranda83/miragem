@@ -3,12 +3,12 @@ import assert from 'node:assert/strict'; let car = {};
 globalThis.localStorage = { getItem: (k) => (/carreira/.test(k) ? JSON.stringify(car) : k === 'miragem-perfis' ? '[{"id":"aaaaaaaaaa","nome":"A","avatar":"🐼"}]' : null), setItem(k, x) { if (/carreira/.test(k)) car = JSON.parse(x); }, removeItem() {} }; globalThis.sessionStorage = { getItem: () => 'aaaaaaaaaa', setItem() {}, removeItem() {} };
 const { chegamMonumentos } = await import('../js/cenario.js'); await chegamMonumentos(); const { dados } = await import('../js/miragem/caso.js');
 const Q = +process.argv[2] || 60, conta = {}, soma = (k, n = 1) => { conta[k] = (conta[k] || 0) + n; }, ruim = /undefined|NaN|\[object|null(?!")/, nega = (f) => assert.throws(f, (x) => x.constructor.name === 'Aviso');
-const ctx = (G, eu = 'A') => ({ eu, local: {}, novo: false, guarda: { ler: () => car, por() {} }, depois() {}, efeito() {}, nome: (p) => p, jog: (p) => ({ nome: p }), redesenhar() {}, avisar() {} });
+const { vigia } = await import('./etiquetas.mjs'); const ctx = (G, eu = 'A') => ({ eu, local: {}, novo: false, guarda: { ler: () => car, por() {} }, depois() {}, efeito() {}, nome: (p) => p, jog: (p) => ({ nome: p }), redesenhar() {}, avisar() {} });
 function olha(G, e, eu = 'A', local = {}) { const v = G.visao(e, eu), c = ctx(G, eu); c.local = local; const h = G.desenhar(v, c), limpo = h.replace(/<svg[\s\S]*?<\/svg>/g, (x) => (/NaN|undefined/.test(x) ? 'NaN no desenho' : '')); const m = limpo.match(ruim); assert(!m, m && limpo.slice(Math.max(0, m.index - 100), m.index + 60)); for (const [x] of limpo.matchAll(/data-m="[^"]*"/g)) JSON.parse(x.slice(8, -1).replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&#34;', '"')); G.musica?.(v, c.local); G.status(v, c); soma('telas'); return v; }
 const filmes = (G, v) => { const c = ctx(G); G.desenhar(v, c); for (const x of ['feito:abre', 'feito:fim']) if (x === 'feito:abre' || v.fim) { G.acoes.filme(c, x, v); for (let q = 0; q < 12; q++) { const h = G.desenhar(v, c).replace(/<svg[\s\S]*?<\/svg>/g, (y) => (/NaN|undefined/.test(y) ? 'NaN' : '')); assert(h.includes('filmeF') && !ruim.test(h)); G.acoes.fvai(c, 1, v); } G.acoes.ffecha(c); soma('filmes'); } };
 
 { // ---------- o dia que sumiu ----------
-  const L = await import('../js/jogos/lapso.js'), G = L.default;
+  const L = await import('../js/jogos/lapso.js'), G = vigia(L.default, 1);
   for (let q = 0; q < Q * 3; q++) {
     const nivel = q % 3, e = G.criar(['A', 'B'], { nivel }); let v = olha(G, e); if (q < 6) filmes(G, v); assert(!JSON.stringify(v).includes('"pos"') && v.mala === null && v.com === null, 'vazou'); assert.equal(v.n, 4 + nivel);
     const boas = L.ordens(v.n).filter((p) => L.batem(v.ps, p, v.n)); assert.equal(boas.length, 1, 'a ordem não é uma só'); const pos = boas[0]; nega(() => G.jogar(e, 'A', { confere: 1 }));
@@ -19,7 +19,7 @@ const filmes = (G, v) => { const c = ctx(G); G.desenhar(v, c); for (const x of [
   assert(car.conta.lapso === Q * 3 && car.museu.length && car.est.xlapso === 1);
 }
 { // ---------- de trás para a frente ----------
-  const V = await import('../js/jogos/inverso.js'), G = V.default, { LUGAR } = await import('../js/miragem/imaginario.js');
+  const V = await import('../js/jogos/inverso.js'), G = vigia(V.default, 1), { LUGAR } = await import('../js/miragem/imaginario.js');
   for (const t in V.COMO) { assert.equal(new Set(V.COMO[t].l.map((x) => x[0])).size, V.COMO[t].l.length); V.COMO[t].l.forEach((x) => assert(!ruim.test(x.join()))); }
   for (let q = 0; q < Q * 3; q++) {
     const nivel = q % 3, e = G.criar(['A'], { nivel }); let v = olha(G, e, 'A', { ficha: `${e.i}.0` }); if (q < 6) filmes(G, v); assert.equal(v.n, 4 + nivel); assert(!v.rota && !v.como && !JSON.stringify(v).includes('"certa"') && v.tesouro === null, 'vazou');
@@ -30,7 +30,7 @@ const filmes = (G, v) => { const c = ctx(G); G.desenhar(v, c); for (const x of [
   assert.equal(car.conta.inverso, Q * 3);
 }
 { // ---------- praça em dupla ----------
-  const G = (await import('../js/jogos/dupla.js')).default, { dizVin } = await import('../js/miragem/praca.js');
+  const G = vigia((await import('../js/jogos/dupla.js')).default, 1), { dizVin } = await import('../js/miragem/praca.js');
   for (let q = 0; q < Q; q++) {
     const js = [['A'], ['A', 'B'], ['A', 'B', 'C']][q % 3], e = G.criar(js, {});
     while (!e.fim) {

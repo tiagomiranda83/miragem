@@ -2,12 +2,12 @@
 // A resposta é uma só e está na tela. Acertou, o filme é da recaptura. Errou, a pessoa escapa, mas a peça já está a
 // salvo, o caso continua resolvido, e o nome volta para a lista de suspeitos.
 // Ninguém da Justiça falha aqui: a escapada é sempre no meio da rua, com fumaça, tinta branca ou três malas iguais.
-import { GANGUE, TRACOS } from './caso.js?v=9b893730';
-import { ficha } from './tracos.js?v=9b893730';
-import { retrato } from '../cenario.js?v=9b893730';
-import { jm, seq } from '../util.js?v=9b893730';
-import { B, C, D, O, Q, T, ator, claquete, poe, povo } from './estudio.js?v=9b893730';
-import { primeiro } from './bilheteria.js?v=9b893730';
+import { GANGUE, TRACOS } from './caso.js?v=0e29fbf5';
+import { ficha } from './tracos.js?v=0e29fbf5';
+import { retrato } from '../cenario.js?v=0e29fbf5';
+import { fechaF, jm, seq } from '../util.js?v=0e29fbf5';
+import { B, C, D, O, Q, T, ator, claquete, poe, povo } from './estudio.js?v=0e29fbf5';
+import { primeiro } from './bilheteria.js?v=0e29fbf5';
 
 const X = '#2b2338', P = '#fffaf0', CZ = '#d8d3c8', CE = '#b4aea2';
 const svg = (s, vb = '0 0 120 150') => `<svg viewBox="${vb}" aria-hidden="true">${s}</svg>`;
@@ -83,5 +83,5 @@ export function pagina(f, joga) {
 // no jornal: qual era o lance
 export function revela({ f, foi }) {
   const nome = (i) => { const [, t, l] = DESENHO[f.k](f, i); return (l || t.replace(/<\/b><small>/g, ', ').replace(/<[^>]*>/g, '')).replace(/^(Estátua|Lugar) /, (x) => x.toLowerCase()); }; claquete('v', true);
-  return foi === f.certa ? `<p class="insignia"><i>🎯</i><span><b>${NOMES[f.k]}.</b> Lance perfeito. ${primeiro(GANGUE[f.q])} nem chegou à esquina.</span></p>` : `<p class="miudo"><b>${NOMES[f.k]}.</b> O lance certo era: ${f.k === 'malas' ? `lugar ${f.certa + 1}` : f.k === 'sosias' ? `a ${f.certa + 1}ª pessoa` : nome(f.certa)}.</p>`;
+  return foi === f.certa ? `<p class="insignia"><i>🎯</i><span><b>${fechaF(NOMES[f.k])}</b> Lance perfeito. ${primeiro(GANGUE[f.q])} nem chegou à esquina.</span></p>` : `<p class="miudo"><b>${fechaF(NOMES[f.k])}</b> O lance certo era: ${f.k === 'malas' ? `lugar ${f.certa + 1}` : f.k === 'sosias' ? `a ${f.certa + 1}ª pessoa` : nome(f.certa)}.</p>`;
 }

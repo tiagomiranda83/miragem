@@ -1,10 +1,10 @@
 // Ajudas que a pessoa conquista: o jogo só faz por ela o que ela já provou que sabe fazer.
 // Também moram aqui a dica da Íris em três degraus, o glossário e a leitura em voz alta.
-import { semSom } from './ajustes.js?v=9b893730';
-import { semAcento } from '../util.js?v=9b893730';
-import { LUGAR } from './imaginario.js?v=9b893730';
-import { FRASE, todas } from './falas.js?v=9b893730';
-import { decifra, voo } from './caso.js?v=9b893730';
+import { semSom } from './ajustes.js?v=0e29fbf5';
+import { semAcento } from '../util.js?v=0e29fbf5';
+import { LUGAR } from './imaginario.js?v=0e29fbf5';
+import { FRASE, todas } from './falas.js?v=0e29fbf5';
+import { decifra, voo } from './caso.js?v=0e29fbf5';
 
 export const SABE = { dominio: 8, cifra: 3, senha: 5 };
 // assunto de cada pista, com o que ela conta
@@ -44,9 +44,10 @@ export function dica(c, T, ops, grau, quem) {
 const PALAVRAS = {
   mandado: 'Papel assinado que permite prender alguém.', acareação: 'Pôr duas pessoas frente a frente para ver quem diz a verdade.', álibi: 'Prova de que a pessoa estava em outro lugar.', sósia: 'Alguém muito parecido com outra pessoa.', autêntica: 'Verdadeira, original.', medalhão: 'Joia redonda, grande, que se usa no pescoço.', estandarte: 'Bandeira enfeitada que abre um desfile.', quadrilha: 'Grupo de ladrões. A de festa junina é outra, e mais divertida.', atlas: 'Livro de mapas.', informante: 'Quem conta o que viu para a polícia.', caravana: 'Grupo que atravessa o deserto junto, com camelos.', manuscrito: 'Livro ou papel escrito à mão.', manuscritos: 'Livros ou papéis escritos à mão.', minarete: 'Torre de mesquita, de onde se chama para a oração.', mesquita: 'Templo dos muçulmanos.', mesquitas: 'Templos dos muçulmanos.', basílica: 'Igreja grande e importante.', fiorde: 'Braço de mar comprido entre montanhas.', geleira: 'Rio de gelo que desce devagar da montanha.', pagode: 'Torre de muitos telhados, comum na Ásia. No Brasil, também é samba.', gôndola: 'Barco comprido e fino de Veneza.', faroleira: 'Quem cuida de um farol.', despachante: 'Quem cuida dos papéis para os outros.', cônsul: 'Quem representa um país numa cidade de outro.', maquinista: 'Quem conduz o trem.', partitura: 'Folha com a música escrita.', mosaico: 'Desenho feito de pedacinhos.', recompensa: 'Prêmio para quem ajuda a achar alguém.', plantada: 'Aqui, posta de propósito para enganar.', cifrados: 'Escritos em código.', decifrou: 'Descobriu o que o código dizia.', rastro: 'Marca que alguém deixa por onde passa.', interrogatório: 'Conversa em que a polícia faz as perguntas.', cúmplices: 'Quem ajudou no crime.', falsário: 'Quem faz cópias e diz que são originais.',
 };
-const RE = new RegExp(`(?<![\\p{L}])(${Object.keys(PALAVRAS).join('|')})(?![\\p{L}])`, 'iu');
+const RE = new RegExp(`(^|[^\\p{L}])(${Object.keys(PALAVRAS).join('|')})(?![\\p{L}])`, 'iu');
+// (sem olhar para trás com `(?<!`: o Safari de antes do iOS 16.4 não entende e o jogo não abriria)
 // marca as palavras difíceis de um texto, no máximo duas, sem mexer nas etiquetas
-export function explica(html) { let n = 0; return html.split(/(<[^>]*>)/).map((t) => (t[0] === '<' || n > 1 ? t : t.replace(RE, (m) => { n++; return `<button class="palavraD" data-livre="1" data-a="palavra" data-x="${m.toLowerCase()}">${m}</button>`; }))).join(''); }
+export function explica(html) { let n = 0; return html.split(/(<[^>]*>)/).map((t) => (t[0] === '<' || n > 1 ? t : t.replace(RE, (_, antes, m) => { n++; return `${antes}<button class="palavraD" data-livre="1" data-a="palavra" data-x="${m.toLowerCase()}">${m}</button>`; }))).join(''); }
 export const significado = (x) => PALAVRAS[x];
 
 // ---------- voz alta, com a voz do próprio aparelho ----------

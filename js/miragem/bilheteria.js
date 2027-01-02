@@ -1,25 +1,25 @@
 // Bilheteria: que filme passa em cada momento, com que elenco e em que estilo. Um filme é um bilhete pequeno, que cabe
 // na carreira: { g: a prateleira, k: o roteiro, e: o estilo, q: quem, cid, t: a peça, s: semente, h: hora, todos }.
 // `roteiro(b)` vira filme; `sorteia` escolhe sem repetir o que passou há pouco. Quem perdeu um acha na Cinemateca.
-import { LUGAR, noLugar } from './imaginario.js?v=9b893730';
-import { GANGUE, dados, horaDe, primeiro, quando } from './caso.js?v=9b893730';
-import { BANDOS, bandoDe } from './bandos.js?v=9b893730';
-import { ELENCO } from './arte.js?v=9b893730';
-import { CAPITULOS, TEMPORADAS, jogado } from './campanha.js?v=9b893730';
-import { REGIOES } from './mundo.js?v=9b893730';
-import { DO_PAIS } from './escola.js?v=9b893730';
-import { desenho } from './museu.js?v=9b893730';
-import { ESTILOS, GIRO, ator } from './estudio.js?v=9b893730';
-import { LENDAS } from '../dados/lendas.js?v=9b893730';
-import { figura } from './mitos.js?v=9b893730';
-import { BANDO, FOGE, MARCO, PEGO, RESGATE, VOLTA } from './cinema.js?v=9b893730';
-import { DISFARCE, GRAU, MARCA, RACHA, TRAICAO, UNIAO } from './cinema3.js?v=9b893730';
-import { FAMILIAS } from './patentes.js?v=9b893730';
-import { TEMA, TITULO_T } from './temas.js?v=9b893730';
-import { ABERTA, CREDITOS, ENTRE, TITULO4, TRAILER, VIRADA } from './cinema4.js?v=9b893730';
-import { liga } from './ajustes.js?v=9b893730';
-import { ENTRE5, FOGE5, PEGO5, TITULO5, VOLTA5 } from './cinema5.js?v=9b893730';
-import { ABRE, ADEUS, FECHO, INTER, cartaz, despede, formatura, objetivos } from './cinema2.js?v=9b893730';
+import { LUGAR, noLugar } from './imaginario.js?v=0e29fbf5';
+import { GANGUE, dados, horaDe, primeiro, quando } from './caso.js?v=0e29fbf5';
+import { BANDOS, bandoDe } from './bandos.js?v=0e29fbf5';
+import { ELENCO } from './arte.js?v=0e29fbf5';
+import { CAPITULOS, TEMPORADAS, jogado } from './campanha.js?v=0e29fbf5';
+import { REGIOES } from './mundo.js?v=0e29fbf5';
+import { DO_PAIS } from './escola.js?v=0e29fbf5';
+import { desenho } from './museu.js?v=0e29fbf5';
+import { ESTILOS, GIRO, ator } from './estudio.js?v=0e29fbf5';
+import { LENDAS } from '../dados/lendas.js?v=0e29fbf5';
+import { figura } from './mitos.js?v=0e29fbf5';
+import { BANDO, FOGE, MARCO, PEGO, RESGATE, VOLTA } from './cinema.js?v=0e29fbf5';
+import { DISFARCE, GRAU, MARCA, RACHA, TRAICAO, UNIAO } from './cinema3.js?v=0e29fbf5';
+import { FAMILIAS } from './patentes.js?v=0e29fbf5';
+import { TEMA, TITULO_T } from './temas.js?v=0e29fbf5';
+import { ABERTA, CREDITOS, ENTRE, TITULO4, TRAILER, VIRADA } from './cinema4.js?v=0e29fbf5';
+import { liga } from './ajustes.js?v=0e29fbf5';
+import { ENTRE5, FOGE5, PEGO5, TITULO5, VOLTA5 } from './cinema5.js?v=0e29fbf5';
+import { ABRE, ADEUS, FECHO, INTER, cartaz, despede, formatura, objetivos } from './cinema2.js?v=0e29fbf5';
 
 Object.assign(PEGO, PEGO5); Object.assign(FOGE, FOGE5); Object.assign(VOLTA, VOLTA5); Object.assign(ENTRE, ENTRE5); // a quinta bobina entra nas mesmas prateleiras
 export const PRATELEIRAS = { PEGO, FOGE, RESGATE, VOLTA, BANDO, RACHA, UNIAO, TRAICAO, MARCO, FECHO, VIRADA, ABERTA };
@@ -76,7 +76,7 @@ export function aoFim(v, car, C, { era, fechou, ali, grau, temas }) {
   if (v.virou) l.push(sorteia(car, 'VIRADA', R, { ...b, q: prende ? v.culpado : v.virou.q }));
   if (D) l.push(D[0] === 'RESGATE' ? sorteia(car, 'RESGATE', R, b, [D[1]]) : novo(D[0], D[1]));
   else if (v.virou) { /* o filme da virada já passou */ } else if (v.bando?.jeito) { // quem foi preso aparece junto; quem sumiu ganha a própria fuga
-    const P = v.bando.presos, F = v.bando.todos.filter((q) => !P.includes(q)); l.push(P.length > 1 ? sorteia(car, 'BANDO', R, { ...b, todos: P }) : sorteia(car, 'PEGO', R, { ...b, q: P[0] })); if (F.length) l.push(sorteia(car, 'FOGE', R, { ...b, q: F.includes(v.bando.peca) ? v.bando.peca : F[0] }));
+    const P = v.bando.presos, F = v.bando.todos.filter((q) => !P.includes(q)); if (!F.includes(v.bando.peca)) l.push(P.length > 1 ? sorteia(car, 'BANDO', R, { ...b, todos: P }) : sorteia(car, 'PEGO', R, { ...b, q: P[0] })); if (F.length) l.push(sorteia(car, 'FOGE', R, { ...b, q: F.includes(v.bando.peca) ? v.bando.peca : F[0] }));
   } else if (v.bando) l.push(sorteia(car, 'BANDO', R, { ...b, todos: v.bando.todos })); else if (v.escapou) l.push(v.escapou === 'bando' ? sorteia(car, 'RESGATE', R, b, [C?.leva || 'ima']) : sorteia(car, 'FOGE', R, b));
   else if (prende && (v.fugiu || R.n() < 0.72)) l.push(sorteia(car, 'PEGO', R, b)); else if (v.obj !== 'traidor') l.push(sorteia(car, 'VOLTA', R, b));
   if (C?.id === 'oavesso' && !era) l.push(novo('MARCO', 'fuga')); if (fechou) l.push(novo('INTER', v.inter.iso));

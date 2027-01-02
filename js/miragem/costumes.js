@@ -1,7 +1,8 @@
 // Boas maneiras e o jeito de cada lugar: país fechado, frio de doer, sol de rachar, cidade em guerra. Chega depois da abertura.
 // Tudo aqui é costume de verdade, contado com respeito: a graça é com quem chega sem saber, nunca com quem mora lá.
-import { LUGAR } from './imaginario.js?v=9b893730';
-import { sal } from './falas.js?v=9b893730';
+import { LUGAR } from './imaginario.js?v=0e29fbf5';
+import { fechaF } from '../util.js?v=0e29fbf5';
+import { sal } from './falas.js?v=0e29fbf5';
 
 // nome | o que acontece | pergunta | resposta certa | outra | outra | por quê
 const T = {
@@ -95,7 +96,7 @@ export const certo = (cid, s, i) => gira(cid, s)[i] === 0;
 export const mostra = (cid, s, r) => { const x = COSTUMES[cid]; return x && { nome: x.nome, g: x.g, q: x.q, op: gira(cid, s).map((k) => x.op[k]), ...(r && { r: r.r, ok: r.ok, p: x.p, boa: x.op[0] }) }; };
 export function pagina(m, joga, extra = '') {
   const feito = m.r !== undefined;
-  return `<div class="desafioF modoF ${feito ? (m.ok ? 'feitoD' : 'errouD') : ''}"><header><i>🎩</i><p><b>${m.nome}</b>${m.g}</p></header>${feito ? `<p class="porqueM"><b>${m.ok ? 'Isso mesmo!' : `Era: ${m.boa.charAt(0).toLowerCase()}${m.boa.slice(1)}.`}</b> ${m.p}</p>${extra}` : `<p><b>${m.q}</b></p><div class="opD umD">${m.op.map((t, i) => `<button ${joga ? `data-m='{"jeito":${i}}'` : 'disabled'} data-k="jt${i}">${t}</button>`).join('')}</div>`}<p class="linha">${feito ? '' : '<small>Errar não custa nada.</small>'}<button class="${feito ? 'bt' : 'discreto'}" data-a="volta" data-k="volta">${feito ? 'Continuar' : 'Agora não'}</button></p></div>`;
+  return `<div class="desafioF modoF ${feito ? (m.ok ? 'feitoD' : 'errouD') : ''}"><header><i>🎩</i><p><b>${m.nome}</b>${m.g}</p></header>${feito ? `<p class="porqueM"><b>${m.ok ? 'Isso mesmo!' : `Era: ${fechaF(m.boa.charAt(0).toLowerCase() + m.boa.slice(1))}`}</b> ${m.p}</p>${extra}` : `<p><b>${m.q}</b></p><div class="opD umD">${m.op.map((t, i) => `<button ${joga ? `data-m='{"jeito":${i}}'` : 'disabled'} data-k="jt${i}">${t}</button>`).join('')}</div>`}<p class="linha">${feito ? '' : '<small>Errar não custa nada.</small>'}<button class="${feito ? 'bt' : 'discreto'}" data-a="volta" data-k="volta">${feito ? 'Continuar' : 'Agora não'}</button></p></div>`;
 }
 
 // ---------- o jeito do lugar ----------

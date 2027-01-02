@@ -1,14 +1,14 @@
 // Rastro digital: o caso que se resolve só pelo celular. Cinco etapas da virada, em fila: o perfil, a cidade de ontem, a
 // de hoje e o lugar exato, com um flagrante no fim. Sem relógio, sem viagem e sem ninguém invadindo nada.
-import { erro } from '../util.js?v=9b893730';
-import { GANGUE, dados } from '../miragem/caso.js?v=9b893730';
-import { LUGAR, TODAS, noLugar } from '../miragem/imaginario.js?v=9b893730';
-import { NIVEIS, novaPeca, premia, topo } from '../miragem/especial.js?v=9b893730';
-import { ELENCO } from '../miragem/arte.js?v=9b893730';
-import { retrato } from '../cenario.js?v=9b893730';
-import { liga } from '../miragem/ajustes.js?v=9b893730';
-import * as F from '../miragem/filmes.js?v=9b893730';
-import * as Z from '../miragem/virada.js?v=9b893730';
+import { erro } from '../util.js?v=0e29fbf5';
+import { GANGUE, dados } from '../miragem/caso.js?v=0e29fbf5';
+import { LUGAR, TODAS, noLugar } from '../miragem/imaginario.js?v=0e29fbf5';
+import { NIVEIS, novaPeca, premia, topo } from '../miragem/especial.js?v=0e29fbf5';
+import { ELENCO } from '../miragem/arte.js?v=0e29fbf5';
+import { retrato } from '../cenario.js?v=0e29fbf5';
+import { liga } from '../miragem/ajustes.js?v=0e29fbf5';
+import * as F from '../miragem/filmes.js?v=0e29fbf5';
+import * as Z from '../miragem/virada.js?v=0e29fbf5';
 
 const maiu = (s) => s[0].toUpperCase() + s.slice(1);
 // o que se aprende com cada caso: vale para quem joga e para quem já tem celular

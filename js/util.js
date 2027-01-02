@@ -7,6 +7,7 @@ export const AVATARES = ['🦊', '🐼', '🦁', '🐸', '🐙', '🦄', '🐯',
 export const REACOES = ['cacau', 'iris', 'hugo', 'zulmira', 'vitinho', 'miragem']; // quem fala por você na sala
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const fechaF = (t) => (/[.!?…]$/.test(t) ? t : `${t}.`); // fecha a frase, sem dobrar a pontuação de quem já tem
 export const jm = (m) => esc(JSON.stringify(m)); // jogada dentro de um atributo HTML
 export const acaso = (n) => Math.floor(Math.random() * n);
 export const sorteia = (lista) => lista[acaso(lista.length)];

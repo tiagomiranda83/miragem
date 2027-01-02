@@ -1,9 +1,9 @@
 // Cidades que chegaram em janeiro de 2027: as maravilhas do mundo antigo, as novas, as da natureza, e o que faltava
 // para a escola funcionar em mais doze países. Tudo de verdade. `irma` é a cidade do mesmo país (ou da mesma família)
 // de quem se herda moeda, língua, bandeira, agradecimento, fuso e música.
-import { DE_OUTRO_JEITO2, mais } from './novas2.js?v=9b893730';
-import { DE_OUTRO_JEITO3, mais3 } from './novas3.js?v=9b893730';
-import { DE_OUTRO_JEITO4, mais4 } from './novas4.js?v=9b893730';
+import { DE_OUTRO_JEITO2, mais } from './novas2.js?v=0e29fbf5';
+import { DE_OUTRO_JEITO3, mais3 } from './novas3.js?v=0e29fbf5';
+import { DE_OUTRO_JEITO4, mais4 } from './novas4.js?v=0e29fbf5';
 const V = '?'; // campo vazio
 const n = (id, nome, irma, lon, lat, fundo, t, brio, hist, falas, mais = {}) => { const [comida, marco, geo, sabia, tesouro, apelido, festa, famoso, esporte] = t.split('|').map((x) => (x === V ? undefined : x)); return { id, nome, irma, c: [lon, lat], fundo, comida, marco, geo, sabia, tesouro, apelido, festa, famoso, esporte, brio, hist, falas, ...mais }; };
 export const NOVAS = [

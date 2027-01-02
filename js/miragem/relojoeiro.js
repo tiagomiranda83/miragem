@@ -3,8 +3,8 @@
 // entrega o mais diferente. Vale para tudo: história, escola, intercâmbio, pedidos, caso do dia, torneio e caso criado.
 // A memória fica em `miragem-relogio`, de cada perfil, e não vai no link de levar: { s: semente da pessoa, n: { missão: vezes },
 // u: { missão: as últimas marcas }, m: [as últimas marcas de tudo] }.
-import { dados } from './caso.js?v=9b893730';
-import { guarda } from '../perfis.js?v=9b893730';
+import { dados } from './caso.js?v=0e29fbf5';
+import { guarda } from '../perfis.js?v=0e29fbf5';
 
 const CHAVE = 'miragem-relogio', QUANTAS = 48, POR_MISSAO = 3, TENTA = 9, MS = 180;
 export function memoria() {

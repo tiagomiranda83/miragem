@@ -4,16 +4,16 @@
 //   o jogo inteiro    com os seis cofres abertos, o Quartel-General da Miragem
 // Só aparece um objetivo por vez. Não há data nem perda: errar não custa nada, é só tentar de novo.
 // Mora só na carreira de quem joga (`carreira.ops`), fora das partidas. Ajuste: `ops`.
-import { CAPITULOS, jogado, TEMPORADAS, arruma } from './campanha.js?v=9b893730';
-import { REGIOES, cidadesDe } from './mundo.js?v=9b893730';
-import { LUGAR, noLugar } from './imaginario.js?v=9b893730';
-import { dados } from './caso.js?v=9b893730';
-import { FRONTEIRAS, TERRA, ponto } from '../dados/mapa.js?v=9b893730';
-import { MEDALHAS, novas } from './memoria.js?v=9b893730';
-import { ELENCO } from './arte.js?v=9b893730';
-import { retrato } from '../cenario.js?v=9b893730';
-import { seq } from '../util.js?v=9b893730';
-import * as C from './charadas.js?v=9b893730';
+import { CAPITULOS, jogado, TEMPORADAS, arruma } from './campanha.js?v=0e29fbf5';
+import { REGIOES, cidadesDe } from './mundo.js?v=0e29fbf5';
+import { LUGAR, noLugar } from './imaginario.js?v=0e29fbf5';
+import { dados } from './caso.js?v=0e29fbf5';
+import { FRONTEIRAS, TERRA, ponto } from '../dados/mapa.js?v=0e29fbf5';
+import { MEDALHAS, novas } from './memoria.js?v=0e29fbf5';
+import { ELENCO } from './arte.js?v=0e29fbf5';
+import { retrato } from '../cenario.js?v=0e29fbf5';
+import { seq } from '../util.js?v=0e29fbf5';
+import * as C from './charadas.js?v=0e29fbf5';
 
 export const FIOS = 4, BASES = [ // [esconderijo, o que havia dentro, o que isso conta, desenho, cor, charada da porta]
   ['numa fábrica de empanadas que nunca vendeu uma', 'trezentas perucas penteadas e um secador', 'Cada peruca tem etiqueta: “lavar em casa”. Casa, pelo jeito, é outro lugar.', '💇', '#8a5fa8', 'br'],

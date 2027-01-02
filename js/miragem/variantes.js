@@ -1,10 +1,10 @@
 // Cada pessoa com o seu caso: a edição da missão (título, conversa e peças, em dados/edicoes.js), a peça roubada, o tamanho
 // da viagem e uma complicação a mais saem de um sorteio. O que é da história (o atlas, o guarda-chuva) não muda de nome: nesses,
 // a surpresa é a segunda peça, que a quadrilha levou de passagem na primeira cidade.
-import { AGENCIA, GANGUE, dados } from './caso.js?v=9b893730';
-import { DESDE, LEVES } from './complica.js?v=9b893730';
-import { EDICOES } from '../dados/edicoes.js?v=9b893730';
-import { BRIGA, CAPITULOS, POOL } from './campanha.js?v=9b893730';
+import { AGENCIA, GANGUE, dados } from './caso.js?v=0e29fbf5';
+import { DESDE, LEVES } from './complica.js?v=0e29fbf5';
+import { EDICOES } from '../dados/edicoes.js?v=0e29fbf5';
+import { BRIGA, CAPITULOS, POOL } from './campanha.js?v=0e29fbf5';
 
 // capítulo: [o que trocar na abertura, [[como fica na abertura, nome da peça, fecho (se muda)], ...]]
 // o jeito original é sempre o primeiro sorteio possível, e não precisa estar aqui
@@ -37,7 +37,7 @@ export const VARIA = {
 };
 const LETRA = 'bcdefgh';
 // toda variação é uma peça do museu, com pedestal próprio: [id, capítulo, nome]
-export const pecas = () => [...Object.entries(VARIA).flatMap(([id, [, l]]) => l.map((x, i) => [`_${id}${LETRA[i]}`, id, x[1]])), ...Object.entries(EDICOES).flatMap(([id, l]) => l.flatMap((E, k) => (E[3] || []).map((t, i) => [`_${id}x${LETRA[k]}${LETRA[i]}`, id, t])))];
+export const pecas = () => [...Object.entries(VARIA).flatMap(([id, [, l]]) => l.map((x, i) => [`_${id}${LETRA[i]}`, id, x[1]])), ...Object.entries(EDICOES).flatMap(([id, l]) => l.flatMap((E, k) => (E[3] || []).map((t, i) => [`_${id}x${LETRA[k]}${LETRA[i]}`, id, t, E[0]])))];
 
 // ---------- edições ----------
 export const quantasEd = (C) => 1 + (EDICOES[C?.id]?.length || 0);

@@ -14,15 +14,15 @@
 //   caca      na terceira conversa na mesma cidade, a caçadora de recompensas alcança você
 //   comando   a recruta viaja e já chega conversando com duas pessoas
 //   anonimo   um bilhete ao contrário diz o caminho; em "armadilha", diz o caminho errado
-import * as comp from './complica.js?v=9b893730';
-import { deltaDe, guiado } from './costumes.js?v=9b893730';
-import { semAcento, seq } from '../util.js?v=9b893730';
-import { IMAGINARIAS, LUGAR } from './imaginario.js?v=9b893730';
-import { DIFICIL, REGIOES, cidadesDe, transporte } from './mundo.js?v=9b893730';
-import { DOLUGAR, ESTRANHO } from './objetos.js?v=9b893730';
-import { FATO, FRASE, ONDE } from './falas.js?v=9b893730';
-import { OLHO, TRACOS } from './tracos.js?v=9b893730';
-import { NOVOS } from './bandos.js?v=9b893730';
+import * as comp from './complica.js?v=0e29fbf5';
+import { deltaDe, guiado } from './costumes.js?v=0e29fbf5';
+import { semAcento, seq } from '../util.js?v=0e29fbf5';
+import { IMAGINARIAS, LUGAR } from './imaginario.js?v=0e29fbf5';
+import { DIFICIL, REGIOES, cidadesDe, transporte } from './mundo.js?v=0e29fbf5';
+import { DOLUGAR, ESTRANHO } from './objetos.js?v=0e29fbf5';
+import { FATO, FRASE, ONDE } from './falas.js?v=0e29fbf5';
+import { OLHO, TRACOS } from './tracos.js?v=0e29fbf5';
+import { NOVOS } from './bandos.js?v=0e29fbf5';
 export { FATO, FRASE, ONDE, TRACOS };
 
 export const AT = Object.keys(TRACOS), AT4 = AT.slice(0, 4), VELHOS = 35, AT11 = AT.slice(0, 11); const VA = AT.map((k) => Object.keys(TRACOS[k].v));

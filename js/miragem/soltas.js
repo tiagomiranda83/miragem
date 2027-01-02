@@ -1,14 +1,17 @@
 // Peças à solta: perder um caso não é o fim. A peça fica com quem a levou, e há três jeitos de recuperá-la: resolver o
 // capítulo de novo, esbarrar na mesma pessoa em outro caso, ou sair em missão. Nada aqui tem data para acabar.
-import { retrato } from '../cenario.js?v=9b893730';
-import { GANGUE, dados, primeiro as curtoN } from './caso.js?v=9b893730';
-import { LUGAR, TODAS, noLugar } from './imaginario.js?v=9b893730';
+import { retrato } from '../cenario.js?v=0e29fbf5';
+import { GANGUE, dados, primeiro as curtoN } from './caso.js?v=0e29fbf5';
+import { LUGAR, TODAS, noLugar } from './imaginario.js?v=0e29fbf5';
 const jm = (m) => JSON.stringify(m).replace(/"/g, '&quot;'), maiu = (s) => s[0].toUpperCase() + s.slice(1), MAX = 12, primeiro = (i) => curtoN(GANGUE[i]), lista = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} e ${l.at(-1)}`);
 
 // ---------- o que muda na carreira quando um caso acaba ----------
 export const conta = (v) => v.aula == null && !v.time && ['campanha', 'livre'].includes(v.tipo) && ['prender', 'autenticar', 'reunir'].includes(v.obj) && !!v.tesouro;
 const volta = (c, l, dia) => { const novas = l.filter(({ t }) => t && !c.acervo.some((x) => x.t === t)); c.acervo = [...c.acervo, ...novas.map(({ t, q = -1 }) => ({ t, q, d: dia }))].slice(-150); c.soltas = c.soltas.filter((x) => !l.some((y) => y.t === x.t)); return l.map((x) => x.t); };
 // devolve { fugiu, voltaram }: o que o jornal conta
+// quando o bando se separa: quem sumiu levando a peça, ou nada se ela voltou
+const sumiuCom = (v) => (v.bando?.jeito && v.bando.peca != null && !v.bando.presos.includes(v.bando.peca) ? v.bando.peca : null);
+export const comQuem = (v) => (v.meu === 'ok' ? sumiuCom(v) : null);
 export function fecha(c, v, id, dia, liga) {
   const out = { fugiu: null, voltaram: [] }; if (v.aula != null) return out;
   if (v.resgate) {
@@ -17,7 +20,7 @@ export function fecha(c, v, id, dia, liga) {
     if (v.meu === 'ok' && v.confessou && modo === 'uma') out.voltaram.push(...delata(c, dia)); return { ...out, voltaram: [...new Set(out.voltaram)] };
   }
   // o bando se separou e quem levava a peça sumiu: o caso conta, mas a peça fica à solta com essa pessoa
-  const leva = v.bando?.jeito && v.bando.peca != null && !v.bando.presos.includes(v.bando.peca) ? v.bando.peca : null;
+  const leva = sumiuCom(v);
   if (leva !== null && conta(v)) {
     out.voltaram = volta(c, c.soltas.filter((x) => x.t !== v.tesouro && v.bando.presos.includes(x.q)), dia);
     if (liga && !c.soltas.some((x) => x.t === v.tesouro)) { out.fugiu = { t: v.tesouro, q: leva, cid: v.cid, d: dia, ...(id && { id }) }; c.soltas = [...c.soltas, out.fugiu].slice(-MAX); c.acervo = c.acervo.filter((x) => x.t !== v.tesouro); }

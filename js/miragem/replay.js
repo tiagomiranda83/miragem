@@ -2,11 +2,11 @@
 // de quem foge e a de quem joga), a foto de cada cidade e o lance que decidiu. Dá para guardar e mandar como vídeo ou
 // imagem. Tudo é desenhado e gravado no próprio aparelho: nada sai dele sem a pessoa mandar.
 // Não depende de som, e com pouco movimento mostra direto o quadro final.
-import { TERRA, FRONTEIRAS, km, ponto } from '../dados/mapa.js?v=9b893730';
-import { LUZES, cidade, retrato } from '../cenario.js?v=9b893730';
-import { LUGAR, noLugar } from './imaginario.js?v=9b893730';
-import { GANGUE } from './caso.js?v=9b893730';
-import { liga } from './ajustes.js?v=9b893730';
+import { TERRA, FRONTEIRAS, km, ponto } from '../dados/mapa.js?v=0e29fbf5';
+import { LUZES, cidade, retrato } from '../cenario.js?v=0e29fbf5';
+import { LUGAR, noLugar } from './imaginario.js?v=0e29fbf5';
+import { GANGUE } from './caso.js?v=0e29fbf5';
+import { liga } from './ajustes.js?v=0e29fbf5';
 
 export const L = 720, A = 1280;
 const COR = { mar: '#211436', terra: '#4d3c70', linha: '#2f2150', eu: '#ffd873', ela: '#ff8fab', papel: '#fffaf0', tinta: '#2b2338', erro: '#ff6f5e', ok: '#6fdcb0' };
@@ -30,7 +30,7 @@ export function roteiro(v, nome = 'Você') {
     if (certa) { achou = Math.max(achou, k); ultimaBoa = cid; } return { cid, t, tipo, peso, onde, ela: busca ? null : rota[Math.min(rota.length - 1, achou + (v.virou && fim ? 0 : 1))] };
   });
   const dist = idas.slice(1).reduce((a, x, i) => a + km(LUGAR[idas[i]].c, LUGAR[x].c), 0), falas = v.notas.filter((n) => n.k !== undefined && !n.frente && !n.sobre).length;
-  const fecho = ok ? (v.virou ? 'DE VIRADA!' : v.bando ? 'BANDO PRESO' : v.escapou ? 'PEÇA SALVA' : 'RESOLVIDO') : 'EM ABERTO', lance = !ok && desvio && desvio.certo ? `O lance que decidiu: ${noLugar.de(LUGAR[desvio.de])}, a trilha ia para ${LUGAR[desvio.certo].nome}.` : !ok ? (v.meu === 'errado' ? 'A trilha estava certa. Faltou o nome.' : 'A trilha estava certa. Faltou relógio.') : cenas.filter((c) => c.peso >= 4).length > 1 ? 'Não foi fácil. Por isso teve graça.' : 'Trilha limpa, do começo ao fim.';
+  const fecho = ok ? (v.virou ? 'DE VIRADA!' : v.bando ? (v.bando.jeito && v.bando.presos.length < v.bando.n ? 'QUASE TODOS' : 'BANDO PRESO') : v.escapou ? 'PEÇA SALVA' : 'RESOLVIDO') : 'EM ABERTO', lance = !ok && desvio && desvio.certo ? `O lance que decidiu: ${noLugar.de(LUGAR[desvio.de])}, a trilha ia para ${LUGAR[desvio.certo].nome}.` : !ok ? (v.meu === 'errado' ? 'A trilha estava certa. Faltou o nome.' : 'A trilha estava certa. Faltou relógio.') : cenas.filter((c) => c.peso >= 4).length > 1 ? 'Não foi fácil. Por isso teve graça.' : 'Trilha limpa, do começo ao fim.';
   // muitas cidades: as sem novidade passam depressa
   return { v, nome, idas, rota, busca, cenas, fecho, ok, lance, tesouro: v.tesouro, quem: v.obj === 'prender' && v.culpado != null ? v.culpado : null, pasta: v.pasta, nums: [[idas.filter((x, i, l) => l.indexOf(x) === i).length, 'cidades'], [dist.toLocaleString('pt-BR'), 'km'], [falas, 'conversas']], dura: cenas.map((c, i) => (i === 0 ? 2100 : cenas.length > 9 && c.peso < 3 ? 1250 : 1750)) };
 }

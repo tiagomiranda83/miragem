@@ -1,8 +1,8 @@
 // O que é verdade neste minuto: hora, sol, lua e distâncias calculados na hora, no aparelho.
 // É curiosidade, nunca pista: não cita nenhum dos destinos que estão no mapa.
-import { km } from '../dados/mapa.js?v=9b893730';
-import { NOVAS } from '../dados/novas.js?v=9b893730';
-import { LUGAR, TODAS, noLugar } from './imaginario.js?v=9b893730';
+import { km } from '../dados/mapa.js?v=0e29fbf5';
+import { NOVAS } from '../dados/novas.js?v=0e29fbf5';
+import { LUGAR, TODAS, noLugar } from './imaginario.js?v=0e29fbf5';
 
 const A = 'America/', E = 'Europe/', F = 'Africa/', S = 'Asia/', SP = `${A}Sao_Paulo`;
 export const FUSO = {

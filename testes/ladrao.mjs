@@ -1,6 +1,6 @@
 // Você é o ladrão: partidas só de robôs, equilíbrio, e nada do segredo na tela da equipe
 import assert from 'node:assert/strict'; globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
-const { default: G } = await import('../js/jogos/ladrao.js'), { LUGAR } = await import('../js/miragem/imaginario.js'), { FRASE, todas } = await import('../js/miragem/falas.js'), Q = +process.argv[2] || 400, ruim = /undefined|NaN|\[object|null/;
+const { vigia } = await import('./etiquetas.mjs'), G = vigia((await import('../js/jogos/ladrao.js')).default, 1), { LUGAR } = await import('../js/miragem/imaginario.js'), { FRASE, todas } = await import('../js/miragem/falas.js'), Q = +process.argv[2] || 400, ruim = /undefined|NaN|\[object|null/;
 const ctx = (eu, L) => ({ eu, local: L, nome: (p) => p, redesenhar() {}, avisar() {} });
 for (const regiao of ['mundo', 'europa', 'sul', 'brasil']) for (const nivel of ['facil', 'medio', 'dificil']) for (const n of [3, 6]) { let ladrao = 0, viagens = 0; const js = 'ABCDEF'.slice(0, n).split('');
   for (let q = 0; q < Q; q++) { const e = G.criar(js, { quem: 'eu', regiao, plantadas: 4 }, 0, js.slice(1)); let k = 0; while (!e.fim && ++k < 200) { const vez = G.vez(e); assert(vez.length); const p = vez[k % vez.length]; if (e.fase === 'caca') { const v = G.visao(e, 'B'), t = JSON.stringify(v); assert(v.vai === null && v.fraco === null && !/falsa"|"de":\d/.test(t), t); for (const x of e.pistas) assert.equal(e.op.filter((y) => todas(FRASE[x.t], LUGAR[y]).includes(x.txt)).length, 1); }

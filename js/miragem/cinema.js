@@ -1,7 +1,7 @@
 // Cinema: os roteiros. Cada roteiro é uma função que recebe o elenco do caso e devolve três quadros [desenho, legenda].
 // O estilo (cinema mudo, cordel, sombra…) vem por cima e é escolhido à parte: o mesmo tombo nunca passa duas vezes igual.
 // Ninguém se machuca: aqui todo mundo cai em coisa macia. E quem foge nunca engana a Justiça, só o próprio guarda-chuva.
-import { C, CHAO, D, G, O, POLICIA, Q, T, ator, algema, chao, confete, fundo, mar, mexe, nuvem, poe, povo, rep, some, vai, B } from './estudio.js?v=9b893730';
+import { C, CHAO, D, G, O, POLICIA, Q, T, ator, algema, chao, confete, fundo, mar, mexe, nuvem, poe, povo, rep, some, vai, B } from './estudio.js?v=0e29fbf5';
 
 const E = 1.25, Y = CHAO, P2 = '#fffaf0', X = '#2b2338';
 const em = (svg, x, e = E, vira = false, y = Y) => poe(svg, x, y, e, 0, vira);

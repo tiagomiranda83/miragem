@@ -1,6 +1,6 @@
 // Quem mora em cada cidade: nome próprio, sempre o mesmo naquele lugar, e o que se diz em cada ofício.
 // Nada daqui é pista: vale igual em cidade certa ou errada, e para quem mente e quem não mente.
-import { sal } from './falas.js?v=9b893730';
+import { sal } from './falas.js?v=0e29fbf5';
 
 const HOMEM = [1, 4, 5, 7, 8, 11, 14, 16, 17, 20, 23, 24, 27, 29]; // a mesma ordem de LUGARES em caso.js
 const n = (m, f) => [m.split(','), f.split(',')];

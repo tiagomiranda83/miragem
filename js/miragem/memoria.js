@@ -1,12 +1,12 @@
 // Gente que lembra e graça que se espalha: desculpas, postais, epílogos, o diário da Íris, medalhas,
 // classificados e companhia. Nada daqui muda um caso, a não ser os objetos guardados e o recado de
 // quem você poupou, que têm chave nos ajustes.
-import { BANDOS, NOVOS, bandoDe } from './bandos.js?v=9b893730';
-import { GANGUE } from './caso.js?v=9b893730';
-import { CAPITULOS, TEMPORADAS } from './campanha.js?v=9b893730';
-import { MARAVILHAS } from '../dados/novas.js?v=9b893730';
-import { CIDADES } from '../dados/cidades.js?v=9b893730';
-import { sal } from './falas.js?v=9b893730';
+import { BANDOS, NOVOS, bandoDe } from './bandos.js?v=0e29fbf5';
+import { GANGUE } from './caso.js?v=0e29fbf5';
+import { CAPITULOS, TEMPORADAS } from './campanha.js?v=0e29fbf5';
+import { MARAVILHAS } from '../dados/novas.js?v=0e29fbf5';
+import { CIDADES } from '../dados/cidades.js?v=0e29fbf5';
+import { sal } from './falas.js?v=0e29fbf5';
 const um = (l, ...s) => l[sal(...s) % l.length];
 
 // ---------- quem é preso sempre tem uma desculpa (na ordem de GANGUE) ----------

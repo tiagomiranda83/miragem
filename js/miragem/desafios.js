@@ -1,12 +1,12 @@
 // Desafios curtos no meio do caso: sempre opcionais, com uma resposta só, e tudo o que é preciso
 // para acertar está na tela ou no Almanaque. Dois tipos de prêmio: `rumo` mostra a próxima cidade,
 // `horas` dá mais prazo. Errar custa 1 hora, e não dá para tentar de novo.
-import { LUGAR, noLugar } from './imaginario.js?v=9b893730';
-import { transporte } from './mundo.js?v=9b893730';
-import { FATO } from './falas.js?v=9b893730';
-import { ESTILOS } from '../trilha.js?v=9b893730';
-import { retrato, sombra } from '../cenario.js?v=9b893730';
-import { esc, jm } from '../util.js?v=9b893730';
+import { LUGAR, noLugar } from './imaginario.js?v=0e29fbf5';
+import { transporte } from './mundo.js?v=0e29fbf5';
+import { FATO } from './falas.js?v=0e29fbf5';
+import { ESTILOS } from '../trilha.js?v=0e29fbf5';
+import { retrato, sombra } from '../cenario.js?v=0e29fbf5';
+import { esc, jm } from '../util.js?v=0e29fbf5';
 
 export const HORAS = 3;
 const TOCA = { flauta: 'flauta', marimba: 'marimba', violao: 'violão', nylon: 'violão de nylon', vibra: 'vibrafone', quena: 'quena, a flauta dos Andes', sanfona: 'sanfona', violino: 'violino', piano: 'piano', trompete: 'trompete', surdina: 'trompete com surdina', clarinete: 'clarinete', sax: 'saxofone', harpa: 'harpa', koto: 'koto, a harpa deitada do Japão', oud: 'alaúde', sitar: 'sitar', kalimba: 'kalimba', bambu: 'flauta de bambu', arcos: 'orquestra de cordas', aco: 'violão de cordas de aço', rhodes: 'piano elétrico', coro: 'coro de vozes', gaita: 'gaita de fole', didge: 'didgeridoo', guzheng: 'guzheng, a cítara chinesa', ranat: 'ranat, o xilofone tailandês', kora: 'kora, a harpa africana', ney: 'flauta de junco', caixinha: 'caixinha de música', sino: 'sinos', gamelao: 'gamelão', bandolim: 'bandolim', charango: 'charango', cravo: 'cravo', assobio: 'assobio', duduk: 'duduk, o oboé da Armênia' };

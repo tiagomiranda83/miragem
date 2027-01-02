@@ -327,6 +327,7 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 - `{bando: n, jeito}` no capítulo. Sem `jeito`: fila, como antes (`e.etapas`, um depois do outro; hoje só `quarteto`). `'junto'`: uma trilha só, `c.turma = [pessoas]`, cada pista traz um valor por pessoa (`n.vs`), e **um mandado por pessoa** (`{mand: i, de: p}`, `T.mands`). `'separa'`: uma trilha curta até o ponto de encontro e depois **uma trilha por pessoa ao mesmo tempo** (`T.rede`, `{trilha: k}`).
 - Em `separa`, `rede.arma` marca a hora em que cada pessoa some do mapa. **Sempre existe uma ordem que pega todas, com folga**, e de preferência nem toda ordem serve: a graça é a conta. A tela mostra quanto resta e quanto leva. Trocar de trilha no meio guarda tudo o que se sabia.
 - Uma pessoa leva a peça (`papel: 'peca'`). Se ela some, o caso conta, e a peça vai para as soltas com ela. Quem some volta para a lista (`cadeia.foge`). Ninguém fica sem destino.
+- **Prendeu só uma parte**: o jornal diz quantos, a Íris usa a fala de `PARTE` (`abertos.js`) no lugar do fecho, e, se quem sumiu levava a peça (`soltas.comQuem`), ela não entra no museu. Capítulo novo em turma precisa de uma linha em `PARTE`.
 - Os nomes não aparecem antes da hora: a pessoa é “quem leva o guarda-chuva” (`ROT`). `visao()` só manda rótulos.
 - Temporadas 2 e 3 e intercâmbio: juntos. Da 4 em diante: também se separam. Chave `separa`; no modo sem relógio, vira `junto`.
 - **Alianças**: três na cadeia e o bando mais encolhido se junta a outro; de vez em quando alguém troca de lado. No máximo uma a cada quatro casos, sempre com notícia e filme. `alianca.aplica(mapa)` muda `GANGUE[i].bando`; use `alianca.base(i)` para o bando de origem. Cada caso leva o mapa em `e.bd`. Tudo zera na grande fuga. Chave `aliancas`.
@@ -418,6 +419,11 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 - `conselho(v, L, aba)` só usa o que está na tela e nunca diz o destino. O teste joga a escola seguindo só os conselhos: se eles entrarem em círculo, o teste acusa.
 - Se mudar a estrutura do caso (`gerar`), lembre que há casos guardados no aparelho das pessoas.
 
+## Código que todo aparelho entende
+- Nada de `(?<!` nem `(?<=` em expressões: o Safari de antes do iOS 16.4 recusa, e o jogo inteiro não abre (corrigido em 02/01/2027; `testes/maratona.mjs` cobra).
+- Fato, costume ou título que pode terminar em `?` ou `!` fecha com `fechaF` (`util.js`), e não com um ponto a mais.
+- O aviso do rodapé (`avisar`) cobre botões por alguns segundos: o toque dado assim que ele aparece vale para o botão de trás.
+
 ## Classes do CSS
 - O CSS é um arquivo só, sem escopo. **Antes de criar uma classe, procure o nome** (`grep -n "\.nome\b" css/estilo.css`): em 01/01/2027, `fotoV`, `okV` e `opsV`, criadas para a virada, já existiam, e quebraram as miniaturas dos lugares e dois minijogos; e `fundoM`, da cena da multidão, escondeu a cidade da tela de abertura por dias. Nenhum teste acusa: só a foto da tela mostra.
 
@@ -462,10 +468,11 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 13. `python3 testes/casa.py`, `node testes/criados.mjs` e `node testes/ladrao.mjs`: casos criados, links, torneio, passa e joga e o ladrão.
 14. `node testes/virada.mjs 3000`: gera caçadas pelo celular e resolve cada etapa só com a tela, desenha os filmes novos e confere o replay de todos os capítulos. Os testes que medem o caso em si importam `testes/larga.mjs`, que larga o celular na hora em que a pessoa perde. `node testes/cadeia.mjs 9`: joga a história errando o último lance, confere cadeia, fugas, migração e desenha todos os filmes. `node testes/lendas.mjs 6`: as 325 lendas, o álbum e a pista. `node testes/costumes.mjs`: boas maneiras, jeito do lugar e testemunhas. `node testes/sorteio.mjs 60`: quão diferente é o mesmo capítulo para duas pessoas.
 15. `node testes/suico.mjs 6`: joga tudo várias vezes e acusa qualquer missão igual. `node testes/complica.mjs 60`: as complicações pequenas, sozinhas e juntas. `node testes/vistas.mjs`: todas as paisagens e o filme de um dia. `node testes/temas.mjs`: trilhas, patentes, alianças, bandeiras, nomes, contos e cidades da terceira leva. `CAPS=pirataseco,nuvem node testes/regras.mjs 30` joga só alguns capítulos; `2/3` quer dizer que pegou duas de três pessoas.
-16. `node testes/tamanho.mjs`: peso da primeira visita, só para saber. Modo que só alguns usam entra com `import()`.
-17. `python3 testes/semrede.py`: abre, joga e cria um caso com o servidor desligado.
-18. `python3 testes/nuvem.py`: dois aparelhos e um banco de mentira que segue as regras.
-19. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
+16. **A maratona**: `node testes/maratona.mjs 2 0.2 1` joga uma carreira inteira do zero (escola, 83 capítulos, pedidos, intercâmbio, resgates, casos do dia), com tudo guardado entre um caso e outro; desenha as telas a cada jogada, confere as salas, o jornal, o tamanho do que fica guardado e a demora do motor. O terceiro número em 1 guarda e retoma cada caso no meio. `python3 testes/maratona.py 20 0` faz o mesmo no navegador, com toques de verdade; `python3 testes/macaco.py 4 cheio 384x712` toca em tudo ao acaso (`novo`, `meio` ou `cheio`). `testes/etiquetas.mjs` confere o código de cada tela em todos os testes: botão sem ação, etiqueta que não fecha, aspa de texto dentro do código.
+17. `node testes/tamanho.mjs`: peso da primeira visita, só para saber. Modo que só alguns usam entra com `import()`.
+18. `python3 testes/semrede.py`: abre, joga e cria um caso com o servidor desligado.
+19. `python3 testes/nuvem.py`: dois aparelhos e um banco de mentira que segue as regras.
+20. `bash testes/publicar.sh "o que mudou"`: carimba `?v=` nos arquivos, faz commit e envia. O GitHub Pages leva um ou dois minutos.
 
 ## Lançamento
 - Versão 1.0, 01/01/2027. A entrada de quem nunca jogou mostra só o essencial; o resto fica em “Mais jeitos de jogar”. “Instalar neste aparelho” aparece quando o navegador deixa; no iPhone, a instrução fica escrita.
@@ -475,6 +482,7 @@ Tudo daqui se liga e se dosa em Ajustes, fica fora da escola e segue duas regras
 - São 325 lugares: 319 de verdade e 6 inventados.
 - Em 01/01/2027, à noite, todas as frases de cidades, histórias, cartas, lendas e contos foram relidas uma a uma, e as que soaram duvidosas foram abertas em fonte. Mudaram nove: Assuã (não foi a primeira represa do Nilo), Nara (Fujiwara veio antes), Éfeso (biblioteca por volta de 125), lago Ness, Mindelo, ovos de dinossauro, Uppsala, Darwin (ele não reparou nos bicos; foi John Gould, em Londres) e Estônia (o último serviço a ir para a internet foi o divórcio).
 - Fonte usada: Wikipédia em inglês e, para lendas e costumes, páginas de turismo e universidades. Em 01/01/2027 foram abertas as páginas das cidades mais arriscadas da quarta leva; três textos mudaram (o restaurante de 1725 em Madri é lenda da própria casa; a escola de Oimiakon fecha a −55 °C; a medida de −71,2 °C nunca foi oficial). O resto foi relido, mas não aberto página a página.
+- Segundos cartões-postais (`segundos.js`): em 02/01/2027 foram conferidos em fonte os onze mais arriscados (Forte Coimbra, São Francisco de João Pessoa, Ponta Grossa, Teatro Juárez, Mamelles, moinhos de Bodrum, São Francisco de La Paz, Katembe, Masmak, Istiqlal e Panteão dos Heróis). Todos existem e ficam onde o jogo diz (a forma do Panteão dos Heróis as fontes abertas não descrevem); só a Ponte dos 33 Arcos mudou: agora são 33 mesmo. Os outros são muito conhecidos e não foram abertos um a um.
 - Cidade nova: abra a fonte **antes** de escrever, e confira principalmente “o mais antigo”, “o primeiro” e “o maior”.
 
 ## Pedidos do dono, por fazer (atualizado em 01/01/2027)

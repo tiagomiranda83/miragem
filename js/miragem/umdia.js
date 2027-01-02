@@ -1,14 +1,14 @@
 // “Um dia em…”: um filme de seis quadros para cada lugar do mundo, do nascer do sol à noite, com as paisagens novas e a luz
 // de verdade do motor (pedido de 01/01/2027: “mais vídeos, mais paisagens da mesma cidade”). Nada é escrito à mão aqui: os
 // fatos são os da própria cidade, e a semente muda os quadros, a ordem dos lugares e o tempo que faz. Sem som e com legenda.
-import { LUGAR, noLugar } from './imaginario.js?v=9b893730';
-import { LENDAS } from '../dados/lendas.js?v=9b893730';
-import { clima, vistasDe } from '../cenario.js?v=9b893730';
-import { segundo } from '../segundos.js?v=9b893730';
-import { dados } from './caso.js?v=9b893730';
-import { ELENCO } from './arte.js?v=9b893730';
-import { ator, poe, vai } from './estudio.js?v=9b893730';
-import { gatoE } from './cinema4.js?v=9b893730';
+import { LUGAR, noLugar } from './imaginario.js?v=0e29fbf5';
+import { LENDAS } from '../dados/lendas.js?v=0e29fbf5';
+import { clima, vistasDe } from '../cenario.js?v=0e29fbf5';
+import { segundo } from '../segundos.js?v=0e29fbf5';
+import { dados } from './caso.js?v=0e29fbf5';
+import { ELENCO } from './arte.js?v=0e29fbf5';
+import { ator, poe, vai } from './estudio.js?v=0e29fbf5';
+import { gatoE } from './cinema4.js?v=0e29fbf5';
 
 const maiu = (s) => s[0].toUpperCase() + s.slice(1), ponto = (s) => (/[.!?”]$/.test(s) ? s : `${s}.`);
 // quem passeia: duas pessoas da Agência de folga e, sempre atrás, o gato

@@ -1,7 +1,7 @@
 // Cinema, quinta bobina (01/01/2027: “mais vídeos”): mais doze prisões, oito fugas, oito devoluções e doze entreatos.
 // Mesma gramática das outras: cada roteiro recebe o elenco do caso e devolve três quadros. Ninguém se machuca.
-import { B, C, CHAO, D, O, POLICIA, Q, T, ator, chao, confete, fundo, mar, mexe, nuvem, poe, povo, rep, some, vai } from './estudio.js?v=9b893730';
-import { gatoE } from './cinema4.js?v=9b893730';
+import { B, C, CHAO, D, O, POLICIA, Q, T, ator, chao, confete, fundo, mar, mexe, nuvem, poe, povo, rep, some, vai } from './estudio.js?v=0e29fbf5';
+import { gatoE } from './cinema4.js?v=0e29fbf5';
 
 const E = 1.25, Y = CHAO, P2 = '#fffaf0', X = '#2b2338';
 const em = (svg, x, e = E, vira = false, y = Y) => poe(svg, x, y, e, 0, vira);

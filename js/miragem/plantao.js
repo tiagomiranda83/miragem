@@ -2,18 +2,18 @@
 // flagrantes de esquina. E os vestígios: um lugar sem ninguém, com uma prova.
 // Duas regras valem para tudo daqui: **nunca mente** e **nunca resolve sozinho** (sempre sobram pelo menos duas saídas).
 // Chega depois da abertura, junto com as frases (`chegaResto`).
-import { semAcento } from '../util.js?v=9b893730';
-import { ponto } from '../dados/mapa.js?v=9b893730';
-import { LUGAR } from './imaginario.js?v=9b893730';
-import { MODO, transporte } from './mundo.js?v=9b893730';
-import { ESCALA, GANGUE, INICIO, LUGARES, PECA, TRACOS, assuntos, letras, quando } from './caso.js?v=9b893730';
-import { sal } from './falas.js?v=9b893730';
-import { noLugar } from './imaginario.js?v=9b893730';
-import { abriu } from './rede.js?v=9b893730';
-import { LUXO, luxoDe } from './luxo.js?v=9b893730';
-import { dizTraco } from './tracos.js?v=9b893730';
-import { fala as falaE, quemE } from './parceria.js?v=9b893730';
-import { ROUBOS, contaRoubo, roubosDe } from './saber.js?v=9b893730';
+import { fechaF, semAcento } from '../util.js?v=0e29fbf5';
+import { ponto } from '../dados/mapa.js?v=0e29fbf5';
+import { LUGAR } from './imaginario.js?v=0e29fbf5';
+import { MODO, transporte } from './mundo.js?v=0e29fbf5';
+import { ESCALA, GANGUE, INICIO, LUGARES, PECA, TRACOS, assuntos, letras, quando } from './caso.js?v=0e29fbf5';
+import { sal } from './falas.js?v=0e29fbf5';
+import { noLugar } from './imaginario.js?v=0e29fbf5';
+import { abriu } from './rede.js?v=0e29fbf5';
+import { LUXO, luxoDe } from './luxo.js?v=0e29fbf5';
+import { dizTraco } from './tracos.js?v=0e29fbf5';
+import { fala as falaE, quemE } from './parceria.js?v=0e29fbf5';
+import { ROUBOS, contaRoubo, roubosDe } from './saber.js?v=0e29fbf5';
 
 export const FONTES = ['policia', 'agente', 'tv', 'ladrao', 'malandro', 'estudo', 'esbanja', 'marca'];
 const maiu = (s) => s[0].toUpperCase() + s.slice(1), FICHA = (obj) => ({ prender: TRACOS, autenticar: PECA, traidor: ESCALA })[obj], valores = (F, a) => (Array.isArray(F[a].v) ? F[a].v : Object.keys(F[a].v));
@@ -167,7 +167,7 @@ export const sinal = { policia: '📻', agente: '🕵️', tv: '📺', ladrao: '
 const LENDO = ['Passou a tarde na biblioteca daqui. A página marcada:', 'Foi ao museu “só para olhar” e ficou horas diante desta história:', 'Comprou um livro usado, sentou num banco e esqueceu da fuga. O capítulo era este:', 'Entrou numa palestra sobre crimes famosos e ainda fez pergunta. O assunto:', 'Deixou aberto, na mesa do café, um recorte de jornal:'];
 const ENTREGA = ['“Se eu vou, a turma inteira vai. Anote aí.”', '“Cela sem companhia é muito chata. Vou ajudar você a resolver isso.”', '“Prometemos nunca entregar ninguém. Foi na segunda. Hoje já é outro dia.”', '“Eu só seguro a minha língua se me derem um suco. Não deram? Então lá vai.”', '“A ideia nem foi minha! Quer saber de quem foi? Eu conto.”', '“Ainda me devem o almoço. Pode ir atrás.”', '“Combinamos de nos encontrar. Agora vão encontrar você.”'];
 const CAMERA = ['A imagem é ruim, mas dá para ver uma coisa.', 'Dois segundos de filme, de costas. Valeu a pena.', 'O guarda da catraca assistiu comigo e reparou primeiro.', 'Passou olhando para a câmera. Depois se lembrou de que estava fugindo.', 'A câmera estava torta. O detalhe, não.'];
-export const historia = (n) => (n.plan === 'escola' ? falaE(n) : n.t0 === 'separou' ? abriu(n.i) : n.t0 === 'camera' ? um(CAMERA, n.i) : n.t0 === 'junto' ? (n.deK !== undefined ? `Contaram ${noLugar.em(LUGAR[n.cid])}, ${LUGARES[n.deK][1].toLowerCase()}.${n.fato ? ` Quem contou disse também: “${n.fato}.”` : ''}` : `Achado ${noLugar.em(LUGAR[n.cid])}.`) : n.plan === 'bando' ? um(ENTREGA, n.i || 0) : n.plan === 'estudo' ? `${um(LENDO, n.j || 0)} “${ROUBOS[n.i][2]}” (${nome(ROUBOS[n.i][0][0])}, ${ROUBOS[n.i][1]}).` : n.plan === 'marca' ? MARCAS[n.v]?.[1] || 'Alguém de capa aprontou alguma coisa por aqui. O resto do recado sumiu.' : n.plan === 'malandro' ? (n.feito ? CENAS_M[n.i % CENAS_M.length][3] : CENAS_M[n.i % CENAS_M.length][1]) : um(TXT[n.plan][n.t0], n.i)(n));
+export const historia = (n) => (n.plan === 'escola' ? falaE(n) : n.t0 === 'separou' ? abriu(n.i) : n.t0 === 'camera' ? um(CAMERA, n.i) : n.t0 === 'junto' ? (n.deK !== undefined ? `Contaram ${noLugar.em(LUGAR[n.cid])}, ${LUGARES[n.deK][1].toLowerCase()}.${n.fato ? ` Quem contou disse também: “${fechaF(n.fato)}”` : ''}` : `Achado ${noLugar.em(LUGAR[n.cid])}.`) : n.plan === 'bando' ? um(ENTREGA, n.i || 0) : n.plan === 'estudo' ? `${um(LENDO, n.j || 0)} “${ROUBOS[n.i][2]}” (${nome(ROUBOS[n.i][0][0])}, ${ROUBOS[n.i][1]}).` : n.plan === 'marca' ? MARCAS[n.v]?.[1] || 'Alguém de capa aprontou alguma coisa por aqui. O resto do recado sumiu.' : n.plan === 'malandro' ? (n.feito ? CENAS_M[n.i % CENAS_M.length][3] : CENAS_M[n.i % CENAS_M.length][1]) : um(TXT[n.plan][n.t0], n.i)(n));
 // o que se tira de cada recado, em uma linha
 export function apurado(n, obj) {
   const F = FICHA(obj), l = [];

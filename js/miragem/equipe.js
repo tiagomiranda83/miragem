@@ -1,7 +1,7 @@
 // A sua equipe: alguém novo entra a cada uma ou duas temporadas, e quem já estava sobe de patente
 // a cada caso resolvido. Fora a Cacau, que cuida da papelada o tempo todo, cada pessoa pode ser
 // chamada quando a coisa aperta. Ninguém faz nada que a própria pessoa não pudesse descobrir na tela.
-import { CAPITULOS, abertoAte, arruma } from './campanha.js?v=9b893730';
+import { CAPITULOS, abertoAte, arruma } from './campanha.js?v=0e29fbf5';
 export const RECRUTA_EM = 4;
 const semClaro = (v) => v.notas.findIndex((n) => n.cid === v.cid && n.cif && !n.claro), cartaFechada = (v) => (v.cartas || []).findIndex((c) => c.cif && !c.claro);
 export const EQUIPE = [
