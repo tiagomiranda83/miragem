@@ -75,7 +75,8 @@ try:
             g.wait_for_selector('.fimC',timeout=9000); cenas.add(cena['k']); return
         k=([j for j in range(len(c['gente'][cid])) if c['gente'][cid][j].get('p') and not c['gente'][cid][j].get('mente')] or [j for j in range(len(c['gente'][cid])) if c['gente'][cid][j].get('p')])[0]
         if k not in vis and not feita: aba('cidade'); conv(g,f'[data-k=l{k}]'); return
-        if c['obj']=='prender' and c.get('tribunal') and i==len(c['rota'])-2 and T['mandado'] is None and 'altavigia'==cid: aba('suspeitos'); acusa(g,c['culpado']); return
+        # o pedido vale em qualquer fórum do caminho que aceite aquela hora e aquelas pistas; em Ninho Alto são três balcões, e fica para a próxima
+        if c['obj']=='prender' and c.get('tribunal') and T['mandado'] is None and (cid in ('altavigia','mirapasso','selene') or (cid=='portobruma' and T['t']%24<14) or (cid=='santelmo' and len({n['a'] for n in T['notas'] if n.get('a')})>=3)): aba('suspeitos'); acusa(g,c['culpado']); return
         voa(c['rota'][i+1])
     import subprocess as sp, json as js_
     NOME=js_.loads(sp.check_output(['node','--input-type=module','-e',"import {TODAS} from '"+R+"/js/miragem/imaginario.js';console.log(JSON.stringify(Object.fromEntries(TODAS.map(x=>[x.id,x.nome]))))"]))
